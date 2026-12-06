@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 雷达 · 每日模型追踪</title>
+<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#070b10;--surface:#0d141b;--line:#243140;--line-soft:#1a2532;
+  --text:#e8eef5;--muted:#8ea0b5;--dim:#5f7288;
+  --blue:#338ced;--aqua:#00a888;--orange:#e76624;--violet:#9887ef;--yellow:#d28e05;
+  --mono:"SFMono-Regular","JetBrains Mono","Cascadia Code",Consolas,monospace;
+  --sans:"Inter","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(1100px 650px at 10% -10%,rgba(51,140,237,.14),transparent 60%),
+    radial-gradient(900px 600px at 92% 5%,rgba(231,102,36,.10),transparent 55%),
+    radial-gradient(900px 700px at 50% 100%,rgba(0,168,136,.07),transparent 60%),
+    var(--bg);
+  color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at 50% 10%,black 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 10%,black 20%,transparent 75%);}
+a{color:#8cc4ff;text-decoration:none}
+a:hover{color:#c4e0ff;text-decoration:underline;text-underline-offset:3px}
+.shell{position:relative;z-index:1;width:min(1120px,calc(100% - 40px));margin:0 auto}
+header{padding:54px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.02em}
+.mark{width:31px;height:31px;border-radius:50%;border:1px solid rgba(51,140,237,.55);position:relative;box-shadow:inset 0 0 18px rgba(51,140,237,.25)}
+.mark::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(51,140,237,.35)}
+.mark::after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px var(--blue)}
+.meta{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.hero{padding:56px 0 34px}
+.kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);background:rgba(13,20,27,.6)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua)}
+h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.05em;font-weight:850}
+.grad{background:linear-gradient(100deg,#fff 0%,#9ecbff 42%,#64e0c6 68%,#ffb27d 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:760px;color:var(--muted);font-size:clamp(1rem,1.4vw,1.14rem);margin:0}
+.hero-stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.hero-stats b{color:var(--text);font-size:13px}
+.section{padding:34px 0 10px;border-top:1px solid var(--line-soft);margin-top:28px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.section h2{margin:0;font-size:1.35rem;letter-spacing:-.02em}
+.section .note{font-family:var(--mono);font-size:10px;color:var(--dim)}
+.cards{display:grid;gap:14px}
+.day{
+  display:grid;grid-template-columns:120px minmax(0,1fr) 170px;gap:18px;align-items:center;
+  border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+  background:linear-gradient(120deg,rgba(13,20,27,.9),rgba(13,20,27,.55));
+  transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.day:hover{border-color:#3b5068;transform:translateY(-2px);box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.day.latest{border-color:rgba(51,140,237,.55);box-shadow:0 0 0 3px rgba(51,140,237,.07)}
+.date{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.date b{display:block;font-size:1.05rem;color:var(--text)}
+.day h3{margin:0 0 5px;font-size:1.05rem;letter-spacing:-.015em}
+.day p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.55}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.tag{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.tag.b{color:#b7d9ff;border-color:rgba(51,140,237,.4);background:rgba(51,140,237,.1)}
+.tag.g{color:#9fe3c4;border-color:rgba(0,168,136,.4);background:rgba(0,168,136,.1)}
+.tag.o{color:#ffc09c;border-color:rgba(231,102,36,.4);background:rgba(231,102,36,.1)}
+.open-link{justify-self:end;font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:9px;padding:7px 11px;color:var(--muted);white-space:nowrap}
+.day:hover .open-link{color:var(--text);border-color:#3b5068}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line-soft);border-radius:13px;padding:15px 16px;background:rgba(13,20,27,.55)}
+.card h3{margin:0 0 7px;font-size:.92rem}
+.card p{margin:0;color:var(--muted);font-size:.8rem;line-height:1.6}
+.card ul{margin:6px 0 0;padding-left:1.1em;color:var(--muted);font-size:.8rem}
+.card li{margin:4px 0}
+.footer{padding:34px 0 46px;color:var(--dim);font-size:.75rem;border-top:1px solid var(--line-soft);margin-top:30px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer .mono{font-family:var(--mono);font-size:10px}
+@media(max-width:860px){
+  .day{grid-template-columns:1fr;gap:10px}
+  .open-link{justify-self:start}
+  .grid{grid-template-columns:1fr}
+  h1{font-size:2.5rem}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand"><span class="mark"></span><span>LLM 雷达</span></div>
+    <div class="meta">daily model radar · 2026-12</div>
+  </header>
+
+  <section class="hero">
+    <div class="kicker"><span class="dot"></span> DAILY LLM RADAR · 开源 / 闭源 / 评测 / 技术动画</div>
+    <h1>每天跟进模型，<br><span class="grad">但不止于模型发布</span></h1>
+    <p class="lede">跟踪最新开源与闭源 LLM：需要什么环境、哪里能体验、全网评测怎么说、技术报告里的结构创新到底是什么。每份日报都是单文件 HTML，图表、SVG 动画和交互全部自包含。</p>
+    <div class="hero-stats">
+      <span><b>3</b> 份日报</span>
+      <span><b>15+</b> 个模型</span>
+      <span><b>20+</b> 个动画</span>
+      <span><b>1</b> 次本机实测</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>日报</h2>
+      <div class="note">latest first · 点击卡片进入</div>
+    </div>
+    <div class="cards">
+      <a class="day latest" href="2026-12-06/">
+        <div class="date"><b>2026-12-06</b>窗口 72h</div>
+        <div>
+          <h3>静默日：没有新模型，只有注意力在追赶</h3>
+          <p>发布审计确认当天 0 个 frontier 首发；Lyra-326M 二次爆红、Gemini 4 Neon 破 100T tokens、M4 Harness 将开源、OpenAI/Anthropic 密码学联合声明。含 Qwen4/M4 结构补课、Lyra 训练失败账本、浏览器 RAG 动画。</p>
+          <div class="tags"><span class="tag b">发布审计</span><span class="tag g">Lyra</span><span class="tag o">Gemini 4 Neon</span><span class="tag">Qwen4 / M4</span></div>
+        </div>
+        <span class="open-link">打开日报 →</span>
+      </a>
+      <a class="day" href="2026-12-05/">
+        <div class="date"><b>2026-12-05</b>窗口 72h</div>
+        <div>
+          <h3>开源落地日，闭源静默时</h3>
+          <p>Qwen4-35B-A3B 权重落地、MiniMax M4 API 发布、MedGemma 2 医疗 agent、Decagon Arcus。含 Qwen4 GDN/QSA/PLE 动画、M4 MSA2/MFlashKV 动画、本机 Q2/Q4 实测。</p>
+          <div class="tags"><span class="tag g">Qwen4</span><span class="tag o">MiniMax M4</span><span class="tag">MedGemma 2</span><span class="tag">Arcus</span></div>
+        </div>
+        <span class="open-link">打开日报 →</span>
+      </a>
+      <a class="day" href="2026-12-04/">
+        <div class="date"><b>2026-12-04</b>首发日</div>
+        <div>
+          <h3>2.74T 与 35B 同日：两种“开放”</h3>
+          <p>MiniMax M4、Qwen4-35B-A3B、星辰 Xing4.1-Preview、MiniCPM5 等集中发布。含 M4 的 MSA2/MFlashKV 系统级 co-design、Qwen4 的 30 GDN + 10 QSA 混合架构、七个 Insight 与选型建议。</p>
+          <div class="tags"><span class="tag o">MiniMax M4</span><span class="tag g">Qwen4</span><span class="tag">Xing4.1</span><span class="tag">MiniCPM5</span></div>
+        </div>
+        <span class="open-link">打开日报 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>怎么读</h2><div class="note">method</div></div>
+    <div class="grid">
+      <div class="card">
+        <h3>先看日期审计</h3>
+        <p>模型“发布日”和“报道日”经常不是同一天。每份日报先拆发布审计：哪些是当天首发，哪些是二次报道，哪些只是传闻。</p>
+      </div>
+      <div class="card">
+        <h3>再看能不能跑</h3>
+        <p>开源模型不只看参数：权重体积、量化档位、KV/PLE 内存、运行时支持、许可限制。报告会给本机实测和内存阶梯。</p>
+      </div>
+      <div class="card">
+        <h3>最后看评测口径</h3>
+        <p>厂商自测、独立 meta-eval、社区实测分开标注；同一模型在不同 harness 下可能差 3 倍。成本/任务比 token 单价更诚实。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>LLM 雷达 · 公开信息整理与技术分析，不构成采购/投资/安全建议。</div>
+    <div class="mono">single-file HTML · no CDN · no tracking</div>
+  </footer>
+</div>
+</body>
+</html>

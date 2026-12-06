@@ -1,0 +1,2147 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 雷达 · 2026-12-04 — MiniMax M4 / Qwen4-35B-A3B 深度报告</title>
+<meta name="description" content="2026-12-04 最新 LLM 日报：MiniMax M4、Qwen4-35B-A3B、星辰 Xing4.1、MiniCPM5 等。含开源本地部署、闭源体验渠道、全网评测、技术动画解读。">
+<style>
+/* ============ design tokens ============ */
+:root{
+  color-scheme: dark;
+  --bg:#0b0b0b; --bg-2:#0f0f10; --surface:#161617; --surface-2:#1c1c1e; --surface-3:#232326;
+  --line:#2c2c2f; --line-soft:#222225;
+  --text:#efefef; --text-2:#c9c9cc; --muted:#9a9aa0; --faint:#6f6f76;
+  --blue:#338ced; --orange:#e76624; --aqua:#00a888; --yellow:#d28e05;
+  --magenta:#e24d8b; --green:#0aac23; --violet:#9887ef; --red:#eb6263;
+  --good:#53c556; --warning:#fbb315; --critical:#dc3c3d;
+  --radius:14px; --radius-sm:9px;
+  --shadow:0 20px 60px rgba(0,0,0,.45);
+  --maxw:1180px;
+  --font:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+:root[data-theme="light"]{
+  color-scheme: light;
+  --bg:#f7f7f8; --bg-2:#ffffff; --surface:#ffffff; --surface-2:#f2f2f4; --surface-3:#e9e9ee;
+  --line:#dcdce2; --line-soft:#e8e8ec;
+  --text:#191919; --text-2:#3c3c42; --muted:#66666e; --faint:#8a8a92;
+  --blue:#257de0; --orange:#f47230; --aqua:#00b894; --yellow:#f2a600;
+  --magenta:#ee7fac; --green:#008a17; --violet:#6a4ce2; --red:#ec4647;
+  --shadow:0 18px 50px rgba(20,20,30,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text); font-family:var(--font);
+  font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(900px 500px at 80% -10%, rgba(51,140,237,.10), transparent 60%),
+    radial-gradient(700px 420px at 10% 8%, rgba(231,102,36,.07), transparent 60%);
+}
+::selection{background:rgba(51,140,237,.35)}
+a{color:var(--blue); text-decoration:none; border-bottom:1px solid rgba(51,140,237,.28)}
+a:hover{border-bottom-color:var(--blue)}
+h1,h2,h3,h4{line-height:1.25; margin:0; letter-spacing:-.02em; font-weight:700}
+p{margin:0 0 1em}
+ul,ol{margin:0 0 1em; padding-left:1.3em}
+li{margin:.35em 0}
+code,kbd{font-family:var(--mono); font-size:.88em; background:var(--surface-2); border:1px solid var(--line-soft); padding:.12em .38em; border-radius:5px}
+pre{font-family:var(--mono); font-size:13px; line-height:1.65; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:16px 18px; overflow:auto; margin:1em 0}
+pre code{background:none; border:0; padding:0; font-size:inherit}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 26px; position:relative; z-index:1}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tiny{font-size:11.5px}
+.center{text-align:center}
+
+/* ============ hero ============ */
+.hero{
+  position:relative; min-height:88vh; display:flex; align-items:center;
+  border-bottom:1px solid var(--line); overflow:hidden;
+  background:
+    radial-gradient(1100px 700px at 72% 38%, rgba(51,140,237,.13), transparent 62%),
+    radial-gradient(800px 600px at 18% 70%, rgba(231,102,36,.08), transparent 60%),
+    linear-gradient(180deg,var(--bg-2),var(--bg));
+}
+.hero-canvas{position:absolute; inset:0; width:100%; height:100%; z-index:0; opacity:.9}
+.hero .wrap{padding-top:80px; padding-bottom:60px}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px; font-family:var(--mono);
+  font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+  border:1px solid var(--line); background:rgba(22,22,23,.6); border-radius:999px; padding:7px 14px;
+  backdrop-filter:blur(8px);
+}
+.eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--good); box-shadow:0 0 0 4px rgba(83,197,86,.15); animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{
+  font-size:clamp(44px,7.2vw,92px); letter-spacing:-.045em; margin:26px 0 18px;
+  background:linear-gradient(92deg,var(--text) 20%,var(--blue) 55%,var(--aqua) 92%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  max-width:1000px;
+}
+.hero h1 .thin{font-weight:300; color:var(--muted); -webkit-text-fill-color:var(--muted)}
+.hero .lede{max-width:780px; font-size:clamp(17px,1.55vw,21px); color:var(--text-2); line-height:1.7}
+.hero .lede strong{color:var(--text); font-weight:650}
+.hero-stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:42px 0 0; max-width:1000px}
+.stat{
+  border:1px solid var(--line); background:linear-gradient(180deg,rgba(28,28,30,.82),rgba(22,22,23,.72));
+  border-radius:var(--radius); padding:16px 18px; backdrop-filter:blur(10px);
+}
+.stat .k{font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--faint); font-family:var(--mono)}
+.stat .v{font-size:clamp(23px,2.6vw,34px); font-weight:750; margin-top:6px; letter-spacing:-.03em}
+.stat .s{font-size:12.5px; color:var(--muted); margin-top:2px}
+.stat .v .unit{font-size:.48em; font-weight:500; color:var(--muted); margin-left:4px; letter-spacing:0}
+:root[data-theme="light"] .stat{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(246,246,248,.9)); border-color:var(--line)}
+:root[data-theme="light"] .eyebrow{background:rgba(255,255,255,.78); border-color:var(--line)}
+:root[data-theme="light"] .hero{background:radial-gradient(1100px 700px at 72% 38%,rgba(37,125,224,.10),transparent 62%),radial-gradient(800px 600px at 18% 70%,rgba(244,114,48,.06),transparent 60%),linear-gradient(180deg,#ffffff,#f7f7f8)}
+.hero-foot{display:flex; gap:18px; flex-wrap:wrap; align-items:center; margin-top:34px; color:var(--faint); font-size:12.5px; font-family:var(--mono)}
+.scroll-hint{display:inline-flex; align-items:center; gap:8px; color:var(--muted); font-size:12px; font-family:var(--mono); letter-spacing:.08em}
+.scroll-hint .line{width:44px; height:1px; background:var(--line); position:relative; overflow:hidden}
+.scroll-hint .line::after{content:""; position:absolute; inset:0; background:var(--blue); animation:sweep 2.2s infinite}
+@keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* ============ nav ============ */
+.topnav{
+  position:sticky; top:0; z-index:50; border-bottom:1px solid var(--line);
+  background:rgba(11,11,11,.82); backdrop-filter:blur(14px);
+}
+:root[data-theme="light"] .topnav{background:rgba(247,247,248,.86)}
+.topnav .wrap{display:flex; align-items:center; gap:6px; height:54px; overflow-x:auto; scrollbar-width:none}
+.topnav .wrap::-webkit-scrollbar{display:none}
+.topnav a{
+  color:var(--muted); border:0; font-size:12.5px; white-space:nowrap; padding:6px 10px; border-radius:7px;
+  font-family:var(--mono); letter-spacing:.02em;
+}
+.topnav a:hover{color:var(--text); background:var(--surface-2)}
+.topnav .brand{color:var(--text); font-weight:700; font-family:var(--font); letter-spacing:-.02em; margin-right:10px}
+.theme-btn{
+  margin-left:auto; border:1px solid var(--line); background:var(--surface); color:var(--muted);
+  border-radius:999px; width:34px; height:34px; cursor:pointer; font-size:15px; flex:none;
+}
+.theme-btn:hover{color:var(--text); border-color:var(--faint)}
+
+/* ============ sections ============ */
+section{padding:92px 0 20px; scroll-margin-top:64px}
+section.tight{padding-top:56px}
+.sec-head{display:flex; align-items:flex-start; gap:18px; margin-bottom:36px}
+.sec-num{
+  font-family:var(--mono); font-size:12px; color:var(--blue); border:1px solid rgba(51,140,237,.35);
+  background:rgba(51,140,237,.08); border-radius:6px; padding:4px 8px; margin-top:5px; flex:none;
+}
+.sec-head h2{font-size:clamp(28px,3.5vw,44px); letter-spacing:-.035em}
+.sec-head .sub{color:var(--muted); font-size:15px; margin-top:7px; max-width:820px}
+.sec-head .rule{flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent); margin-top:22px}
+h3{font-size:clamp(20px,2.1vw,26px); margin:8px 0 12px; letter-spacing:-.025em}
+h4{font-size:17px; margin:22px 0 8px}
+.lead{font-size:17.5px; color:var(--text-2); line-height:1.8}
+.kicker{font-family:var(--mono); font-size:11.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--faint); margin-bottom:10px}
+
+/* ============ cards / grids ============ */
+.grid{display:grid; gap:18px}
+.grid>*,.split>*{min-width:0}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{
+  border:1px solid var(--line); background:var(--surface); border-radius:var(--radius);
+  padding:22px 22px 20px; position:relative; overflow:hidden;
+}
+.card::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 35%)}
+.card h4{margin-top:0}
+.card .tagrow{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px}
+.tag{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.04em; padding:3px 8px; border-radius:999px;
+  border:1px solid var(--line); color:var(--muted); background:var(--surface-2);
+}
+.tag.blue{color:var(--blue); border-color:rgba(51,140,237,.35); background:rgba(51,140,237,.08)}
+.tag.orange{color:var(--orange); border-color:rgba(231,102,36,.35); background:rgba(231,102,36,.08)}
+.tag.green{color:var(--good); border-color:rgba(83,197,86,.3); background:rgba(83,197,86,.07)}
+.tag.yellow{color:var(--warning); border-color:rgba(251,179,21,.3); background:rgba(251,179,21,.07)}
+.tag.red{color:var(--critical); border-color:rgba(220,60,61,.35); background:rgba(220,60,61,.07)}
+.tag.violet{color:var(--violet); border-color:rgba(152,135,239,.35); background:rgba(152,135,239,.08)}
+.model-card{display:flex; flex-direction:column; gap:8px; min-height:100%}
+.model-card .name{font-size:24px; font-weight:750; letter-spacing:-.03em}
+.model-card .org{font-size:12px; color:var(--faint); font-family:var(--mono); text-transform:uppercase; letter-spacing:.1em}
+.model-card .desc{color:var(--muted); font-size:14px; line-height:1.65; flex:1}
+.model-card .specs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 14px; border-top:1px solid var(--line-soft); padding-top:13px; margin-top:4px}
+.model-card .specs div{font-size:12px; color:var(--faint); font-family:var(--mono)}
+.model-card .specs b{display:block; color:var(--text-2); font-family:var(--font); font-size:14px; font-weight:600; margin-top:2px}
+.arrow-link{font-size:13px; font-family:var(--mono); color:var(--blue); border:0; margin-top:12px; display:inline-flex; gap:6px; align-items:center}
+
+/* ============ tables ============ */
+.table-wrap{overflow:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:13.5px; min-width:680px}
+th,td{text-align:left; padding:11px 13px; border-bottom:1px solid var(--line-soft); vertical-align:top}
+th{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint);
+  background:var(--surface-2); position:sticky; top:0; z-index:2; white-space:nowrap;
+}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right; font-variant-numeric:tabular-nums; font-family:var(--mono)}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+:root[data-theme="light"] tbody tr:hover{background:rgba(0,0,0,.02)}
+td .win{color:var(--good); font-weight:700}
+td .lose{color:var(--critical)}
+caption{caption-side:bottom; text-align:left; padding:10px 13px 14px; color:var(--faint); font-size:11.5px}
+.table-note{font-size:11.5px; color:var(--faint); margin-top:8px; line-height:1.6}
+
+/* ============ callouts ============ */
+.callout{
+  border:1px solid var(--line); border-left:3px solid var(--blue); background:var(--surface);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:16px 18px; margin:20px 0;
+}
+.callout.warn{border-left-color:var(--warning)}
+.callout.bad{border-left-color:var(--critical)}
+.callout.good{border-left-color:var(--good)}
+.callout h4{margin:0 0 6px; font-size:14.5px}
+.callout p:last-child{margin-bottom:0}
+.callout .label{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:4px}
+
+/* ============ verdict / local probe ============ */
+.verdict{
+  display:grid; grid-template-columns:1.15fr .85fr; gap:0; border:1px solid var(--line);
+  border-radius:var(--radius); overflow:hidden; background:var(--surface); margin:24px 0;
+}
+.verdict .left{padding:24px; border-right:1px solid var(--line)}
+.verdict .right{padding:24px; background:var(--surface-2)}
+.verdict h4{margin-top:0}
+.verdict .big{font-size:30px; font-weight:800; letter-spacing:-.03em; margin:4px 0 2px}
+.verdict .big.bad{color:var(--critical)}
+.verdict .big.ok{color:var(--good)}
+.spec-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; margin-top:14px}
+.spec-list .item{border-top:1px solid var(--line-soft); padding-top:8px}
+.spec-list .item .k{font-size:10.5px; color:var(--faint); font-family:var(--mono); letter-spacing:.08em; text-transform:uppercase}
+.spec-list .item .v{font-size:15px; font-weight:650; margin-top:1px}
+.checklist{list-style:none; padding:0; margin:10px 0 0}
+.checklist li{display:flex; gap:9px; align-items:flex-start; font-size:13.5px; color:var(--text-2); margin:.45em 0}
+.checklist .ic{flex:none; width:18px; height:18px; border-radius:50%; display:grid; place-items:center; font-size:11px; margin-top:2px; border:1px solid var(--line)}
+.checklist .ic.yes{color:var(--good); border-color:rgba(83,197,86,.4); background:rgba(83,197,86,.08)}
+.checklist .ic.no{color:var(--critical); border-color:rgba(220,60,61,.4); background:rgba(220,60,61,.08)}
+.checklist .ic.mid{color:var(--warning); border-color:rgba(251,179,21,.4); background:rgba(251,179,21,.08)}
+
+/* ============ charts ============ */
+.chart-card{border:1px solid var(--line); background:var(--surface); border-radius:var(--radius); padding:20px 20px 14px; margin:18px 0}
+.chart-card .chart-head{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:6px}
+.chart-card h4{margin:0; font-size:16px}
+.chart-card .chart-sub{font-size:12px; color:var(--muted); margin-top:3px}
+.chart-card .chart-note{font-size:11px; color:var(--faint); margin-top:8px; line-height:1.55}
+.chart{position:relative; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch}
+.chart svg{display:block; width:100%; height:auto; overflow:visible}
+.chart .axis text{fill:var(--faint); font-size:10px; font-family:var(--mono)}
+.chart .grid line{stroke:var(--line-soft); stroke-width:1}
+.chart .baseline{stroke:var(--line); stroke-width:1}
+.chart .label{fill:var(--text-2); font-size:11px; font-family:var(--font)}
+.chart .val{fill:var(--text); font-size:10.5px; font-family:var(--mono); font-weight:600}
+.chart .mark{cursor:pointer; transition:opacity .15s}
+.chart .mark:hover{opacity:.82}
+.legend{display:flex; flex-wrap:wrap; gap:12px 18px; margin:10px 0 2px; font-size:11.5px; color:var(--muted)}
+.legend .it{display:inline-flex; align-items:center; gap:6px}
+.legend .sw{width:10px; height:10px; border-radius:3px; flex:none}
+.tooltip{
+  position:fixed; z-index:100; pointer-events:none; background:var(--surface-3); color:var(--text);
+  border:1px solid var(--line); border-radius:8px; padding:8px 11px; font-size:12px; line-height:1.5;
+  box-shadow:var(--shadow); opacity:0; transform:translateY(4px); transition:opacity .12s,transform .12s; max-width:260px;
+}
+.tooltip.show{opacity:1; transform:translateY(0)}
+.tooltip .tt-t{font-weight:700; margin-bottom:3px}
+.tooltip .tt-r{color:var(--muted); font-family:var(--mono); font-size:11px}
+
+/* ============ animation modules ============ */
+.anim-card{border:1px solid var(--line); background:linear-gradient(180deg,var(--surface),var(--surface-2)); border-radius:var(--radius); padding:18px; margin:22px 0; overflow:hidden}
+.anim-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap}
+.anim-head .t{font-size:14.5px; font-weight:700}
+.anim-head .t .mono{color:var(--faint); font-weight:400; font-size:11px; margin-left:8px}
+.anim-controls{display:flex; gap:7px; align-items:center; flex-wrap:wrap}
+.btn{
+  border:1px solid var(--line); background:var(--surface); color:var(--text-2); border-radius:7px;
+  padding:6px 11px; font-size:11.5px; font-family:var(--mono); cursor:pointer; display:inline-flex; align-items:center; gap:6px;
+}
+.btn:hover{border-color:var(--faint); color:var(--text)}
+.btn.primary{border-color:rgba(51,140,237,.45); background:rgba(51,140,237,.12); color:var(--blue)}
+.btn[disabled]{opacity:.4; cursor:not-allowed}
+.anim-stage{position:relative; background:var(--bg-2); border:1px solid var(--line-soft); border-radius:10px; overflow:hidden}
+.anim-stage svg{display:block; width:100%; height:auto}
+.anim-caption{
+  display:flex; gap:10px; align-items:flex-start; padding:11px 13px; border-top:1px solid var(--line-soft);
+  font-size:12.5px; color:var(--text-2); min-height:52px; background:var(--surface);
+}
+.anim-caption .step{font-family:var(--mono); font-size:10.5px; color:var(--blue); border:1px solid rgba(51,140,237,.35); border-radius:4px; padding:2px 6px; flex:none; margin-top:1px}
+.anim-legend{display:flex; flex-wrap:wrap; gap:10px 16px; font-size:10.5px; color:var(--faint); font-family:var(--mono); margin-top:8px}
+.anim-legend .it{display:inline-flex; align-items:center; gap:5px}
+.anim-legend .sw{width:9px; height:9px; border-radius:2px}
+.range-row{display:flex; align-items:center; gap:12px; margin:10px 2px 0; font-size:11.5px; color:var(--muted); font-family:var(--mono)}
+.range-row input[type=range]{flex:1; accent-color:var(--blue)}
+.range-row .out{color:var(--text); min-width:86px; text-align:right}
+
+/* animated SVG primitives */
+.node{transition:fill .25s,stroke .25s,opacity .25s}
+.token-dot{transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .3s}
+.pulse-ring{animation:ring 2.2s infinite}
+@keyframes ring{0%{r:8;opacity:.7}100%{r:26;opacity:0}}
+.dash-flow{stroke-dasharray:5 6; animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-11}}
+.blink{animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.scan-line{animation:scan 3s linear infinite}
+@keyframes scan{0%{transform:translateX(0)}100%{transform:translateX(340px)}}
+
+/* ============ timeline ============ */
+.timeline{position:relative; margin:26px 0 8px; padding-left:26px}
+.timeline::before{content:""; position:absolute; left:7px; top:6px; bottom:6px; width:1px; background:linear-gradient(180deg,var(--blue),var(--line) 40%,var(--line))}
+.tl-item{position:relative; padding:0 0 24px 18px}
+.tl-item::before{content:""; position:absolute; left:-23px; top:7px; width:9px; height:9px; border-radius:50%; background:var(--bg); border:2px solid var(--blue)}
+.tl-item.open::before{border-color:var(--orange)}
+.tl-item.unverified::before{border-color:var(--warning); background:var(--warning)}
+.tl-date{font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:.08em}
+.tl-title{font-weight:700; font-size:15.5px; margin:2px 0 2px}
+.tl-desc{font-size:13px; color:var(--muted); max-width:820px}
+
+/* ============ pills / badges ============ */
+.badge{display:inline-flex; align-items:center; gap:5px; font-family:var(--mono); font-size:10px; letter-spacing:.05em; padding:2px 7px; border-radius:4px; border:1px solid var(--line); color:var(--muted); vertical-align:middle}
+.badge.ok{color:var(--good); border-color:rgba(83,197,86,.35); background:rgba(83,197,86,.07)}
+.badge.warn{color:var(--warning); border-color:rgba(251,179,21,.35); background:rgba(251,179,21,.07)}
+.badge.bad{color:var(--critical); border-color:rgba(220,60,61,.35); background:rgba(220,60,61,.07)}
+.badge.info{color:var(--blue); border-color:rgba(51,140,237,.35); background:rgba(51,140,237,.07)}
+
+/* ============ quotes ============ */
+.quote{border-left:3px solid var(--violet); padding:2px 0 2px 16px; margin:16px 0; color:var(--text-2); font-size:14.5px}
+.quote .who{display:block; margin-top:6px; font-size:11.5px; color:var(--faint); font-family:var(--mono)}
+
+/* ============ source list ============ */
+.sources{columns:2; column-gap:34px; font-size:12.5px; color:var(--muted)}
+.sources div{break-inside:avoid; margin-bottom:9px; padding-left:2px}
+.sources .n{color:var(--faint); font-family:var(--mono); margin-right:6px}
+.sources a{color:var(--text-2); border-bottom-color:var(--line)}
+.sources a:hover{color:var(--blue); border-bottom-color:var(--blue)}
+
+/* ============ misc ============ */
+.split{display:grid; grid-template-columns:1.05fr .95fr; gap:26px; align-items:start}
+.sticky-note{position:sticky; top:76px}
+.kpi-row{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:16px 0}
+.kpi{border:1px solid var(--line); background:var(--surface); border-radius:10px; padding:14px 15px}
+.kpi .v{font-size:26px; font-weight:800; letter-spacing:-.03em}
+.kpi .v .u{font-size:.5em; font-weight:500; color:var(--muted)}
+.kpi .k{font-size:11px; color:var(--faint); font-family:var(--mono); margin-top:2px}
+.footer{border-top:1px solid var(--line); margin-top:80px; padding:34px 0 60px; color:var(--faint); font-size:12px}
+.footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap}
+hr.sep{border:0; border-top:1px solid var(--line); margin:42px 0}
+.hl{color:var(--text); font-weight:650}
+.hl-blue{color:var(--blue); font-weight:650}
+.hl-orange{color:var(--orange); font-weight:650}
+.hl-green{color:var(--good); font-weight:650}
+.nowrap{white-space:nowrap}
+.hide{display:none!important}
+
+/* ============ animation state classes ============ */
+.blk{fill:var(--surface-3); stroke:var(--line); stroke-width:1; transition:fill .35s,stroke .35s,opacity .35s}
+.blk.sel{fill:rgba(51,140,237,.55); stroke:var(--blue)}
+.blk.hot{fill:rgba(231,102,36,.45); stroke:var(--orange)}
+.blk.soft{fill:rgba(0,168,136,.25); stroke:var(--aqua)}
+.blk.dim{opacity:.28}
+.tok{opacity:.22; transition:opacity .35s,fill .35s}
+.tok.on{opacity:1}
+.fan{opacity:0; transition:opacity .4s}
+.fan.on{opacity:.55}
+.phase{opacity:.12; transition:opacity .35s}
+.phase.on{opacity:1}
+.moving{transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .3s}
+.glow{filter:drop-shadow(0 0 6px rgba(51,140,237,.65))}
+.glow-o{filter:drop-shadow(0 0 6px rgba(231,102,36,.65))}
+.qcell{cursor:pointer}
+.qcell:hover{stroke:var(--text);stroke-width:1.5}
+.node.sel{fill:rgba(51,140,237,.58);stroke:var(--blue);stroke-width:1.4}
+.node.hot{fill:rgba(231,102,36,.5);stroke:var(--orange);stroke-width:1.4}
+
+/* responsive */
+@media(max-width:980px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .verdict{grid-template-columns:1fr}
+  .verdict .left{border-right:0;border-bottom:1px solid var(--line)}
+  .split{grid-template-columns:1fr}
+  .sticky-note{position:static}
+  .sticky-note .spec-list{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sources{columns:1}
+}
+@media(max-width:640px){
+  body{font-size:15px}
+  .chart svg{min-width:640px}
+  .anim-stage{overflow-x:auto}
+  .anim-stage svg{min-width:640px}
+  section{padding-top:64px}
+  .wrap{padding:0 18px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .hero{min-height:auto}
+  .hero .wrap{padding-top:64px}
+  .hero-stats{grid-template-columns:1fr 1fr; gap:10px}
+  .spec-list{grid-template-columns:1fr}
+  .sec-head .rule{display:none}
+  .sec-head{gap:12px}
+  .anim-card{padding:12px}
+  .card{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+@media print{
+  .topnav,.hero-canvas,.anim-controls,.theme-btn{display:none!important}
+  body{background:#fff;color:#000}
+  section{padding:24px 0;break-inside:avoid}
+  .card,.chart-card,.anim-card,.table-wrap{break-inside:avoid;border-color:#ccc}
+}
+</style>
+</head>
+<body data-palette="#257de0,#f47230,#00b894,#f2a600,#ee7fac,#008a17,#6a4ce2,#ec4647">
+<div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
+
+<header class="hero" id="top">
+  <canvas class="hero-canvas" id="radarCanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>LLM RADAR · 2026-12-04 · 日报深读</span>
+    <h1>两条路线，<br><span class="thin">一个内存墙。</span></h1>
+    <p class="lede">
+      昨天，<strong>MiniMax M4</strong> 用 2.74 万亿参数和一套把 KV 缓存赶到 SSD 的注意力机制，把“开放权重”的能力天花板又顶高了一截；
+      <strong>Qwen4-35B-A3B</strong> 则用 3.8B 激活参数、线性注意力 + 稀疏注意力的混合架构，把百万上下文塞进一张 GPU。
+      这不是两场普通的发布会，而是同一道题的两种解法：<strong>当算力和 HBM 都成为瓶颈，模型该怎么设计？</strong>
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><div class="k">MiniMax M4</div><div class="v">2.74<span class="unit">T total</span></div><div class="s">66B active · 1M context · 权重待放</div></div>
+      <div class="stat"><div class="k">Qwen4-35B-A3B</div><div class="v">3.8<span class="unit">B active</span></div><div class="s">35B total · Apache 2.0 · 已可下载</div></div>
+      <div class="stat"><div class="k">KV cache / 1M ctx</div><div class="v">8<span class="unit">GiB</span></div><div class="s">Qwen4 NVFP4，对比 80 GiB BF16</div></div>
+      <div class="stat"><div class="k">本机可跑？</div><div class="v" style="color:var(--critical)">否</div><div class="s">4 vCPU / 7.4GB RAM / 无 GPU</div></div>
+    </div>
+    <div class="hero-foot">
+      <span class="scroll-hint"><span class="line"></span>向下阅读 · 约 25 分钟</span>
+      <span>数据截至 2026-12-05 03:00 UTC</span>
+      <span>官方文档 + 第三方评测 + 本机实测</span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="章节导航">
+  <div class="wrap">
+    <a href="#top" class="brand">LLM 雷达</a>
+    <a href="#summary">摘要</a>
+    <a href="#timeline">时间线</a>
+    <a href="#models">模型矩阵</a>
+    <a href="#open">开源 · 本地</a>
+    <a href="#closed">闭源 · 体验</a>
+    <a href="#evals">评测与舆情</a>
+    <a href="#deep-m4">技术深潜 · M4</a>
+    <a href="#deep-qwen">技术深潜 · Qwen4</a>
+    <a href="#insight">洞察</a>
+    <a href="#sources">来源</a>
+    <button class="theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ================= 01 SUMMARY ================= -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <div><h2>一分钟版本</h2><div class="sub">如果你只读一屏，读这里。</div></div>
+      <div class="rule"></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card" style="border-top:3px solid var(--blue)">
+        <div class="tagrow"><span class="tag blue">闭源 API · 权重待放</span><span class="tag">2026-12-03/04</span></div>
+        <div class="name" style="font-size:28px;font-weight:800;letter-spacing:-.035em">MiniMax M4</div>
+        <p class="muted" style="margin-top:10px">2.74T 总参数、66B 激活、原生多模态、1M 上下文。真正的杀招不是参数，而是 <b class="hl-blue">MSA2 + MFlashKV</b>：把 KV 缓存压到上一代 MSA 的 1/4，再把冷数据赶到 SSD，用两层 lookahead 把 I/O 藏进计算里。</p>
+        <div class="kpi-row">
+          <div class="kpi"><div class="v">27<span class="u">/30</span></div><div class="k">开源权重第一（厂商口径）</div></div>
+          <div class="kpi"><div class="v">1,589<span class="u"> tok/s</span></div><div class="k">昇腾 950DT 单芯片</div></div>
+          <div class="kpi"><div class="v">$3.10<span class="u">/M out</span></div><div class="k">API 输出价格</div></div>
+        </div>
+        <div class="tagrow" style="margin:0"><span class="tag green">API 已上线</span><span class="tag yellow">权重“几周内”</span><span class="tag">许可证待定</span></div>
+      </div>
+
+      <div class="card" style="border-top:3px solid var(--orange)">
+        <div class="tagrow"><span class="tag orange">开源 · Apache 2.0</span><span class="tag">2026-12-04</span></div>
+        <div class="name" style="font-size:28px;font-weight:800;letter-spacing:-.035em">Qwen4-35B-A3B</div>
+        <p class="muted" style="margin-top:10px">35B 总参数、3.8B 激活，外加 20.5B 的 n-gram 查表层（PLE）。40 层里 30 层是 <b class="hl-orange">Gated DeltaNet</b> 线性注意力、10 层是 <b class="hl-orange">Qwen Sparse Attention</b>，百万上下文的 KV 缓存只要 8 GiB（NVFP4）。权重、GGUF、MLX 全部当天可下。</p>
+        <div class="kpi-row">
+          <div class="kpi"><div class="v">3.8<span class="u">B active</span></div><div class="k">35B total / 56B stored</div></div>
+          <div class="kpi"><div class="v">8<span class="u">GiB</span></div><div class="k">1M ctx KV（NVFP4）</div></div>
+          <div class="kpi"><div class="v">32.9<span class="u">GB</span></div><div class="k">Q4_K_M 权重</div></div>
+        </div>
+        <div class="tagrow" style="margin:0"><span class="tag green">HF / ModelScope</span><span class="tag green">llama.cpp / Ollama / MLX</span><span class="tag blue">Apache 2.0</span></div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px">
+      <div class="label">核心判断</div>
+      <p><b>昨天不是“又发了两个模型”，而是两条技术路线的分叉。</b> MiniMax 选择“把模型做大，然后用系统级 co-design 把内存瓶颈打穿”——MSA2 改注意力、MFlashKV 改存储层级、RL 用 28 个领域专家并行再蒸馏。Qwen 选择“把激活做小，然后用混合线性注意力把长上下文成本打下来”——3 层 DeltaNet + 1 层稀疏注意力，固定大小状态 + 8 GiB KV，让 1M 上下文能落在单卡上。两条路都指向同一个结论：<b class="hl">2026 年的模型竞争，已经从“堆参数”变成“堆内存效率与 RL 数据效率”。</b></p>
+    </div>
+
+    <h3 style="margin-top:34px">六个必须知道的点</h3>
+    <div class="grid g2">
+      <div class="card"><h4>① 开源权重第一次真正逼近“前沿 Agent”</h4><p class="muted" style="margin:0">M4 在 30 项基准里拿下 27 项开源第一，FrontierCode-AA 2.0 33.0、SWE-Marathon 44.0、OSWorld 80.0。但它仍落后 Claude Opus 5.5（FrontierCode 46.9、SWE-Marathon 72.5）——<b>“开源第一”不等于“总榜第一”</b>。</p></div>
+      <div class="card"><h4>② 百万上下文从“演示”变成“可服务”</h4><p class="muted" style="margin:0">Qwen4 用 8 GiB KV 撑 1M token；M4 用 4× KV 压缩（相对 MSA）+ SSD 卸载撑 1M token。长上下文不再只是 benchmark，而是能算得起成本的在线服务。</p></div>
+      <div class="card"><h4>③ 中国芯片成为架构设计的“一等公民”</h4><p class="muted" style="margin:0">M4 在昇腾 950DT 上做到 1,589 tok/s/芯片，官方称约为 GB300 上 Kimi K3.1 的 3 倍；Qwen4 在平头哥真武 M890 上单卡/双卡可服务。架构开始为“HBM 更小、算力更弱”的硬件做取舍。</p></div>
+      <div class="card"><h4>④ RL 进入“工业化”阶段</h4><p class="muted" style="margin:0">M4 的 RL 计算量约等于预训练的 20%，28 个领域专家并行训练后用 MOPD 蒸馏回一个模型。RL 不再是“跑个 GRPO”，而是任务合成、验证器、沙箱、容错、调度的完整工厂。</p></div>
+      <div class="card"><h4>⑤ 本地部署的门槛被“参数会计”掩盖了</h4><p class="muted" style="margin:0">Qwen4 标称 35B，但实际存储 56–57B（含 20.5B PLE），BF16 权重 113.7 GB、Q4_K_M 32.9 GB。<b>“3B 激活”不等于“3B 显存”</b>——这是本地玩家最容易踩的坑。</p></div>
+      <div class="card"><h4>⑥ 12-04 其实没有闭源新旗舰首发</h4><p class="muted" style="margin:0">Gemini 4 家族是 10-28 到 12-02 陆续上线，GPT-6.2 Astra/Sol 是 11-17 发布。12-04 的闭源侧只有 <b>MiniMax M4</b>（API，权重待放）。所谓“Gemini 4 / GPT-6.2 昨天发布”是媒体二次报道造成的日期错误。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 TIMELINE ================= -->
+<section id="timeline" class="tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <div><h2>发布窗口时间线</h2><div class="sub">从 AWS re:Invent 到北京/杭州的深夜发布，信息密度极高。绿色=官方确认；本窗口内没有需要标红的未证实首发。</div></div>
+      <div class="rule"></div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">2026-12-01 · 拉斯维加斯</div>
+        <div class="tl-title">Amazon “Ergo” 发布 <span class="badge ok">官方</span></div>
+        <div class="tl-desc">AWS re:Invent 端出首个开放权重前沿模型：约 1.1T 总参数 / 55B 激活 MoE、1M 上下文，权重上 Hugging Face，Bedrock 定价 $1/$3 per M tokens。被解读为美国厂商对 Chinese open-weight 的正面回应。</div>
+      </div>
+      <div class="tl-item open">
+        <div class="tl-date">2026-12-03 晚 · 上海（官方博客 UTC 12-04 12:00）</div>
+        <div class="tl-title">MiniMax M4 发布 <span class="badge ok">官方</span></div>
+        <div class="tl-desc">2.74T/66B active、1M 上下文、原生多模态；MSA2 + MFlashKV 首次公开。API 当晚可用，权重承诺“几周内”开放。12-04 港股 MiniMax 盘中一度涨超 45%。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2026-12-03 02:45 UTC</div>
+        <div class="tl-title">Qwen4-35B-A3B 仓库出现在 Hugging Face <span class="badge ok">官方</span></div>
+        <div class="tl-desc">权重先行、模型卡随后。12-04 官方正式宣布开源，Apache 2.0，ModelScope 同步。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2026-12-04 · 杭州</div>
+        <div class="tl-title">Qwen4-35B-A3B 正式开源 <span class="badge ok">官方</span></div>
+        <div class="tl-desc">Qwen4 家族首个开放权重；35B/3.8B active、256 routed experts、1M 原生上下文；llama.cpp / Ollama / MLX / vLLM / SGLang 全部 day-0。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2026-12-02 · 山景城（背景）</div>
+        <div class="tl-title">Gemini 4 Live / Live Translate 上线 <span class="badge ok">官方</span></div>
+        <div class="tl-desc">实时语音/视频模型，官方称约 0.39s 首响、2000+ 音色、70+ 语言翻译。它是 Gemini 4 家族最后一款，不是 12-04 发布；Neon 11-18、Hydrogen 11-12、Carbon 10-28 已先行上线。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2026-12-03 晚 · 山景城</div>
+        <div class="tl-title">Google MedGemma 2 开放医疗模型 <span class="badge ok">官方</span></div>
+        <div class="tl-desc">26B-A4B（25.2B/3.8B active）与 E4B 两个 checkpoint，128K 上下文，医疗多模态；权重按 HAI-DEF 门控许可发布，不是 OSI 开源。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2026-12-04 · 北京</div>
+        <div class="tl-title">中国电信星辰 Xing4.1-Preview 开源 <span class="badge ok">官方</span></div>
+        <div class="tl-desc">285B 总参数 / 17B 激活 MoE、原生 1M 上下文、Apache 2.0；在 8192 张昇腾 910C + MindSpore 上训练。第一财经《AI 进化速递》头条，权重已在 Hugging Face / ModelScope。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2026-12-04 · 北京</div>
+        <div class="tl-title">OpenBMB MiniCPM5-15B-A2.5B 开源 <span class="badge ok">官方</span></div>
+        <div class="tl-desc">15B 总参数 / 2.5B 激活、524K 上下文、Apache 2.0；官方称 iPhone 18 Pro Max 上 52 tok/s，4-bit 约 3 GB 内存即可跑，面向端侧 agent。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2026-12-04 · 其他</div>
+        <div class="tl-title">一批开放权重小模型同日发布 <span class="badge ok">官方</span></div>
+        <div class="tl-desc">Salesforce SOV-Omni-1-Mini（31.4B 语音+文本，Apache 2.0）、Ai2 Molmo 3（4B/8B 3D 视觉，Apache 2.0）、百度 PaddleOCR-VL-1.8（0.9B 文档解析）、Tether VisionPsy2（0.49B/0.85B 端侧视觉）。</div>
+      </div>
+    </div>
+
+    <div class="callout bad">
+      <div class="label">重要纠错</div>
+      <p><b>12-04 没有 Gemini 4 或 GPT-6.2 的首发。</b> Gemini 4 Carbon / Hydrogen / Neon 分别在 10-28、11-12、11-18 上线，Gemini 4 Live 是 12-02；GPT-6.2 Astra / Sol 是 11-17 发布。12-04 的闭源侧新闻其实是 MiniMax M4 的 API 与市场反应，以及一堆关于 Gemini/GPT 的二次报道。把它们写成“昨天发布”是本周媒体最常见的日期错误。</p>
+    </div>
+
+    <div class="callout warn">
+      <div class="label">阅读提示</div>
+      <p>本报告把“官方发布”与“第三方转述”严格分开。凡是没有公司博客、模型卡、技术报告或监管文件支撑的，都标为 <span class="badge warn">单一来源</span> 或 <span class="badge bad">未证实</span>。你不会在这里看到把传言当事实的“抢先发布”。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 MODEL MATRIX ================= -->
+<section id="models" class="tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <div><h2>12-04 模型矩阵</h2><div class="sub">谁开放、谁闭源、谁能本地跑、谁只能排队。</div></div>
+      <div class="rule"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>模型</th><th>机构</th><th>日期</th><th>开放性</th><th class="num">参数</th><th class="num">上下文</th><th>许可 / 状态</th><th>获取方式</th></tr></thead>
+        <tbody>
+          <tr><td><b>MiniMax M4</b></td><td>MiniMax</td><td>12-03/04</td><td><span class="badge bad">闭源 API</span></td><td class="num">2.74T / 66B active</td><td class="num">1M</td><td>权重“几周内”，许可待定</td><td>MiniMax API / MiniMax Code / M Plan</td></tr>
+          <tr><td><b>Qwen4-35B-A3B</b></td><td>阿里千问</td><td>12-04</td><td><span class="badge ok">开源</span></td><td class="num">35B / 3.8B active<br><span class="tiny muted">+20.5B PLE +2B MTP</span></td><td class="num">1M</td><td>Apache 2.0 · 已可下载</td><td>HF / ModelScope / Ollama / Qwen Cloud</td></tr>
+          <tr><td><b>Gemini 4 Neon / Carbon / Hydrogen</b></td><td>Google DeepMind</td><td>11-18 / 10-28 / 11-12</td><td><span class="badge bad">闭源</span></td><td class="num">未披露</td><td class="num">1M（Neon / Hydrogen）</td><td>订阅 / API；$3/$15（Neon）、$1.5/$7.5（Hydrogen）、$2/$10（Carbon）</td><td>Gemini App / AI Studio / Vertex AI</td></tr>
+          <tr><td><b>Gemini 4 Live</b></td><td>Google DeepMind</td><td>12-02</td><td><span class="badge bad">闭源</span></td><td class="num">未披露</td><td class="num">实时语音</td><td>订阅 / Live API；0.39s 首响</td><td>Gemini App / Translate / Meet / AI Studio</td></tr>
+          <tr><td><b>MedGemma 2</b></td><td>Google</td><td>12-03</td><td><span class="badge ok">门控开放权重</span></td><td class="num">25.2B / 3.8B active（26B-A4B）<br>+ E4B</td><td class="num">128K</td><td>HAI-DEF 门控许可（非 OSI）</td><td>Hugging Face（需申请）/ Vertex Model Garden</td></tr>
+          <tr><td><b>Xing4.1-Preview</b></td><td>中国电信</td><td>12-04</td><td><span class="badge ok">开源</span></td><td class="num">285B / 17B active</td><td class="num">1M</td><td>Apache 2.0 · 已可下载</td><td>HF / ModelScope / TeleAI API（12-15 前 10 亿 token 免费）</td></tr>
+          <tr><td><b>MiniCPM5-15B-A2.5B</b></td><td>OpenBMB</td><td>12-04</td><td><span class="badge ok">开源</span></td><td class="num">15B / 2.5B active</td><td class="num">524K</td><td>Apache 2.0 · 端侧</td><td>HF / ModelScope / Ollama / MLX</td></tr>
+          <tr><td><b>Amazon Ergo</b></td><td>AWS</td><td>12-01</td><td><span class="badge ok">开放权重</span></td><td class="num">~1.1T / 55B active</td><td class="num">1M</td><td>Amazon Ergo Open-Weights License（商用需遵守 AUP）</td><td>Hugging Face / Bedrock（$1/$3）</td></tr>
+          <tr><td><b>GPT-6.2 Astra / Sol</b></td><td>OpenAI</td><td>11-17</td><td><span class="badge bad">闭源</span></td><td class="num">未披露</td><td class="num">—</td><td>API；Astra $8/$40、Sol $2/$10</td><td>ChatGPT Work / Codex / API / Bedrock</td></tr>
+        </tbody>
+        <caption>注：Gemini 4 与 GPT-6.2 的日期来自各自官方博客，它们不在 12-04 首发窗口内，列在此处是为了纠正日期误传。参数字段中 “active” 指每 token 激活参数。</caption>
+      </table>
+    </div>
+
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card">
+        <div class="tagrow"><span class="tag blue">开源旗舰</span></div>
+        <h4>Qwen4-35B-A3B</h4>
+        <p class="muted small">最“可玩”的一个：Apache 2.0、day-0 全生态、单卡可服务。适合私有化、长文档、视频理解、端侧/边缘 agent。</p>
+        <div class="specs" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--line-soft);padding-top:12px">
+          <div class="tiny muted">总参数<b style="display:block;color:var(--text);font-size:14px">35B + 20.5B PLE</b></div>
+          <div class="tiny muted">激活<b style="display:block;color:var(--text);font-size:14px">3.8B</b></div>
+          <div class="tiny muted">权重<b style="display:block;color:var(--text);font-size:14px">113.7 GB BF16</b></div>
+          <div class="tiny muted">KV / 1M<b style="display:block;color:var(--text);font-size:14px">8 GiB NVFP4</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tagrow"><span class="tag yellow">闭源旗舰</span></div>
+        <h4>MiniMax M4</h4>
+        <p class="muted small">目前只能 API。最强的是长程 agent、代码、3D/游戏/视频生成；架构上的 MSA2/MFlashKV 是本周最值得读的技术报告。</p>
+        <div class="specs" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--line-soft);padding-top:12px">
+          <div class="tiny muted">总参数<b style="display:block;color:var(--text);font-size:14px">2.74T</b></div>
+          <div class="tiny muted">激活<b style="display:block;color:var(--text);font-size:14px">66B</b></div>
+          <div class="tiny muted">输入 / 输出<b style="display:block;color:var(--text);font-size:14px">$0.8 / $3.1</b></div>
+          <div class="tiny muted">权重<b style="display:block;color:var(--text);font-size:14px">待发布</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tagrow"><span class="tag red">闭源前沿</span></div>
+        <h4>Gemini 4 / GPT-6.2</h4>
+        <p class="muted small">闭源前沿仍在领先最难的编码与推理基准。注意日期：Gemini 4 Carbon/Hydrogen/Neon 是 10-28/11-12/11-18，Live 是 12-02；GPT-6.2 Astra/Sol 是 11-17。12-04 没有它们的新发布。</p>
+        <div class="specs" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--line-soft);padding-top:12px">
+          <div class="tiny muted">Gemini 4 Neon<b style="display:block;color:var(--text);font-size:14px">11-18 · $3/$15</b></div>
+          <div class="tiny muted">Gemini 4 Live<b style="display:block;color:var(--text);font-size:14px">12-02 · 0.39s</b></div>
+          <div class="tiny muted">GPT-6.2 Sol<b style="display:block;color:var(--text);font-size:14px">11-17 · $2/$10</b></div>
+          <div class="tiny muted">体验<b style="display:block;color:var(--text);font-size:14px">App / AI Studio</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 OPEN SOURCE ================= -->
+<section id="open">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <div><h2>开源篇：Qwen4-35B-A3B 到底要怎么跑</h2><div class="sub">“3B 激活”听起来像手机模型，实际权重 113.7 GB。先把参数会计讲清楚，再谈本地部署。</div></div>
+      <div class="rule"></div>
+    </div>
+
+    <div class="split">
+      <div>
+        <h3>先拆账：35B 只是“主模型”</h3>
+        <p class="lead">Qwen4-35B-A3B 的参数量要分三部分看，任何只写“35B”的说法都会让你低估显存：</p>
+        <div class="table-wrap" style="margin:14px 0">
+          <table style="min-width:520px">
+            <thead><tr><th>组成部分</th><th class="num">参数量</th><th>作用</th><th>存放策略</th></tr></thead>
+            <tbody>
+              <tr><td><b>主模型</b>（40 层 MoE）</td><td class="num">35B</td><td>注意力 + 256 个路由专家</td><td>GPU / 统一内存</td></tr>
+              <tr><td><b>PLE</b>（Per-Layer Embedding）</td><td class="num">20.5B</td><td>第 2 层的 n-gram 查表：10M 词条，每 token 只读 16 行</td><td>可放 host memory / SSD</td></tr>
+              <tr><td><b>MTP</b>（多 token 预测）</td><td class="num">2B</td><td>投机解码草稿头</td><td>GPU（可量化）</td></tr>
+              <tr><td><b>合计存储</b></td><td class="num">~57B</td><td>BF16 权重 113.7 GB</td><td>—</td></tr>
+            </tbody>
+            <caption>数据来源：Qwen4 模型卡与 Hugging Face 博客。vLLM 实测 FP8 权重 39.7 GB + PLE 20.5 GB。</caption>
+        <p class="table-note">注：模型卡写 “35B with 3B activated”，HF 博客写 “~3.8B active per token”；本报告采用 3.8B，差异可能来自是否计入共享专家、视觉编码器与路由开销。无论用哪个口径，存储都是 ~57B / 113.7 GB BF16。</p>
+          </table>
+        </div>
+
+        <div class="callout">
+          <div class="label">关键设计</div>
+          <p><b>PLE 是“稀疏查表”，不是稠密矩阵。</b> 每个 token 只触发 16 次行读取（8 个 bigram + 8 个 trigram），所以 20.5B 参数可以放在 CPU 内存甚至 SSD，按需 gather；GPU 上只保留主模型。vLLM 正是把 PLE 放在 pinned host memory，才做到“单卡 1M 上下文”。这也是为什么 Qwen4 的“35B”在本地部署时可以拆成“40GB GPU + 20GB 内存”的原因。</p>
+        </div>
+
+        <h3>硬件档位：从 18 GB 到 8×H100</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>精度 / 量化</th><th class="num">权重体积</th><th>最低可用配置</th><th>1M 上下文</th><th>适合谁</th></tr></thead>
+            <tbody>
+              <tr><td><b>BF16</b></td><td class="num">113.7 GB</td><td>2×H100 80GB（TP=2）或 1×H200 141GB + PLE host</td><td>需额外 KV / 激活</td><td>研究、全精度评测</td></tr>
+              <tr><td><b>FP8</b></td><td class="num">39.7 GB + 20.5 GB PLE</td><td>1×H100/H200 80GB，PLE 放 host memory</td><td>8 GiB NVFP4 KV</td><td>生产服务首选</td></tr>
+              <tr><td><b>Q8_0 GGUF</b></td><td class="num">49.0 GB</td><td>64 GB 统一内存 / 48 GB GPU + offload</td><td>看 RAM</td><td>Mac Studio / 工作站</td></tr>
+              <tr><td><b>Q4_K_M GGUF</b></td><td class="num">32.9 GB (+1.7 GB MTP/mmproj)</td><td>40–48 GB 统一内存；24 GB GPU + 64 GB RAM 部分 offload</td><td>短上下文更稳</td><td>单卡玩家 / Mac</td></tr>
+              <tr><td><b>Q2_K GGUF</b></td><td class="num">27.9 GB</td><td>32 GB 内存 / 24 GB GPU + offload</td><td>质量明显下降</td><td>应急、低配实验</td></tr>
+              <tr><td><b>3-bit 动态量化</b></td><td class="num">~18 GB 主模型<br><span class="tiny muted">+20 GB PLE 可放 SSD</span></td><td>24 GB GPU / 32 GB Mac</td><td>建议 ≤128K</td><td>社区最推荐的“能跑”档</td></tr>
+            </tbody>
+            <caption>权重体积来自 ggml-org/Qwen4-35B-A3B-GGUF 与 HF 仓库文件列表（2026-12-04）。3-bit 体积来自 Unsloth 社区口径，属单一来源。实际可用性还取决于 KV cache、框架开销与上下文长度。</caption>
+          </table>
+        </div>
+
+        <h3>速度参考：别拿“峰值”当日常</h3>
+        <div class="grid g3" style="margin:14px 0">
+          <div class="kpi"><div class="v">514<span class="u"> tok/s</span></div><div class="k">B300 FP8 单请求（vLLM）</div></div>
+          <div class="kpi"><div class="v">151<span class="u"> tok/s</span></div><div class="k">B300 FP8 32 并发，每请求</div></div>
+          <div class="kpi"><div class="v">+22<span class="u">%</span></div><div class="k">Apple M5 Q4 + MTP 3 draft</div></div>
+        </div>
+        <p class="small muted">vLLM 的 514 tok/s 是 SPEED-Bench 单请求、MTP 平均接受 2.25 个 draft token 的结果；32 并发时每请求 151 tok/s、TPOT 1.9 ms、TTFT 46 ms。Apple 的 +22% 是相对无 MTP 的加速比，不是绝对速度。社区在 M 系列上报告约 100 tok/s 量级，属单一来源。</p>
+
+        <h3>四条本地路线（直接可抄）</h3>
+        <h4>① llama.cpp / Ollama：最省事</h4>
+        <pre><code># 官方 GGUF（Q4_K_M），开启 MTP 投机解码
+llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M \
+  --spec-type draft-mtp --spec-draft-n-max 3
+
+# Ollama（day-0 支持；tag 以 ollama.com/library/qwen4 为准）
+ollama run qwen4:35b-a3b</code></pre>
+        <p class="small muted">GGUF 分片共 3 个文件，llama.cpp 会自动拉取。Q4_K_M 约 32.9 GB；如果内存不足，把 PLE 相关张量留在 CPU（llama.cpp 默认按层 offload），或改用 Q2_K / 3-bit。</p>
+
+        <h4>② vLLM：生产级吞吐</h4>
+        <pre><code>vllm serve Qwen/Qwen4-35B-A3B-FP8 \
+  --kv-cache-dtype nvfp4 \
+  --attention-config.indexer_kv_dtype fp8 \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'</code></pre>
+        <p class="small muted">需要支持 NVFP4 的 GPU（Blackwell 最佳；Hopper/Ada 走 FlashInfer 稀疏内核）。PLE 自动放 host memory；1M 上下文建议单卡大显存。</p>
+
+        <h4>③ MLX / oMLX：Apple Silicon</h4>
+        <pre><code>mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit-text \
+  --prompt "Explain sparse attention like I am 5" --max-tokens 4096</code></pre>
+        <p class="small muted">oMLX 提供 QSA / gated residual 的 Metal 内核，并支持 PLE 卸载到 SSD；4-bit 约 18–20 GB，32 GB Mac 可跑，MTP 默认开启。</p>
+
+        <h4>④ Transformers：改代码 / 微调</h4>
+        <pre><code>from transformers import AutoProcessor, AutoModelForConditionalGeneration
+model = AutoModelForConditionalGeneration.from_pretrained(
+    "Qwen/Qwen4-35B-A3B", dtype="auto", device_map="auto")
+# 注意：生成编译被禁用（token 选择依赖数据），QSA/PLE 开启时不支持 cache cropping</code></pre>
+        <p class="small muted">训练侧可用 TRL / Unsloth 做 QLoRA；但 PLE 的 20.5B 查表让全参微调非常昂贵，社区更推荐“冻结 PLE + LoRA 主模型”。</p>
+      </div>
+
+      <aside class="sticky-note">
+        <div class="card" style="border-top:3px solid var(--critical)">
+          <div class="tagrow"><span class="tag red">本机实测</span><span class="tag">2026-12-05</span></div>
+          <h4 style="margin-top:0">这台机器能跑吗？</h4>
+          <div class="big bad" style="font-size:34px;font-weight:800;color:var(--critical)">不能。</div>
+          <p class="small muted">不是“慢”，是连最小的 Q2_K 都放不下。</p>
+          <div class="spec-list">
+            <div class="item"><div class="k">CPU</div><div class="v">4 vCPU · Xeon Platinum</div></div>
+            <div class="item"><div class="k">内存</div><div class="v">7.4 GiB（可用 3.8 GiB）</div></div>
+            <div class="item"><div class="k">GPU</div><div class="v">无 · 无 nvidia-smi</div></div>
+            <div class="item"><div class="k">磁盘</div><div class="v">40 GB · 仅 712 MiB 空闲</div></div>
+          </div>
+          <ul class="checklist">
+            <li><span class="ic no">✕</span><span>Q2_K 27.9 GB &gt; 7.4 GB 内存</span></li>
+            <li><span class="ic no">✕</span><span>Q4_K_M 32.9 GB &gt; 40 GB 磁盘剩余</span></li>
+            <li><span class="ic no">✕</span><span>MiniMax M4 FP4 约 1.4 TB，需多机</span></li>
+            <li><span class="ic mid">△</span><span>可下载 config/tokenizer（~24 MB）做结构分析</span></li>
+            <li><span class="ic yes">✓</span><span>可做 API 客户端、写评测、浏览在线 Demo</span></li>
+          </ul>
+          <div class="callout warn" style="margin:14px 0 0;padding:11px 12px">
+            <div class="label">网络实测</div>
+            <p class="tiny" style="margin:0">HF 镜像下载约 <b>1.2 MB/s</b>；按此速度，33 GB 的 Q4_K_M 需要约 <b>7.6 小时</b>。就算磁盘够，下载也是门槛。</p>
+          </div>
+          <div class="callout good" style="margin:12px 0 0;padding:11px 12px">
+            <div class="label">本机可做的验证</div>
+            <p class="tiny" style="margin:0">我们只下载了 3.8 KB 的 <code>config.json</code>，就在本机确认：40 层 = <b>30 层 linear_attention + 10 层 full_attention</b>；256 experts / top-8；PLE 挂在第 2 层；QSA indexer 4 heads、budget 2,048、压缩比 4。结构分析不需要权重，跑推理才需要。</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h4 style="margin-top:0">如果要在这台机器上“玩起来”</h4>
+          <ol class="small muted" style="margin-bottom:0">
+            <li><b>最省事：</b>用 Qwen Cloud / MiniMax API / OpenRouter，不下载权重。</li>
+            <li><b>最小改造：</b>加一块 24 GB GPU + 64 GB RAM + 100 GB 磁盘，跑 3-bit / Q4 部分 offload。</li>
+            <li><b>舒适档：</b>1×H100 80GB 或 1×H200 141GB，FP8 + PLE host，1M 上下文。</li>
+            <li><b>不要尝试：</b>在这台 4 核 / 7.4GB 的机器上跑任何 30B+ 模型；会 OOM 或把磁盘写满。</li>
+          </ol>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h4 style="margin-top:0">同日的两个“小而美”</h4>
+          <p class="small muted"><b>MedGemma 2</b>（26B-A4B / E4B）：医疗多模态，E4B 可手机端；<b>MiniCPM5-15B-A2.5B</b>：15B/2.5B active，端侧 agent。它们才是 8–16 GB 设备的现实选择。</p>
+        </div>
+      </aside>
+    </div>
+
+    <hr class="sep">
+
+    <h3>开源生态的“day-0”意味着什么</h3>
+    <div class="grid g4">
+      <div class="card"><div class="tagrow"><span class="tag green">推理</span></div><h4>llama.cpp / Ollama</h4><p class="small muted" style="margin:0">GGUF 三档（Q4_K_M / Q6_K / Q8_0）+ MTP 投机解码，Mac/Linux/Windows 通吃。</p></div>
+      <div class="card"><div class="tagrow"><span class="tag green">服务</span></div><h4>vLLM / SGLang</h4><p class="small muted" style="margin:0">FP8 + NVFP4 KV + MTP-3；B300 单请求 514 tok/s，32 并发每请求 151 tok/s。</p></div>
+      <div class="card"><div class="tagrow"><span class="tag green">Apple</span></div><h4>MLX / oMLX</h4><p class="small muted" style="margin:0">Metal 内核 + PLE SSD 卸载；4-bit 在 32 GB Mac 上可跑，MTP 默认开。</p></div>
+      <div class="card"><div class="tagrow"><span class="tag green">微调</span></div><h4>TRL / Unsloth</h4><p class="small muted" style="margin:0">QLoRA + 冻结 PLE；官方还给了 cyber defense 的 GRPO 配方。</p></div>
+    </div>
+
+    <h3 style="margin-top:34px">同日的另外两个开源模型：一个 285B，一个 3GB</h3>
+    <div class="grid g2">
+      <div class="card">
+        <div class="tagrow"><span class="tag green">Apache 2.0</span><span class="tag">12-04</span></div>
+        <h4 style="margin-top:0">中国电信 Xing4.1-Preview</h4>
+        <p class="small muted">285B 总参数 / 17B 激活 MoE，原生 1M 上下文，Apache 2.0。训练用了 8,192 张昇腾 910C + MindSpore，是“全国产栈”的一次规模化验证。定位 agentic coding 与长程 agent。</p>
+        <div class="spec-list">
+          <div class="item"><div class="k">自托管</div><div class="v">约 8×80GB GPU</div></div>
+          <div class="item"><div class="k">API</div><div class="v">TeleAI OpenAI 兼容</div></div>
+          <div class="item"><div class="k">优惠</div><div class="v">12-15 前 10 亿 token 免费</div></div>
+          <div class="item"><div class="k">入口</div><div class="v">HF / ModelScope</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tagrow"><span class="tag green">Apache 2.0</span><span class="tag">端侧</span></div>
+        <h4 style="margin-top:0">OpenBMB MiniCPM5-15B-A2.5B</h4>
+        <p class="small muted">15B 总参数 / 2.5B 激活、524K 上下文、hybrid thinking。官方称 iPhone 18 Pro Max 上 52 tok/s，4-bit 约 3GB 内存即可跑；这是“手机上的 agent”路线，与 Qwen4 的“单卡 1M”形成互补。</p>
+        <div class="spec-list">
+          <div class="item"><div class="k">4-bit 体积</div><div class="v">约 3GB</div></div>
+          <div class="item"><div class="k">手机速度</div><div class="v">52 tok/s（厂商口径）</div></div>
+          <div class="item"><div class="k">上下文</div><div class="v">524,288</div></div>
+          <div class="item"><div class="k">入口</div><div class="v">HF / Ollama / MLX</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:18px">
+      <table>
+        <thead><tr><th>同日开源模型</th><th class="num">总 / 激活</th><th class="num">上下文</th><th>许可</th><th>最低硬件</th><th>一句话</th></tr></thead>
+        <tbody>
+          <tr><td><b>Qwen4-35B-A3B</b></td><td class="num">35B / 3.8B（+20.5B PLE）</td><td class="num">1M</td><td>Apache 2.0</td><td>24–48GB 统一内存（量化）</td><td>本地长上下文/多模态首选</td></tr>
+          <tr><td><b>Xing4.1-Preview</b></td><td class="num">285B / 17B</td><td class="num">1M</td><td>Apache 2.0</td><td>约 8×80GB</td><td>全国产栈的 285B agent 模型</td></tr>
+          <tr><td><b>MiniCPM5-15B-A2.5B</b></td><td class="num">15B / 2.5B</td><td class="num">524K</td><td>Apache 2.0</td><td>4-bit 约 3GB（手机）</td><td>端侧 agent，速度优先</td></tr>
+          <tr><td><b>MedGemma 2 E4B</b></td><td class="num">~8B / 4.5B</td><td class="num">128K</td><td>HAI-DEF 门控</td><td>手机/笔记本 4-bit</td><td>医疗多模态端侧</td></tr>
+        </tbody>
+        <caption>Xing4.1 与 MiniCPM5 的硬件/速度为官方或媒体报道口径；MedGemma 2 为门控许可，商用前需核对条款。</caption>
+      </table>
+    </div>
+
+    <div class="callout good" style="margin-top:24px">
+      <div class="label">结论</div>
+      <p><b>Qwen4-35B-A3B 是 2026 年目前“最值得本地玩”的前沿开源模型，但它的门槛是 24–48 GB 统一内存，不是 8 GB。</b> 如果你的设备只有 8–16 GB，选 MiniCPM5 / MedGemma 2 E4B / Ministral 3B；如果只有 API，选 Qwen Cloud 或等 MiniMax M4 权重。不要被“3B 激活”误导。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 CLOSED SOURCE ================= -->
+<section id="closed">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <div><h2>闭源篇：今天就能用上的渠道</h2><div class="sub">先纠正日期：12-04 没有 Gemini 4 / GPT-6.2 首发。M4 是当天唯一的新闭源旗舰；Gemini 4 家族与 GPT-6.2 已在此前上线，附准确日期与价格。</div></div>
+      <div class="rule"></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card" style="border-top:3px solid var(--blue)">
+        <div class="tagrow"><span class="tag blue">已上线</span><span class="tag">OpenAI / Anthropic 兼容</span></div>
+        <h4 style="font-size:24px">MiniMax M4</h4>
+        <p class="small muted">目前最完整的体验路径。三种入口，按“从轻到重”排序：</p>
+        <table style="min-width:0;font-size:12.5px">
+          <tbody>
+            <tr><td style="width:88px"><b>API</b></td><td><a href="https://platform.minimax.io" target="_blank" rel="noopener">platform.minimax.io</a><br><span class="tiny muted">Chat Completions / Anthropic Messages 兼容；支持 low→max 五档 reasoning effort</span></td></tr>
+            <tr><td><b>MiniMax Code</b></td><td><a href="https://code.minimax.io" target="_blank" rel="noopener">code.minimax.io</a><br><span class="tiny muted">面向 coding agent 的 IDE/CLI 入口；新模型与新套餐无 5 小时上限</span></td></tr>
+            <tr><td><b>M Plan</b></td><td><a href="https://www.minimax.io/m-plan" target="_blank" rel="noopener">minimax.io/m-plan</a><br><span class="tiny muted">订阅制；限时夜间 2× 额度，适合高频开发者</span></td></tr>
+          </tbody>
+        </table>
+        <div class="table-wrap" style="margin-top:14px">
+          <table style="min-width:0;font-size:12.5px">
+            <thead><tr><th>价格</th><th class="num">输入 / M</th><th class="num">输出 / M</th><th class="num">缓存读 / M</th></tr></thead>
+            <tbody>
+              <tr><td>国际（USD）</td><td class="num">$0.80</td><td class="num">$3.10</td><td class="num">$0.05</td></tr>
+              <tr><td>国内（CNY）</td><td class="num">¥5</td><td class="num">¥20</td><td class="num">¥0.3</td></tr>
+            </tbody>
+            <caption>来源：MiniMax M4 官方博客与定价页。国内价格为媒体报道口径。</caption>
+          </table>
+        </div>
+        <div class="callout" style="margin:14px 0 0;padding:11px 12px">
+          <div class="label">注意</div>
+          <p class="tiny" style="margin:0">M4 的通用版<b>刻意削弱了部分网络安全能力</b>；高风险能力只通过审核后的 “Cyber edition” 提供给合规安全机构。做安全研究需要单独申请。</p>
+        </div>
+      </div>
+
+      <div class="card" style="border-top:3px solid var(--yellow)">
+        <div class="tagrow"><span class="tag yellow">订阅 / AI Studio</span><span class="tag">多模态</span></div>
+        <h4 style="font-size:24px">Gemini 4 系列</h4>
+        <p class="small muted">Gemini 4 不是 12-04 发布：Carbon 10-28、Hydrogen 11-12、Neon 11-18、Live 12-02。按用途选型号：</p>
+        <table style="min-width:0;font-size:12.5px">
+          <tbody>
+            <tr><td style="width:112px"><b>Gemini 4 Neon</b><br><span class="tiny muted">11-18</span></td><td>通用主力，1M 上下文、多模态、工具调用；$3/$15 per M tokens；Gemini App / AI Studio / Vertex。</td></tr>
+            <tr><td><b>Gemini 4 Carbon</b><br><span class="tiny muted">10-28</span></td><td>前沿推理/长程/网络安全；$2/$10 intro；AI Ultra 与 Vertex 优先，Cyber 场景需 Fairwind 资格。</td></tr>
+            <tr><td><b>Gemini 4 Hydrogen</b><br><span class="tiny muted">11-12</span></td><td>快速日常模型，1M 上下文；$1.50/$7.50；Search / Gemini App 免费档与 AI Studio 全档可用。</td></tr>
+            <tr><td><b>Gemini 4 Live</b><br><span class="tiny muted">12-02</span></td><td>实时语音/视频，0.39s 首响、2000+ 音色、70+ 语言翻译；Gemini App / Translate / Meet / Live API。</td></tr>
+          </tbody>
+        </table>
+        <h4>哪里体验</h4>
+        <ul class="small muted">
+          <li><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> — 消费级 App / Web，AI Pro / Ultra 订阅</li>
+          <li><a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a> — 免费试用、API key、提示词调试</li>
+          <li><a href="https://console.cloud.google.com/vertex-ai" target="_blank" rel="noopener">Vertex AI</a> — 企业级部署、合规、VPC</li>
+        </ul>
+        <div class="callout warn" style="margin:14px 0 0;padding:11px 12px">
+          <div class="label">价格口径</div>
+          <p class="tiny" style="margin:0">以上为官方博客的 intro 价格（per 1M input/output）。Gemini 4 Live 的开发者音频价格未在官方博客统一披露，第三方文档约 $3/$12 per 1M audio tokens，属未核实口径。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card">
+        <div class="tagrow"><span class="tag ok">已确认</span><span class="tag">11-17 发布</span></div>
+        <h4>GPT-6.2 Astra / Sol</h4>
+        <p class="small muted">不是 12-04 发布，而是 11-17。Astra 是旗舰（$8/$40 per M），Sol 是高效版（$2/$10），已进入 ChatGPT Work、Codex、API 与 Bedrock。12-04 的“GPT-6.2 新闻”其实是英国 AISI 的网络安全评测与营收报道。</p>
+        <p class="tiny muted" style="margin-bottom:0">入口：<a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> · <a href="https://platform.openai.com/docs/models" target="_blank" rel="noopener">platform.openai.com/docs/models</a> · <a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol" target="_blank" rel="noopener">部署安全页</a></p>
+      </div>
+      <div class="card">
+        <div class="tagrow"><span class="tag green">开源 · Apache 2.0</span><span class="tag">12-04</span></div>
+        <h4>星辰 Xing4.1-Preview</h4>
+        <p class="small muted">中国电信 285B/17B active、原生 1M 上下文，Apache 2.0 开放权重；8192 张昇腾 910C + MindSpore 训练。自托管约需 8×80GB；TeleAI 开放平台提供 OpenAI 兼容 API，12-15 前 10 亿 token 免费。</p>
+        <p class="tiny muted" style="margin-bottom:0">入口：<a href="https://huggingface.co/XingChen-AGI/Xing4.1-Preview" target="_blank" rel="noopener">Hugging Face</a> · ModelScope · <code>https://api-maas.teleai.com.cn/v1</code></p>
+      </div>
+      <div class="card">
+        <div class="tagrow"><span class="tag green">门控开放 · 医疗</span><span class="tag">12-03</span></div>
+        <h4>MedGemma 2</h4>
+        <p class="small muted">25.2B/3.8B active（ marketed 26B-A4B）+ E4B 端侧版，128K 上下文，医疗多模态；支持 FHIR/SQL 工具调用、沙箱 Python 计算、指南引用。26B 可单卡 80GB，E4B 4-bit 可手机/笔记本离线。</p>
+        <p class="tiny muted" style="margin-bottom:0">入口：<a href="https://huggingface.co/google/medgemma-2-26B-A4B-it" target="_blank" rel="noopener">HF 26B-A4B</a> · <a href="https://huggingface.co/google/medgemma-2-E4B-it" target="_blank" rel="noopener">HF E4B</a> · HAI-DEF 门控许可</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:34px">按需求选入口</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>你的需求</th><th>首选</th><th>备选</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>最强长程 coding agent（不介意闭源）</td><td>Claude Opus 5.5 / Gemini 4 Carbon</td><td>MiniMax M4</td><td>FrontierCode / SWE-Marathon 仍由闭源前沿领先；M4 是开放权重里最强（权重待放）</td></tr>
+          <tr><td>开源权重 + 本地私有化</td><td>Qwen4-35B-A3B</td><td>Amazon Ergo（更大，需更多卡）</td><td>Apache 2.0、单卡可服务、生态最全</td></tr>
+          <tr><td>百万上下文 + 低成本 API</td><td>Qwen Cloud（qwen4-35b-a3b）</td><td>Gemini 4 Neon</td><td>Qwen4 的 8 GiB KV 让长上下文成本极低</td></tr>
+          <tr><td>原生多模态 + 3D/视频生成</td><td>MiniMax M4</td><td>Gemini 4 Neon</td><td>M4 的 code-to-3D/video 演示是本周最强</td></tr>
+          <tr><td>医疗影像 / 病历</td><td>MedGemma 2</td><td>通用多模态 + RAG</td><td>医疗专用预训练与许可</td></tr>
+          <tr><td>端侧 / 手机 / 边缘</td><td>MiniCPM5-15B-A2.5B</td><td>MedGemma 2 E4B / Ministral 3B</td><td>2.5B 激活 + 端侧优化</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 EVALS ================= -->
+<section id="evals">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <div><h2>评测全景：数字、噪音与真实反馈</h2><div class="sub">厂商表格、独立榜单、社区实测三层对照。先看数字，再看数字是怎么来的。</div></div>
+      <div class="rule"></div>
+    </div>
+
+    <p class="small muted" style="margin:-8px 0 18px">检索说明：LMArena、Reddit、YouTube 在本次可访问的索引中没有返回可验证条目，因此本报告不引用无法核实的“网友说”；保留下来的社区反馈都附有帖子或文章链接。厂商自测与独立评测在下方分开标注。</p>
+
+    <h3>MiniMax M4：开源第一，但别读成“总榜第一”</h3>
+    <p class="lead">M4 在 30 项基准中拿下 27 项“开源权重第一”。这个成绩很强，但表格里同时列着闭源前沿——差距仍然清晰，尤其是在最难的 agentic coding 上。</p>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <div><h4>六项核心 Agentic 基准：M4 vs 开源/闭源代表</h4><div class="chart-sub">分数越高越好。每张小图独立坐标，注意纵轴范围。</div></div>
+        <div class="tagrow" style="margin:0"><span class="tag blue">M4</span><span class="tag orange">Kimi K3.1</span><span class="tag green">Claude Opus 5.5</span><span class="tag yellow">Gemini 4 Neon</span></div>
+      </div>
+      <div class="chart" id="chart-m4"></div>
+      <div class="chart-note">数据来源：MiniMax M4 技术报告 Table 2（2026-12-04）。OSWorld 缺 Gemini 4 Neon 数据，故只画三项。所有分数为厂商/第三方榜单在报告发布时的读数。</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>基准</th><th class="num">M4</th><th class="num">Kimi K3.1</th><th class="num">DeepSeek V4.1</th><th class="num">GLM-5.3</th><th class="num">Claude Fable 5.2</th><th class="num">Claude Opus 5.5</th><th class="num">GPT-6.2 Sol</th><th class="num">Gemini 4 Neon</th></tr></thead>
+        <tbody>
+          <tr><td>FrontierCode-AA 2.0</td><td class="num"><b>33.0</b></td><td class="num">25.5</td><td class="num">28.2</td><td class="num">21.6</td><td class="num">48.8</td><td class="num">46.9</td><td class="num">44.4</td><td class="num">44.4</td></tr>
+          <tr><td>Terminal Bench 4.1</td><td class="num">56.6</td><td class="num"><b>68.2</b></td><td class="num">32.3</td><td class="num">40.9</td><td class="num">61.6</td><td class="num">59.1</td><td class="num">60.1</td><td class="num">65.2</td></tr>
+          <tr><td>SWE-Marathon v1.2</td><td class="num"><b>44.0</b></td><td class="num">39.2</td><td class="num">29.2</td><td class="num">32.9</td><td class="num">73.3</td><td class="num">72.5</td><td class="num">69.2</td><td class="num">58.3</td></tr>
+          <tr><td>ProgramBench</td><td class="num"><b>40.0</b></td><td class="num">31.5</td><td class="num">29.1</td><td class="num">19.0</td><td class="num">63.5</td><td class="num">65.0</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>OSWorld v2.1</td><td class="num"><b>80.0</b></td><td class="num">79.6</td><td class="num">69.3</td><td class="num">—</td><td class="num">89.3</td><td class="num">81.8</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>Agent Arena (Elo)</td><td class="num"><b>1194</b></td><td class="num">1146</td><td class="num">1104</td><td class="num">1098</td><td class="num">1433</td><td class="num">1350</td><td class="num">1217</td><td class="num">1313</td></tr>
+          <tr><td>Finance Agent v2</td><td class="num"><b>66.7</b></td><td class="num">61.5</td><td class="num">62.9</td><td class="num">65.0</td><td class="num">69.5</td><td class="num">67.9</td><td class="num">58.9</td><td class="num">68.6</td></tr>
+          <tr><td>Razavi-Bench</td><td class="num"><b>94.3</b></td><td class="num">84.8</td><td class="num">77.3</td><td class="num">—</td><td class="num">95.8</td><td class="num">97.7</td><td class="num">92.7</td><td class="num">97.5</td></tr>
+          <tr><td>Posttrain Bench v1.2</td><td class="num"><b>38.2</b></td><td class="num">36.5</td><td class="num">30.5</td><td class="num">34.5</td><td class="num">44.6</td><td class="num">43.8</td><td class="num">—</td><td class="num">40.6</td></tr>
+          <tr><td>YC-Bench（净资产，$M）</td><td class="num"><b>2.9</b></td><td class="num">2.4</td><td class="num">1.7</td><td class="num">1.6</td><td class="num">3.5</td><td class="num">2.9</td><td class="num">1.4</td><td class="num">3.4</td></tr>
+        </tbody>
+        <caption>粗体 = 该行开源权重最高分。M4 目前是 API 模型、权重待放，表中按 MiniMax 的 open-weight 定位列入开源对比。数据来自 MiniMax M4 技术报告 Table 2；报告本身注明部分结果为内部评测、第三方评测或榜单读数，评测协议见其附录 B。</caption>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <div class="label">怎么读这张表</div>
+      <p>M4 在 <b>10/11 项 agentic coding</b> 上领先开源同侪，但 FrontierCode 33.0 只有 Claude Opus 5.5（46.9）的 70%；SWE-Marathon 44.0 只有 Opus（72.5）的 61%。<b>“开源第一”是事实，“接近闭源前沿”要分基准看。</b>Terminal Bench 上 Kimi K3.1（68.2）反而明显高于 M4（56.6）——不同 harness、不同工具集对结果影响极大。</p>
+    </div>
+
+    <hr class="sep">
+
+    <h3>Qwen4-35B-A3B：小模型打大模型，但输在“最难的编码”</h3>
+    <p class="lead">官方定位很明确：用 3.8B 激活去接近 Qwen3.8-Flash-Next（125B total / 6B active，存储约 180B），同时明显强于稠密的 Qwen3.8-27B。12 项基准里，它对 Flash-Next 是 6 胜 6 负，对 27B 是 10 胜 1 平 1 负。</p>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <div><h4>Qwen4-35B-A3B 相对同门的分数差（百分点）</h4><div class="chart-sub">蓝色=相对 Qwen3.8-Flash-Next；橙色=相对 Qwen3.8-27B。零线右侧为更好。</div></div>
+      </div>
+      <div class="chart" id="chart-qwen-diff"></div>
+      <div class="chart-note">数据来源：Qwen4-35B-A3B 模型卡 benchmark 图（2026-12-04）。AA-Briefcase 使用 Elo，量纲不同，未纳入本图；其分数为 1486 vs 1567 vs 1391。</div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h4 style="margin-top:0">赢在哪</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><b>DeepSWE 61.8</b>，高于 Flash-Next 的 58.7，远高于 27B 的 42.2。</li>
+          <li><b>HealthBench Professional 47.4</b>，比 Flash-Next 高 12.6 分，比 27B 高 17.6 分。</li>
+          <li><b>NL2Repo 51.7</b>、<b>AutomationBench 57.9</b>、<b>Chartography 27.8</b> 均领先同门。</li>
+          <li>视频理解 VideoIndex 52.9，略高于两个同门。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">输在哪</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><b>FrontierCode-AA 16.1</b>，只有 Flash-Next（27.1）的 59%；这是最伤的差距。</li>
+          <li><b>Terminal Bench 4.1 21.2</b>，低于 Flash-Next 的 24.2，但远高于 27B 的 5.6——这项是输给大模型，不是输给小模型。</li>
+          <li><b>GPQA 86.9</b>，低于 Flash-Next 的 91.7 和 27B 的 89.2。</li>
+          <li><b>AA-Briefcase 1486</b>，低于 Flash-Next 的 1567。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:18px">
+      <table>
+        <thead><tr><th>基准</th><th class="num">Qwen4-35B-A3B</th><th class="num">Qwen3.8-Flash-Next</th><th class="num">Qwen3.8-27B</th><th class="num">Inkling2 Mini</th><th>解读</th></tr></thead>
+        <tbody>
+          <tr><td>DeepSWE v1.1</td><td class="num"><b>61.8</b></td><td class="num">58.7</td><td class="num">42.2</td><td class="num">48.2</td><td>软件工程强于同门</td></tr>
+          <tr><td>Terminal Bench 4.1</td><td class="num">21.2</td><td class="num">24.2</td><td class="num">5.6</td><td class="num">5.6</td><td>终端 agent 略逊于大模型</td></tr>
+          <tr><td>FrontierCode-AA 2.0</td><td class="num">16.1</td><td class="num">27.1</td><td class="num">14.9</td><td class="num">15.1</td><td>最难的编码明显落后</td></tr>
+          <tr><td>NL2Repo</td><td class="num"><b>51.7</b></td><td class="num">48.1</td><td class="num">42.3</td><td class="num">41.8</td><td>仓库级生成更强</td></tr>
+          <tr><td>Work360</td><td class="num">42.9</td><td class="num">43.7</td><td class="num">37.1</td><td class="num">30.4</td><td>职业工作接近大模型</td></tr>
+          <tr><td>APEX-Agents v1.1</td><td class="num">59.0</td><td class="num">61.0</td><td class="num">47.5</td><td class="num">50.9</td><td>专业 agent 略逊</td></tr>
+          <tr><td>AA-Briefcase v1.1</td><td class="num">1486</td><td class="num">1567</td><td class="num">1391</td><td class="num">1263</td><td>Elo；低于大模型</td></tr>
+          <tr><td>AutomationBench-AA</td><td class="num"><b>57.9</b></td><td class="num">55.9</td><td class="num">48.2</td><td class="num">41.8</td><td>任务自动化更强</td></tr>
+          <tr><td>HealthBench Professional</td><td class="num"><b>47.4</b></td><td class="num">34.8</td><td class="num">29.8</td><td class="num">45.7</td><td>医疗专业显著强</td></tr>
+          <tr><td>GPQA</td><td class="num">86.9</td><td class="num">91.7</td><td class="num">89.2</td><td class="num">86.9</td><td>研究生推理略逊</td></tr>
+          <tr><td>Chartography</td><td class="num"><b>27.8</b></td><td class="num">24.6</td><td class="num">27.8</td><td class="num">22.1</td><td>图表理解持平/领先</td></tr>
+          <tr><td>VideoIndex</td><td class="num"><b>52.9</b></td><td class="num">51.4</td><td class="num">51.9</td><td class="num">44.0</td><td>视频理解领先</td></tr>
+        </tbody>
+        <caption>数据来自模型卡中的 12 面板厂商图；其中 4 项标注引用 Artificial Analysis，APEX 引用 Mercor，Work360 为 Qwen 自建基准，其余未逐项标注来源。厂商自测，未经独立复现。补充：Qwen3.8-Flash-Next 是 125B total / 6B active（另加 51B n-gram，存储约 180B），不是“万亿级”；“much larger” 是相对 35B 的 Qwen4 而言。</caption>
+      </table>
+    </div>
+
+    <hr class="sep">
+
+    <h3>独立评测与社区实测：数字之外</h3>
+    <p class="lead">厂商表格回答“最高能到多少”，独立评测回答“日常好不好用”。下面的数字来自 Artificial Analysis、Vals AI、Agent Arena、OpenRouter，以及 Pingwest、36Kr、Unsloth、AMD 和 HN 用户的实测。</p>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <div><h4>Artificial Analysis Intelligence Index v5：Qwen4 的位置</h4><div class="chart-sub">Qwen4-35B-A3B = 25，在 4B–40B 开源模型里排第一；但离“可下载的最强同侪”还有 7 分，离闭源前沿约 34 分。</div></div>
+      </div>
+      <div class="chart" id="chart-aa"></div>
+      <div class="chart-note">来源：Artificial Analysis（Qwen4 页面，2026-12-05 访问）；其余模型为 AA Intelligence Index v5 快照（2026-10/11）。不同版本/采样设置不可完全直接比较，仅用于定位。</div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card" style="border-top:2px solid var(--blue)">
+        <div class="tagrow"><span class="tag blue">MiniMax M4</span><span class="tag">独立 / 社区</span></div>
+        <h4 style="margin-top:0">强在 3D、设计与性价比，弱在事实与自律</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><b>Agent Arena 1194</b>，开放权重类别第一（按模型定位，权重待放），比 Hy4 高 27 分；中位成本 <b>$0.35/任务</b>。</li>
+          <li><b>Vals AI 61.65% ±1.28</b>，45 个模型里第 15；单次 Vals Index 测试 $2.35、耗时约 60 分钟。</li>
+          <li><b>OpenRouter 首周 67.8B tokens</b>，新模型趋势第 4；provider 页显示 67 tok/s、2.44s 延迟。</li>
+          <li><b>Pingwest/SandBase 3,100+ 任务：</b> 3D 盲测 24:9 胜 Opus 5.5、18:13 胜 Gemini 4 Argon；单任务成本 $0.29 vs $3.18；LiveCodeBench v6 90%、AIME 96.7、工具调用 13/13、700k 检索约 25s。</li>
+          <li><b>但：</b> SimpleQA 37%（Opus 45% / Argon 69%）；150 题只拒答 1 次、94 题答错；48 个 DOI 引用里 17 个指向另一篇论文、11 个不存在；默认 reasoning 容易“跑飞”，需要 64k/128k 上限。</li>
+          <li><b>36Kr/爱范儿：</b> MiniMax Code 里约 120 tok/s；3D/Three.js 一次成型，但人物/面部建模弱；知识面略逊 Gemini 4。</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--orange)">
+        <div class="tagrow"><span class="tag orange">Qwen4-35B-A3B</span><span class="tag">独立 / 社区</span></div>
+        <h4 style="margin-top:0">“小钢炮”定位成立，但别拿它当前沿</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><b>AA Intelligence Index 25</b>，4B–40B 开源类第一（中位数 11）；219 tok/s 输出、17.75s TTFT、$0.55/任务、984k 上下文。</li>
+          <li><b>AA 语境：</b> Opus 5.5 58、Gemini 4 Carbon 59、GPT-6 Astra 57、Kimi K3.1 Pro 46、DeepSeek V4.1 Flash 32、GLM-5.3 32。Qwen4 是“本地效率”选手，不是前沿竞争者。</li>
+          <li><b>Agent Arena 1087</b>，开源第 11 / 总榜第 46；约 $0.10/任务，远低于 Qwen3.8-Max 的 $1.67。</li>
+          <li><b>Unsloth：</b> 3-bit 约 18GB RAM + 20GB engram 放 SSD；4-bit 21–25GB；8-bit 约 41GB；RTX 5090 174.9 tok/s（MTP 224），M5 Max 91.2（118.5）；量化后准确率 95.0% vs BF16 95.3%。</li>
+          <li><b>HN 实测：</b> RTX 6000 96GB + NVFP4 在 1M 上下文 438 tok/s；12GB VRAM + 128GB RAM 在 262k 只有 10 tok/s；7900 XTX 100+ tok/s；2×R9700 约 300 tok/s；Strix Halo Q6 在 1M 约 45 tok/s。</li>
+          <li><b>槽点：</b> 有用户发现 Q4 量化在自家编程基准上不如 Qwen3.8-27B；llama.cpp 需要 engram offload 参数；24GB 显存“能跑”但很紧；AA 显示它非常“话痨”（175M tokens 跑完 Index）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4 style="margin-top:28px">Qwen4-35B-A3B 真实硬件速度（社区/厂商实测）</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>硬件</th><th>精度 / 量化</th><th class="num">生成速度</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>RTX 5090 32GB</td><td>3-bit / 4-bit</td><td class="num">174.9 / 224 tok/s</td><td>Unsloth；224 为 MTP 开启</td></tr>
+          <tr><td>Apple M5 Max 48GB</td><td>4-bit MLX</td><td class="num">91.2 / 118.5 tok/s</td><td>Unsloth；118.5 为 MTP；峰值 35–36GB</td></tr>
+          <tr><td>Apple M5 Max 48GB</td><td>Q4 Ollama</td><td class="num">49 tok/s · prefill 730</td><td>GetStream；65k 上下文占 21GB</td></tr>
+          <tr><td>Ryzen AI Max+ 395</td><td>—</td><td class="num">92 tok/s</td><td>AMD 官方博客</td></tr>
+          <tr><td>Radeon AI PRO R9700</td><td>—</td><td class="num">191 tok/s</td><td>AMD 官方博客；单卡</td></tr>
+          <tr><td>RTX 6000 MaxQ 96GB</td><td>NVFP4</td><td class="num">438 tok/s @1M</td><td>HN 用户；1M 上下文</td></tr>
+          <tr><td>12GB VRAM + 128GB RAM</td><td>Q4</td><td class="num">10 tok/s @262k</td><td>HN 用户；层溢出到内存</td></tr>
+          <tr><td>DGX Spark</td><td>FP8 / NVFP4</td><td class="num">42 / 48 单流；103 / 141 @4 流</td><td>社区仓库；256k 可服务</td></tr>
+          <tr><td>Strix Halo</td><td>Q6</td><td class="num">45 tok/s @1M</td><td>HN 用户</td></tr>
+        </tbody>
+        <caption>社区数据仅代表该用户的 prompt、上下文长度、框架版本与散热条件，不可直接横向比较。标注“MTP”的为开启投机解码后的数字。</caption>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <div class="label">评测反馈的三个共识</div>
+      <p><b>① M4 的“体感”好于它的 Vals 排名：</b> 在 3D、设计、创意任务上，独立盲测确实能赢 Opus 5.5，而且成本低一个数量级；但在事实 recall、引用可信度、长程 coding 纪律上，仍明显落后。<b>② Qwen4 的“本地可用性”是真的：</b> 24–48GB 设备上能跑、能 1M 上下文、速度可接受；但它的知识/难题能力低于同门大模型，Q4 量化还会掉点。<b>③ 两家都被“token 效率”反噬：</b> M4 在创意任务上比竞品多花 3–8× token，Qwen4 在 AA 上跑了 175M token；单价便宜不等于单任务便宜。</p>
+    </div>
+
+    <h3 style="margin-top:34px">评测的六个陷阱</h3>
+    <div class="grid g2">
+      <div class="card"><h4>① “开源第一”是分类学，不是绝对水平</h4><p class="small muted" style="margin:0">M4 的 27/30 是“在列出的开源模型里第一”。同一张表里，Claude Opus 5.5 在 FrontierCode、SWE-Marathon、OSWorld、Agent Arena 上仍然领先。把“开源第一”读成“全球第一”是本周最常见的误读。</p></div>
+      <div class="card"><h4>② 厂商图表的坐标轴会骗人</h4><p class="small muted" style="margin:0">Qwen 的 12 面板图每格纵轴范围不同，视觉上“高一点”可能只是 1 分。我们把它转成“相对同门的百分点差”，才看得出真正的胜负结构。</p></div>
+      <div class="card"><h4>③ Agentic 基准高度依赖 harness</h4><p class="small muted" style="margin:0">Terminal Bench 上 Kimi K3.1 高于 M4，但 M4 在 SWE-Marathon 上反超。工具集、沙箱、重试策略、token 预算都会改变结果；跨模型比较必须看同一 harness。</p></div>
+      <div class="card"><h4>④ Token 效率不是免费午餐</h4><p class="small muted" style="margin:0">M4 从 low 到 max 的 reasoning effort，Code++ 分数 +18.3 分但 token 只 ×1.5；Frontier Finance +7.4 分却要 ×5.7 token。基准分数上去了，账单也跟着上去。</p></div>
+      <div class="card"><h4>⑤ “权重即将发布”不是“已开源”</h4><p class="small muted" style="margin:0">M4 目前是闭源 API，权重“几周内”且许可未定。把它写进“开源模型对比”时，必须注明“权重待放”，否则会误导选型。</p></div>
+      <div class="card"><h4>⑥ 独立榜单往往更保守</h4><p class="small muted" style="margin:0">Artificial Analysis 给 Qwen4-35B-A3B 的 Intelligence Index 为 25（xhigh），在同类 6 个模型中排第一，但并非“全面超越 GPT-5.6 Luna”。独立分数通常低于厂商叙事，这是正常的。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 DEEP DIVE M4 ================= -->
+<section id="deep-m4">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <div><h2>技术深潜 · MiniMax M4：把 KV 缓存赶到 SSD</h2><div class="sub">78 页技术报告里，真正新的是三件事：MSA2、MFlashKV、以及“28 个专家 → 1 个模型”的 RL 流水线。</div></div>
+      <div class="rule"></div>
+    </div>
+
+    <p class="lead">先给结论：M4 不是“又一个更大的 MoE”。它的核心命题是——<b>当 HBM 容量不够时，不要只想着把模型缩小，而是重新设计“哪些数据必须留在 HBM、哪些可以放到 SSD、以及如何把搬运藏进计算”</b>。这是一次典型的“模型—系统—硬件”协同设计。</p>
+
+    <h3>7.1 一张图看懂 M4 的结构</h3>
+    <div class="grid g4" style="margin:16px 0">
+      <div class="kpi"><div class="v">68</div><div class="k">层，全部使用 MSA2</div></div>
+      <div class="kpi"><div class="v">384<span class="u"> routed</span></div><div class="k">每 token 选 4 个 + 1 共享</div></div>
+      <div class="kpi"><div class="v">631<span class="u">M</span></div><div class="k">ViT 视觉编码器</div></div>
+      <div class="kpi"><div class="v">1M</div><div class="k">原生上下文</div></div>
+    </div>
+
+    <div class="anim-card">
+      <div class="anim-head">
+        <div class="t">MoE 路由：384 个专家，每 token 只唤醒 4 个<span class="mono">schematic · 12 experts shown</span></div>
+        <div class="anim-controls"><button class="btn primary" data-player="moe" data-act="play">▶ 播放</button><button class="btn" data-player="moe" data-act="next">下一步</button><button class="btn" data-player="moe" data-act="reset">重置</button></div>
+      </div>
+      <div class="anim-stage">
+        <svg viewBox="0 0 760 300" role="img" aria-label="MoE 路由动画示意">
+          <defs>
+            <marker id="arrowMoe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--faint)"/></marker>
+          </defs>
+          <text x="24" y="28" fill="var(--faint)" font-size="10" font-family="var(--mono)">TOKENS</text>
+          <text x="300" y="28" fill="var(--faint)" font-size="10" font-family="var(--mono)">ROUTER · TOP-4 + SHARED</text>
+          <text x="590" y="28" fill="var(--faint)" font-size="10" font-family="var(--mono)">EXPERTS</text>
+          <g id="moeTokens"></g>
+          <g id="moeExperts"></g>
+          <g id="moeRoutes" stroke="var(--blue)" stroke-width="1" fill="none"></g>
+          <g id="moeShared">
+            <rect x="590" y="244" width="140" height="30" rx="6" fill="rgba(0,168,136,.12)" stroke="var(--aqua)"/>
+            <text x="660" y="263" text-anchor="middle" fill="var(--aqua)" font-size="10.5" font-family="var(--mono)">SHARED EXPERT</text>
+          </g>
+        </svg>
+      </div>
+      <div class="anim-caption"><span class="step" id="moeStep">01</span><span id="moeCap">点击“播放”。每个 token 先经过 router 打分，只激活分数最高的 4 个路由专家；所有 token 还会经过同一个共享专家。</span></div>
+      <div class="anim-legend"><span class="it"><span class="sw" style="background:var(--blue)"></span>被选中的路由</span><span class="it"><span class="sw" style="background:var(--aqua)"></span>共享专家</span><span class="it"><span class="sw" style="background:var(--surface-3);border:1px solid var(--line)"></span>未激活专家</span></div>
+    </div>
+
+    <p class="small muted">为什么是 384 个专家、每 token 选 4 个？报告没有单独解释这个数字，但从系统角度看：专家越多，总容量越大；激活越少，单 token 计算越省。真正的难点不在路由，而在<b>负载均衡</b>——文本 token 用带偏置的 stateful load balancing，视觉 token 用 block-wise expert-choice，避免长上下文里视觉 token 挤到少数专家上。M4 还把文本和视觉的负载统计分开，防止视觉分布污染文本路由。</p>
+
+    <hr class="sep">
+
+    <h3>7.2 MSA2：先看目录，再精读</h3>
+    <p>标准注意力是“每个 token 把前面所有 token 都读一遍”。1M 上下文时，KV 缓存会大到 HBM 放不下，解码时还要反复搬运。MSA2 的思路分两步：<b>用一个轻量 Index Branch 选块，再让 Main Branch 只对选中的块做精确 softmax</b>。类比：先看目录挑出相关章节，再精读那几页。</p>
+
+    <div class="anim-card">
+      <div class="anim-head">
+        <div class="t">MSA2：块级索引 + 精确稀疏注意力<span class="mono">16-token blocks · top-128 = 2,048 tokens</span></div>
+        <div class="anim-controls"><button class="btn primary" data-player="msa2" data-act="play">▶ 播放</button><button class="btn" data-player="msa2" data-act="next">下一步</button><button class="btn" data-player="msa2" data-act="reset">重置</button></div>
+      </div>
+      <div class="anim-stage">
+        <svg viewBox="0 0 760 430" role="img" aria-label="MSA2 稀疏注意力动画">
+          <defs>
+            <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"/></marker>
+          </defs>
+          <!-- index branch -->
+          <text x="24" y="24" fill="var(--faint)" font-size="10" font-family="var(--mono)">INDEX BRANCH · LAYER n−2 · COMPRESSED 4×</text>
+          <g id="msaIndexBlocks"></g>
+          <g id="msaIndexDots"></g>
+          <!-- main branch -->
+          <text x="24" y="118" fill="var(--faint)" font-size="10" font-family="var(--mono)">MAIN BRANCH · LAYER n · EXACT SOFTMAX OVER SELECTED TOKENS</text>
+          <g id="msaMainBlocks"></g>
+          <g id="msaFans" stroke="var(--blue)" stroke-width=".8"></g>
+          <g id="msaQuery">
+            <circle cx="738" cy="210" r="9" fill="var(--blue)"/>
+            <text x="738" y="232" text-anchor="middle" fill="var(--blue)" font-size="9" font-family="var(--mono)">QUERY</text>
+          </g>
+          <!-- timeline -->
+          <text x="24" y="272" fill="var(--faint)" font-size="10" font-family="var(--mono)">LOOKAHEAD PIPELINE · m = 2 LAYERS</text>
+          <g id="msaTimeline"></g>
+          <!-- stats -->
+          <g id="msaStats" opacity="0">
+            <rect x="24" y="344" width="712" height="58" rx="8" fill="rgba(51,140,237,.07)" stroke="rgba(51,140,237,.28)"/>
+            <text x="42" y="366" fill="var(--text-2)" font-size="11" font-family="var(--mono)">1M CONTEXT → 65,536 BLOCKS → TOP-128 (0.2%) → 2,048 TOKENS</text>
+            <text x="42" y="386" fill="var(--blue)" font-size="11" font-family="var(--mono)">KV CACHE / TOKEN ↓4× · PREFILL ↑4.48× · DECODE ↑8× (FP8)</text>
+          </g>
+        </svg>
+      </div>
+      <div class="anim-caption"><span class="step" id="msa2Step">01</span><span id="msa2Cap">点击“播放”。M4 的 68 层全部使用 MSA2；每个 16-token 块先被压成 4 个 index key。</span></div>
+      <div class="anim-legend"><span class="it"><span class="sw" style="background:var(--surface-3);border:1px solid var(--line)"></span>未选中块</span><span class="it"><span class="sw" style="background:rgba(51,140,237,.6)"></span>被 index 选中</span><span class="it"><span class="sw" style="background:var(--orange)"></span>预取 / I/O</span><span class="it"><span class="sw" style="background:var(--aqua)"></span>注意力计算</span></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h4 style="margin-top:0">四个关键设计</h4>
+        <ol class="small muted" style="margin-bottom:0">
+          <li><b>共享 KV 的 MQA。</b> 128 个 query head 共享 1 个 KV head（256 维），每 token 只缓存一个共享向量。相比 MSA，KV footprint 直接 ÷4，同时把 kernel 算术强度拉高一个数量级。</li>
+          <li><b>细粒度块稀疏。</b> 块大小从 MSA 的 128 token 降到 16 token，选中块数从 16 提到 128，总预算仍是 2,048 token，但选择粒度细了 8 倍，能捞回分散的相关 token。</li>
+          <li><b>压缩多头索引。</b> 16 个 index query head + 1 个共享 key head（128 维），每 4 个连续 key 用学习到的 pooling 权重压成 1 个，索引计算和 key cache 都 ÷4。</li>
+          <li><b>索引 lookahead。</b> 第 n 层的块选择在第 n−2 层就算好（取 n−2 层 attention 后、MoE 前的 residual），把 index 计算和 SSD 预取藏进前面两层的计算里。</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">一个容易被忽略的细节：value 不能用旋转位</h4>
+        <p class="small muted">MSA2 的 key 用 64 维 RoPE，value 只用剩下的 <b>192 维非旋转子空间</b>。原因是：如果 value 复用完整旋转向量，输出会带上绝对位置信息；DeepSeek-V4 用 VO-RoPE 反向旋转来抵消，但在 BF16/FP8 下，旋转对之间的 outlier 通道会产生不可逆的舍入误差，尤其是自注意力位置（j=i）。M4 干脆让 value 不进入旋转子空间——既保留 256 维 key，又不增加共享 KV 的 footprint。</p>
+        <div class="callout" style="margin:12px 0 0;padding:10px 12px">
+          <div class="label">工程账</div>
+          <p class="tiny" style="margin:0">16 token/块 × 256 维 × 1 byte（8-bit KV）= <b>4 KiB</b>，正好对齐一个 SSD page。1M 上下文 = 65,536 个块，块 ID 刚好 16 bit；FP16 选择分数与 16-bit ID 打包进一个 32-bit key，Top-K 可以用原生 32-bit 比较。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:32px">7.3 MFlashKV：把 SSD 变成 KV 的第二层</h3>
+    <p>只压缩 KV 还不够。多轮 agent 会话会持续累积历史，哪怕每 token 的 KV 很小，总历史仍可能超过 HBM。MFlashKV 的做法是：<b>HBM 只保留活跃会话的压缩索引、pinned sink/local blocks 和缓存的历史 KV；完整历史放本地或远程 SSD</b>。当某一层需要某个冷块时，提前两层的 index 已经知道要读什么，planner 去重、查缓存、预留 HBM slot，GPU 异步发起读取，completion kernel 在注意力真正需要之前把数据可见性建好。</p>
+
+    <div class="anim-card">
+      <div class="anim-head">
+        <div class="t">MFlashKV：I/O 藏在计算后面<span class="mono">HBM hot set + SSD cold history</span></div>
+        <div class="anim-controls"><button class="btn primary" data-player="mflash" data-act="play">▶ 播放</button><button class="btn" data-player="mflash" data-act="next">下一步</button><button class="btn" data-player="mflash" data-act="reset">重置</button></div>
+      </div>
+      <div class="anim-stage">
+        <svg viewBox="0 0 760 360" role="img" aria-label="MFlashKV 动画">
+          <text x="40" y="30" fill="var(--faint)" font-size="10" font-family="var(--mono)">HBM · HOT SET</text>
+          <text x="500" y="30" fill="var(--faint)" font-size="10" font-family="var(--mono)">SSD · COLD HISTORY</text>
+          <rect x="40" y="42" width="300" height="210" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+          <rect x="500" y="42" width="220" height="210" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+          <g id="mflashHbm"></g>
+          <g id="mflashSsd"></g>
+          <g id="mflashLane">
+            <line x1="340" y1="150" x2="500" y2="150" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 6"/>
+            <text x="420" y="140" text-anchor="middle" fill="var(--faint)" font-size="9" font-family="var(--mono)">ASYNC I/O</text>
+          </g>
+          <g id="mflashMoving"></g>
+          <g id="mflashTimeline"></g>
+        </svg>
+      </div>
+      <div class="anim-caption"><span class="step" id="mflashStep">01</span><span id="mflashCap">点击“播放”。第 n−2 层的 indexer 已经算出第 n 层要读哪些历史块。</span></div>
+    </div>
+
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card"><h4 style="margin-top:0">Planner 做三件事</h4><p class="small muted" style="margin:0">把同一请求、同一层里多个 query 的选择去重；查 HBM 缓存命中；为缺失的历史块预留 slot，并保护到注意力最后一次使用。Prefill 的选择还会顺手预热 decode 缓存。</p></div>
+      <div class="card"><h4 style="margin-top:0">GPU 驱动异步 I/O</h4><p class="small muted" style="margin:0">submission kernel 发出读取后立刻返回，不需要常驻 polling kernel；completion kernel 在消费前校验完成并建立可见性。这样 I/O 不会和模型执行抢 CPU。</p></div>
+      <div class="card"><h4 style="margin-top:0">为什么能“无额外开销”</h4><p class="small muted" style="margin:0">因为选择是提前两层做的。index 计算、SSD 读取、HBM slot 预留都在前两层的 MoE/attention 计算期间完成；到第 n 层时数据已经就绪，延迟被完全隐藏。</p></div>
+    </div>
+
+    <div class="callout good">
+      <div class="label">这意味着什么</div>
+      <p>KV 缓存第一次被当作<b>分层存储问题</b>而不是“显存问题”来处理：HBM 是 cache，SSD 是 backing store，index 是页表，lookahead 是 prefetch。这个思路和大模型推理的 PagedAttention / prefix caching 一脉相承，但把层级从“HBM ↔ DRAM”推到了“HBM ↔ SSD”。如果 M4 的权重真的开放，这套系统设计会和模型本身一样重要。</p>
+    </div>
+
+    <hr class="sep">
+
+    <h3>7.4 多模态与训练：不是“加个 ViT”</h3>
+    <div class="grid g2">
+      <div class="card">
+        <h4 style="margin-top:0">视觉通路：先把 token 压掉 4–8 倍</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li>动态分辨率，高宽对齐到 28 的倍数（14×14 patch × 2×2 merge）。</li>
+          <li>视频按 2 帧一组做时序合并（奇数帧重复最后一帧），图像复制成 2 帧；输入端就是一次 2×14×14 的 3D 卷积式投影。</li>
+          <li>32 层 ViT、631M 参数、3D RoPE（80 维 head 里 26 维给 t/h/w 各一轴）。</li>
+          <li>输出端 2×2 空间 merge：图像 token ÷4，视频帧对 ÷8。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">训练配方：Muon + QAT + 三阶段</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><b>Muon</b> 更新所有二维矩阵参数（除 embedding、LM head、ViT），配合 per-head QK-Norm；小奇异值用 10 步 Newton–Schulz 专门放大。</li>
+          <li><b>QAT</b> 从 1M mid-training 开始：routed experts 用 block-scaled FP4，attention/shared experts 用 FP8；训练、RL rollout、推理共用同一套量化。</li>
+          <li><b>三阶段</b>：24K 预训练（从零就用稀疏注意力）→ 192K → 1M mid-training，同时注入 agentic 轨迹 → SFT 冷启动。</li>
+          <li><b>MTP + DSpark</b>：1 个 MTP 模块陪跑，之后换成 5 层 dense DSpark draft，梯度不回传主模型。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">7.5 RL 工业化：28 个专家，蒸馏回一个模型</h3>
+    <p>M4 的后训练是本周最值得抄的“组织创新”。它没有用一个巨大的 RL 任务硬训 2.74T 模型，而是：</p>
+    <div class="grid g4" style="margin:16px 0">
+      <div class="card"><div class="tagrow"><span class="tag blue">STEP 1</span></div><h4>MSynth 造任务</h4><p class="small muted" style="margin:0">从真实场景、失败轨迹、内部 workspace 三条管线合成可验证任务；Mill 循环降低 verifier 的假阳/假阴，堵 reward hacking。</p></div>
+      <div class="card"><div class="tagrow"><span class="tag blue">STEP 2</span></div><h4>28 个领域专家并行 RL</h4><p class="small muted" style="margin:0">代码、推理、设计、computer use、agent、金融、芯片……每个领域一个专家模型，跨多个集群并行训练，互不干扰。</p></div>
+      <div class="card"><div class="tagrow"><span class="tag blue">STEP 3</span></div><h4>MOPD 蒸馏合并</h4><p class="small muted" style="margin:0">多教师 on-policy distillation，把 28 个专家的能力压回一个通用模型；官方称“接近或略超单个专家上限”，计算量远低于标准蒸馏。</p></div>
+      <div class="card"><div class="tagrow"><span class="tag blue">STEP 4</span></div><h4>Forge 跑基础设施</h4><p class="small muted" style="margin:0">百万级沙箱、异构芯片、超长任务；单点故障不打断训练；AFlow 直接接 Claude Code / Codex / OpenCode / MiniMax Code 等 harness。</p></div>
+    </div>
+
+    <div class="callout">
+      <div class="label">数字</div>
+      <p>RL 计算约等于预训练的 <b>20–21%</b>，mid-training 约 <b>20%</b>；28 个专家、多个集群、百万级 sandbox。报告称 RL 收益“没有明显饱和”，并计划把 RL 占比继续提到 50%。这解释了为什么 M4 的 agentic 能力提升这么大——<b>它不是调了个 prompt，而是把 RL 当成一条生产线在建。</b></p>
+    </div>
+
+    <h3 style="margin-top:30px">7.6 硬件协同：为“HBM 更小”的芯片设计模型</h3>
+    <p>报告里最反直觉的一组数字：昇腾 950DT 的 HBM 容量只有 GB300 的 50%、HBM 带宽 50%、FP8 算力 20%、FP4 算力 13%，但 M4 在 950DT 上做到 <b>1,589 tok/s/芯片</b>（100 tok/s/user），官方称约为 GB300 上 Kimi K3.1 的 3 倍。这不是“芯片更强”，而是“模型 + 系统让同样的芯片更少被内存卡住”：MSA2 把 KV 压小、MFlashKV 把冷数据移走、FP4 QAT 把权重压小、4 KiB 对齐把 SSD 读放大消掉。对国产芯片生态来说，这是一个很重要的信号：<b>模型架构可以反过来补偿硬件短板。</b></p>
+
+    <div class="callout warn">
+      <div class="label">也要看局限性（报告第 7 节自述）</div>
+      <p>与闭源前沿仍有差距；reasoning effort 与 token 消耗的匹配还不够好；真实 computer use 可能比人手动更慢；3D/视频里的人物与动物真实感不足；科学领域覆盖仍早期；MOPD 合并时不同教师会冲突，合并后的模型不一定达到最佳专家的性能与 token 效率。这些自述比营销页更有信息量。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 DEEP DIVE QWEN ================= -->
+<section id="deep-qwen">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <div><h2>技术深潜 · Qwen4：3 层线性 + 1 层稀疏</h2><div class="sub">Qwen4 的架构像一份“长上下文成本优化方案”：30 层不存 KV，10 层只存 2,048 个 token 的 KV，再配 4 条残差流和 20.5B 的 n-gram 查表。</div></div>
+      <div class="rule"></div>
+    </div>
+
+    <p class="lead">Qwen4-35B-A3B 不是“Qwen3 的小改款”。它把 Transformer 的两个基本组件都换了：<b>注意力</b>换成“Gated DeltaNet + Qwen Sparse Attention”的 3:1 混合，<b>残差</b>换成 4 条流的 gated residual，<b>embedding</b> 加了一个 20.5B 的 per-layer n-gram 表。目标只有一个：<b>让 1M 上下文的 KV 缓存和计算量都降下来。</b></p>
+
+    <h3>8.1 40 层 = 10 ×（3 层 DeltaNet + 1 层稀疏注意力）</h3>
+
+    <div class="anim-card">
+      <div class="anim-head">
+        <div class="t">Qwen4 层堆叠：只有 10 层需要 KV cache<span class="mono">click a layer to inspect</span></div>
+        <div class="anim-controls"><button class="btn primary" data-player="qstack" data-act="play">▶ 播放</button><button class="btn" data-player="qstack" data-act="next">下一步</button><button class="btn" data-player="qstack" data-act="reset">重置</button></div>
+      </div>
+      <div class="anim-stage">
+        <svg viewBox="0 0 760 420" role="img" aria-label="Qwen4 混合层堆叠动画">
+          <text x="30" y="28" fill="var(--faint)" font-size="10" font-family="var(--mono)">10 BLOCKS · EACH = 3 × GATED DELTANET + 1 × QWEN SPARSE ATTENTION</text>
+          <g id="qstackGrid"></g>
+          <g id="qstackToken"><circle cx="50" cy="210" r="7" fill="var(--orange)"/></g>
+          <g id="qstackStats">
+            <rect x="30" y="352" width="700" height="50" rx="8" fill="var(--surface-2)" stroke="var(--line-soft)"/>
+            <text x="46" y="373" fill="var(--text-2)" font-size="10.5" font-family="var(--mono)">30 × GDN: FIXED-SIZE STATE, NO KV · 10 × QSA: 2,048-TOKEN KV · 256 EXPERTS, TOP-8 + 1 SHARED</text>
+            <text x="46" y="391" fill="var(--orange)" font-size="10.5" font-family="var(--mono)">1M CONTEXT → 8 GiB NVFP4 KV (vs 80 GiB BF16 FULL ATTENTION)</text>
+          </g>
+        </svg>
+      </div>
+      <div class="anim-caption"><span class="step" id="qstackStep">01</span><span id="qstackCap">点击“播放”。一个 token 从第 1 层走到第 40 层；蓝色格是 Gated DeltaNet，橙色格是 Qwen Sparse Attention。点击任意层查看类型。</span></div>
+      <div class="anim-legend"><span class="it"><span class="sw" style="background:var(--blue)"></span>Gated DeltaNet（30 层）</span><span class="it"><span class="sw" style="background:var(--orange)"></span>Qwen Sparse Attention（10 层）</span></div>
+    </div>
+
+    <div class="grid g4">
+      <div class="kpi"><div class="v">30<span class="u">层</span></div><div class="k">线性注意力，固定状态</div></div>
+      <div class="kpi"><div class="v">10<span class="u">层</span></div><div class="k">稀疏注意力，唯一有 KV 的层</div></div>
+      <div class="kpi"><div class="v">256<span class="u">专家</span></div><div class="k">top-8 routed + 1 shared</div></div>
+      <div class="kpi"><div class="v">2,048<span class="u">token</span></div><div class="k">每 query 的 QSA 预算</div></div>
+    </div>
+
+    <h3 style="margin-top:30px">8.2 Gated DeltaNet：把历史压进一个固定大小的状态</h3>
+    <p>标准注意力的“记忆”是 KV cache：读过的每个 token 都存着，上下文越长越大。Gated DeltaNet 的记忆是一个<b>固定大小的矩阵状态 S</b>：每读一个 token，就用“delta 规则”把新信息写进去、把旧信息按门控衰减。复杂度从 O(n²) 降到 O(n)，解码时不需要保存历史 KV，只需要维护这个状态。</p>
+
+    <div class="anim-card">
+      <div class="anim-head">
+        <div class="t">Gated DeltaNet：读一个 token，改写一次状态<span class="mono">schematic · state size fixed</span></div>
+        <div class="anim-controls"><button class="btn primary" data-player="gdn" data-act="play">▶ 播放</button><button class="btn" data-player="gdn" data-act="next">下一步</button><button class="btn" data-player="gdn" data-act="reset">重置</button></div>
+      </div>
+      <div class="anim-stage">
+        <svg viewBox="0 0 760 320" role="img" aria-label="Gated DeltaNet 动画">
+          <text x="30" y="26" fill="var(--faint)" font-size="10" font-family="var(--mono)">TOKEN STREAM</text>
+          <text x="310" y="26" fill="var(--faint)" font-size="10" font-family="var(--mono)">RECURRENT STATE S (FIXED SIZE)</text>
+          <text x="620" y="26" fill="var(--faint)" font-size="10" font-family="var(--mono)">OUTPUT</text>
+          <g id="gdnTokens"></g>
+          <g id="gdnState"></g>
+          <g id="gdnArrow"><line x1="255" y1="160" x2="310" y2="160" stroke="var(--line)" stroke-width="1.5" marker-end="url(#arrowBlue)"/></g>
+          <g id="gdnOut"><line x1="560" y1="160" x2="615" y2="160" stroke="var(--line)" stroke-width="1.5" marker-end="url(#arrowBlue)"/><rect x="625" y="135" width="100" height="50" rx="8" fill="rgba(231,102,36,.10)" stroke="rgba(231,102,36,.4)"/><text x="675" y="165" text-anchor="middle" fill="var(--orange)" font-size="10" font-family="var(--mono)">o_t</text></g>
+          <g id="gdnFormula">
+            <rect x="30" y="250" width="700" height="46" rx="7" fill="var(--surface-2)" stroke="var(--line-soft)"/>
+            <text x="44" y="270" fill="var(--text-2)" font-size="10.5" font-family="var(--mono)">S_t = α_t · S_{t−1}(I − β_t k_t k_tᵀ) + β_t v_t k_tᵀ</text>
+            <text x="44" y="287" fill="var(--faint)" font-size="9.5" font-family="var(--mono)">α: forget gate · β: write strength · k: key · v: value — 简化示意</text>
+          </g>
+        </svg>
+      </div>
+      <div class="anim-caption"><span class="step" id="gdnStep">01</span><span id="gdnCap">点击“播放”。每来一个 token，先读当前状态 S，再计算“要忘多少、要写多少”，最后把更新写回同一个矩阵。</span></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h4 style="margin-top:0">为什么能省 KV</h4>
+        <p class="small muted">30 层 GDN 每层只维护一个固定大小的状态（32 个 V head / 16 个 QK head，head dim 128），不随上下文长度增长。1M token 和 1K token 的状态大小一样。只有 10 层 QSA 需要 KV，所以总 KV 是“10 层 × 2,048 token”而不是“40 层 × 1M token”。</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">代价是什么</h4>
+        <p class="small muted">固定状态是“有损压缩”：它不可能像全注意力那样精确回忆每一个 token。GDN 擅长把长程信息压成摘要，QSA 负责在需要时精确回看。3:1 的比例是精度与成本的折中——不是“线性注意力全面替代注意力”。</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">8.3 Qwen Sparse Attention：每 4 个 token 一组，选 512 组</h3>
+    <p>QSA 只出现在每 4 层的最后一层，但它决定了模型“精确回看”的能力。做法和 MSA2 类似但更轻：<b>每 4 个连续 token 的 key 取平均，形成一个索引块；每个 query 用 4 个 index head 打分，选 top-512 个块（2,048 token），再对选中的原始 token 做精确 softmax</b>。当前未满的尾块不压缩，保证最近上下文不丢。</p>
+
+    <div class="anim-card">
+      <div class="anim-head">
+        <div class="t">QSA：4-token 块级索引 + 2,048 token 精确注意力<span class="mono">only 10 layers keep KV</span></div>
+        <div class="anim-controls"><button class="btn primary" data-player="qsa" data-act="play">▶ 播放</button><button class="btn" data-player="qsa" data-act="next">下一步</button><button class="btn" data-player="qsa" data-act="reset">重置</button></div>
+      </div>
+      <div class="anim-stage">
+        <svg viewBox="0 0 760 340" role="img" aria-label="Qwen Sparse Attention 动画">
+          <text x="24" y="26" fill="var(--faint)" font-size="10" font-family="var(--mono)">QSA · 4-TOKEN BLOCKS · INDEXER TOP-512 → 2,048 TOKENS</text>
+          <g id="qsaBlocks"></g>
+          <g id="qsaFans" stroke="var(--orange)" stroke-width=".8"></g>
+          <g id="qsaQuery"><circle cx="738" cy="170" r="8" fill="var(--orange)"/><text x="738" y="190" text-anchor="middle" fill="var(--orange)" font-size="9" font-family="var(--mono)">QUERY</text></g>
+          <g id="qsaStats">
+            <rect x="24" y="230" width="712" height="76" rx="8" fill="rgba(231,102,36,.06)" stroke="rgba(231,102,36,.25)"/>
+            <text x="40" y="252" fill="var(--text-2)" font-size="10.5" font-family="var(--mono)">16 Q HEADS · 2 KV HEADS · HEAD DIM 256 · ROPE 64</text>
+            <text x="40" y="271" fill="var(--text-2)" font-size="10.5" font-family="var(--mono)">INDEXER: 4 Q HEADS + 1 SHARED K HEAD · DIM 128 · 4× KEY AVERAGE</text>
+            <text x="40" y="290" fill="var(--orange)" font-size="10.5" font-family="var(--mono)">KV: 8 GiB / 1M TOKENS (NVFP4) · 80 GiB IF BF16 FULL ATTENTION</text>
+          </g>
+        </svg>
+      </div>
+      <div class="anim-caption"><span class="step" id="qsaStep">01</span><span id="qsaCap">点击“播放”。QSA 先把每 4 个 token 的 key 平均成一个索引块，再用 4 个 index head 选出最相关的 512 个块。</span></div>
+    </div>
+
+    <div class="callout">
+      <div class="label">和 MSA2 的异同</div>
+      <p>相同点：都是“轻量 index + 块稀疏 + 精确 softmax”，都用 MQA 风格的共享 key head 降低索引成本。不同点：MSA2 用在 68 层全部注意力上，块 16 token、选 128 块、有 2 层 lookahead + SSD 卸载；QSA 只用在 10 层，块 4 token、选 512 块、没有跨层 lookahead，但 KV 用 NVFP4 训练。M4 是“把稀疏注意力做到极致”，Qwen4 是“用线性注意力承担大部分层，只给少数层保留精确注意力”。</p>
+    </div>
+
+    <h3 style="margin-top:30px">8.4 两个“怪招”：4 条残差流 + 20.5B 查表</h3>
+
+    <div class="anim-card">
+      <div class="anim-head">
+        <div class="t">Gated Residual + PLE：信息怎么在层间流动<span class="mono">4 streams · 16 n-gram lookups / token</span></div>
+        <div class="anim-controls"><button class="btn primary" data-player="resple" data-act="play">▶ 播放</button><button class="btn" data-player="resple" data-act="next">下一步</button><button class="btn" data-player="resple" data-act="reset">重置</button></div>
+      </div>
+      <div class="anim-stage">
+        <svg viewBox="0 0 760 380" role="img" aria-label="Gated Residual 与 PLE 动画">
+          <text x="24" y="24" fill="var(--faint)" font-size="10" font-family="var(--mono)">GATED RESIDUAL · 4 STREAMS, RANK-256 MIXER</text>
+          <text x="410" y="24" fill="var(--faint)" font-size="10" font-family="var(--mono)">PLE · LAYER 2, 10M N-GRAM VOCAB</text>
+          <g id="grStreams"></g>
+          <g id="grGate"></g>
+          <g id="grBlock"></g>
+          <g id="grOut"></g>
+          <g id="pleIn"></g>
+          <g id="pleTable"></g>
+          <g id="pleOut"></g>
+        </svg>
+      </div>
+      <div class="anim-caption"><span class="step" id="respleStep">01</span><span id="respleCap">点击“播放”。左：4 条残差流先被低秩门控混合成 1 个输入，过完 attention/MoE 后，再按每条流自己的 gate 写回。右：token 的历史 n-gram 触发 16 行查表，拼成 PLE 特征注入第 2 层。</span></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h4 style="margin-top:0">Gated Residual：为什么是 4 条流</h4>
+        <p class="small muted">普通 Transformer 只有 1 条残差流，所有层共享。Qwen4 给每个 token 维护 4 条并行残差流（每条约 2,048 维），每次进 attention/MoE 前用 rank-256 的低秩门控把 4 条混成 1 条输入，输出再按每条流独立的标量 gate 写回。好处是：不同层可以选择“往哪条流写”，减少深层网络里的表示干扰；代价是残差状态和门控参数变多。配置里 <code>hc_count=4</code>、低秩 rank=256 就是这两个旋钮。</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0">PLE：用“查词典”换“算矩阵”</h4>
+        <p class="small muted">第 2 层挂了一个 10M 词条的 n-gram 表，每个 token 读 16 行：8 行编码最近 2 个 token（bigram），8 行编码最近 3 个 token（trigram）。16 个向量拼起来，经过一个 kernel=4 的膨胀深度卷积混入邻近模式，再门控注入残差。它不增加每 token 的矩阵乘计算，只增加一次稀疏 gather——所以 20.5B 参数可以放在 CPU/SSD，按需读取。这是“用存储换计算”的典型。</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">8.5 服务侧：为什么能“单卡 1M 上下文”</h3>
+    <div class="grid g3">
+      <div class="card"><h4 style="margin-top:0">PLE 放 host memory</h4><p class="small muted" style="margin:0">FP8 checkpoint 的 PLE 表 20.5 GB，放 GPU 会吃掉一半显存。vLLM 把它放 pinned host memory，每 token 只 gather 几行，用 side stream 在上一层计算时预取。</p></div>
+      <div class="card"><h4 style="margin-top:0">KV 只存 10 层</h4><p class="small muted" style="margin:0">NVFP4 KV 每 1M token 8 GiB；30 层 GDN 只有固定状态。BF16 全注意力需要 80 GiB，差距 10 倍。</p></div>
+      <div class="card"><h4 style="margin-top:0">MTP-3 投机解码</h4><p class="small muted" style="margin:0">1 层 MTP 每次提 3 个 draft token，B300 上平均接受 2.25 个；vLLM 把后两步 draft 合成一个 CUDA graph，减少小模型解码的 launch 开销。</p></div>
+    </div>
+
+    <div class="callout warn" style="margin-top:22px">
+      <div class="label">代价与限制</div>
+      <p>Transformers 里 QSA/PLE 开启时<b>不支持 cache cropping</b>，自动生成长度编译也被禁用（token 选择依赖数据）；全参微调要更新 20.5B 的 PLE，成本极高，社区更推荐冻结 PLE + LoRA；Q4 以下量化对 PLE 查表精度敏感，Q2_K 的质量下降不只是主模型的问题。换句话说，<b>Qwen4 的“省”是设计出来的，不是免费得到的。</b></p>
+    </div>
+
+    <hr class="sep">
+
+    <h3>8.6 两条路线的对照</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>维度</th><th>MiniMax M4</th><th>Qwen4-35B-A3B</th></tr></thead>
+        <tbody>
+          <tr><td>核心命题</td><td>在 HBM 不足的异构芯片上，把 2.74T 模型服务好</td><td>用 3.8B 激活 + 混合线性注意力，把 1M 上下文做便宜</td></tr>
+          <tr><td>注意力</td><td>68 层全部 MSA2（块稀疏 + 共享 KV + lookahead）</td><td>30 层 Gated DeltaNet（固定状态）+ 10 层 QSA（块稀疏）</td></tr>
+          <tr><td>KV 策略</td><td>4× 压缩 + SSD 分层卸载（MFlashKV）</td><td>30 层无 KV；10 层 NVFP4 KV，1M 仅 8 GiB</td></tr>
+          <tr><td>MoE</td><td>384 routed，top-4 + 1 shared；文本/视觉分开负载均衡</td><td>256 routed，top-8 + 1 shared；expert width 512</td></tr>
+          <tr><td>额外参数</td><td>631M ViT；MTP + DSpark draft</td><td>20.5B PLE；2B MTP</td></tr>
+          <tr><td>训练亮点</td><td>Muon + QAT FP4 + 28 领域 RL + MOPD</td><td>混合架构 + 4 流残差 + n-gram 查表；QSA 为 NVFP4 KV 训练</td></tr>
+          <tr><td>部署门槛</td><td>多机多卡（2.74T）；API 为主</td><td>单卡 80GB（FP8）或 24–48GB（量化）</td></tr>
+          <tr><td>开放状态</td><td>权重“几周内”，许可待定</td><td>Apache 2.0，已可下载</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 09 INSIGHT ================= -->
+<section id="insight">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">09</span>
+      <div><h2>七个 Insight：这一天到底改变了什么</h2><div class="sub">把发布会的噪音去掉，留下对做模型、做 Infra、做产品的人真正有用的判断。</div></div>
+      <div class="rule"></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card" style="border-top:2px solid var(--blue)">
+        <div class="kicker">INSIGHT 01</div>
+        <h4>竞争焦点从“算力墙”转向“内存墙”</h4>
+        <p class="small muted">M4 的 MSA2/MFlashKV 和 Qwen4 的 GDN/QSA 都在做同一件事：<b>减少每 token 的 KV footprint，并把冷数据移出 HBM</b>。当模型参数大到一定程度，瓶颈不再是 FLOPs，而是“HBM 容量 + 带宽 + 互连”。未来的架构创新，会越来越多地出现在注意力、KV 管理和存储层级，而不是单纯的层数/宽度。</p>
+      </div>
+      <div class="card" style="border-top:2px solid var(--orange)">
+        <div class="kicker">INSIGHT 02</div>
+        <h4>开源追上了“上一代前沿”，但没追上“这一代”</h4>
+        <p class="small muted">M4 在 27/30 项开源第一，但 FrontierCode 只有 Opus 5.5 的 70%、SWE-Marathon 只有 61%。Qwen4 用 3.8B 激活接近 125B/6B active 的 Flash-Next，却在 FrontierCode 上只有 59%。<b>开源的进步是真实的，但“最难的长程 agentic coding”仍是闭源的护城河。</b>选型时不要用平均值掩盖尾部差距。</p>
+      </div>
+      <div class="card" style="border-top:2px solid var(--aqua)">
+        <div class="kicker">INSIGHT 03</div>
+        <h4>架构在分化：没有“唯一正确”的注意力</h4>
+        <p class="small muted">M4 选择“所有层都稀疏”，用系统级 SSD 卸载解决容量；Qwen4 选择“多数层线性 + 少数层稀疏”，用架构解决容量。前者更适合“模型巨大、必须跨芯片服务”的场景，后者更适合“单卡/边缘、长上下文、成本敏感”的场景。<b>2027 年会出现更多混合比例（2:1、4:1、动态路由）的探索。</b></p>
+      </div>
+      <div class="card" style="border-top:2px solid var(--violet)">
+        <div class="kicker">INSIGHT 04</div>
+        <h4>RL 从“算法”变成“工厂”</h4>
+        <p class="small muted">M4 的 28 个领域专家 + MSynth + Forge + MOPD，说明前沿 RL 的竞争力已经不只是 GRPO/CISPO 公式，而是<b>任务合成、验证器、沙箱、容错、调度、蒸馏</b>的整条流水线。小团队很难复制“百万级 sandbox”，但可以复制“领域专家 → 蒸馏”的组织方式。</p>
+      </div>
+      <div class="card" style="border-top:2px solid var(--yellow)">
+        <div class="kicker">INSIGHT 05</div>
+        <h4>“参数会计”会成为模型卡的标准字段</h4>
+        <p class="small muted">Qwen4 的 35B 主模型 + 20.5B PLE + 2B MTP，说明“总参数/激活参数/存储参数”必须分开写。未来模型卡应该像食品标签一样列出：总参数、激活参数、可卸载参数、KV/1M ctx、最低量化体积。<b>否则“3B 激活”会被误读成“3B 显存”。</b></p>
+      </div>
+      <div class="card" style="border-top:2px solid var(--green)">
+        <div class="kicker">INSIGHT 06</div>
+        <h4>国产芯片的竞争力，开始由模型架构定义</h4>
+        <p class="small muted">昇腾 950DT 的 HBM 只有 GB300 的一半、FP4 算力 13%，但 M4 通过 4× KV 压缩（相对 MSA）、FP4 QAT、4 KiB 对齐、SSD 卸载，把吞吐做到反超。Qwen4 也在真武 M890 上完成部署。<b>“芯片弱”不再是绝对短板，架构可以补偿；但前提是软件栈（vLLM/SGLang/FlashInfer/AITER）跟得上。</b></p>
+      </div>
+      <div class="card" style="border-top:2px solid var(--red)">
+        <div class="kicker">INSIGHT 07</div>
+        <h4>评测需要“第三代”方法论</h4>
+        <p class="small muted">第一代是静态知识（MMLU），第二代是数学/代码（GPQA、SWE-Bench），第三代是<b>长程 agentic + 成本约束</b>：同一任务、同一 harness、固定 token 预算、多次重试、报告方差。M4 的 reasoning effort 曲线（low→max 分数 +18.3、token ×1.5）就是一个好例子：<b>以后不看“最高分”，看“单位成本的有效分”。</b></p>
+      </div>
+      <div class="card" style="border-top:2px solid var(--muted)">
+        <div class="kicker">INSIGHT 08</div>
+        <h4>对从业者的三条行动建议</h4>
+        <p class="small muted" style="margin-bottom:6px"><b>做 Infra：</b>把 KV cache 当成分层存储系统来设计，研究 SSD/NVMe、CXL、远程内存的 prefetch 策略。</p>
+        <p class="small muted" style="margin-bottom:6px"><b>做模型：</b>在小模型上验证“线性 + 稀疏”的混合比例，别默认全注意力；把 token 效率作为一等指标。</p>
+        <p class="small muted" style="margin-bottom:0"><b>做产品：</b>别只看 benchmark 最高分；用你自己的 20 个真实任务、固定预算、跑三次，算“每次成功成本”。</p>
+      </div>
+    </div>
+
+    <div class="callout good" style="margin-top:26px">
+      <div class="label">一句话总结</div>
+      <p><b>2026-12-04 是“内存效率”正式成为模型核心竞争力的一天。</b> MiniMax M4 证明了系统级 co-design 可以把 2.74T 模型服务在 HBM 不足的芯片上；Qwen4 证明了混合线性注意力可以把 1M 上下文压进单卡。两者都在告诉同一件事：<b>下一个前沿，不在参数表里，而在数据搬运的路径上。</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 SOURCES ================= -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">10</span>
+      <div><h2>来源、口径与事实核查</h2><div class="sub">所有关键数字都可追溯。厂商自测、第三方评测、社区反馈分开标注。</div></div>
+      <div class="rule"></div>
+    </div>
+
+    <h3>事实核查表</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>陈述</th><th>状态</th><th>依据</th></tr></thead>
+        <tbody>
+          <tr><td>MiniMax M4：2.74T total / 66B active / 1M context / 68 层 / 384 experts</td><td><span class="badge ok">已确认</span></td><td>官方技术报告与博客</td></tr>
+          <tr><td>MiniMax M4 权重“几周内”开放</td><td><span class="badge warn">官方承诺，未兑现</span></td><td>官方博客 “Open Source and What's Next”</td></tr>
+          <tr><td>M4 在昇腾 950DT 上 1,589 tok/s/芯片、约为 GB300 上 Kimi K3.1 的 3×</td><td><span class="badge warn">厂商自测</span></td><td>技术报告 Figure 1；Kimi 数据引自 SemiAnalysis</td></tr>
+          <tr><td>Qwen4-35B-A3B：35B main / 3.8B active / 20.5B PLE / 2B MTP / 1M context</td><td><span class="badge ok">已确认</span></td><td>HF 模型卡与 HF 博客</td></tr>
+          <tr><td>Qwen4 1M context KV = 8 GiB（NVFP4）</td><td><span class="badge ok">已确认</span></td><td>vLLM 官方博客（2026-12-04）</td></tr>
+          <tr><td>Qwen4 Q4_K_M = 32.9 GB、Q2_K = 27.9 GB、BF16 = 113.7 GB</td><td><span class="badge ok">已确认</span></td><td>ggml-org GGUF 仓库 / HF 文件列表</td></tr>
+          <tr><td>Qwen4 3-bit 约 18GB RAM + 20GB engram 放 SSD；RTX 5090 约 175 tok/s</td><td><span class="badge warn">工具厂商实测</span></td><td>Unsloth 文档与图表；非官方、未在本机复现</td></tr>
+          <tr><td>Qwen4 Artificial Analysis Intelligence Index = 25（xhigh）</td><td><span class="badge ok">已确认</span></td><td>Artificial Analysis 模型页，2026-12-05 访问</td></tr>
+          <tr><td>Gemini 4 Carbon / Hydrogen / Neon / Live 分别于 10-28 / 11-12 / 11-18 / 12-02 上线</td><td><span class="badge ok">已确认</span></td><td>Google 官方博客四篇</td></tr>
+          <tr><td>GPT-6.2 Astra/Sol 于 11-17 发布，Astra $8/$40、Sol $2/$10</td><td><span class="badge ok">已确认</span></td><td>OpenAI 部署安全页与模型发布说明</td></tr>
+          <tr><td>Amazon Ergo：约 1.1T / 55B active / 1M context，自定义开放权重许可</td><td><span class="badge ok">已确认</span></td><td>AWS re:Invent 发布；HF 模型卡</td></tr>
+          <tr><td>Xing4.1-Preview：285B/17B、1M、Apache 2.0，12-04 开源</td><td><span class="badge ok">已确认</span></td><td>中国电信公告 + HF 模型卡</td></tr>
+          <tr><td>MiniCPM5-15B-A2.5B：15B/2.5B、524K、Apache 2.0，12-04 开源</td><td><span class="badge ok">已确认</span></td><td>OpenBMB 模型卡与文档</td></tr>
+          <tr><td>MedGemma 2：25.2B/3.8B + E4B，12-03 发布，HAI-DEF 门控许可</td><td><span class="badge ok">已确认</span></td><td>Google Research 博客 + HF 模型卡</td></tr>
+          <tr><td>M4 Agent Arena 1194（开源第一）、Vals AI 61.65（#15/45）</td><td><span class="badge ok">第三方</span></td><td>Arena.ai / Vals AI 公开页面</td></tr>
+          <tr><td>Qwen4 AA Intelligence Index 25（4B–40B 开源第一）</td><td><span class="badge ok">第三方</span></td><td>Artificial Analysis 模型页</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:30px">参考资料</h3>
+    <div class="sources">
+      <div><span class="n">[1]</span><a href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener">MiniMax M4: The Intelligence Frontier Under Compute Constraints</a> — 官方博客，2026-12-03/04</div>
+      <div><span class="n">[2]</span><a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener">MiniMax-AI/MiniMax-M4</a> — 技术报告 PDF（78 页）与代码仓库</div>
+      <div><span class="n">[3]</span><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Qwen/Qwen4-35B-A3B</a> — 模型卡、config、tokenizer</div>
+      <div><span class="n">[4]</span><a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">Hugging Face Blog: Qwen4</a> — 架构、llama.cpp/MLX 部署、benchmark 说明</div>
+      <div><span class="n">[5]</span><a href="https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b" target="_blank" rel="noopener">vLLM: Qwen4-35B-A3B Day-0 Support</a> — 514 tok/s、8 GiB KV、PLE host memory</div>
+      <div><span class="n">[6]</span><a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF" target="_blank" rel="noopener">ggml-org/Qwen4-35B-A3B-GGUF</a> — Q2_K/Q4_K_M/Q8_0 体积</div>
+      <div><span class="n">[7]</span><a href="https://qwen.ai/blog?id=qwen4-35b-a3b" target="_blank" rel="noopener">Qwen4-35B-A3B 官方博客</a> — 发布与架构；<a href="https://qwen.ai/blog?id=qwen4-max" target="_blank" rel="noopener">Qwen4-Max</a> 为家族背景</div>
+      <div><span class="n">[8]</span><a href="https://huggingface.co/docs/transformers/main/en/model_doc/qwen4_exp" target="_blank" rel="noopener">Transformers: Qwen4-Exp 文档</a> — Gated Residual / QSA / PLE 配置</div>
+      <div><span class="n">[9]</span><a href="https://www.qwencloud.com/models/qwen4-35b-a3b" target="_blank" rel="noopener">Qwen Cloud: Qwen4-35B-A3B</a> — 托管 API</div>
+      <div><span class="n">[10]</span><a href="https://platform.minimax.io/docs/pricing/overview" target="_blank" rel="noopener">MiniMax API Pricing</a> — M4 价格与入口</div>
+      <div><span class="n">[11]</span><a href="https://www.minimax.io/m-plan" target="_blank" rel="noopener">MiniMax M Plan</a> — 订阅计划</div>
+      <div><span class="n">[12]</span><a href="https://code.minimax.io" target="_blank" rel="noopener">MiniMax Code</a> — coding agent 入口</div>
+      <div><span class="n">[13]</span><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini App</a> — 消费级体验</div>
+      <div><span class="n">[14]</span><a href="https://aistudio.google.com" target="_blank" rel="noopener">Google AI Studio</a> — 免费试用 / API key</div>
+      <div><span class="n">[15]</span><a href="https://console.cloud.google.com/vertex-ai" target="_blank" rel="noopener">Vertex AI</a> — 企业级 Gemini 部署</div>
+      <div><span class="n">[16]</span><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> — GPT-6.2 若上线的主要入口</div>
+      <div><span class="n">[17]</span><a href="https://platform.openai.com/docs/models" target="_blank" rel="noopener">OpenAI Models Docs</a> — 核实 GPT-6.2 是否上线</div>
+      <div><span class="n">[18]</span><a href="https://www.yicai.com/brief/103468950.html" target="_blank" rel="noopener">第一财经：星辰 Xing4.1-Preview 发布</a> — 2026-12-04</div>
+      <div><span class="n">[19]</span><a href="https://huggingface.co/google" target="_blank" rel="noopener">Google on Hugging Face</a> — MedGemma 2 模型卡入口</div>
+      <div><span class="n">[20]</span><a href="https://aws.amazon.com/bedrock/" target="_blank" rel="noopener">Amazon Bedrock</a> — Ergo 托管入口</div>
+      <div><span class="n">[21]</span><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" target="_blank" rel="noopener">Google: Gemini 4 Neon</a> — 11-18</div>
+      <div><span class="n">[22]</span><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/" target="_blank" rel="noopener">Google: Gemini 4 Carbon</a> — 10-28</div>
+      <div><span class="n">[23]</span><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/" target="_blank" rel="noopener">Google: Gemini 4 Hydrogen</a> — 11-12</div>
+      <div><span class="n">[24]</span><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener">Google: Gemini 4 Live / Live Translate</a> — 12-02</div>
+      <div><span class="n">[25]</span><a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">Google Research: MedGemma 2</a> — 12-03</div>
+      <div><span class="n">[26]</span><a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol" target="_blank" rel="noopener">OpenAI: GPT-6.2 Astra / Sol</a> — 11-17</div>
+      <div><span class="n">[27]</span><a href="https://huggingface.co/XingChen-AGI/Xing4.1-Preview" target="_blank" rel="noopener">Xing4.1-Preview</a> — Apache 2.0 模型卡</div>
+      <div><span class="n">[28]</span><a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B" target="_blank" rel="noopener">MiniCPM5-15B-A2.5B</a> — 端侧模型卡</div>
+      <div><span class="n">[29]</span><a href="https://aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">Amazon Ergo</a> — 开放权重与许可</div>
+      <div><span class="n">[30]</span><a href="https://artificialanalysis.ai/models/qwen4-35b-a3b" target="_blank" rel="noopener">Artificial Analysis: Qwen4-35B-A3B</a> — Intelligence Index 25</div>
+      <div><span class="n">[31]</span><a href="https://www.vals.ai/models/minimax_MiniMax-M4" target="_blank" rel="noopener">Vals AI: MiniMax-M4</a> — 61.65% / #15 of 45</div>
+      <div><span class="n">[32]</span><a href="https://www.pingwest.com/a/320239" target="_blank" rel="noopener">Pingwest: MiniMax M4 最全实测</a> — 3,100+ 任务</div>
+      <div><span class="n">[33]</span><a href="https://unsloth.ai/docs/zh/mo-xing/qwen4" target="_blank" rel="noopener">Unsloth: Qwen4 本地指南</a> — 量化体积与速度</div>
+      <div><span class="n">[34]</span><a href="https://news.ycombinator.com/item?id=50755448" target="_blank" rel="noopener">Hacker News: Qwen4-35B-A3B</a> — 社区实测</div>
+      <div><span class="n">[35]</span><a href="https://news.ycombinator.com/item?id=50747624" target="_blank" rel="noopener">Hacker News: MiniMax-M4</a> — 社区讨论</div>
+    </div>
+
+    <div class="callout" style="margin-top:26px">
+      <div class="label">方法与局限</div>
+      <p>本报告优先使用官方博客、模型卡、技术报告和推理框架文档；第三方评测与社区反馈单独标注。厂商自测的数字没有做独立复现；本机环境（4 vCPU / 7.4 GiB / 无 GPU）无法运行 Qwen4 或 M4，因此“本地可跑性”结论基于权重体积、框架文档与硬件规格推算，而非实际加载。报告中的价格与可用性可能随地区、时间和账号状态变化，请以官方页面为准。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>LLM 雷达 · 2026-12-04 期 · 生成于 2026-12-05</div>
+    <div>所有数字均标注来源；厂商自测与第三方评测已分开标注。</div>
+  </div>
+</footer>
+
+<script>
+/* ================= theme ================= */
+(function(){
+  const root=document.documentElement, btn=document.getElementById('themeBtn');
+  const saved=localStorage.getItem('llm-radar-theme');
+  if(saved) root.dataset.theme=saved;
+  btn.addEventListener('click',()=>{
+    const next=root.dataset.theme==='dark'?'light':'dark';
+    root.dataset.theme=next; localStorage.setItem('llm-radar-theme',next);
+    window.dispatchEvent(new CustomEvent('themechange'));
+  });
+})();
+
+/* ================= tooltip ================= */
+const TT=document.getElementById('tooltip');
+function showTip(html,x,y){
+  TT.innerHTML=html; TT.classList.add('show'); TT.setAttribute('aria-hidden','false');
+  const r=TT.getBoundingClientRect();
+  let left=x+14, top=y+14;
+  if(left+r.width>window.innerWidth-8) left=x-r.width-14;
+  if(top+r.height>window.innerHeight-8) top=y-r.height-14;
+  TT.style.left=left+'px'; TT.style.top=top+'px';
+}
+function hideTip(){TT.classList.remove('show'); TT.setAttribute('aria-hidden','true');}
+window.addEventListener('scroll',hideTip,{passive:true});
+
+/* ================= hero radar ================= */
+(function(){
+  const c=document.getElementById('radarCanvas'), ctx=c.getContext('2d');
+  let w,h,dpr,raf,t=0, running=true;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    w=c.clientWidth; h=c.clientHeight;
+    c.width=w*dpr; c.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    const cx=w*0.76, cy=h*0.46, R=Math.min(w,h)*0.44;
+    const col=getComputedStyle(document.documentElement).getPropertyValue('--blue').trim()||'#338ced';
+    ctx.save();
+    ctx.translate(cx,cy);
+    for(let i=1;i<=5;i++){
+      ctx.beginPath(); ctx.arc(0,0,R*i/5,0,Math.PI*2);
+      ctx.strokeStyle='rgba(120,150,190,'+(0.16-i*0.022)+')'; ctx.lineWidth=1; ctx.stroke();
+    }
+    for(let a=0;a<12;a++){
+      ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(Math.cos(a*Math.PI/6)*R,Math.sin(a*Math.PI/6)*R);
+      ctx.strokeStyle='rgba(120,150,190,.08)'; ctx.stroke();
+    }
+    const ang=t*0.00035;
+    const grad=ctx.createConicGradient?ctx.createConicGradient(ang,0,0):null;
+    if(grad){
+      grad.addColorStop(0,'rgba(51,140,237,0)');
+      grad.addColorStop(0.10,'rgba(51,140,237,.30)');
+      grad.addColorStop(0.13,'rgba(51,140,237,0)');
+      grad.addColorStop(1,'rgba(51,140,237,0)');
+      ctx.beginPath(); ctx.arc(0,0,R,0,Math.PI*2); ctx.fillStyle=grad; ctx.fill();
+    }
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(Math.cos(ang)*R,Math.sin(ang)*R);
+    ctx.strokeStyle='rgba(51,140,237,.55)'; ctx.lineWidth=1.2; ctx.stroke();
+    const pts=[[.55,.8],[.92,.35],[1.28,.62],[1.65,.25],[2.05,.72],[2.6,.44],[3.2,.9],[3.9,.3],[4.6,.66]];
+    pts.forEach((p,i)=>{
+      const r=R*(0.28+((i*37)%50)/100), a=p[0];
+      const x=Math.cos(a)*r, y=Math.sin(a)*r;
+      const pulse=0.5+0.5*Math.sin(t*0.0016+i);
+      ctx.beginPath(); ctx.arc(x,y,2.2+pulse*1.6,0,Math.PI*2);
+      ctx.fillStyle='rgba(51,140,237,'+(0.35+pulse*0.45)+')'; ctx.fill();
+    });
+    ctx.restore();
+    if(running) t+=16;
+    raf=requestAnimationFrame(draw);
+  }
+  function start(){ if(!raf){ running=true; raf=requestAnimationFrame(draw);} }
+  function stop(){ running=false; cancelAnimationFrame(raf); raf=null; }
+  size(); start();
+  window.addEventListener('resize',()=>{size();});
+  document.addEventListener('visibilitychange',()=>{document.hidden?stop():start();});
+  if(reduce) stop();
+})();
+
+/* ================= svg helpers ================= */
+const NS='http://www.w3.org/2000/svg';
+function mk(tag,attrs={},parent=null){
+  const e=document.createElementNS(NS,tag);
+  for(const [k,v] of Object.entries(attrs)){
+    if(k==='text') e.textContent=v;
+    else if(k==='html') e.innerHTML=v;
+    else e.setAttribute(k,v);
+  }
+  if(parent) parent.appendChild(e);
+  return e;
+}
+function txt(parent,x,y,s,attrs={}){
+  return mk('text',{x,y,fill:'var(--faint)','font-size':10,'font-family':'var(--mono)',...attrs,text:s},parent);
+}
+function fmt(v){return Number.isInteger(v)?String(v):v.toFixed(1);}
+
+/* ================= step players ================= */
+const PLAYERS={};
+function registerPlayer(name,steps,apply){
+  const card=document.querySelector(`[data-player="${name}"]`)?.closest('.anim-card');
+  if(!card) return;
+  const cap=card.querySelector(`#${name}Cap`);
+  const stepEl=card.querySelector(`#${name}Step`);
+  const btns=card.querySelectorAll(`[data-player="${name}"]`);
+  let i=0, timer=null;
+  function render(){
+    apply(i);
+    if(cap) cap.textContent=steps[i].cap;
+    if(stepEl) stepEl.textContent=String(i+1).padStart(2,'0');
+    btns.forEach(b=>{
+      if(b.dataset.act==='play') b.textContent=timer?'❚❚ 暂停':'▶ 播放';
+    });
+  }
+  function stop(){ if(timer){clearInterval(timer);timer=null;} render(); }
+  function play(){
+    if(timer){stop();return;}
+    timer=setInterval(()=>{i=(i+1)%steps.length;render();},steps[i].ms||2800);
+    render();
+  }
+  function next(){ if(timer){clearInterval(timer);timer=null;} i=(i+1)%steps.length; render(); }
+  function reset(){ if(timer){clearInterval(timer);timer=null;} i=0; render(); }
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    const a=b.dataset.act;
+    if(a==='play') play(); else if(a==='next') next(); else reset();
+  }));
+  PLAYERS[name]={render,play,stop,next,reset};
+  render();
+}
+
+/* ================= charts ================= */
+function chartHover(rect,html){
+  rect.addEventListener('mousemove',e=>showTip(html,e.clientX,e.clientY));
+  rect.addEventListener('mouseleave',hideTip);
+}
+
+function renderM4(){
+  const host=document.getElementById('chart-m4');
+  if(!host) return;
+  const data=[
+    {name:'FrontierCode-AA 2.0',vals:[['M4',33.0,'var(--blue)'],['Kimi K3.1',25.5,'var(--orange)'],['Opus 5.5',46.9,'var(--aqua)'],['Gemini 4 Neon',44.4,'var(--yellow)']]},
+    {name:'Terminal Bench 4.1',vals:[['M4',56.6,'var(--blue)'],['Kimi K3.1',68.2,'var(--orange)'],['Opus 5.5',59.1,'var(--aqua)'],['Gemini 4 Neon',65.2,'var(--yellow)']]},
+    {name:'SWE-Marathon v1.2',vals:[['M4',44.0,'var(--blue)'],['Kimi K3.1',39.2,'var(--orange)'],['Opus 5.5',72.5,'var(--aqua)'],['Gemini 4 Neon',58.3,'var(--yellow)']]},
+    {name:'OSWorld v2.1',vals:[['M4',80.0,'var(--blue)'],['Kimi K3.1',79.6,'var(--orange)'],['Opus 5.5',81.8,'var(--aqua)']]},
+    {name:'Agent Arena (Elo)',vals:[['M4',1194,'var(--blue)'],['Kimi K3.1',1146,'var(--orange)'],['Opus 5.5',1350,'var(--aqua)'],['Gemini 4 Neon',1313,'var(--yellow)']]},
+    {name:'Finance Agent v2',vals:[['M4',66.7,'var(--blue)'],['Kimi K3.1',61.5,'var(--orange)'],['Opus 5.5',67.9,'var(--aqua)'],['Gemini 4 Neon',68.6,'var(--yellow)']]}
+  ];
+  const W=760,H=390, cols=3, rows=2, pw=W/cols, ph=H/rows;
+  const svg=mk('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'MiniMax M4 六项基准对比'});
+  data.forEach((d,idx)=>{
+    const cx=(idx%cols)*pw, cy=Math.floor(idx/cols)*ph;
+    const g=mk('g',{transform:`translate(${cx+14},${cy+8})`},svg);
+    mk('text',{x:0,y:12,fill:'var(--text-2)','font-size':11,'font-weight':650,text:d.name},g);
+    const max=Math.max(...d.vals.map(v=>v[1]));
+    const top=max*1.22, baseY=ph-40, plotH=ph-78, bw=24, gap=(pw-46-d.vals.length*bw)/(d.vals.length+1);
+    // grid
+    [0,.5,1].forEach(t=>{
+      const y=baseY-t*plotH;
+      mk('line',{x1:0,y1:y,x2:pw-32,y2:y,stroke:'var(--line-soft)','stroke-width':1},g);
+      txt(g,-2,y+3,String(Math.round(t*top)),{'font-size':8.5,'text-anchor':'end'});
+    });
+    d.vals.forEach((v,j)=>{
+      const x=gap+(j*(bw+gap)), h=(v[1]/top)*plotH, y=baseY-h;
+      const r=mk('rect',{x,y,width:bw,height:Math.max(h,1),rx:3,fill:v[2],class:'mark'},g);
+      mk('text',{x:x+bw/2,y:y-4,'text-anchor':'middle',fill:'var(--text)','font-size':9,'font-family':'var(--mono)','font-weight':600,text:fmt(v[1])},g);
+      mk('text',{x:x+bw/2,y:baseY+13,'text-anchor':'middle',fill:'var(--faint)','font-size':8,'font-family':'var(--mono)',text:v[0].replace(' 5.5','').replace(' 4 Neon','')},g);
+      chartHover(r,`<div class="tt-t">${d.name}</div><div class="tt-r">${v[0]} · ${fmt(v[1])}</div>`);
+    });
+  });
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function renderQwenDiff(){
+  const host=document.getElementById('chart-qwen-diff');
+  if(!host) return;
+  const data=[
+    ['DeepSWE v1.1',3.1,19.6],['Terminal Bench 4.1',-3.0,15.6],['FrontierCode-AA 2.0',-11.0,1.2],
+    ['NL2Repo',3.6,9.4],['Work360',-0.8,5.8],['APEX-Agents v1.1',-2.0,11.5],
+    ['AutomationBench-AA',2.0,9.7],['HealthBench Professional',12.6,17.6],['GPQA',-4.8,-2.3],
+    ['Chartography',3.2,0.0],['VideoIndex',1.5,1.0]
+  ];
+  const W=760,H=430, left=190, right=40, top=34, rowH=(H-top-36)/data.length;
+  const min=-13,max=21, x=v=>left+(v-min)/(max-min)*(W-left-right);
+  const svg=mk('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Qwen4 相对同门分数差'});
+  // axes
+  [-12,-8,-4,0,4,8,12,16,20].forEach(t=>{
+    const xx=x(t);
+    mk('line',{x1:xx,y1:top-6,x2:xx,y2:H-30,stroke:t===0?'var(--line)':'var(--line-soft)','stroke-width':t===0?1.4:1},svg);
+    txt(svg,xx,H-12,(t>0?'+':'')+t,{'text-anchor':'middle','font-size':9});
+  });
+  txt(svg,left-8,top-14,'百分点差',{'text-anchor':'end','font-size':9});
+  data.forEach((d,i)=>{
+    const y=top+i*rowH+rowH/2;
+    mk('text',{x:left-10,y:y+3,'text-anchor':'end',fill:'var(--text-2)','font-size':10.5,text:d[0]},svg);
+    const bars=[['vs Flash-Next',d[1],'var(--blue)',-5],['vs Qwen3.8-27B',d[2],'var(--orange)',6]];
+    bars.forEach(([lab,v,c,dy])=>{
+      const x0=x(0), x1=x(v), w=Math.max(Math.abs(x1-x0),1.5);
+      const bx=Math.min(x0,x1), by=y+dy-4;
+      const r=mk('rect',{x:bx,y:by,width:w,height:7,rx:3,fill:c,class:'mark'},svg);
+      const anchor=v>=0?'start':'end';
+      mk('text',{x:v>=0?x1+5:x1-5,y:by+6.5,'text-anchor':anchor,fill:'var(--text)', 'font-size':8.8,'font-family':'var(--mono)',text:(v>0?'+':'')+fmt(v)},svg);
+      chartHover(r,`<div class="tt-t">${d[0]}</div><div class="tt-r">${lab} · ${v>0?'+':''}${fmt(v)} pts</div>`);
+    });
+  });
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function renderAA(){
+  const host=document.getElementById('chart-aa');
+  if(!host) return;
+  const data=[['Gemini 4 Carbon',59],['Claude Opus 5.5',58],['GPT-6 Astra',57],['Kimi K3.1 Pro',46],['DeepSeek V4.1 Flash',32],['GLM-5.3',32],['Qwen4-35B-A3B',25]];
+  const W=760,H=330,left=180,right=70,top=18,rowH=(H-top-26)/data.length,max=66;
+  const x=v=>left+(v/max)*(W-left-right);
+  const svg=mk('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Artificial Analysis Intelligence Index 对比'});
+  [0,10,20,30,40,50,60].forEach(t=>{
+    mk('line',{x1:x(t),y1:top-4,x2:x(t),y2:H-26,stroke:'var(--line-soft)','stroke-width':1},svg);
+    txt(svg,x(t),H-11,String(t),{'text-anchor':'middle','font-size':9});
+  });
+  data.forEach((d,i)=>{
+    const y=top+i*rowH+8, isQ=d[0].startsWith('Qwen4');
+    mk('text',{x:left-10,y:y+14,'text-anchor':'end',fill:isQ?'var(--text)':'var(--text-2)','font-size':10.5,'font-weight':isQ?700:400,text:d[0]},svg);
+    const r=mk('rect',{x:left,y,width:Math.max(x(d[1])-left,2),height:20,rx:4,fill:isQ?'var(--orange)':'var(--blue)','fill-opacity':isQ?1:.55,class:'mark'},svg);
+    mk('text',{x:x(d[1])+7,y:y+14,fill:isQ?'var(--orange)':'var(--text)', 'font-size':10.5,'font-family':'var(--mono)','font-weight':600,text:String(d[1])},svg);
+    chartHover(r,`<div class="tt-t">${d[0]}</div><div class="tt-r">AA Intelligence Index v5 · ${d[1]}</div>`);
+  });
+  host.innerHTML=''; host.appendChild(svg);
+}
+renderM4(); renderQwenDiff(); renderAA();
+
+/* ================= MoE animation ================= */
+(function(){
+  const host=document.getElementById('moeTokens'); if(!host) return;
+  const expertsHost=document.getElementById('moeExperts');
+  const routesHost=document.getElementById('moeRoutes');
+  const tokens=[], experts=[], routes=[];
+  for(let i=0;i<6;i++){
+    const g=mk('g',{},host);
+    mk('circle',{cx:52,cy:70+i*34,r:7,fill:'var(--blue)','fill-opacity':.8,class:'tok'},g);
+    mk('text',{x:66,y:74+i*34,fill:'var(--text-2)','font-size':10,'font-family':'var(--mono)',text:`t${i}`},g);
+    tokens.push(g);
+  }
+  for(let i=0;i<12;i++){
+    const col=i%4, row=Math.floor(i/4);
+    const x=596+col*38, y=58+row*58;
+    const r=mk('rect',{x,y,width:28,height:34,rx:5,fill:'var(--surface-3)',stroke:'var(--line)',class:'node'},expertsHost);
+    mk('text',{x:x+14,y:y+21,'text-anchor':'middle',fill:'var(--faint)','font-size':8,'font-family':'var(--mono)',text:'E'+i},expertsHost);
+    experts.push(r);
+  }
+  const picks=[];
+  for(let i=0;i<6;i++){
+    const set=[]; for(let k=0;k<4;k++) set.push((i*5+k*7+2)%12);
+    picks.push([...new Set(set)].slice(0,4));
+    while(picks[i].length<4){ const v=(picks[i][picks[i].length-1]+1)%12; if(!picks[i].includes(v)) picks[i].push(v); }
+  }
+  picks.forEach((ps,i)=>{
+    ps.forEach(e=>{
+      const col=e%4,row=Math.floor(e/4);
+      const x1=60,y1=70+i*34,x2=596+col*38,y2=58+row*58+17;
+      const line=mk('line',{x1,y1,x2,y2,stroke:'var(--blue)','stroke-width':.9,opacity:0},routesHost);
+      routes.push({line,i,e});
+    });
+  });
+  const steps=[
+    {cap:'点击“播放”。每个 token 先经过 router 打分，只激活分数最高的 4 个路由专家；所有 token 还会经过同一个共享专家。'},
+    {cap:'Router 给 384 个专家打分（示意图只画 12 个）。分数是 bias-free affinity，再按专家负载做偏置调整。'},
+    {cap:'Top-4 路由被选中：只有这 4 个专家的参数参与该 token 的计算，其余专家休眠。'},
+    {cap:'共享专家对所有 token 生效，负责通用能力；路由专家负责“专长”。M4 的 384 个专家就是这么分工的。'},
+    {cap:'输出 = 共享专家 + 4 个路由专家的加权和。专家越多，总容量越大；激活越少，单 token 越省算力。'}
+  ];
+  registerPlayer('moe',steps,(i)=>{
+    tokens.forEach((t,j)=>{ const c=t.querySelector('circle'); c.style.opacity=i===0?'.3':'1'; });
+    experts.forEach(e=>{ e.setAttribute('class','node'); });
+    routes.forEach(r=>{ r.line.setAttribute('opacity','0'); });
+    if(i===1){ routes.forEach(r=>r.line.setAttribute('opacity','.08')); }
+    if(i>=2){
+      picks.forEach((ps,j)=>ps.forEach(e=>{
+        experts[e].setAttribute('class','node sel');
+        routes.filter(r=>r.i===j&&r.e===e).forEach(r=>r.line.setAttribute('opacity','.26'));
+      }));
+      routes.filter(r=>!picks[r.i].includes(r.e)).forEach(r=>r.line.setAttribute('opacity','.03'));
+    }
+    if(i>=3){ document.getElementById('moeShared').style.filter='drop-shadow(0 0 8px rgba(0,168,136,.65))'; }
+    else { document.getElementById('moeShared').style.filter='none'; }
+  });
+})();
+
+/* ================= MSA2 animation ================= */
+(function(){
+  const idxHost=document.getElementById('msaIndexBlocks'); if(!idxHost) return;
+  const dotHost=document.getElementById('msaIndexDots');
+  const mainHost=document.getElementById('msaMainBlocks');
+  const fanHost=document.getElementById('msaFans');
+  const tlHost=document.getElementById('msaTimeline');
+  const N=40, X0=30, DX=17.6, W=14;
+  const sel=new Set([0,1,2,3,7,12,17,23,29,34,37,39]);
+  const idxRects=[], mainRects=[], tokenLines=[], fans=[];
+  for(let i=0;i<N;i++){
+    const x=X0+i*DX;
+    const r=mk('rect',{x,y:48,width:W,height:20,rx:2,class:'blk'},idxHost); idxRects.push(r);
+    for(let j=0;j<4;j++) mk('circle',{cx:x+2.5+j*3.2,cy:58,r:.9,fill:'var(--faint)','fill-opacity':.6},dotHost);
+    const m=mk('rect',{x,y:136,width:W,height:32,rx:2,class:'blk'},mainHost); mainRects.push(m);
+    for(let j=0;j<4;j++){
+      const l=mk('line',{x1:x+2.5+j*3.2,y1:138,x2:x+2.5+j*3.2,y2:166,stroke:'var(--text)','stroke-width':.8,opacity:.18,class:'tok'},mainHost);
+      tokenLines.push(l);
+    }
+    const f=mk('line',{x1:738,y1:210,x2:x+W/2,y2:152,stroke:'var(--blue)','stroke-width':.7,class:'fan'},fanHost); fans.push(f);
+  }
+  const rows=[
+    {y:262,label:'n−2',bars:[[30,170,'INDEX n','var(--blue)'],[170,290,'MoE','var(--surface-3)'],[290,430,'INDEX n+1','var(--blue)'],[430,550,'MoE','var(--surface-3)'],[550,720,'INDEX n+2','var(--blue)']]},
+    {y:290,label:'n−1',bars:[[170,290,'PREFETCH n','var(--orange)'],[290,410,'ATTN n−1','var(--aqua)'],[410,530,'MoE','var(--surface-3)']]},
+    {y:318,label:'n',bars:[[290,410,'','var(--surface-3)'],[410,530,'ATTN n','var(--aqua)']]}
+  ];
+  rows.forEach(r=>{
+    txt(tlHost,24,r.y+12,r.label,{'text-anchor':'end','font-size':9});
+    r.bars.forEach(([x1,x2,label,c])=>{
+      const rect=mk('rect',{x:x1,y:r.y,width:x2-x1,height:17,rx:3,fill:c,class:'phase'},tlHost);
+      if(label) txt(tlHost,x1+4,r.y+11,label,{'font-size':8,'fill':c==='var(--surface-3)'?'var(--faint)':'var(--bg)'});
+    });
+  });
+  const steps=[
+    {cap:'点击“播放”。M4 的 68 层全部使用 MSA2；每个 16-token 块先被压成 4 个 index key。'},
+    {cap:'Index Branch 读取压缩后的 key（4× 压缩），为每个 query 给所有候选块打分。1M 上下文时共有 65,536 个候选块。'},
+    {cap:'每个 query 选 top-128 个块（16 token/块 = 2,048 token）。选择结果被 128 个 query head 共享，所以只需算一次。'},
+    {cap:'Main Branch 只对选中的 2,048 个 token 做精确 softmax，未选中的 token 完全不参与计算。'},
+    {cap:'Lookahead：第 n−2 层就算好第 n 层的 index，第 n−1 层预取 KV，第 n 层注意力直接开始——index 计算和 I/O 都被藏进前面的计算里。'},
+    {cap:'结果：KV / token ÷4，prefill 吞吐 ×4.48，decode ×8（FP8）。16 token × 256 维 × 1 byte = 4 KiB，正好对齐 SSD page。'}
+  ];
+  registerPlayer('msa2',steps,(i)=>{
+    idxRects.forEach((r,j)=>{ r.setAttribute('class','blk'+(i>=2&&i<5?(sel.has(j)?' sel':' dim'):'')); });
+    mainRects.forEach((r,j)=>{ r.setAttribute('class','blk'+(i>=3&&i<5?(sel.has(j)?' sel':' dim'):'')); });
+    tokenLines.forEach((l,j)=>{ l.setAttribute('opacity',i>=3&&i<5?(sel.has(Math.floor(j/4))?'.95':'.1'):'.18'); });
+    fans.forEach((f,j)=>{ f.setAttribute('class','fan'+(i>=3&&i<5&&sel.has(j)?' on':'')); });
+    tlHost.querySelectorAll('.phase').forEach(p=>p.classList.toggle('on',i>=4));
+    document.getElementById('msaStats').setAttribute('opacity',i>=4?'1':'0');
+  });
+})();
+
+/* ================= MFlashKV animation ================= */
+(function(){
+  const hbm=document.getElementById('mflashHbm'); if(!hbm) return;
+  const ssd=document.getElementById('mflashSsd');
+  const moving=document.getElementById('mflashMoving');
+  const tl=document.getElementById('mflashTimeline');
+  const hbmRects=[],ssdRects=[],slots=[];
+  for(let i=0;i<24;i++){
+    const col=i%6,row=Math.floor(i/6);
+    const r=mk('rect',{x:64+col*44,y:66+row*42,width:30,height:30,rx:5,class:'blk'},hbm); hbmRects.push(r);
+  }
+  for(let i=0;i<20;i++){
+    const col=i%5,row=Math.floor(i/5);
+    const r=mk('rect',{x:516+col*38,y:66+row*42,width:28,height:30,rx:5,class:'blk'},ssd); ssdRects.push(r);
+  }
+  // timeline bars
+  const bars=[
+    [40,210,'INDEX','var(--blue)'], [180,330,'SSD I/O','var(--orange)'], [310,430,'ATTN','var(--aqua)']
+  ];
+  bars.forEach(([x1,x2,label,c])=>{
+    const r=mk('rect',{x:x1,y:300,width:x2-x1,height:20,rx:4,fill:c,class:'phase'},tl);
+    txt(tl,x1+6,314,label,{'font-size':8,'fill':'var(--bg)'});
+  });
+  txt(tl,40,338,'I/O 与计算重叠：总延迟由最慢的计算决定，而不是相加。',{'font-size':9,'fill':'var(--faint)'});
+  // moving blocks
+  const movers=[];
+  for(let i=0;i<3;i++){
+    const g=mk('g',{class:'moving',transform:'translate(0,0)'},moving);
+    mk('rect',{x:540,y:80+i*44,width:28,height:28,rx:4,fill:'var(--orange)',opacity:.85},g);
+    movers.push(g);
+  }
+  const steps=[
+    {cap:'点击“播放”。第 n−2 层的 indexer 已经算出第 n 层要读哪些历史块。'},
+    {cap:'Planner 把同一请求、同一层里多个 query 的选择去重，查 HBM 缓存命中，并标记需要从 SSD 读取的块。'},
+    {cap:'为缺失的历史块预留 HBM slot（虚线框），保护到注意力最后一次使用；压缩 index 始终留在 HBM。'},
+    {cap:'GPU 异步发起 SSD 读取：submission kernel 发完就返回，completion kernel 在消费前校验。没有常驻 polling kernel。'},
+    {cap:'第 n 层注意力开始时，数据已经就绪。I/O 被前面两层的计算完全遮住，HBM 里只需要活跃工作集。'},
+    {cap:'结果：多轮 1M 会话的完整历史可以超过 HBM 容量；SSD 成为 KV 的第二层，而不是“溢出到磁盘”的慢路径。'}
+  ];
+  registerPlayer('mflash',steps,(i)=>{
+    hbmRects.forEach((r,j)=>{ r.setAttribute('class','blk'+(i>=1?(j<8?' sel':''):'')); });
+    ssdRects.forEach((r,j)=>{ r.setAttribute('class','blk'+(i>=1&&j<6?' hot':'')); });
+    movers.forEach((g,j)=>{ g.style.opacity=i>=3?'.95':'0'; const tx=64+j*44, ty=150+(j===2?42:0); g.style.transform=i>=3?`translate(${tx-540}px,${ty-(80+j*44)}px)`:'translate(0,0)'; });
+    tl.querySelectorAll('.phase').forEach(p=>p.classList.toggle('on',i>=4));
+  });
+})();
+
+/* ================= Qwen stack animation ================= */
+(function(){
+  const host=document.getElementById('qstackGrid'); if(!host) return;
+  const cells=[]; const cols=10, rows=4, X0=42, Y0=60, CW=52, CH=44, GX=70, GY=62;
+  for(let c=0;c<cols;c++){
+    txt(host,X0+c*GX+CW/2,44,'B'+(c+1),{'text-anchor':'middle','font-size':8,'fill':'var(--faint)'});
+    for(let r=0;r<rows;r++){
+      const isQsa=r===3;
+      const x=X0+c*GX, y=Y0+r*GY;
+      const rect=mk('rect',{x,y,width:CW,height:CH,rx:5,fill:isQsa?'rgba(231,102,36,.16)':'rgba(51,140,237,.13)',stroke:isQsa?'rgba(231,102,36,.55)':'rgba(51,140,237,.45)',class:'qcell'},host);
+      mk('text',{x:x+CW/2,y:y+21,'text-anchor':'middle',fill:isQsa?'var(--orange)':'var(--blue)','font-size':8.5,'font-family':'var(--mono)',text:isQsa?'QSA':'GDN'},host);
+      mk('text',{x:x+CW/2,y:y+34,'text-anchor':'middle',fill:'var(--faint)','font-size':7.5,'font-family':'var(--mono)',text:'L'+(c*4+r+1)},host);
+      rect.addEventListener('mousemove',e=>showTip(`<div class="tt-t">Block ${c+1} · Layer ${c*4+r+1}</div><div class="tt-r">${isQsa?'Qwen Sparse Attention · 有 KV':'Gated DeltaNet · 固定状态、无 KV'}</div>`,e.clientX,e.clientY));
+      rect.addEventListener('mouseleave',hideTip);
+      cells.push({rect,c,r,isQsa});
+    }
+  }
+  const token=document.querySelector('#qstackToken circle');
+  const steps=[];
+  for(let c=0;c<10;c++){
+    steps.push({cap:`Block ${c+1}：3 层 Gated DeltaNet 把上下文压进固定状态，1 层 QSA 做精确回看。token 继续向后流动。`});
+  }
+  steps.push({cap:'走完 40 层：30 层 GDN 不产生 KV，只有 10 层 QSA 保留 2,048-token 的 KV。1M 上下文的总 KV 约 8 GiB。'});
+  registerPlayer('qstack',steps,(i)=>{
+    cells.forEach(o=>{ o.rect.setAttribute('stroke-width',o.c===i?'2.2':'1'); o.rect.setAttribute('opacity',i>=10||o.c===i?'1':'.62'); });
+    const c=Math.min(i,9);
+    token.setAttribute('cx',X0+c*GX+CW/2);
+    token.setAttribute('cy',Y0+rows*GY-12);
+  });
+})();
+
+/* ================= GDN animation ================= */
+(function(){
+  const th=document.getElementById('gdnTokens'); if(!th) return;
+  const sh=document.getElementById('gdnState');
+  const tokens=[],state=[];
+  for(let i=0;i<6;i++){
+    const g=mk('g',{},th);
+    mk('circle',{cx:52,cy:70+i*32,r:6,fill:'var(--blue)',class:'tok'},g);
+    mk('text',{x:66,y:74+i*32,fill:'var(--text-2)','font-size':9.5,'font-family':'var(--mono)',text:'t'+i},g);
+    tokens.push(g);
+  }
+  for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+    const rect=mk('rect',{x:330+c*18,y:64+r*18,width:15,height:15,rx:2,fill:'var(--surface-3)',stroke:'var(--line)',class:'node'},sh);
+    state.push(rect);
+  }
+  const steps=[];
+  for(let i=0;i<6;i++){
+    steps.push({cap:`token t${i} 到达：读出当前状态 S，按 δ 规则计算“忘多少、写多少”，再把结果写回同一个 8×8 状态矩阵（示意）。状态大小不随上下文增长。`});
+  }
+  registerPlayer('gdn',steps,(i)=>{
+    tokens.forEach((t,j)=>{ t.style.opacity=j===i?'1':'.3'; });
+    state.forEach((r,j)=>{
+      r.setAttribute('fill',j%9===0&&j<64?'var(--surface-3)':'var(--surface-3)');
+      r.setAttribute('stroke','var(--line)');
+      r.setAttribute('opacity','1');
+    });
+    for(let c=0;c<8;c++){ state[i*8+c].setAttribute('fill','rgba(231,102,36,.55)'); state[i*8+c].setAttribute('stroke','var(--orange)'); }
+    for(let r=0;r<8;r++){ state[r*8+(i%8)].setAttribute('fill','rgba(51,140,237,.35)'); }
+    document.getElementById('gdnOut').style.filter='drop-shadow(0 0 7px rgba(231,102,36,.5))';
+  });
+})();
+
+/* ================= QSA animation ================= */
+(function(){
+  const host=document.getElementById('qsaBlocks'); if(!host) return;
+  const fansHost=document.getElementById('qsaFans');
+  const N=40, X0=30, DX=17.6, W=14;
+  const sel=new Set([0,1,2,6,11,16,21,26,31,35,38,39]);
+  const blocks=[],fans=[];
+  for(let i=0;i<N;i++){
+    const x=X0+i*DX;
+    const r=mk('rect',{x,y:78,width:W,height:38,rx:2,class:'blk'},host); blocks.push(r);
+    for(let j=0;j<4;j++) mk('line',{x1:x+2.5+j*3.2,y1:82,x2:x+2.5+j*3.2,y2:112,stroke:'var(--text)','stroke-width':.7,opacity:.18},host);
+    const f=mk('line',{x1:738,y1:170,x2:x+W/2,y2:98,stroke:'var(--orange)','stroke-width':.7,class:'fan'},fansHost); fans.push(f);
+  }
+  const steps=[
+    {cap:'点击“播放”。QSA 先把每 4 个连续 token 的 key 平均成一个索引块，索引计算量 ÷4。'},
+    {cap:'4 个 index query head + 1 个共享 key head（128 维）给每个块打分；每个 query 选 top-512 个块。'},
+    {cap:'选中的块覆盖 2,048 个 token；当前未满的尾块不压缩，保证最近上下文完整。'},
+    {cap:'Main Branch 对选中的原始 token 做精确 softmax；只有这 10 层需要 KV cache。'},
+    {cap:'KV 用 NVFP4 存储：1M token 约 8 GiB，而 40 层 BF16 全注意力需要约 80 GiB。'}
+  ];
+  registerPlayer('qsa',steps,(i)=>{
+    blocks.forEach((r,j)=>{ r.setAttribute('class','blk'+(i>=2?(sel.has(j)?' hot':' dim'):'')); });
+    fans.forEach((f,j)=>{ f.setAttribute('class','fan'+(i>=3&&sel.has(j)?' on':'')); });
+  });
+})();
+
+/* ================= Gated residual + PLE animation ================= */
+(function(){
+  const streams=document.getElementById('grStreams'); if(!streams) return;
+  const ys=[55,95,135,175], streamLines=[], backLines=[];
+  ys.forEach((y,i)=>{
+    const l=mk('line',{x1:30,y1:y,x2:212,y2:y,stroke:'var(--blue)','stroke-width':2,opacity:.35,class:'tok'},streams);
+    txt(streams,26,y+4,'S'+(i+1),{'text-anchor':'end','font-size':9});
+    streamLines.push(l);
+    const b=mk('path',{d:`M380 ${y} C 380 ${y+18}, 250 ${y+18}, 212 ${y}`,fill:'none',stroke:'var(--aqua)','stroke-width':1.2,opacity:.18,class:'tok'},streams);
+    backLines.push(b);
+  });
+  const gate=mk('polygon',{points:'246,96 266,116 246,136 226,116',fill:'rgba(152,135,239,.18)',stroke:'var(--violet)',class:'node'},streams);
+  txt(streams,246,120,'gate',{'text-anchor':'middle','font-size':8.5,'fill':'var(--violet)'});  ys.forEach(y=>mk('line',{x1:212,y1:y,x2:226,y2:116,stroke:'var(--violet)','stroke-width':1,opacity:.35},streams));
+  mk('line',{x1:266,y1:116,x2:300,y2:116,stroke:'var(--violet)','stroke-width':1.2,opacity:.5},streams);
+  const block=mk('rect',{x:300,y:92,width:80,height:48,rx:6,fill:'rgba(51,140,237,.12)',stroke:'rgba(51,140,237,.4)'},streams);
+  txt(streams,340,114,'ATTN /',{'text-anchor':'middle','font-size':9,'fill':'var(--blue)'});
+  txt(streams,340,126,'MOE',{'text-anchor':'middle','font-size':9,'fill':'var(--blue)'});
+  // PLE
+  const pleIn=document.getElementById('pleIn');
+  ['t−2','t−1','t'].forEach((s,i)=>{
+    const x=430+i*48;
+    mk('rect',{x,y:44,width:40,height:24,rx:4,fill:'var(--surface-2)',stroke:'var(--line)'},pleIn);
+    txt(pleIn,x+20,60,s,{'text-anchor':'middle','font-size':9});
+  });
+  txt(pleIn,430,88,'8 bigram + 8 trigram lookups',{'font-size':8.5,'fill':'var(--faint)'});
+  const table=document.getElementById('pleTable');
+  for(let i=0;i<16;i++){
+    const col=i%4,row=Math.floor(i/4);
+    mk('rect',{x:430+col*62,y:98+row*24,width:54,height:18,rx:3,fill:'var(--surface-3)',stroke:'var(--line)',class:'node'},table);
+  }
+  const out=document.getElementById('pleOut');
+  mk('rect',{x:430,y:214,width:252,height:34,rx:5,fill:'rgba(0,168,136,.10)',stroke:'rgba(0,168,136,.35)'},out);
+  txt(out,556,235,'concat 16 emb → conv → gate',{'text-anchor':'middle','font-size':9,'fill':'var(--aqua)'});
+  txt(out,556,270,'→ 注入 Layer 2 残差',{'text-anchor':'middle','font-size':9,'fill':'var(--faint)'});
+  const steps=[
+    {cap:'点击“播放”。左：每个 token 有 4 条残差流。进 attention/MoE 前，rank-256 的低秩门控把 4 条混成 1 条输入。'},
+    {cap:'Block 输出先经过每条流自己的标量 gate（g1…g4），再加回各自的流；不同层可以选择“往哪条流写”。'},
+    {cap:'4 条流让深层表示更不容易互相干扰，但残差状态和门控参数也更多——这是用参数换稳定性。'},
+    {cap:'右：第 2 层的 PLE。token 的历史（t−2、t−1、t）触发 bigram/trigram 哈希。'},
+    {cap:'每个 token 只读 16 行（8 bigram + 8 trigram），不是 20.5B 全读；所以 PLE 可以放 CPU / SSD。'},
+    {cap:'16 个向量拼接，过 kernel=4 的膨胀深度卷积，再门控注入第 2 层残差。用存储换计算，不增加每 token 的矩阵乘。'}
+  ];
+  registerPlayer('resple',steps,(i)=>{
+    streamLines.forEach(l=>l.setAttribute('opacity',i>=0&&i<=2?'.9':'.35'));
+    gate.setAttribute('fill',i>=1?'rgba(152,135,239,.45)':'rgba(152,135,239,.18)');
+    block.setAttribute('stroke-width',i>=1?'2':'1');
+    backLines.forEach(l=>l.setAttribute('opacity',i>=2?'.8':'.22'));
+    table.querySelectorAll('rect').forEach((r,j)=>{ r.setAttribute('fill',i>=5?'rgba(0,168,136,.35)':'var(--surface-3)'); r.setAttribute('stroke',i>=5?'var(--aqua)':'var(--line)'); });
+    out.style.filter=i>=6?'drop-shadow(0 0 7px rgba(0,168,136,.5))':'none';
+  });
+})();
+</script>
+</body>
+</html>

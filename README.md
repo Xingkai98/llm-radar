@@ -1,0 +1,52 @@
+# LLM 雷达
+
+每天跟进最新开源与闭源 LLM：**需要什么环境、哪里能体验、全网评测怎么说、技术报告里的结构创新到底是什么**。
+
+每份日报都是单文件 HTML，CSS / SVG 图表 / 动画 / 交互全部自包含，不依赖 CDN 或外部图片。
+
+## 在线看
+
+- 首页：https://xingkai98.github.io/llm-radar/
+- 最新（2026-12-06）：https://xingkai98.github.io/llm-radar/2026-12-06/
+- 2026-12-05：https://xingkai98.github.io/llm-radar/2026-12-05/
+- 2026-12-04：https://xingkai98.github.io/llm-radar/2026-12-04/
+
+## 日报索引
+
+| 日期 | 主题 | 核心内容 |
+|---|---|---|
+| [2026-12-06](2026-12-06/) | 静默日：没有新模型，只有注意力在追赶 | 发布审计（当天 0 frontier 首发）、Lyra-326M 二次爆红、Gemini 4 Neon 100T tokens、M4 Harness 将开源、OpenAI/Anthropic 密码学声明、Qwen4/M4 结构补课、浏览器 RAG |
+| [2026-12-05](2026-12-05/) | 开源落地日，闭源静默时 | Qwen4-35B-A3B 权重落地、MiniMax M4 API、MedGemma 2、Decagon Arcus、Qwen4 GDN/QSA/PLE 动画、M4 MSA2/MFlashKV 动画 |
+| [2026-12-04](2026-12-04/) | 2.74T 与 35B 同日：两种“开放” | MiniMax M4、Qwen4-35B-A3B、星辰 Xing4.1-Preview、MiniCPM5、M4 系统级 co-design、Qwen4 混合架构 |
+
+## 每份日报包含
+
+1. **发布审计**：当天真正首发的模型、被误传的“新模型”、未确认传闻。
+2. **开源可玩性**：权重体积、量化档位、内存阶梯、运行时支持、本机实测。
+3. **闭源体验**：官方入口、价格、免费层、地区限制、第三方路由风险。
+4. **评测全景**：厂商自测 vs 独立评测、成本/任务、harness 差异、社区反馈。
+5. **技术深潜**：结构图、可播放/单步 SVG 动画、训练/推理流程、失败账本。
+6. **选型建议**：按内存、任务、合规给出可执行结论。
+7. **来源与事实核查**：官方 / 独立 / 社区分开标注，日期纠错，传闻保留但标注。
+
+## 方法
+
+- 优先使用官方博客、模型卡、技术报告、GitHub 和独立评测（Artificial Analysis、LMArena、Terminal-Bench、BenchLeader、llm-stats、Vals）。
+- 厂商自测数字与第三方复现分开标注；不把厂商 benchmark 当作独立事实。
+- 发布日以权重/API 首次公开可用为准，不以媒体报道日为准。
+- 本机实测环境：4 vCPU / 7.4GiB RAM / 无 GPU；数字只代表该环境。
+- 传闻保留在正文并标注“未确认”，不用传闻填空。
+
+## 本地打开
+
+```bash
+git clone https://github.com/Xingkai98/llm-radar.git
+cd llm-radar
+xdg-open index.html
+# 或
+python3 -m http.server 8000
+```
+
+## 免责声明
+
+本仓库是公开信息整理与技术分析，不构成采购、投资或安全建议。厂商自测数字未经独立复现；模型许可、价格、地区可用性以官方页面为准；所有“传闻”均已标注，不应作为事实引用。

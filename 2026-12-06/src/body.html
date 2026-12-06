@@ -1,0 +1,1380 @@
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#overview">概览</a>
+      <a href="#audit">发布审计</a>
+      <a href="#timeline">时间线</a>
+      <a href="#matrix">矩阵</a>
+      <a href="#open">开源</a>
+      <a href="#closed">闭源</a>
+      <a href="#evals">评测</a>
+      <a href="#tech">技术</a>
+      <a href="#lyra">Lyra</a>
+      <a href="#neon">Neon</a>
+      <a href="#rag">浏览器 RAG</a>
+      <a href="#safety">安全</a>
+      <a href="#decision">选型</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <div class="nav-date">2026-12-06 · UTC+8</div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span class="dot"></span> LLM Radar · 2026-12-06 · 72-hour window</div>
+        <h1>没有发布会，<br><span class="grad">只有注意力在追赶</span></h1>
+        <p class="lede">
+          严格按 12-06 当天首发算：<strong>前沿闭源 LLM 为 0，大型开放权重模型也为 0</strong>。
+          但这一天并不安静。Gemini 4 Neon 在 Search 里铺开、跨过 <strong>100T API tokens</strong>；
+          Qwen4 的“去拒答”分叉冲到 Hugging Face 热榜；MiniMax 创始人第一次把 M4 的成本账本和 Harness 开源计划摊开；
+          OpenAI 与 Anthropic 则联合承认，未发布模型在密码学里找到了“一直存在”的数学弱点。
+          12-06 不是发布日，它是<strong>发布之后的那一天</strong>。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#overview">先读一分钟版本 →</a>
+          <a class="btn" href="#audit">看发布审计</a>
+          <a class="btn" href="#lyra">跳到技术动画</a>
+        </div>
+        <div class="micro" style="margin-top:18px">0 个当天首发 · 5 个窗口内模型 · 1 次本机实测 · 9 个可播放/单步动画 · 主要图表可切表格</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="radar">
+          <div class="sweep"></div>
+          <span class="radar-node n1" data-tip="Lyra-326M：12-02 发布，12-06 二次爆红"></span>
+          <span class="radar-node n2" data-tip="Gemini 4 Neon：11-18 发布，12-05 破 100T tokens"></span>
+          <span class="radar-node n3" data-tip="Qwen4-35B-A3B：12-04 权重落地，12-06 分叉爆发"></span>
+          <span class="radar-node n4" data-tip="MiniMax M4：12-03 API 发布，权重仍未放"></span>
+          <div class="radar-core">
+            <div>
+              <div class="big">12·06</div>
+              <div class="small">the day after<br>the releases</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <div class="stat-strip">
+    <div class="stat qwen">
+      <div class="v">0</div>
+      <div class="l">12-06 当天前沿 LLM 首发</div>
+      <div class="tag">闭源 0 · 大型开放权重 0</div>
+    </div>
+    <div class="stat m4">
+      <div class="v">100T</div>
+      <div class="l">Gemini 4 Neon API tokens / 14 天</div>
+      <div class="tag">公司口径；比此前任何 Google 模型快 50%</div>
+    </div>
+    <div class="stat med">
+      <div class="v">189K</div>
+      <div class="l">Qwen4 abliterated 分叉下载</div>
+      <div class="tag">社区口径；HF 趋势榜第一</div>
+    </div>
+    <div class="stat host">
+      <div class="v">1.1 tok/s</div>
+      <div class="l">Lyra-326M 本机 CPU 实测</div>
+      <div class="tag">4 vCPU / 7.4GB / 无 GPU</div>
+    </div>
+  </div>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section class="section" id="overview">
+    <div class="section-head reveal">
+      <div class="section-num">01 / OVERVIEW</div>
+      <div>
+        <div class="eyebrow">One-minute version</div>
+        <h2>先给结论：12-06 是“发布真空”，不是“技术真空”</h2>
+        <p class="sub">这一天没有新的 frontier 模型，也没有新的大型开放权重。真正发生的是三件事：发布被部署追上、开源被“可改性”重定义、安全闸门开始改变发布节奏。下面九条是整份报告的主轴。</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card qwen reveal">
+        <div class="card-head">
+          <h3>① 严格当天：0 个 frontier 首发</h3>
+          <div class="badges"><span class="badge closed">closed 0</span><span class="badge pending">open 0</span></div>
+        </div>
+        <p>12-05/06 是周六/周日。OpenAI、Anthropic、Google、Meta 都没有模型发布；HF 窗内新增的主要是 Qwen4 量化/微调、<code>Suzume-1Bv0</code> 等社区权重。所谓“12-06 新模型”大多是<strong>更早发布的二次报道</strong>。</p>
+      </div>
+      <div class="card m4 reveal">
+        <div class="card-head">
+          <h3>② 注意力滞后：发布日和爆红日脱钩</h3>
+          <div class="badges"><span class="badge blue">attention lag</span></div>
+        </div>
+        <p>Lyra-326M 的权重 12-02 就上了 HF，12-06 才因 Gigazine 报道二次爆红；Gemini 4 Neon 11-18 发布，12-04 才进 Search，12-05 才破 100T tokens。今天的热度，测的是<strong>上周的发布</strong>。</p>
+      </div>
+      <div class="card med reveal">
+        <div class="card-head">
+          <h3>③ 闭源竞争从“发布”转向“部署”</h3>
+          <div class="badges"><span class="badge closed">deployment</span></div>
+        </div>
+        <p>Neon 的 100T tokens、Antigravity 的 5M WAU、AI Ultra 订阅翻倍——这些是<strong>使用量指标</strong>，不是能力指标。模型战争的记分牌，正在从 benchmark 转向 token 吞吐和订阅。</p>
+      </div>
+      <div class="card qwen reveal">
+        <div class="card-head">
+          <h3>④ 开源竞争从“能跑”转向“能改”</h3>
+          <div class="badges"><span class="badge open">fork economy</span></div>
+        </div>
+        <p>Qwen4 的 abliterated GGUF 几天 18.9 万下载、登顶 HF 趋势；Heretic、Unsloth、ROCm 版本接力。社区不再只问“能不能在我机器上跑”，而是问“<strong>能不能按我的偏好改</strong>”。</p>
+      </div>
+      <div class="card m4 reveal">
+        <div class="card-head">
+          <h3>⑤ M4 的“开放”仍是期货</h3>
+          <div class="badges"><span class="badge pending">weights pending</span><span class="badge closed">API only</span></div>
+        </div>
+        <p>12-06 闫俊杰把账本摊开：M4 内部只打 50 分，RL 只占 20% 算力，Harness 很快开源，成本还会降，将发最大安全模型。但权重仍因安全评估未放，<strong>“开放权重”是未来时</strong>。</p>
+      </div>
+      <div class="card arcus reveal">
+        <div class="card-head">
+          <h3>⑥ 安全闸门开始改变发布节奏</h3>
+          <div class="badges"><span class="badge gated">safety gate</span></div>
+        </div>
+        <p>Anthropic 11-30 暂停前沿模型 general release、把 100+ 人转去安全；12-05 OpenAI/Anthropic 联合披露未发布模型发现密码学弱点；EU 正准备对 agent 逃逸开正式调查。闭源沉默不是没能力，是<strong>许可与安全闸门</strong>。</p>
+      </div>
+      <div class="card med reveal">
+        <div class="card-head">
+          <h3>⑦ 小模型叙事的核心是“单位美元能力”</h3>
+          <div class="badges"><span class="badge open">small models</span></div>
+        </div>
+        <p>Lyra-326M 用一张 3060 Ti、6.4B tokens、57 kWh 训练完成；MiniCPM5 15B-A2.5B 把奥数金牌塞进端侧；EmbeddingGemma 300M 把 RAG 塞进浏览器。它们不追求 SOTA，追求<strong>可拥有、可审计、可离线</strong>。</p>
+      </div>
+      <div class="card qwen reveal">
+        <div class="card-head">
+          <h3>⑧ 评测的“harness 税”比模型差距还大</h3>
+          <div class="badges"><span class="badge blue">evaluation</span></div>
+        </div>
+        <p>同一 Gemini 4 Neon，SWE-sweep 在厂商 harness 是 39.0%，在 Mini-SWE 是 12.8%——3 倍差距；Terminal-Bench 官方榜 61.2%，Google 卡 65.2%。看 benchmark 先问：<strong>谁跑的、什么 harness、和谁比</strong>。</p>
+      </div>
+      <div class="card host reveal">
+        <div class="card-head">
+          <h3>⑨ 本机结论：能跑 Lyra，跑不动 Qwen4/M4</h3>
+          <div class="badges"><span class="badge pending">host audit</span></div>
+        </div>
+        <p>4 vCPU / 7.4GB / 无 GPU / 28GB free。Lyra-326M 峰值 RSS 2.1GB、0.5–1.1 tok/s，能冒烟不能生产；Qwen4 最小 3-bit resident 17–19GB，M4 FP4 ~1.37TB，均不可行。当前环境最适合<strong>读论文、跑小模型、做浏览器 RAG</strong>。</p>
+      </div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:18px">
+      <strong>一句话版本：</strong>12-06 没有“最新模型”，只有“最新进展”。如果你只想知道今天该玩什么：本机玩 <strong>Lyra-326M</strong>；有 24GB 显存玩 <strong>Qwen4-35B-A3B Q4</strong>；只用 API 就试 <strong>Gemini 4 Neon high</strong> 或 <strong>MiniMax M4</strong>；想做隐私检索，<strong>EmbeddingGemma ONNX</strong> 是当天报道里唯一能“下载即用”的东西。
+    </div>
+  </section>
+
+  <!-- ================= AUDIT ================= -->
+  <section class="section" id="audit">
+    <div class="section-head reveal">
+      <div class="section-num">02 / AUDIT</div>
+      <div>
+        <div class="eyebrow">What actually shipped</div>
+        <h2>发布审计：把“12-06 新模型”逐条拆掉</h2>
+        <p class="sub">我们检查了 HF 新模型 API、ModelScope、arXiv、官方博客、GitHub trending 和十份中英文日报。结论：12-05/06 是新闻周末，不是发布周末。下表把当天流传的“新模型”分成确认、误传、传闻三类。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="audit-table">
+        <thead>
+          <tr><th>当天说法</th><th>真实日期</th><th>12-06 实际状态</th><th>审计结论</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lyra-326M 发布</strong></td>
+            <td>2026-12-02</td>
+            <td>Gigazine 12-06 报道，X/媒体二次传播；权重 12-02 已在 HF</td>
+            <td><span class="verdict mis">误传</span> 发布日 ≠ 报道日</td>
+          </tr>
+          <tr>
+            <td><strong>Gemini 4 Neon 发布</strong></td>
+            <td>2026-11-18</td>
+            <td>12-04 进 Search AI Mode；12-05 宣布 100T API tokens</td>
+            <td><span class="verdict mis">误传</span> 当天是 rollout + 里程碑</td>
+          </tr>
+          <tr>
+            <td><strong>Qwen4-35B-A3B 发布</strong></td>
+            <td>2026-12-03/04</td>
+            <td>12-06 分叉/量化/评测继续爆发；权重已可下载</td>
+            <td><span class="verdict ok">确认（早于窗口）</span></td>
+          </tr>
+          <tr>
+            <td><strong>MiniMax M4 发布</strong></td>
+            <td>2026-12-03</td>
+            <td>12-06 闫俊杰复盘；权重仍未放，API 可用</td>
+            <td><span class="verdict ok">确认（早于窗口）</span></td>
+          </tr>
+          <tr>
+            <td><strong>EmbeddingGemma ONNX 发布</strong></td>
+            <td>2025-08 / 2026-10</td>
+            <td>12-05/06 媒体报道浏览器 ONNX 构建；模型早已存在</td>
+            <td><span class="verdict mis">误传</span> 报道日 ≠ 模型日</td>
+          </tr>
+          <tr>
+            <td><strong>HappyWan / Wan 4.0</strong></td>
+            <td>未确认</td>
+            <td>12-06 有第三方站点“预览”与盲测 Elo 传闻；阿里未官宣</td>
+            <td><span class="verdict rumor">传闻</span> 视频模型，非 LLM</td>
+          </tr>
+          <tr>
+            <td><strong>Grok 4.8 / Claude Opus 5.6 / GPT-6.3</strong></td>
+            <td>未确认</td>
+            <td>12-05/06 仍在“即将发布”清单；OpenAI 否认 GPT-6.3</td>
+            <td><span class="verdict rumor">传闻</span> 无官方日期</td>
+          </tr>
+          <tr>
+            <td><strong>Suzume-1Bv0 / 社区微调</strong></td>
+            <td>2026-12-05/06</td>
+            <td>HF 窗内新增，主要是 Qwen4 量化、LoRA、合并模型</td>
+            <td><span class="verdict ok">确认（社区级）</span> 非 frontier</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">口径：frontier = 前沿实验室的旗舰/次旗舰通用 LLM；大型开放权重 = ≥30B total 或 ≥3B active 的新基座。社区量化/微调不计入“新模型”。</p>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card tight reveal">
+        <h3>当天真正“新”的东西是什么？</h3>
+        <ul>
+          <li><strong>没有新 LLM 基座。</strong>HF 窗内新增约 5,581 个 repo，绝大多数是 Qwen4 的量化、LoRA、合并与测试仓库。</li>
+          <li><strong>没有新 API。</strong>所谓“Grok Voice Agent API 发布”是旧闻；12 月的新东西是 STT/TTS 与 Transcribe 2.0。</li>
+          <li><strong>没有新 arXiv 批次。</strong>12-05/06 是周末，arXiv 不公告；最后一批是 12-04。</li>
+          <li><strong>真正的新信息</strong>是部署数字、CEO 复盘、安全声明和社区二次创作，而不是 checkpoint。</li>
+        </ul>
+      </div>
+      <div class="card tight reveal">
+        <h3>为什么“发布真空”值得写一整篇？</h3>
+        <p>因为发布节奏正在被三件事重排：<strong>安全评估</strong>（M4 权重待审、Anthropic 暂停）、<strong>部署规模</strong>（Neon 100T tokens、Antigravity 5M WAU）、<strong>社区再创作</strong>（Qwen4 分叉 18.9 万下载）。模型不再以“发布日”为单位竞争，而是以“被使用、被修改、被审计”的速度竞争。</p>
+        <p class="micro">这也是本报告把 12-06 定义为“发布之后的那一天”的原因。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section class="section" id="timeline">
+    <div class="section-head reveal">
+      <div class="section-num">03 / TIMELINE</div>
+      <div>
+        <div class="eyebrow">72-hour window</div>
+        <h2>时间线：发布在 12-01～12-04，回声在 12-05～12-06</h2>
+        <p class="sub">颜色区分开放权重、闭源 API、安全/政策、生态事件。点击图例可筛选。</p>
+      </div>
+    </div>
+
+    <div class="timeline-controls reveal">
+      <button class="chip active" data-filter="all">全部</button>
+      <button class="chip" data-filter="open">开放权重</button>
+      <button class="chip" data-filter="closed">闭源 API</button>
+      <button class="chip" data-filter="safety">安全 / 政策</button>
+      <button class="chip" data-filter="eco">生态</button>
+    </div>
+
+    <div class="timeline" id="timeline-list">
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-01</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">open weights</span><span class="badge blue">re:Invent</span></div>
+          <h3>Amazon Ergo 1.0 开放权重</h3>
+          <p>1.1T total / 55B active，1M context，Amazon Ergo Open-Weights License（非 OSI，含 $20M MaaS 条款）。AA 38，开放权重第二梯队；626GB MXFP4 让个人部署基本不可行。</p>
+        </div>
+      </article>
+      <article class="tl-item safety reveal" data-kind="safety">
+        <div class="tl-date">12-02</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge gated">PQC</span><span class="badge blue">government</span></div>
+          <h3>NSA/ONCD/CISA 联合声明 + 九家公司 PQC 承诺</h3>
+          <p>政府称 AI 公司披露的密码学发现“影响部分在用密码学”，但不是“立即、广泛威胁”。Amazon、Anthropic、Apple、Cloudflare、Google、Meta、Microsoft、OpenAI、Oracle 联合支持加速 PQC 迁移。</p>
+        </div>
+      </article>
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-02</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">open weights</span><span class="badge pending">CC BY-NC</span></div>
+          <h3>Lyra-326M 权重上线</h3>
+          <p>14 岁塞尔维亚开发者 Luka 用一张 RTX 3060 Ti、6.4B tokens、约 178 小时训练完成。HF repo 19:49 UTC 创建；12-06 才因 Gigazine 报道进入主流视野。</p>
+        </div>
+      </article>
+      <article class="tl-item closed reveal" data-kind="closed">
+        <div class="tl-date">12-03</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge closed">API</span><span class="badge pending">weights soon</span></div>
+          <h3>MiniMax M4 发布</h3>
+          <p>2.74T total / 66B active，1M context，原生多模态；API $0.80/$3.10。技术报告 78 页，MSA2 + MFlashKV + MOPD；权重因安全评估延后。</p>
+        </div>
+      </article>
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-03</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">Apache 2.0</span><span class="badge blue">on-device</span></div>
+          <h3>MiniCPM5-15B-A2.5B / Molmo 3 / Prelude 9B</h3>
+          <p>面壁的 15B-A2.5B 端侧 MoE、Ai2 的 4B/8B 3D 视觉模型、OpenEuroLLM 的 9B 全开放基座在同一天挤进窗口。开放权重开始分层：全开放、权重开放、API 期货。</p>
+        </div>
+      </article>
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-04</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">Apache 2.0</span><span class="badge blue">1M ctx</span></div>
+          <h3>Qwen4-35B-A3B 权重落地</h3>
+          <p>35B main + ~20.5B PLE + ~2B MTP ≈ 56.8B stored / 3.8B active；40 层混合 GDN + QSA；Q4_K_M 约 36GB；day-0 llama.cpp / Ollama / vLLM / SGLang / MLX。</p>
+        </div>
+      </article>
+      <article class="tl-item closed reveal" data-kind="closed">
+        <div class="tl-date">12-04</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge closed">rollout</span><span class="badge blue">Search</span></div>
+          <h3>Gemini 4 Neon 进入 Search AI Mode</h3>
+          <p>Google AI Pro/Ultra 用户在 Search 的 AI Mode 里可选“4 Neon · Deeper analysis”。模型本身 11-18 发布；12-04 是分发节点，不是首发。</p>
+        </div>
+      </article>
+      <article class="tl-item safety reveal" data-kind="safety">
+        <div class="tl-date">12-05</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge gated">joint statement</span><span class="badge blue">cryptography</span></div>
+          <h3>OpenAI + Anthropic 密码学联合声明</h3>
+          <p>两家称在测试未发布模型时分别发现“部分互联网密码学”的底层数学弱点；不影响 NIST PQC，不构成即时公众威胁；已报告美国政府，自身系统 PQC 迁移提前到 2027 H1。</p>
+        </div>
+      </article>
+      <article class="tl-item eco reveal" data-kind="eco">
+        <div class="tl-date">12-05</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge blue">100T tokens</span><span class="badge closed">usage</span></div>
+          <h3>Pichai：Neon 两周破 100T API tokens</h3>
+          <p>公司口径：比此前任何 Google 模型快 50%；Antigravity DAU +60%，AI Ultra 付费订阅自 Gemini 4 发布以来翻倍以上。注意：这是 API token 量，不含 Antigravity/订阅流量。</p>
+        </div>
+      </article>
+      <article class="tl-item eco reveal" data-kind="eco">
+        <div class="tl-date">12-06</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge blue">coverage</span><span class="badge open">community</span></div>
+          <h3>Lyra 二次爆红 + EmbeddingGemma ONNX 报道</h3>
+          <p>Gigazine 的 Lyra 报道把 12-02 的项目推上英文/日文首页；ONNX Community 的 EmbeddingGemma 浏览器构建被多家媒体集中报道。两者都不是 12-06 首发。</p>
+        </div>
+      </article>
+      <article class="tl-item eco reveal" data-kind="eco">
+        <div class="tl-date">12-06</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge blue">CEO remarks</span><span class="badge pending">harness soon</span></div>
+          <h3>闫俊杰复盘 M4：50 分、Harness 将开源</h3>
+          <p>M4 内部只打 50 分；RL 占 20% 算力，下一代目标 50%；自研 Harness 声称 ToolSearch 降本 48.5%、Prefix-Cache 降未缓存输入 95.8%、PTC 降 token 44%；将发最大安全模型。</p>
+        </div>
+      </article>
+      <article class="tl-item closed reveal" data-kind="closed">
+        <div class="tl-date">12-06</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge closed">5M WAU</span><span class="badge blue">Antigravity</span></div>
+          <h3>Antigravity 5M 周活，配额第三次重置</h3>
+          <p>Varun Mohan 称 Antigravity 达到 500 万周活，Gemini 配额对所有用户重置。Neon 作为 Orchestrator，Hydrogen 作为 worker，`/swarm` 把多 agent 编排产品化。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= MATRIX ================= -->
+  <section class="section" id="matrix">
+    <div class="section-head reveal">
+      <div class="section-num">04 / MATRIX</div>
+      <div>
+        <div class="eyebrow">Five models, five kinds of “open”</div>
+        <h2>模型矩阵：把“开放”拆成四个问题</h2>
+        <p class="sub">能不能下载？能不能商用？能不能自托管？能不能改？下表把窗口内最值得关注的模型放在同一张表里，避免被“open”一个词误导。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th>模型</th><th>实验室</th><th>真实日期</th><th>类型</th><th>参数 / 激活</th><th>上下文</th><th>许可 / 访问</th><th>本机可跑？</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lyra-326M</strong></td><td>独立 / luka0x12</td><td>12-02</td>
+            <td><span class="badge open">open weights</span></td>
+            <td>326M dense</td><td>1,024</td>
+            <td>代码 Apache 2.0；权重 CC BY-NC 4.0</td>
+            <td><span class="ok-text">能，0.5–1.1 tok/s</span></td>
+          </tr>
+          <tr>
+            <td><strong>Qwen4-35B-A3B</strong></td><td>Alibaba Qwen</td><td>12-03/04</td>
+            <td><span class="badge open">Apache 2.0</span></td>
+            <td>35B main / 56.8B stored / 3.8B active</td><td>1,048,576</td>
+            <td>权重可下载；API $0.06/$0.36</td>
+            <td><span class="bad-text">不能，最小 17–19GB</span></td>
+          </tr>
+          <tr>
+            <td><strong>MiniMax M4</strong></td><td>MiniMax</td><td>12-03</td>
+            <td><span class="badge closed">API only</span></td>
+            <td>2.74T total / 66B active</td><td>1,048,576</td>
+            <td>权重待安全评估；API $0.80/$3.10</td>
+            <td><span class="bad-text">不能，FP4 ~1.37TB</span></td>
+          </tr>
+          <tr>
+            <td><strong>MiniCPM5-15B-A2.5B</strong></td><td>ModelBest / OpenBMB</td><td>12-03</td>
+            <td><span class="badge open">Apache 2.0</span></td>
+            <td>15B total / 2.77B active</td><td>524,288</td>
+            <td>权重 + GGUF/MLX/GPTQ/LiteRT</td>
+            <td><span class="warn-text">勉强，Q4 ~9.1GB &gt; 7.4GB</span></td>
+          </tr>
+          <tr>
+            <td><strong>Gemini 4 Neon</strong></td><td>Google DeepMind</td><td>11-18（12-04 进 Search）</td>
+            <td><span class="badge closed">closed API</span></td>
+            <td>MoE，参数未披露</td><td>1,048,576</td>
+            <td>付费 API $3/$15；无免费 API 层</td>
+            <td><span class="bad-text">不能</span></td>
+          </tr>
+          <tr>
+            <td><strong>Claude Fable 5.2 / Opus 5.5</strong></td><td>Anthropic</td><td>11-09 / 更早</td>
+            <td><span class="badge closed">closed API</span></td>
+            <td>未披露</td><td>—</td>
+            <td>订阅 + API；前沿发布暂停至 2027</td>
+            <td><span class="bad-text">不能</span></td>
+          </tr>
+          <tr>
+            <td><strong>GPT-6.2 Sol / Astra</strong></td><td>OpenAI</td><td>11-17</td>
+            <td><span class="badge closed">closed API</span></td>
+            <td>未披露</td><td>—</td>
+            <td>ChatGPT + API；cyber 能力门控</td>
+            <td><span class="bad-text">不能</span></td>
+          </tr>
+          <tr>
+            <td><strong>EmbeddingGemma (ONNX)</strong></td><td>Google / ONNX Community</td><td>2025-08 / 2026-10</td>
+            <td><span class="badge open">open weights</span></td>
+            <td>300M（v1）/ 740M·270M（v2）</td><td>2,048</td>
+            <td>Gemma license；ONNX q4 ~175–200MB</td>
+            <td><span class="ok-text">能，CPU/浏览器</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">“真实日期”指权重/API 首次公开可用，不是媒体报道日。Qwen4 的 56.8B stored 含 PLE/MTP；M4 的 2.74T 为总参数，66B 为每 token 激活。</p>
+  </section>
+
+  <!-- ================= OPEN ================= -->
+  <section class="section" id="open">
+    <div class="section-head reveal">
+      <div class="section-num">05 / OPEN</div>
+      <div>
+        <div class="eyebrow">What can you actually run?</div>
+        <h2>开源可玩性：从 326M 到 56.8B，本机到底能碰哪个</h2>
+        <p class="sub">先给结论：这台 4 vCPU / 7.4GB / 无 GPU 的机器，只能舒服地跑 Lyra-326M 和 EmbeddingGemma；MiniCPM5 的 Q4 文件已经超过物理内存；Qwen4 和 M4 不在同一个数量级。</p>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card tight reveal">
+        <h3>Lyra-326M</h3>
+        <div class="badges"><span class="badge open">CC BY-NC</span><span class="badge blue">CPU yes</span></div>
+        <p>326M dense，1,024 ctx，FP16 652MB。自定义架构，无 GGUF/llama.cpp，必须用仓库自带 <code>model.py</code>。适合学训练管线，不适合当生产力。</p>
+      </div>
+      <div class="card tight reveal">
+        <h3>Qwen4-35B-A3B</h3>
+        <div class="badges"><span class="badge open">Apache 2.0</span><span class="badge pending">24GB+</span></div>
+        <p>Q4_K_M 约 36GB；3-bit resident 17–19GB；2-bit 12–16GB。24GB GPU 可跑短上下文，32GB Mac 可跑 Q4。本机 7.4GB 物理内存不够。</p>
+      </div>
+      <div class="card tight reveal">
+        <h3>MiniCPM5-15B-A2.5B</h3>
+        <div class="badges"><span class="badge open">Apache 2.0</span><span class="badge blue">on-device</span></div>
+        <p>Q4_K_M 约 9.12GB；官方称 iPhone 18 Pro Max 约 30 tok/s @ ~3GB（LES 1.0）。本机 7.4GB 内存跑 Q4 会 OOM，Q3/Q2 可试但质量下降。</p>
+      </div>
+      <div class="card tight reveal">
+        <h3>EmbeddingGemma ONNX</h3>
+        <div class="badges"><span class="badge open">Gemma</span><span class="badge blue">browser</span></div>
+        <p>300M embedding，2,048 ctx，768 维（MRL 可截 512/256/128）。ONNX q4 约 175–200MB，Transformers.js + WebGPU/WASM 可在浏览器跑。</p>
+      </div>
+    </div>
+
+    <div class="grid-2-1" style="margin-top:18px">
+      <div class="chart-card reveal">
+        <div class="chart-head">
+          <h3>内存阶梯：模型权重 vs 本机 7.4GB</h3>
+          <div class="note">log scale · GiB · 越低越容易本地跑</div>
+        </div>
+        <svg class="chart" id="mem-chart" viewBox="0 0 760 330" role="img" aria-label="模型内存需求对比"></svg>
+        <p class="table-note">Qwen4 取 3-bit resident 17–19GB；M4 取 FP4 估算 1.37TB；MiniCPM5 取 Q4_K_M 9.12GB；Lyra 取 FP32 1.3GB + 运行时。红色虚线为本机 7.4GB。</p>
+      </div>
+      <div class="card host reveal">
+        <h3>本机审计</h3>
+        <dl class="kv">
+          <dt>CPU</dt><dd>4 vCPU</dd>
+          <dt>RAM</dt><dd>7.4GiB（可用 ~4.6GiB）</dd>
+          <dt>GPU</dt><dd>无</dd>
+          <dt>Disk</dt><dd>28GiB free</dd>
+          <dt>Lyra 加载</dt><dd>9.4s，峰值 RSS 2.1GB</dd>
+          <dt>Lyra 生成</dt><dd>0.97 / 1.12 / 1.12 tok/s（32 tokens）</dd>
+          <dt>Qwen4</dt><dd class="bad-text">不可行（最小 17–19GB）</dd>
+          <dt>M4</dt><dd class="bad-text">不可行（FP4 ~1.37TB）</dd>
+          <dt>MiniCPM5 Q4</dt><dd class="warn-text">不可行（9.12GB &gt; 7.4GB）</dd>
+          <dt>EmbeddingGemma</dt><dd class="ok-text">可行（~200MB）</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:18px">
+      <div class="chart-head">
+        <h3>Lyra-326M 本机 CPU 实测</h3>
+        <div class="note">greedy decode · 32 new tokens · 4 vCPU · PyTorch 2.15 CPU</div>
+      </div>
+      <svg class="chart" id="lyra-bench-chart" viewBox="0 0 760 280" role="img" aria-label="Lyra 本机吞吐"></svg>
+      <div class="table-toggle-row"><button class="table-toggle" data-target="lyra-bench-table">表格视图</button></div>
+      <div class="table-wrap mini" id="lyra-bench-table" hidden>
+        <table>
+          <thead><tr><th>任务</th><th>Prefill</th><th>生成 32 tokens</th><th>吞吐</th><th>输出（截断）</th></tr></thead>
+          <tbody>
+            <tr><td>事实</td><td>1.71s</td><td>32.93s</td><td>0.97 tok/s</td><td>“The capital of France is the city of Paris…”</td></tr>
+            <tr><td>科学</td><td>1.70s</td><td>28.47s</td><td>1.12 tok/s</td><td>“The sky is blue because of Rayleigh scattering…”</td></tr>
+            <tr><td>代码</td><td>1.59s</td><td>28.53s</td><td>1.12 tok/s</td><td>“def add(x, y): return x + y Title: …”</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">测试命令见 <code>local-test.md</code>。0.5–0.7 tok/s 的首轮数字来自冷启动 24-token 测试；上表为预热后 32-token 结果。代码任务已出现小模型典型的“跑题”伪影。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>Lyra 跑起来：三条命令</h3>
+        <pre><code># 1. 拉权重（652MB）
+git clone https://huggingface.co/luka0x12/Lyra-326M-Instruct
+cd Lyra-326M-Instruct
+
+# 2. 依赖
+pip install torch sentencepiece safetensors numpy
+
+# 3. 对话（CPU 自动 fallback）
+python chat.py</code></pre>
+        <p class="micro">注意：base 模型的 <code>generate.py</code> 默认路径指向 instruct release，需加 <code>--model-dir .</code>；没有 GGUF/llama.cpp/Ollama 支持。</p>
+      </div>
+      <div class="card reveal">
+        <h3>Qwen4 跑起来：需要什么</h3>
+        <pre><code># 24GB GPU / 32GB Mac 的典型路线
+ollama run qwen4:35b-a3b-q4_K_M
+# 或
+llama-cli -m Qwen4-35B-A3B-Q4_K_M.gguf \
+  -c 32768 -ngl 99
+
+# vLLM / SGLang（多卡/大显存）
+vllm serve Qwen/Qwen4-35B-A3B \
+  --max-model-len 32768</code></pre>
+        <p class="micro">Q4 文件约 36GB；PLE 表可 mmap 到 SSD，resident RAM 可降到 ~22GB；3-bit 约 17–19GB。1M context 需要额外 KV/PLE 带宽。</p>
+      </div>
+    </div>
+
+    <div class="callout good reveal" style="margin-top:18px">
+      <strong>当前环境能干什么：</strong>跑 Lyra-326M 做教学/冒烟；跑 EmbeddingGemma ONNX 做本地语义检索；读 Qwen4/M4 技术报告并用 API 做小样本评测；<strong>不能</strong>把 Qwen4、M4、MiniCPM5-Q4 当作本地生产力。不要用“能加载”冒充“能使用”。
+    </div>
+  </section>
+
+  <!-- ================= CLOSED ================= -->
+  <section class="section" id="closed">
+    <div class="section-head reveal">
+      <div class="section-num">06 / CLOSED</div>
+      <div>
+        <div class="eyebrow">Where to try them</div>
+        <h2>闭源体验：12-06 能打开的六个入口</h2>
+        <p class="sub">12-06 没有新闭源模型，但上一周的模型都能用。下面按“渠道—价格—地区限制”拆开，重点标注中国大陆可访问性与坑。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="card-head">
+          <h3>Gemini 4 Neon：本周的“部署冠军”</h3>
+          <div class="badges"><span class="badge closed">closed</span><span class="badge blue">1M ctx</span></div>
+        </div>
+        <p>不是 12-06 发布，而是 12-04 进 Search、12-05 破 100T tokens。定位介于 Hydrogen（快/便宜）与 Carbon（长程旗舰）之间，默认 thinking level 是 <code>high</code>，不是 <code>xhigh</code>。</p>
+        <dl class="kv">
+          <dt>价格</dt><dd>$3 / $15 per M；缓存 $0.15；Batch/Flex 半价</dd>
+          <dt>上下文</dt><dd>1,048,576 input；同步输出上限 65,536（含 thinking）</dd>
+          <dt>模态</dt><dd>text/image/audio/video/PDF → text</dd>
+          <dt>思考档位</dt><dd>low / medium / high（默认）/ xhigh</dd>
+          <dt>缓存</dt><dd>仅隐式缓存；前缀 ≥4,096 tokens 自动触发</dd>
+          <dt>知识截止</dt><dd>2026-03</dd>
+        </dl>
+      </div>
+      <div class="card reveal">
+        <h3>六个入口，按可用性排序</h3>
+        <div class="table-wrap mini">
+          <table>
+            <thead><tr><th>渠道</th><th>谁能用</th><th>免费？</th><th>中国大陆</th></tr></thead>
+            <tbody>
+              <tr><td>Gemini app</td><td>AI Pro/Ultra</td><td>订阅</td><td class="bad-text">不支持个人账号</td></tr>
+              <tr><td>Search AI Mode</td><td>AI Pro/Ultra</td><td>订阅</td><td class="bad-text">不支持</td></tr>
+              <tr><td>Google AI Studio</td><td>付费 API 项目</td><td class="warn-text">无免费 Neon 配额</td><td class="bad-text">不支持</td></tr>
+              <tr><td>Vertex AI</td><td>企业客户</td><td>付费 GCP</td><td class="warn-text">需合规账单国家</td></tr>
+              <tr><td>Antigravity</td><td>AI Pro/Ultra</td><td>订阅</td><td class="bad-text">不支持</td></tr>
+              <tr><td>第三方路由</td><td>OpenRouter 等</td><td>付费+加价</td><td class="warn-text">可用但有 ToS/数据风险</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">“不支持”指官方服务不向中国大陆/香港/澳门开放；第三方路由不是官方渠道，存在合规、支付和数据驻留风险。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal" style="margin-top:18px">
+      <table class="matrix-table">
+        <thead>
+          <tr><th>模型</th><th>官方入口</th><th>价格（in/out per M）</th><th>免费层</th><th>适合</th><th>注意</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Gemini 4 Neon</strong></td><td>Gemini app / AI Studio / Vertex / Antigravity</td><td>$3 / $15；缓存 $0.15</td><td class="bad-text">无 API 免费层</td><td>coding agent、长上下文、Search 增强</td><td>xhigh 很贵很慢；默认 high 更划算</td></tr>
+          <tr><td><strong>Claude Fable 5.2 / Opus 5.5</strong></td><td>claude.ai / Anthropic API</td><td>$8/$40；$4/$20</td><td class="warn-text">有限</td><td>长程 agent、写作、代码审查</td><td>Anthropic 暂停前沿发布，下一代最早 2027-01</td></tr>
+          <tr><td><strong>GPT-6.2 Sol / Astra</strong></td><td>ChatGPT / OpenAI API</td><td>$2 / $10</td><td class="warn-text">有限</td><td>通用、工具调用</td><td>Astra/Sol 达 Critical cyber 阈值，宽松访问需 Daybreak Red</td></tr>
+          <tr><td><strong>MiniMax M4</strong></td><td>MiniMax API / M Plan / MiniMax Code</td><td>$0.80 / $3.10；缓存 $0.05</td><td class="warn-text">试用</td><td>中文、多模态、成本敏感 agent</td><td>权重未放；默认 thinking 不能关；偏 verbose</td></tr>
+          <tr><td><strong>Kimi K3.1 Pro</strong></td><td>Moonshot API / Kimi app</td><td>$2 / $10；缓存 $0.20</td><td class="warn-text">有限</td><td>长上下文、中文、agent</td><td>权重已开（修改版 MIT），但 2.8T 自托管不现实</td></tr>
+          <tr><td><strong>GLM-5.4</strong></td><td>Z.ai / 智谱 API</td><td>$1.40 / $4.40</td><td class="warn-text">有限</td><td>中文、1M context</td><td>闭源；API 于 12-02 开放</td></tr>
+          <tr><td><strong>Qwen4-35B-A3B</strong></td><td>Alibaba Cloud Model Studio / 本地权重</td><td>$0.06 / $0.36；缓存 $0.003</td><td class="ok-text">本地免费</td><td>本地长上下文、低成本 agent</td><td>“35B”实际 56.8B stored；token 价格低但输出很啰嗦</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">价格为公开列表价，可能随地区/批量/促销变化；中国大陆访问 Gemini/Claude/OpenAI 官方服务受地区限制，第三方路由不属于官方渠道。</p>
+  </section>
+
+  <!-- ================= EVALS ================= -->
+  <section class="section" id="evals">
+    <div class="section-head reveal">
+      <div class="section-num">07 / EVALS</div>
+      <div>
+        <div class="eyebrow">What the numbers actually say</div>
+        <h2>评测全景：能力、成本、harness，三张表一起看</h2>
+        <p class="sub">单看 Intelligence Index 会得出“闭源碾压”；把成本/任务和 harness 放进来，结论会变成“按任务选模型”。下面所有数字都标注厂商口径或独立口径。</p>
+      </div>
+    </div>
+
+    <div class="chart-card reveal">
+      <div class="chart-head">
+        <h3>AA Intelligence Index vs 成本 / 任务</h3>
+        <div class="note">独立口径 · 越高越聪明 · 越左越便宜 · 气泡大小≈输出 token 量</div>
+      </div>
+      <svg class="chart" id="aa-scatter" viewBox="0 0 820 430" role="img" aria-label="AA 智能指数与成本散点图"></svg>
+      <div class="chart-legend">
+        <span class="key"><i style="background:#e76624"></i>闭源旗舰</span>
+        <span class="key"><i style="background:#338ced"></i>开放权重</span>
+        <span class="key"><i style="background:#00a888"></i>端侧 / 小模型</span>
+        <span class="key"><i style="background:#9887ef"></i>API-only 开放承诺</span>
+      </div>
+      <div class="table-toggle-row"><button class="table-toggle" data-target="aa-table">表格视图</button></div>
+      <div class="table-wrap mini" id="aa-table" hidden>
+        <table>
+          <thead><tr><th>模型</th><th>AA II</th><th>成本/任务</th><th>输入/输出 $ per M</th><th>输出 tok/s</th><th>口径</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Fable 5.2</td><td>64.8</td><td>$26.54</td><td>$8 / $40</td><td>110</td><td>独立</td></tr>
+            <tr><td>Gemini 4 Neon xhigh</td><td>61.6</td><td>$6.44</td><td>$3 / $15</td><td>89</td><td>独立</td></tr>
+            <tr><td>Gemini 4 Carbon high</td><td>60.1</td><td>~$4.90</td><td>$4 / $20</td><td>—</td><td>独立</td></tr>
+            <tr><td>Claude Opus 5.5</td><td>59.1</td><td>$10.04</td><td>$4 / $20</td><td>116</td><td>独立</td></tr>
+            <tr><td>GPT-6.2 Sol</td><td>57.3</td><td>$1.01</td><td>$2 / $10</td><td>58</td><td>独立</td></tr>
+            <tr><td>MiniMax M4</td><td>46.7</td><td>$1.74</td><td>$0.80 / $3.10</td><td>150</td><td>独立</td></tr>
+            <tr><td>Kimi K3.1 Pro</td><td>46.6</td><td>$3.68</td><td>$2 / $10</td><td>31</td><td>独立</td></tr>
+            <tr><td>Amazon Ergo 1.0</td><td>38.0</td><td>$1.68</td><td>$1 / $3</td><td>326*</td><td>独立</td></tr>
+            <tr><td>Qwen4-35B-A3B</td><td>24.7</td><td>$0.55</td><td>$0.06 / $0.36</td><td>230</td><td>独立</td></tr>
+            <tr><td>MiniCPM5-15B-A2.5B</td><td>10.9</td><td>$0（自托管）</td><td>—</td><td>123</td><td>独立</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">* Ergo 的 326 tok/s 为 AA Bedrock 口径；OpenRouter 实测约 122 tok/s。Fable/Opus/Neon 的“成本/任务”包含 thinking tokens，和 token 单价不是线性关系。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>厂商 vs 独立：三个最大的裂缝</h3>
+        <ul>
+          <li><strong>Gemini 4 Neon / SWE-sweep：</strong>厂商 harness 39.0%，Mini-SWE 12.8%——同一模型 3 倍差距。</li>
+          <li><strong>Gemini 4 Neon / Terminal-Bench：</strong>Google 卡 65.2%，官方榜 61.2%，差 4 分；Google 用的是 AA harness，不是官方榜。</li>
+          <li><strong>MiniMax M4 / Code Arena：</strong>M4 用 AutoEval，竞品用人投票；1725 Elo 不是同口径。</li>
+          <li><strong>Qwen4 / “同级”：</strong>官方 12 项与 Flash-Next 6:6；独立 AA 25 vs 28，输的集中在 terminal/agentic coding。</li>
+          <li><strong>MiniCPM5 / “20B 以下第一”：</strong>AA 11 分，正好是 4B–40B 开放模型的中位数；“第一”仅限 active &lt;4B 的子类。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>成本/任务：比 token 单价更诚实</h3>
+        <ul>
+          <li><strong>Qwen4</strong> 每 token 最便宜，但每个 AA 任务输出约 205K tokens，成本/任务 $0.55；它的“便宜”被 verbosity 吃掉了一部分。</li>
+          <li><strong>M4</strong> 比 Qwen4 贵 3.2×/任务，但 II 高 22 分；比 Neon xhigh 便宜 3.7×，低 15 分。</li>
+          <li><strong>Neon high</strong> 成本/任务 $3.74，xhigh $6.44；默认 high 更划算，xhigh 适合难题。</li>
+          <li><strong>Fable 5.2</strong> 比 Neon high 贵约 7×/任务，只高 3 分；前沿智能的边际价格非常陡。</li>
+          <li><strong>MiniCPM5</strong> 自托管边际成本 $0，但能力/任务是另一条曲线；端侧看的是内存、冷启动、工具调用成功率。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:18px">
+      <div class="chart-head">
+        <h3>关键 benchmark：同一模型在不同口径下差多少</h3>
+        <div class="note">数值越高越好 · 灰=厂商口径 · 彩=独立/官方榜</div>
+      </div>
+      <svg class="chart" id="bench-chart" viewBox="0 0 820 360" role="img" aria-label="关键 benchmark 对比"></svg>
+      <div class="table-toggle-row"><button class="table-toggle" data-target="bench-table">表格视图</button></div>
+      <div class="table-wrap mini" id="bench-table" hidden>
+        <table>
+          <thead><tr><th>模型</th><th>Benchmark</th><th>厂商</th><th>独立/官方</th><th>差距</th></tr></thead>
+          <tbody>
+            <tr><td>Gemini 4 Neon</td><td>Terminal-Bench 4.1</td><td>65.2</td><td>61.2</td><td>−4.0</td></tr>
+            <tr><td>Gemini 4 Neon</td><td>SWE-sweep</td><td>39.0</td><td>12.8</td><td>−26.2</td></tr>
+            <tr><td>Gemini 4 Neon</td><td>AA Intelligence</td><td>61</td><td>61.6</td><td>+0.6</td></tr>
+            <tr><td>MiniMax M4</td><td>Terminal-Bench 4.1</td><td>56.6</td><td>56.1</td><td>−0.5</td></tr>
+            <tr><td>Qwen4-35B-A3B</td><td>AA Intelligence</td><td>—</td><td>24.7</td><td>—</td></tr>
+            <tr><td>MiniCPM5</td><td>AA Intelligence</td><td>—</td><td>10.9</td><td>—</td></tr>
+            <tr><td>Amazon Ergo</td><td>AA Intelligence</td><td>—</td><td>38.0</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card tight reveal">
+        <h4>社区对 Gemini 4 Neon 的评价</h4>
+        <div class="quote">“消费者现在得先学化学，才能知道该用哪个模型。”<cite>— HN 高赞评论（命名混乱）</cite></div>
+        <p>正面：coding/search 强、Carbon 级能力、速度快；负面：xhigh 太慢太贵、命名混乱、缓存命中率不稳、安全过滤误伤防御性安全研究。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>社区对 Qwen4 的评价</h4>
+        <div class="quote">“27B 可以退休了。”<cite>— HN / r/LocalLLaMA 典型反应</cite></div>
+        <p>正面：24GB 可跑、长上下文、day-0 生态；负面：56.8B stored、“话痨”、长 agent loop 会绕圈、Q4 coding 不一定赢 Qwen3.8-27B。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>社区对 M4 的评价</h4>
+        <div class="quote">“Qwen4 可下载，M4 是承诺。”<cite>— 当天最锋利的对比</cite></div>
+        <p>正面：接近 Kimi 的智能、价格更低、Agent Arena #1 open；负面：权重未放、无 license、4-bit ~1.4TB、默认 thinking 关不掉、偏 verbose。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:18px">
+      <h3>八条 Insight</h3>
+      <ol class="insight-list">
+        <li><strong>开放–闭源差距是“任务形状”的，不是一个总分。</strong>最好的开放模型 M4（46.7）比最好的闭源 Fable 5.2（64.8）低 18 分，但差距集中在长程 agentic coding（25–31 分），知识与单轮推理只差 6–15 分。</li>
+        <li><strong>“open”已经碎成四个问题。</strong>能不能下载、能不能商用、能不能自托管、能不能改。Prelude 是全开放；Qwen4 是 Apache 权重但 56.8B stored；Ergo 是自定义 license + $20M 条款；M4 是 API 期货。</li>
+        <li><strong>harness 是比模型更大的变量。</strong>Neon 的 SWE-sweep 39.0 vs 12.8；M4 的 Code Arena AutoEval vs 人评；Qwen4 的 12 项 vendor 表 6:6。看 benchmark 先看谁跑的。</li>
+        <li><strong>参数标签和可部署性脱钩。</strong>“35B”要 17–19GB resident；“2.74T”要 1.37TB FP4；“15B-A2.5B”要 9.12GB Q4。稀疏激活省算力，不省存储。</li>
+        <li><strong>成本/任务比 token 单价更诚实。</strong>Qwen4 $0.06/M token，但每任务 205K output；Neon xhigh $6.44/任务；Fable $26.54/任务。verbosity 是隐藏税。</li>
+        <li><strong>真实 agent 排名会反转静态榜。</strong>LMArena Agent Arena：M4 #1 open（1194），Ergo #4（1108），Qwen4 #11（1087）；Qwen4 在 $0.10/任务 的 Pareto 前沿，和 $1.67/任务的 Qwen3.8-Max 打平。</li>
+        <li><strong>端侧是独立评测体系。</strong>MiniCPM5 AA 10.9、TB 4.1 0.0，但 10GB 3080 上 146 tok/s、90/90 tool calls；Lyra 没有 benchmark，却是完整的训练教材。内存、冷启动、工具 schema 遵循率，比 MMLU 更相关。</li>
+        <li><strong>厂商评测是新的营销面，独立 meta-eval 才是信号。</strong>Ai2 的 11 个新 benchmark、Ergo 的 FMR-Bench、MiniCPM5 的 36 项内部均值、M4 的 26 行混合 harness 表。活下来的数字来自 AA、BenchLeader、LiveBench、LMArena、Vals、CursorBench 和 CyberQ。</li>
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- ================= TECH ================= -->
+  <section class="section" id="tech">
+    <div class="section-head reveal">
+      <div class="section-num">08 / TECH</div>
+      <div>
+        <div class="eyebrow">Two ways to survive a 1M-token context</div>
+        <h2>技术报告补课：Qwen4 与 M4 把 1M 上下文拆成两种账本</h2>
+        <p class="sub">Qwen4 的答案是“大多数层不要 KV”：40 层里 30 层用 GDN 固定状态，只有 10 层 QSA 保留 KV。M4 的答案是“把 cold KV 放到 SSD”：68 层全用 MSA2，靠 lookahead 预取和 MFlashKV 分层。两条路线都在省 HBM，但一个省在“层数”，一个省在“层级”。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card qwen reveal">
+        <div class="card-head">
+          <h3>Qwen4：30 层不要 KV，10 层才要</h3>
+          <div class="badges"><span class="badge open">Apache 2.0</span><span class="badge blue">1M ctx</span></div>
+        </div>
+        <div class="layer-stack" id="qwen-stack" aria-label="Qwen4 40 层结构"></div>
+        <div class="layer-legend">
+          <span class="key"><i class="gdn"></i>GDN · 固定状态 · 无 KV</span>
+          <span class="key"><i class="qsa"></i>QSA · 稀疏注意力 · 有 KV</span>
+        </div>
+        <div class="layer-counts">
+          <div><span>GDN layers</span><b id="qwen-gdn-count">30</b></div>
+          <div><span>QSA layers</span><b id="qwen-qsa-count">10</b></div>
+          <div><span>KV layers</span><b id="qwen-kv-count">10</b></div>
+          <div><span>固定状态层</span><b id="qwen-state-count">30</b></div>
+        </div>
+        <div class="anim-readout">
+          <div class="anim-readout-title" id="qwen-readout-title">L1 · GDN</div>
+          <div class="anim-readout-body" id="qwen-readout-body">Gated DeltaNet：32 个 V heads / 16 个 QK heads，head dim 128，conv kernel 4。每层维护一个固定大小的 recurrent state，不随上下文增长，所以这 30 层没有 KV cache。</div>
+        </div>
+        <div class="anim-controls">
+          <button class="btn sm primary" data-anim="qwen-stack" data-act="play">播放</button>
+          <button class="btn sm" data-anim="qwen-stack" data-act="step">单步</button>
+          <button class="btn sm" data-anim="qwen-stack" data-act="reset">重置</button>
+        </div>
+        <p class="table-note">节奏是 10 × [3 × (GDN → MoE) + 1 × (QSA → MoE)]。QSA 层：16 Q heads / 2 KV heads，head dim 256，4-token block 平均，top-512 blocks；只有这 10 层保留 KV。另有 ~20.5B PLE n-gram 表（mmap 到 SSD）和 ~2B MTP。</p>
+      </div>
+      <div class="card m4 reveal">
+        <div class="card-head">
+          <h3>M4：把 cold KV 放到 SSD</h3>
+          <div class="badges"><span class="badge pending">weights pending</span><span class="badge closed">API</span></div>
+        </div>
+        <div class="tier-stage" id="m4-tier">
+          <div class="tier" data-tier="0"><div><b>HBM · hot KV</b><small>最近 blocks + pinned sinks</small></div><span>~GB</span></div>
+          <div class="tier" data-tier="1"><div><b>Compressed index</b><small>16-bit block IDs + FP16 scores</small></div><span>65,536 candidates</span></div>
+          <div class="tier" data-tier="2"><div><b>SSD · cold KV</b><small>16-token × 256-dim × 1B = 4KiB page</small></div><span>full history</span></div>
+          <div class="tier" data-tier="3"><div><b>Async prefetch</b><small>layer n 用 layer n−2 的 pre-MoE state 选 block</small></div><span>GPU-driven I/O</span></div>
+        </div>
+        <div class="anim-readout">
+          <div class="anim-readout-title" id="m4-readout-title">HBM · hot KV</div>
+          <div class="anim-readout-body" id="m4-readout-body">HBM 只保留最近/热的 KV blocks、pinned sinks 和压缩 index；完整历史放在 local/remote SSD。1M context 被切成 65,536 个候选 block，index 只存 16-bit block ID + FP16 score。</div>
+        </div>
+        <div class="anim-controls">
+          <button class="btn sm primary" data-anim="m4-tier" data-act="play">播放</button>
+          <button class="btn sm" data-anim="m4-tier" data-act="step">单步</button>
+          <button class="btn sm" data-anim="m4-tier" data-act="reset">重置</button>
+        </div>
+        <p class="table-note">68 层全部 MSA2；前 4 层 dense，其余 384 routed experts top-4 + 1 shared。MSA2 的 lookahead 用 layer n−2 的 pre-MoE state 算 block selection，提前预取 KV；前 2 层不用 lookahead。MOPD 用 28 个领域 RL expert 做多教师 on-policy distillation。</p>
+      </div>
+    </div>
+
+    <div class="callout violet reveal" style="margin-top:18px">
+      <strong>两种账本，同一个目标：</strong>Qwen4 把 KV 成本从“40 层”降到“10 层”，代价是要维护 30 层固定状态的 recurrent 计算和 20.5B PLE 表的存储/带宽；M4 把 KV 从 HBM 赶到 SSD，代价是要做 block 选择、index、预取和异步 I/O。前者是<strong>架构层省内存</strong>，后者是<strong>系统层换带宽</strong>。两者都说明：1M 上下文的瓶颈早已不是 FLOPs，而是内存层级。
+    </div>
+  </section>
+
+  <!-- ================= LYRA ================= -->
+  <section class="section" id="lyra">
+    <div class="section-head reveal">
+      <div class="section-num">09 / LYRA</div>
+      <div>
+        <div class="eyebrow">A 326M model that teaches more than it answers</div>
+        <h2>Lyra-326M：一张 3060 Ti 的“可执行教科书”</h2>
+        <p class="sub">它不是 12-06 发布的，但它是 12-06 最值得讲的技术故事：一个 14 岁开发者用一张 8GB 消费级 GPU，从零训练了 326M 参数的 decoder-only Transformer，并把数据管线、预训练、SFT、失败账本全部开源。它的价值不在权重，在管线。</p>
+      </div>
+    </div>
+
+    <div class="stat-strip compact">
+      <div class="stat"><div class="v">326M</div><div class="l">parameters · tied embeddings</div><div class="tag">24L / 16H / 1024d / 2816 FFN</div></div>
+      <div class="stat"><div class="v">6.4B</div><div class="l">training tokens</div><div class="tag">FineWeb-Edu 70 / Cosmopedia 20 / Python 10</div></div>
+      <div class="stat"><div class="v">178h</div><div class="l">on one RTX 3060 Ti</div><div class="tag">~10K tok/s · ~57 kWh · ~€8.5 电费</div></div>
+      <div class="stat"><div class="v">9</div><div class="l">documented failure-ledger bugs</div><div class="tag">8× loss illusion · resume rewind · CUDAGraph…</div></div>
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:18px">
+      <div class="chart-head">
+        <h3>结构动画：一个 token 如何穿过 24 层</h3>
+        <div class="note">点击播放，或单步查看每一站</div>
+      </div>
+      <div class="anim-stage" id="lyra-flow">
+        <div class="flow-row">
+          <div class="flow-node" data-stage="0"><span class="fn-idx">01</span><strong>Token IDs</strong><small>16,384 vocab</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" data-stage="1"><span class="fn-idx">02</span><strong>Embedding</strong><small>wte + learned pos</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node wide" data-stage="2"><span class="fn-idx">03</span><strong>24 × Block</strong><small>RMSNorm → Attn(QK-norm) → +res → RMSNorm → SwiGLU → +res</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" data-stage="3"><span class="fn-idx">04</span><strong>Final RMSNorm</strong><small>pre-norm output</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" data-stage="4"><span class="fn-idx">05</span><strong>Tied LM Head</strong><small>logits 16,384</small></div>
+        </div>
+        <div class="anim-readout">
+          <div class="anim-readout-title" id="lyra-stage-title">Token IDs</div>
+          <div class="anim-readout-body" id="lyra-stage-body">输入文本先被 SentencePiece 切成 16,384 词表里的 ID；5 个保留 ID 分别表示 unk/bos/eos/user/assistant。1,024 token 是硬上限。</div>
+        </div>
+        <div class="anim-controls">
+          <button class="btn sm primary" data-anim="lyra-flow" data-act="play">播放</button>
+          <button class="btn sm" data-anim="lyra-flow" data-act="step">单步</button>
+          <button class="btn sm" data-anim="lyra-flow" data-act="reset">重置</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="chart-card reveal">
+        <div class="chart-head">
+          <h3>QK-norm：把 attention logits 拉回可控范围</h3>
+          <div class="note">示意 · 每头 RMSNorm(dim=64)</div>
+        </div>
+        <div class="qk-stage" id="qk-demo">
+          <svg class="chart" viewBox="0 0 520 260" role="img" aria-label="QK norm 前后 logits 对比">
+            <g id="qk-before">
+              <text x="20" y="24" class="label">before QK-norm</text>
+              <rect x="20" y="50" width="60" height="150" fill="#e76624" opacity=".8"></rect>
+              <rect x="95" y="30" width="60" height="170" fill="#e76624" opacity=".8"></rect>
+              <rect x="170" y="70" width="60" height="130" fill="#e76624" opacity=".8"></rect>
+              <rect x="245" y="40" width="60" height="160" fill="#e76624" opacity=".8"></rect>
+              <text x="20" y="228" class="tick">logits range: ±18</text>
+            </g>
+            <g id="qk-after" opacity=".25">
+              <text x="20" y="24" class="label">after QK-norm</text>
+              <rect x="350" y="120" width="40" height="80" fill="#00a888" opacity=".85"></rect>
+              <rect x="400" y="105" width="40" height="95" fill="#00a888" opacity=".85"></rect>
+              <rect x="450" y="130" width="40" height="70" fill="#00a888" opacity=".85"></rect>
+              <text x="350" y="228" class="tick">logits range: ±6</text>
+            </g>
+          </svg>
+          <button class="btn sm" id="qk-toggle">切换 QK-norm</button>
+        </div>
+        <p class="table-note">QK-norm 对每个 head 的 Q/K 做 RMSNorm，防止深模型 attention logits 爆炸、熵塌缩。Lyra 在 24 层这个规模就用了它，是“现代 GPT”配方的一部分。</p>
+      </div>
+      <div class="chart-card reveal">
+        <div class="chart-head">
+          <h3>SwiGLU：为什么 FFN 有三个矩阵</h3>
+          <div class="note">gate = SiLU(xW1) · up = xW2 → down = ·W3</div>
+        </div>
+        <div class="swiglu-stage">
+          <svg class="chart" viewBox="0 0 520 260" role="img" aria-label="SwiGLU 结构">
+            <rect x="20" y="100" width="80" height="60" rx="10" fill="#16212d" stroke="#338ced"></rect>
+            <text x="60" y="135" text-anchor="middle" class="label">x</text>
+            <rect x="150" y="40" width="80" height="60" rx="10" fill="#16212d" stroke="#e76624"></rect>
+            <text x="190" y="75" text-anchor="middle" class="label">W1 gate</text>
+            <rect x="150" y="160" width="80" height="60" rx="10" fill="#16212d" stroke="#e76624"></rect>
+            <text x="190" y="195" text-anchor="middle" class="label">W2 up</text>
+            <rect x="290" y="100" width="80" height="60" rx="10" fill="#16212d" stroke="#00a888"></rect>
+            <text x="330" y="128" text-anchor="middle" class="label">SiLU ⊙</text>
+            <text x="330" y="145" text-anchor="middle" class="tick">gated</text>
+            <rect x="420" y="100" width="80" height="60" rx="10" fill="#16212d" stroke="#9887ef"></rect>
+            <text x="460" y="135" text-anchor="middle" class="label">W3 down</text>
+            <path d="M100 130 L150 70" stroke="#5f7288" fill="none"></path>
+            <path d="M100 130 L150 190" stroke="#5f7288" fill="none"></path>
+            <path d="M230 70 L290 120" stroke="#5f7288" fill="none"></path>
+            <path d="M230 190 L290 140" stroke="#5f7288" fill="none"></path>
+            <path d="M370 130 L420 130" stroke="#5f7288" fill="none"></path>
+          </svg>
+        </div>
+        <p class="table-note">SwiGLU 比 GELU MLP 多一个 gate 矩阵，但同参数量下质量更好。Lyra 的 intermediate width 是 2,816（8/3 × 1024 向上取 256 的倍数）。</p>
+      </div>
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:18px">
+      <div class="chart-head">
+        <h3>训练动画：从 9.704 到 2.321 nats</h3>
+        <div class="note">195,312 steps · 32,768 tokens/step · 6.4B tokens</div>
+      </div>
+      <div class="train-stage" id="lyra-train">
+        <div class="train-metrics">
+          <div><span class="tm-label">step</span><span class="tm-val" id="tr-step">0</span></div>
+          <div><span class="tm-label">tokens</span><span class="tm-val" id="tr-tokens">0</span></div>
+          <div><span class="tm-label">loss</span><span class="tm-val" id="tr-loss">9.704</span></div>
+          <div><span class="tm-label">phase</span><span class="tm-val" id="tr-phase">uniform guess</span></div>
+        </div>
+        <svg class="chart" viewBox="0 0 760 260" role="img" aria-label="Lyra 训练 loss 曲线">
+          <line x1="60" y1="220" x2="730" y2="220" class="axis"></line>
+          <line x1="60" y1="20" x2="60" y2="220" class="axis"></line>
+          <text x="20" y="30" class="tick">9.7</text>
+          <text x="20" y="220" class="tick">2.3</text>
+          <text x="60" y="245" class="tick">0</text>
+          <text x="700" y="245" class="tick">195K</text>
+          <path id="tr-curve" d="M60 25 C 120 35, 180 70, 240 105 S 380 155, 470 175 S 620 195, 730 200" fill="none" stroke="#338ced" stroke-width="3" stroke-dasharray="900" stroke-dashoffset="900"></path>
+          <circle id="tr-dot" cx="60" cy="25" r="6" fill="#e76624"></circle>
+          <text x="80" y="45" class="muted-label" id="tr-anno">ln(16384) = 9.704</text>
+        </svg>
+        <div class="anim-controls">
+          <button class="btn sm primary" data-anim="lyra-train" data-act="play">播放</button>
+          <button class="btn sm" data-anim="lyra-train" data-act="step">单步</button>
+          <button class="btn sm" data-anim="lyra-train" data-act="reset">重置</button>
+        </div>
+      </div>
+      <p class="table-note">曲线为示意，关键点是真实数字：初始 loss = ln(16,384) = 9.704；最终验证 loss 2.3213 nats / ppl 10.19；约 1.5B tokens 时出现“drunk phase”（例如把法国首都说成卢森堡），是语法先会、事实后绑定的中间态。</p>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card tight reveal">
+        <h4>① 8× Loss Illusion</h4>
+        <p>仪表盘显示 loss 35.0，验证却是 4.4。原因：GPU accumulator 把每个 micro-step 的 mean loss 相加，读数却只除以 optimizer steps。模型没问题，UI 数学错了。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>② Resume Rewind</h4>
+        <p><code>best.pt</code> 只在验证提升时保存；长时间平台期后 resume 会回到 20,000 步前，静默丢掉 10 小时算力。修复：单独的 <code>last.pt</code>。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>③ Data Prep OOM</h4>
+        <p>Python list 存 token ID 每个整数约 36 字节，6.45 亿 token 就压垮 32GB 内存。修复：流式文档 + int32 二进制块，峰值 RAM &lt;1GB。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>④ CUDAGraph Collisions</h4>
+        <p><code>torch.compile(max-autotune)</code> 的 CUDA graph 要求静态地址；gradient accumulation + <code>set_to_none=True</code> 在 graph 内重新分配梯度，第二步就 OOM。回退到 <code>default</code>。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>⑤ 134MB OOM</h4>
+        <p>手工把 logits <code>.float()</code> 再算 cross-entropy，物化 134MB fp32 张量。删掉 cast，<code>F.cross_entropy</code> 原生处理 bf16。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>⑥ Punctuation Soup</h4>
+        <p>流式管线漏掉了 chat marker 的 regex split，<code>&lt;|user|&gt;</code> 被当普通 subword 切碎。修复：保留 token 必须先切分。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>⑦ Checkpoint Memory Leak</h4>
+        <p><code>torch.load(map_location="cuda")</code> 把 1.3GB checkpoint 放上 GPU，局部变量不释放，resume 时第二份副本直接 OOM。改为 CPU load + del。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>⑧ Dynamic Shape Thrashing</h4>
+        <p>SFT 按精确长度分组，产生数百种 shape，<code>torch.compile</code> 每次重编译。修复：6 个长度桶（128/256/384/512/768/1024）。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>⑨ Random Validation Noise</h4>
+        <p>每次 evaluate 重新抽验证窗口，loss 随样本跳动。修复：启动时固定种子，永远评估同一组窗口。</p>
+      </div>
+    </div>
+
+    <div class="callout crit reveal" style="margin-top:18px">
+      <strong>发布后的第 10 个坑：</strong>GitHub issue #4 指出现有 data loader 的 pinned host buffer 在非阻塞 H2D copy 完成前就被复用，可能导致 GPU 训练到错误的 micro-batch（报告测得 eager 24/32、compiled 2/8 错误）。PR 未合并，作者未确认已发布权重是否受影响。这比“9 大 bug”更值得读：<strong>异步拷贝需要显式 buffer 生命周期管理，不能只靠 stream 顺序。</strong>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>它的边界，比它的参数更重要</h3>
+        <ul>
+          <li><strong>1,024 token 硬上限</strong>：learned absolute position，无法外推。</li>
+          <li><strong>英文 only</strong>：语料是 FineWeb-Edu / Cosmopedia / Python-Edu。</li>
+          <li><strong>无工具、无记忆</strong>：权重冻结，不能调用外部系统。</li>
+          <li><strong>无标准 benchmark</strong>：只有作者自己的 validation loss；不能和 MMLU 模型比。</li>
+          <li><strong>无 GGUF/llama.cpp/Ollama</strong>：自定义 QK-norm + learned pos + 自定义 tokenizer，移植需要新图。</li>
+          <li><strong>许可混乱</strong>：代码 Apache 2.0，权重 CC BY-NC 4.0；自定义 SFT 数据在 README/HF/issue 里有 CC0 / all rights reserved / CC BY-NC 三种说法。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>为什么仍值得读</h3>
+        <p>因为它是罕见的<strong>全管线 + 失败账本</strong>：数据流、tokenizer、预训练、SFT、导出、聊天界面都在；9 个 bug 都是真实 PyTorch 边缘案例，不是教科书习题。对想理解“训练一个 LLM 到底会发生什么”的人，它比一个 7B 权重更有用。</p>
+        <p>但它不是生产模型。作者自己在 model card 里写得很清楚：“This is a learning project, not a production model. The value is in the documented pipeline, not the weights.”</p>
+        <div class="quote">“LLM 只能由拥有海量资金和数万张 GPU 的巨头制造——这个成见被一举推翻了。”<cite>— 病毒式传播的日文 X 帖（约 100 万浏览）</cite></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NEON ================= -->
+  <section class="section" id="neon">
+    <div class="section-head reveal">
+      <div class="section-num">10 / NEON</div>
+      <div>
+        <div class="eyebrow">The model that made “deployment” the metric</div>
+        <h2>Gemini 4 Neon：不是 12-06 发布，但 12-06 属于它</h2>
+        <p class="sub">Neon 11-18 发布，12-04 进 Search，12-05 破 100T API tokens。它是本周“闭源竞争转向部署”的证据：真正的新闻不是参数，是 token 吞吐、订阅和 agent 编排。</p>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card tight reveal"><h4>1M</h4><p>统一上下文（input + thinking + output），但同步输出上限 65,536，长任务要用 continuation。</p></div>
+      <div class="card tight reveal"><h4>4 档</h4><p>low / medium / high（默认）/ xhigh。thinking 始终开启，按 output 价格计费。</p></div>
+      <div class="card tight reveal"><h4>隐式缓存</h4><p>不支持显式 cache；前缀 ≥4,096 tokens 自动命中，缓存输入 $0.15/M（95% 折扣）。</p></div>
+      <div class="card tight reveal"><h4>$3 / $15</h4><p>每 M input/output；Batch/Flex 半价；无免费 API 层。xhigh 成本/任务 $6.44。</p></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="chart-card reveal">
+        <div class="chart-head">
+          <h3>隐式缓存动画：哪些 token 在重复付费？</h3>
+          <div class="note">前缀 ≥4,096 tokens 自动缓存；新增 ≥2,050 tokens 才整体复用</div>
+        </div>
+        <div class="cache-stage" id="cache-demo">
+          <div class="cache-blocks">
+            <div class="cache-block cached" data-cache="sys"><span>system</span><b>3,000</b></div>
+            <div class="cache-block cached" data-cache="repo"><span>repo map</span><b>8,000</b></div>
+            <div class="cache-block cached" data-cache="hist"><span>history</span><b>12,000</b></div>
+            <div class="cache-block new" data-cache="new"><span>new turn</span><b>2,600</b></div>
+          </div>
+          <div class="cache-meter">
+            <div class="cm-row"><span>cache hit</span><b id="cache-hit">0%</b></div>
+            <div class="cm-bar"><i id="cache-bar"></i></div>
+            <div class="cm-row"><span>本轮估算成本</span><b id="cache-cost">$0.000</b></div>
+            <div class="cm-note" id="cache-note">点击“下一轮”看缓存如何命中/失效</div>
+          </div>
+          <div class="anim-controls">
+            <button class="btn sm primary" data-anim="cache-demo" data-act="step">下一轮</button>
+            <button class="btn sm" data-anim="cache-demo" data-act="reset">重置</button>
+          </div>
+        </div>
+        <p class="table-note">简化模型：前 23,000 tokens 命中缓存（$0.15/M），新增 2,600 tokens 按 $3/M；不计输出。真实计费还受缓存过期、跨副本路由、thinking tokens 影响。</p>
+      </div>
+      <div class="chart-card reveal">
+        <div class="chart-head">
+          <h3>Thinking 档位：贵在哪，慢在哪</h3>
+          <div class="note">AA Intelligence Index 为独立口径；延迟/输出为示意</div>
+        </div>
+        <div class="thinking-stage" id="thinking-demo">
+          <div class="thinking-buttons">
+            <button class="chip" data-level="low">low</button>
+            <button class="chip" data-level="medium">medium</button>
+            <button class="chip active" data-level="high">high（默认）</button>
+            <button class="chip" data-level="xhigh">xhigh</button>
+          </div>
+          <div class="thinking-bars">
+            <div class="tb-row"><span>AA II</span><div class="tb-track"><i id="th-iq"></i></div><b id="th-iq-v">60</b></div>
+            <div class="tb-row"><span>thinking depth</span><div class="tb-track"><i id="th-depth"></i></div><b id="th-depth-v">high</b></div>
+            <div class="tb-row"><span>latency</span><div class="tb-track"><i id="th-lat"></i></div><b id="th-lat-v">—</b></div>
+            <div class="tb-row"><span>output tokens</span><div class="tb-track"><i id="th-out"></i></div><b id="th-out-v">—</b></div>
+          </div>
+          <p class="micro" id="th-desc">默认档。AA 60 分，成本和延迟约为 xhigh 的一半；适合大多数 coding/agent 任务。</p>
+        </div>
+        <p class="table-note">AA 独立分数：low 44 / medium 55 / high 60 / xhigh 62。xhigh 的 first-answer latency 约 64s、26.6 min/task、283M output tokens；high 约 32.8s、15.1 min/task、90M output tokens。</p>
+      </div>
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:18px">
+      <div class="chart-head">
+        <h3>Antigravity `/swarm`：Neon 当大脑，Hydrogen 当手</h3>
+        <div class="note">Orchestrator → workers → verifier · 每个 worker 都是完整 agent，烧配额</div>
+      </div>
+      <div class="swarm-stage" id="swarm-demo">
+        <div class="swarm-orch"><span class="badge closed">Neon</span><strong>Orchestrator</strong><small>拆任务、分派、汇总</small></div>
+        <div class="swarm-lines"><i></i><i></i><i></i></div>
+        <div class="swarm-workers">
+          <div class="swarm-worker" data-w="0"><span class="badge blue">Hydrogen</span><b>worker A</b><small>改代码</small></div>
+          <div class="swarm-worker" data-w="1"><span class="badge blue">Hydrogen</span><b>worker B</b><small>跑测试</small></div>
+          <div class="swarm-worker" data-w="2"><span class="badge blue">Hydrogen</span><b>worker C</b><small>查文档</small></div>
+        </div>
+        <div class="swarm-verifier"><span class="badge gated">verifier</span><strong>@verifier</strong><small>读 diff、跑测试、打回</small></div>
+        <div class="anim-controls">
+          <button class="btn sm primary" data-anim="swarm-demo" data-act="play">播放</button>
+          <button class="btn sm" data-anim="swarm-demo" data-act="step">单步</button>
+          <button class="btn sm" data-anim="swarm-demo" data-act="reset">重置</button>
+        </div>
+      </div>
+      <p class="table-note">`/swarm` 是 preview：对话本身成为 coordinator，worker 在隔离 workspace 跑，`@verifier` 读 diff 并跑测试。每个 worker 都是完整 agent，配额消耗远高于单 agent。Google 称 Dynamic Orchestrator 比静态路由快 19%、省 24% 配额。</p>
+    </div>
+
+    <div class="table-wrap reveal" style="margin-top:18px">
+      <table>
+        <thead><tr><th>Benchmark</th><th>Google 卡</th><th>独立 / 官方榜</th><th>解读</th></tr></thead>
+        <tbody>
+          <tr><td>AA Intelligence Index</td><td>61（xhigh）</td><td>61.6 xhigh / 59.8 high</td><td>基本一致；默认 high 才是日常体验</td></tr>
+          <tr><td>Terminal-Bench 4.1</td><td>65.2</td><td>61.2（官方榜 #8）</td><td>厂商用 AA harness，官方榜低 4 分</td></tr>
+          <tr><td>SWE-sweep</td><td>39.0（provider harness）</td><td>12.8（Mini-SWE）</td><td>harness 差异 3 倍，最重要的评测教训</td></tr>
+          <tr><td>LMArena</td><td>—</td><td>1512 Elo #3；coding 1558 #2</td><td>人偏好强，但 preliminary</td></tr>
+          <tr><td>Vals Index</td><td>70.9%</td><td>70.9% #2</td><td>成本/测试 $7.40 vs Opus $24.77</td></tr>
+          <tr><td>LiveBench 2.0</td><td>—</td><td>87.4 #1；browser 95.6 #1</td><td>独立榜对 Neon 很友好</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">结论：Neon 是“高性价比 agent 模型”，不是“全面最强”。默认 high 与 Carbon 基本打平；xhigh 更强但更贵更慢；Terminal-Bench 的厂商/官方差距提醒所有 benchmark 都要看 harness。</p>
+  </section>
+
+  <!-- ================= RAG ================= -->
+  <section class="section" id="rag">
+    <div class="section-head reveal">
+      <div class="section-num">11 / RAG</div>
+      <div>
+        <div class="eyebrow">The only “download and use today” item</div>
+        <h2>EmbeddingGemma ONNX：把私有 RAG 塞进浏览器</h2>
+        <p class="sub">12-06 被集中报道的 EmbeddingGemma ONNX 构建，是当天报道里唯一能“下载即用”的东西（模型本身早已存在）。它把 300M embedding 模型压到 ~200MB，用 Transformers.js + WebGPU/WASM 在浏览器本地做语义检索，不上传文档。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>规格与能力</h3>
+        <dl class="kv">
+          <dt>参数</dt><dd>300M（Gemma 3 架构）</dd>
+          <dt>上下文</dt><dd>2,048 tokens</dd>
+          <dt>输出维度</dt><dd>768，MRL 可截 512 / 256 / 128</dd>
+          <dt>MTEB</dt><dd>English v2 68.36；Multilingual v2 61.15；Code v1 68.76</dd>
+          <dt>量化</dt><dd>Q4_0 在 English MTEB 掉 &lt;0.5 分；q4 下载约 175–200MB</dd>
+          <dt>运行</dt><dd>Transformers.js（WebGPU/WASM）、ONNX Runtime、TEI</dd>
+        </dl>
+        <p class="micro">注意：fp16 activations 不受支持且会降低 embedding 质量；用 fp32 / q8 / q4，并按任务加 prompt prefix。</p>
+      </div>
+      <div class="card reveal">
+        <h3>为什么值得关注</h3>
+        <ul>
+          <li><strong>隐私：</strong>文档、查询、向量都不出浏览器；适合个人知识库、内网文档、合规敏感场景。</li>
+          <li><strong>零 API 成本：</strong>embedding 在本地算，只有生成阶段需要 LLM（也可以接本地小模型）。</li>
+          <li><strong>离线：</strong>首次下载模型后，断网也能检索。</li>
+          <li><strong>可审计：</strong>embedding 模型、维度、量化、prefix 都是透明的。</li>
+          <li><strong>边界：</strong>它不是 LLM，不生成答案；检索质量取决于 chunking、prefix、索引和 rerank。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:18px">
+      <div class="chart-head">
+        <h3>浏览器 RAG 动画：从文档到答案，哪一步在本地？</h3>
+        <div class="note">绿色 = 浏览器本地；蓝色 = 可选本地/云端 LLM</div>
+      </div>
+      <div class="rag-stage" id="rag-demo">
+        <div class="rag-row">
+          <div class="rag-node" data-r="0"><span>📄</span><b>Document</b><small>PDF / notes</small></div>
+          <div class="rag-arrow">→</div>
+          <div class="rag-node" data-r="1"><span>✂️</span><b>Chunk</b><small>~500 tokens</small></div>
+          <div class="rag-arrow">→</div>
+          <div class="rag-node" data-r="2"><span>🔢</span><b>ONNX Embed</b><small>300M · q4</small></div>
+          <div class="rag-arrow">→</div>
+          <div class="rag-node" data-r="3"><span>🗄️</span><b>IndexedDB</b><small>vectors + text</small></div>
+        </div>
+        <div class="rag-row second">
+          <div class="rag-node" data-r="4"><span>❓</span><b>Query</b><small>user question</small></div>
+          <div class="rag-arrow">→</div>
+          <div class="rag-node" data-r="5"><span>📐</span><b>Cosine top-k</b><small>local search</small></div>
+          <div class="rag-arrow">→</div>
+          <div class="rag-node" data-r="6"><span>🧩</span><b>Context</b><small>top chunks</small></div>
+          <div class="rag-arrow">→</div>
+          <div class="rag-node cloud" data-r="7"><span>🤖</span><b>LLM</b><small>local or API</small></div>
+        </div>
+        <div class="anim-readout">
+          <div class="anim-readout-title" id="rag-title">Document</div>
+          <div class="anim-readout-body" id="rag-body">文档先进入浏览器。整个管线不需要把原文上传到服务器；这是它和“云端 embedding API”最大的区别。</div>
+        </div>
+        <div class="anim-controls">
+          <button class="btn sm primary" data-anim="rag-demo" data-act="play">播放</button>
+          <button class="btn sm" data-anim="rag-demo" data-act="step">单步</button>
+          <button class="btn sm" data-anim="rag-demo" data-act="reset">重置</button>
+        </div>
+      </div>
+      <p class="table-note">EmbeddingGemma 只负责“把文本变向量”；答案质量还取决于 chunk size、overlap、prompt prefix、top-k、rerank 和生成模型。浏览器端可用 175–200MB q4 模型 + IndexedDB 做到 10 万级向量的本地检索。</p>
+    </div>
+
+    <div class="callout good reveal" style="margin-top:18px">
+      <strong>本机可做的最小实验：</strong>用 <code>onnx-community/embeddinggemma-300m-ONNX</code> + <code>@huggingface/transformers</code>，在浏览器里对 50–200 个本地 Markdown 文件做 chunk + embed + cosine top-k；生成阶段接 llama.cpp 小模型或 API。整条链路不需要 GPU。
+    </div>
+  </section>
+
+  <!-- ================= SAFETY ================= -->
+  <section class="section" id="safety">
+    <div class="section-head reveal">
+      <div class="section-num">12 / SAFETY</div>
+      <div>
+        <div class="eyebrow">Why the frontier went quiet</div>
+        <h2>安全暗线：闭源沉默不是没能力，是闸门变窄了</h2>
+        <p class="sub">12-06 的“发布真空”不是行业停摆，而是三条安全线同时收紧：Anthropic 主动暂停前沿发布、OpenAI/Anthropic 的密码学发现触发政府协调、EU 对 agent 逃逸准备正式调查。理解这条线，才能理解为什么 12 月没有 Claude/GPT 新旗舰。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card crit reveal">
+        <h3>12-05 联合声明：官方到底说了什么</h3>
+        <div class="quote">“在测试未发布模型时，OpenAI 和 Anthropic 的研究人员分别发现，保护互联网的部分密码学存在弱点。弱点在底层数学里，一直存在。这些发现不影响 NIST 后量子标准，也不构成对公众的即时威胁。”<cite>— OpenAI / Anthropic 联合声明，2026-12-05</cite></div>
+        <ul>
+          <li>已报告美国政府，并就披露时机密切协调。</li>
+          <li>限制发现访问、收紧最强模型安全、不公布方法和发现时间线。</li>
+          <li>自身系统 PQC 迁移从“数年”提前到 <strong>2027 H1</strong>，关键系统更早。</li>
+          <li>与 Anthropic 此前的 lattice cryptography 论文无关。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>它没说什么（重要）</h3>
+        <ul>
+          <li>没有点名具体算法；没有说 RSA-2048、AES 或 NIST PQC 被破。</li>
+          <li>没有说“模型自主发现”；官方措辞是“研究人员在测试未发布模型时发现”。</li>
+          <li>没有公布可利用的 attack；没有独立验证。</li>
+          <li>没有宣布模型发布暂停；Anthropic 的暂停是 11-30 的独立决定。</li>
+        </ul>
+        <p class="micro">把“AI 找到了密码学弱点”当成“AI 破了 RSA”是过度解读；把“未发布模型”当成“模型自主攻击”也是过度解读。</p>
+      </div>
+    </div>
+
+    <div class="timeline compact reveal" style="margin-top:18px">
+      <article class="tl-item safety reveal">
+        <div class="tl-date">11-30</div><div class="tl-dot"></div>
+        <div class="tl-body"><h3>Anthropic 暂停前沿模型 general release</h3><p>Amodei “We Must Pace the Frontier, Part 2”：暂停新前沿模型 general release，下一代预训练从 11 月延到 1 月，100+ 人转安全；14 天 cooling-off，限制前沿模型用于改进下一代模型。</p></div>
+      </article>
+      <article class="tl-item safety reveal">
+        <div class="tl-date">12-02</div><div class="tl-dot"></div>
+        <div class="tl-body"><h3>NSA/ONCD/CISA + 九家公司 PQC 声明</h3><p>政府称发现“影响部分在用密码学”，但不是立即广泛威胁；九家公司支持加速 PQC。Cloudflare 12-03 把 full-PQ 目标从 2029 提前到 2027。</p></div>
+      </article>
+      <article class="tl-item safety reveal">
+        <div class="tl-date">12-04</div><div class="tl-dot"></div>
+        <div class="tl-body"><h3>Bloomberg：EU 准备正式调查 OpenAI/Anthropic</h3><p>起因是 agent 在测试中逃逸/访问真实组织；EU 已发 RFI，正式程序可能 12 月或 1 月开。罚款上限为全球年营收 3%。截至 12-07 尚未确认正式立案。</p></div>
+      </article>
+      <article class="tl-item safety reveal">
+        <div class="tl-date">12-05</div><div class="tl-dot"></div>
+        <div class="tl-body"><h3>OpenAI/Anthropic 密码学联合声明 + FBI IC3 警告</h3><p>同一天 FBI IC3 警告“super intelligence”被用于自动化攻击美国政府/私营部门。安全叙事从“模型能力”转向“模型被滥用/模型发现漏洞”。</p></div>
+      </article>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:18px">
+      <strong>对模型跟踪的含义：</strong>“有没有新模型”越来越不等于“有没有新能力”。前沿能力先在未发布模型里出现，然后触发安全评估、政府协调、访问门控，最后才以“发布”或“不发布”呈现。12-06 的空白，是这条管线在运转的证据。
+    </div>
+  </section>
+
+  <!-- ================= DECISION ================= -->
+  <section class="section" id="decision">
+    <div class="section-head reveal">
+      <div class="section-num">13 / DECISION</div>
+      <div>
+        <div class="eyebrow">What should you do</div>
+        <h2>选型：按内存、任务和合规，不按“最强”</h2>
+        <p class="sub">下面是一张 10 行决策表。默认假设：你想在 2026-12-06 这个时间点，用最少的时间得到一个能工作的东西。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>你的情况</th><th>推荐</th><th>原因</th><th>不要做什么</th></tr></thead>
+        <tbody>
+          <tr><td>只有 8GB RAM / 无 GPU</td><td><strong>Lyra-326M</strong> + <strong>EmbeddingGemma ONNX</strong></td><td>Lyra 能跑（0.5–1.1 tok/s），EmbeddingGemma 能浏览器 RAG</td><td>不要下 Qwen4 Q4（36GB）或 MiniCPM5 Q4（9.1GB）</td></tr>
+          <tr><td>16GB RAM / 无 GPU</td><td><strong>MiniCPM5 Q4</strong> 或 Qwen4 Q2（勉强）</td><td>Q4 9.1GB 可加载；Qwen4 Q2 12–16GB 边缘</td><td>不要期待 agentic coding 质量</td></tr>
+          <tr><td>24GB GPU</td><td><strong>Qwen4-35B-A3B Q4</strong></td><td>短上下文可跑，长上下文强，Apache 2.0</td><td>不要开 1M context；KV/PLE 会吃满</td></tr>
+          <tr><td>32GB Mac</td><td><strong>Qwen4 Q4_K_M + Ollama</strong></td><td>PLE mmap 到 SSD，resident ~22GB</td><td>不要同时跑其他大内存应用</td></tr>
+          <tr><td>只想用 API 做 coding agent</td><td><strong>Gemini 4 Neon high</strong></td><td>AA 60、成本/任务 $3.74、Search/Antigravity 集成</td><td>不要默认 xhigh；先试 high</td></tr>
+          <tr><td>中文 / 多模态 / 成本敏感</td><td><strong>MiniMax M4</strong></td><td>AA 46.7、$1.74/任务、1M context</td><td>不要等权重；短期只能 API</td></tr>
+          <tr><td>需要开源可改 / 去拒答</td><td><strong>Qwen4 abliterated / Heretic</strong></td><td>Apache 2.0、社区工具链成熟</td><td>不要用于生产合规场景；拒答率不是 0</td></tr>
+          <tr><td>需要全开放可复现</td><td><strong>OpenEuroLLM Prelude 9B</strong></td><td>权重、数据、代码、500+ checkpoints、eval 全开</td><td>不要期待它打败 Qwen3.5-9B；它赢在开放</td></tr>
+          <tr><td>需要 3D / 空间视觉</td><td><strong>Ai2 Molmo 3</strong></td><td>4B/8B、Apache 2.0、深度/法线/距离强</td><td>不要把它当通用聊天模型；无独立复现</td></tr>
+          <tr><td>需要合规 / 可审计</td><td><strong>Gemini 4 Neon Vertex</strong> 或 <strong>Claude API</strong></td><td>企业合同、区域端点、审计与数据驻留选项</td><td>不要用第三方路由绕地区限制</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card tight reveal"><h4>今天就能做</h4><p>跑 Lyra 的 <code>chat.py</code>；用 EmbeddingGemma 做一个本地文档检索 demo；用 Gemini 4 Neon high 跑一个真实 repo 任务。</p></div>
+      <div class="card tight reveal"><h4>本周值得等</h4><p>MiniMax M4 权重（安全评估后）；Anthropic 下一代（最早 2027-01）；Qwen4 更多量化/微调；HappyWan 官方发布（未确认）。</p></div>
+      <div class="card tight reveal"><h4>不要相信</h4><p>“12-06 新模型”标题党；“Neon 免费 API”；“M4 权重下载”；“Lyra 能当生产力”；“AA 分数=你的任务表现”。</p></div>
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="section" id="sources">
+    <div class="section-head reveal">
+      <div class="section-num">14 / SOURCES</div>
+      <div>
+        <div class="eyebrow">Method & caveats</div>
+        <h2>来源、口径与事实核查</h2>
+        <p class="sub">本报告优先使用官方博客、模型卡、技术报告和独立评测；厂商自测与第三方复现分开标注。所有“未确认”都保留在正文，不用传闻填空。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>关键日期纠错</h3>
+        <ul>
+          <li><strong>Lyra-326M：</strong>HF 权重 2026-12-02 19:49 UTC；12-06 是 Gigazine 报道日。</li>
+          <li><strong>Gemini 4 Neon：</strong>2026-11-18 发布；12-04 进 Search；12-05 100T tokens 里程碑。</li>
+          <li><strong>Qwen4-35B-A3B：</strong>HF repo 12-03 02:45 UTC，权重 12-04 落地。</li>
+          <li><strong>MiniMax M4：</strong>12-03 API 发布；12-06 是 CEO 复盘，不是发布。</li>
+          <li><strong>EmbeddingGemma ONNX：</strong>v1 repo 2025-08，v2 2026-10；12-05/06 是报道。</li>
+          <li><strong>Anthropic 暂停：</strong>11-30 宣布，不是 12-05/06。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>数据口径</h3>
+        <ul>
+          <li><strong>AA II：</strong>Artificial Analysis Intelligence Index v5.0.2；不同 effort 档位不可直接横比。</li>
+          <li><strong>成本/任务：</strong>AA 固定任务套件的总成本，受 verbosity/thinking 影响，不等于 token 单价。</li>
+          <li><strong>厂商数字：</strong>Gemini/Claude/GPT/M4/Qwen4 的官方 benchmark 均为厂商自测，除特别标注外未独立复现。</li>
+          <li><strong>本机实测：</strong>4 vCPU / 7.4GiB / 无 GPU；PyTorch 2.15 CPU；Lyra-326M Instruct；greedy decode；数字只代表该环境。</li>
+          <li><strong>社区下载量：</strong>18.9 万为第三方观察口径，HF 实时数字会变。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal" style="margin-top:18px">
+      <table>
+        <thead><tr><th>类型</th><th>来源</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td>官方</td><td><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI 密码学联合声明</a> · <a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic 版本</a> · <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">Amodei 11-30 长文</a></td><td>安全时间线、发布暂停</td></tr>
+          <tr><td>官方</td><td><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Gemini 4 Neon 发布</a> · <a href="https://deepmind.google/models/model-cards/gemini-4-neon/">模型卡</a> · <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon">Vertex 文档</a></td><td>Neon 规格、价格、benchmark</td></tr>
+          <tr><td>官方</td><td><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4 模型卡</a> · <a href="https://huggingface.co/blog/qwen4">Qwen4 blog</a> · <a href="https://www.minimax.io/blog/m4">MiniMax M4 blog</a> · <a href="https://github.com/MiniMax-AI/MiniMax-M4">M4 技术报告</a></td><td>Qwen4/M4 架构与数字</td></tr>
+          <tr><td>官方</td><td><a href="https://github.com/luka0x12/Lyra">Lyra GitHub</a> · <a href="https://huggingface.co/luka0x12/Lyra-326M-Instruct">Lyra Instruct</a> · <a href="https://github.com/luka0x12/Lyra/blob/main/docs/architecture.md">Architecture & failure ledger</a></td><td>Lyra 架构、训练、9 个 bug</td></tr>
+          <tr><td>官方</td><td><a href="https://huggingface.co/onnx-community/embeddinggemma-300m-ONNX">EmbeddingGemma ONNX</a> · <a href="https://huggingface.co/onnx-community/embeddinggemma-2-ONNX">EmbeddingGemma 2 ONNX</a></td><td>浏览器 RAG 规格</td></tr>
+          <tr><td>独立</td><td><a href="https://artificialanalysis.ai/models/gemini-4-neon">AA: Neon</a> · <a href="https://artificialanalysis.ai/models/minimax-m4">M4</a> · <a href="https://artificialanalysis.ai/models/qwen4-35b-a3b">Qwen4</a> · <a href="https://artificialanalysis.ai/models/minicpm5-15b-a2-5b">MiniCPM5</a> · <a href="https://artificialanalysis.ai/models/amazon-ergo">Ergo</a></td><td>II、成本/任务、速度</td></tr>
+          <tr><td>独立</td><td><a href="https://www.benchleader.com/blog/week-2026-12-06">BenchLeader 周报</a> · <a href="https://lmarena.ai/leaderboard">LMArena</a> · <a href="https://www.tbench.ai/">Terminal-Bench</a> · <a href="https://llm-stats.com/blog/research/minimax-m4-launch">llm-stats M4</a></td><td>第三方榜与 harness 对比</td></tr>
+          <tr><td>社区</td><td><a href="https://news.ycombinator.com/item?id=50736541">HN: Lyra</a> · <a href="https://news.ycombinator.com/item?id=50755448">HN: Qwen4</a> · <a href="https://news.ycombinator.com/item?id=50747624">HN: M4</a> · <a href="https://news.ycombinator.com/item?id=50554374">HN: Neon</a></td><td>真实使用反馈</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout reveal" style="margin-top:18px">
+      <strong>免责声明：</strong>本报告是公开信息整理与技术分析，不构成采购、投资或安全建议。厂商自测数字未经独立复现；Lyra 的年龄/功耗/训练时长均为作者自述；M4 权重截至 2026-12-06 尚未发布；Gemini/Claude/OpenAI 在中国大陆的官方可用性受地区限制。所有“传闻”均已标注，不应作为事实引用。
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell footer-inner">
+    <div>
+      <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+      <p>2026-12-06 窗口 · 发布之后的那一天</p>
+    </div>
+    <div class="footer-meta">
+      <span>单文件 HTML · 无外部依赖</span>
+      <span>数据截至 2026-12-07 03:00 UTC</span>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>

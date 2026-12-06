@@ -1,0 +1,1592 @@
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#overview">概览</a>
+      <a href="#timeline">时间线</a>
+      <a href="#matrix">矩阵</a>
+      <a href="#open">开源可玩性</a>
+      <a href="#closed">闭源体验</a>
+      <a href="#evals">评测洞察</a>
+      <a href="#qwen4">Qwen4 深潜</a>
+      <a href="#m4">M4 深潜</a>
+      <a href="#others">其他模型</a>
+      <a href="#decision">选型</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <div class="nav-date">2026-12-05 · UTC+8</div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span class="dot"></span> LLM Radar · 2026-12-05 · 72-hour window</div>
+        <h1>开源落地日，<br><span class="grad">闭源静默时</span></h1>
+        <p class="lede">
+          过去 72 小时，<strong>Qwen4-35B-A3B</strong> 把 1M 上下文的模型权重压进一个 36GB 的本地文件（KV 另算）；
+          <strong>MiniMax M4</strong> 把 2.74T 参数做成 API、一份 78 页 PDF 和一句“weights soon”；
+          <strong>MedGemma 2</strong> 把医疗 agent 放进医院 VPC。
+          12-05 没有新的闭源 frontier 首发——但这一天，<strong>“可下载”本身第一次成了产品差异</strong>。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#overview">先读一分钟版本 →</a>
+          <a class="btn" href="#qwen4">跳到技术动画</a>
+          <a class="btn" href="#open">本机能不能跑？</a>
+        </div>
+        <div class="micro" style="margin-top:18px">4 个核心模型 · 9 个窗口内发布 · 1 次本机实测 · 主要数据图表可切换表格视图</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="radar">
+          <div class="sweep"></div>
+          <span class="radar-node n1"></span>
+          <span class="radar-node n2"></span>
+          <span class="radar-node n3"></span>
+          <span class="radar-node n4"></span>
+          <div class="radar-core">
+            <div>
+              <div class="big">4 + 9</div>
+              <div class="small">core models / adjacent releases</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <div class="stat-strip">
+    <div class="stat qwen">
+      <div class="v">Qwen4-35B-A3B</div>
+      <div class="l">35B main / ~57B stored · 3.8B active · 1M ctx · Apache 2.0</div>
+      <div class="tag">Q4 文件 36GB；24–32GB 设备可跑</div>
+    </div>
+    <div class="stat m4">
+      <div class="v">MiniMax M4</div>
+      <div class="l">2.74T total · 66B active · 1M ctx</div>
+      <div class="tag">API 可用；权重未放，FP4 仍需 ~1.4TB</div>
+    </div>
+    <div class="stat med">
+      <div class="v">MedGemma 2</div>
+      <div class="l">26B-A4B + E4B · 86.3 MedAgentBench</div>
+      <div class="tag">HAI-DEF 门控；E4B 4–5GB 可上手机</div>
+    </div>
+    <div class="stat host">
+      <div class="v">本机 4 vCPU / 7.4GB</div>
+      <div class="l">无 GPU · 35GB free disk</div>
+      <div class="tag">Qwen4 跑不动；E4B Q2 可冒烟</div>
+    </div>
+  </div>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section class="section" id="overview">
+    <div class="section-head reveal">
+      <div class="section-num">01 / OVERVIEW</div>
+      <div>
+        <div class="eyebrow">One-minute version</div>
+        <h2>先给结论：昨天不是“又一个模型日”，而是“开放权重兑现日”</h2>
+        <p class="sub">严格按 12-05 首发算，几乎没有新的前沿 LLM。真正发生的是：12-03～12-04 发布的一批模型，在 12-05 完成权重落地、评测解禁、社区实测和二次创作。下面六条是整份报告的主轴。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card qwen reveal">
+        <div class="card-head">
+          <h3>主线一：Qwen4 把“开放权重”做成了可交付产品</h3>
+          <div class="badges"><span class="badge open">Apache 2.0</span><span class="badge blue">可下载</span></div>
+        </div>
+        <p>HF blog 12-04 发布、中国媒体 12-05 集中报道。Apache 2.0、原生多模态、1M 上下文、llama.cpp / Ollama / vLLM / SGLang / MLX day-0。Q4_K_M 36GB，PLE 表可 mmap 到 SSD，32GB Mac 能跑；24GB GPU 可跑短上下文。它不是“参数最大的开源模型”，但它是当天<strong>唯一一个下载后立刻能干活的 frontier-class 模型</strong>。</p>
+        <p class="micro">关键数字：35B 主参数 + 20.5B PLE + 2B MTP ≈ 57B stored；3.8B active；10 × (3 GDN + 1 QSA)。</p>
+      </div>
+      <div class="card m4 reveal">
+        <div class="card-head">
+          <h3>主线二：M4 把“开放权重”说成了未来时</h3>
+          <div class="badges"><span class="badge pending">weights soon</span><span class="badge closed">API only</span></div>
+        </div>
+        <p>2.74T / 66B active、68 层、384 experts、1M 上下文、MSA2 + MFlashKV、Ascend 950DT 上 1,589 tok/s/chip。技术报告很硬，API 价格也狠（$0.80/$3.10）。但 GitHub 只有 README、PDF 和图片，没有 LICENSE、没有 safetensors、没有 HF 页面。AA 目前仍把它标成 proprietary。它更像“开放权重承诺 + 系统级 co-design 展示”，不是今天能自托管的模型。</p>
+        <p class="micro">关键数字：即使用 FP4，2.74T 也要 ~1.37TB 权重；4-bit 本地部署约 1.4TB。</p>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:16px">
+      <div class="card tight reveal">
+        <h4>③ 垂直模型比通用模型更“开放”</h4>
+        <p>MedGemma 2 用 HAI-DEF 门控开放权重，26B-A4B 单卡 80GB、E4B 4–5GB 上手机；Arcus 则完全闭源，只卖平台。垂直模型的“开放”首先是一份许可，而不是一个 checkpoint。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>④ 评测的主战场从“知识”转向“流程”</h4>
+        <p>MedAgentBench 看工具调用，adherence-bench 看每一步是否遵守业务 SOP，Terminal Bench / SWE-Marathon 看长程执行。分数不再是 MMLU，而是“能不能把事做完、做对、做得便宜”。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>⑤ 1M 上下文的瓶颈从 KV 变成“存储层级”</h4>
+        <p>Qwen4 用 30 层固定状态 GDN + 10 层 QSA，把 KV 压到 ~8GiB NVFP4/1M；M4 直接把冷 KV 放 SSD。两家都在做同一件事：把 HBM 从上下文的线性成本里解放出来。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>⑥ 小激活 ≠ 小模型</h4>
+        <p>Qwen4 的 3.8B active 很诱人，但 stored 57B、Q4 36GB、长上下文还要 KV。M4 的 66B active 更极端，stored 2.74T。买硬件时看 stored + KV，不要只看 active。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>⑦ 社区实测比榜单更刺眼</h4>
+        <p>Qwen4 在 HN 被称为“同尺寸新 SOTA”，也被吐槽 prompt adherence 和 tool use 不稳；M4 被质疑 M2/M3 benchmark overfit、权重跳票。厂商自测和第三方实测要分开看。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>⑧ 本机结论：能读、能算、不能跑大的</h4>
+        <p>4 vCPU / 7.4GB RAM / 无 GPU：Qwen4 最小 3-bit 也要 17–19GB resident；M4 完全不可能。能做的只有配置检查、API 客户端、评测整理，以及 E4B Q2 级别的 CPU 冒烟。</p>
+      </div>
+    </div>
+
+    <div class="callout warn reveal">
+      <strong>日期纠错（重要）：</strong> Qwen4-35B-A3B 的 HF blog 标注 <code>December 4, 2026</code>，MiniMax M4、Decagon Arcus、MedGemma 2、Crashtral、Prelude 9B、Molmo 3 均落在 12-03～12-04。12-05 是这些发布的<strong>集中报道与权重落地日</strong>，不是它们的首发日。把“12-05 窗口”理解成“过去 72 小时”更准确。
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section class="section" id="timeline">
+    <div class="section-head reveal">
+      <div class="section-num">02 / TIMELINE</div>
+      <div>
+        <div class="eyebrow">Release window</div>
+        <h2>72 小时发布窗口：开源密集，闭源只有“可用性扩展”</h2>
+        <p class="sub">颜色区分开放性：<span style="color:var(--aqua)">青 = 开放权重</span>、<span style="color:var(--yellow)">黄 = 权重待放</span>、<span style="color:var(--orange)">橙 = 闭源/API</span>、<span style="color:var(--violet)">紫 = 垂直/相邻发布</span>。12-05 本身没有新的前沿闭源 LLM。</p>
+      </div>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="tl-item pending">
+        <div class="tl-date">12-03 · 北京/美国同日</div>
+        <div class="tl-title">MiniMax M4 发布 · 2.74T / 66B active · API + 技术报告</div>
+        <div class="tl-desc">M Plan、MiniMax Code 同步上线；GitHub 只有 README / PDF / figures，权重“soon”。AA 暂标 proprietary。</div>
+      </div>
+      <div class="tl-item closed">
+        <div class="tl-date">12-03</div>
+        <div class="tl-title">Decagon Arcus + adherence-bench · &gt;500B 闭源客服编排模型</div>
+        <div class="tl-desc">流程遵循 75.6%，$0.0107/task，1.55s 估算延迟；benchmark 代码 MIT，模型权重不公开。</div>
+      </div>
+      <div class="tl-item adjacent">
+        <div class="tl-date">12-03</div>
+        <div class="tl-title">Mistral Crashtral · 1.5B 物理仿真基座</div>
+        <div class="tl-desc">正面碰撞 FEA 代理，55,049 次仿真训练；权重 2027-01 上 HF。不是 LLM，但“垂直世界模型”值得关注。</div>
+      </div>
+      <div class="tl-item open">
+        <div class="tl-date">12-03</div>
+        <div class="tl-title">OpenEuroLLM Prelude 9B · 全开放欧洲基座</div>
+        <div class="tl-desc">35 语言、10T tokens、Apache 2.0，数据/代码/中间 checkpoint/logs 全放；base model，不是 instruct。</div>
+      </div>
+      <div class="tl-item open">
+        <div class="tl-date">12-03</div>
+        <div class="tl-title">Salesforce SOV-Omni-1-Mini · 31B 开放语音 agent</div>
+        <div class="tl-desc">语音进、动作出，可调用 CRM 工具；English only，需要单独 TTS。</div>
+      </div>
+      <div class="tl-item open">
+        <div class="tl-date">12-03</div>
+        <div class="tl-title">Ai2 Molmo 3 · 4B / 8B 开放 3D VLM</div>
+        <div class="tl-desc">深度、法线、点间距离、跨视角匹配、3D bounding box；4B 16GB GPU，8B 24GB。</div>
+      </div>
+      <div class="tl-item closed">
+        <div class="tl-date">12-03</div>
+        <div class="tl-title">Microsoft MAI Transcribe 2.5 · 65 语言语音识别</div>
+        <div class="tl-desc">1 小时音频 &lt;6 秒，FLEURS WER 4.5%，$0.10/小时；Foundry / OpenRouter / Microsoft Labs / Vercel。</div>
+      </div>
+      <div class="tl-item open">
+        <div class="tl-date">12-04 · HF blog</div>
+        <div class="tl-title">Qwen4-35B-A3B 正式开源 · Apache 2.0 · 1M 上下文</div>
+        <div class="tl-desc">35B 主参数 + 20.5B PLE + 2B MTP；day-0 transformers / llama.cpp / vLLM / SGLang / MLX / Ollama。</div>
+      </div>
+      <div class="tl-item open">
+        <div class="tl-date">12-03/04</div>
+        <div class="tl-title">Google MedGemma 2 · 26B-A4B + E4B 医疗 agent</div>
+        <div class="tl-desc">FHIR/SQL、Python 临床计算、文献引用；HAI-DEF 门控，Vertex AI Model Garden / HF / AI Edge Gallery。</div>
+      </div>
+      <div class="tl-item open">
+        <div class="tl-date">12-04</div>
+        <div class="tl-title">Multiverse Ash · CompactifAI 压缩 π0.5</div>
+        <div class="tl-desc">Ash-Droid 1.51B / 3.02GB，Ash-Libero 1.46B / 2.92GB；8GB Jetson Orin Nano 可跑。</div>
+      </div>
+      <div class="tl-item closed">
+        <div class="tl-date">12-04</div>
+        <div class="tl-title">Gemini 4 Neon 向全球 AI Pro/Ultra 开放</div>
+        <div class="tl-desc">不是新模型，是可用性扩展；Gemini 4 家族继续以 Carbon / Hydrogen / Neon / Live 分层。</div>
+      </div>
+      <div class="tl-item adjacent">
+        <div class="tl-date">12-05 · 新闻窗口</div>
+        <div class="tl-title">权重下载、微调爆发、评测传播：没有新的前沿闭源 LLM</div>
+        <div class="tl-desc">Qwen4 社区微调 2 小时内出现；Arcus / MedGemma 2 / MAI Transcribe 2.5 的评测集中扩散；Gemini 4 Gluon 只是代码泄露，未发布。</div>
+      </div>
+    </div>
+
+    <div class="callout violet reveal">
+      <strong>一句话看懂：</strong> 12-03 是“发布日”，12-04 是“权重日”，12-05 是“评测与二创日”。如果你是开发者，真正要动手的窗口是 12-04 之后；如果你是决策者，12-05 的新闻标题会高估“昨天首发了多少东西”。
+    </div>
+  </section>
+
+  <!-- ================= MATRIX ================= -->
+  <section class="section" id="matrix">
+    <div class="section-head reveal">
+      <div class="section-num">03 / MATRIX</div>
+      <div>
+        <div class="eyebrow">Model matrix</div>
+        <h2>把“开源”拆成四个问题，矩阵立刻清楚</h2>
+        <p class="sub">“Open”在 2026 年已经不是二元标签。真正决定能不能用的是四件事：权重能否下载、许可能否商用、架构能否复现、生态是否 day-0。下表把窗口内 10 个模型按这四问拆开。</p>
+      </div>
+    </div>
+
+    <div class="grid-4 reveal" style="margin-bottom:16px">
+      <div class="card tight flat"><h4>① 权重</h4><p>能不能今天 <code>git clone</code> / <code>ollama pull</code>？M4 的答案是“soon”，Qwen4 的答案是“now”。</p></div>
+      <div class="card tight flat"><h4>② 许可</h4><p>Apache 2.0 可商用；HAI-DEF 是门控 + 使用限制；Arcus 完全闭源。许可证决定法务成本。</p></div>
+      <div class="card tight flat"><h4>③ 可复现</h4><p>有没有 config、tokenizer、技术报告、训练数据说明？Qwen4 / Prelude 9B 的信息完整度最高。</p></div>
+      <div class="card tight flat"><h4>④ 生态</h4><p>llama.cpp / vLLM / SGLang / MLX day-0 决定“下载后多久能跑”。Qwen4 是当天唯一全绿。</p></div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th>模型</th><th>公司</th><th>日期</th><th>开放性</th><th>参数 / 激活</th><th>上下文</th><th>许可</th><th>获取方式</th><th>本机可行性</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Qwen4-35B-A3B</strong></td><td>阿里 Qwen</td><td>12-04</td>
+            <td><span class="badge open">开放权重</span></td><td>35B + 20.5B PLE + 2B MTP / 3.8B</td><td>1M</td><td>Apache 2.0</td>
+            <td>HF / ModelScope / Ollama / Qwen Cloud</td><td><span style="color:var(--crit)">不可实用</span>（Q4 36GB；最小 3-bit 17–19GB resident）</td>
+          </tr>
+          <tr>
+            <td><strong>MiniMax M4</strong></td><td>MiniMax</td><td>12-03</td>
+            <td><span class="badge pending">权重 soon</span></td><td>2.74T / 66B</td><td>1M</td><td>TBD</td>
+            <td>API / M Plan / MiniMax Code</td><td><span style="color:var(--crit)">不可能</span>（FP4 ~1.37TB）</td>
+          </tr>
+          <tr>
+            <td><strong>MedGemma 2 26B-A4B</strong></td><td>Google</td><td>12-03/04</td>
+            <td><span class="badge gated">门控权重</span></td><td>25.2B / 3.8B</td><td>128K</td><td>HAI-DEF</td>
+            <td>HF gated / Vertex AI Model Garden</td><td><span style="color:var(--crit)">不可</span>（BF16 ~58GB；单卡 80GB）</td>
+          </tr>
+          <tr>
+            <td><strong>MedGemma 2 E4B</strong></td><td>Google</td><td>12-03/04</td>
+            <td><span class="badge gated">门控权重</span></td><td>4.5B eff / ~8B incl. PLE</td><td>128K</td><td>HAI-DEF</td>
+            <td>HF / LiteRT-LM / AI Edge Gallery</td><td><span style="color:var(--warn)">勉强</span>（4–5GB 4-bit；CPU 慢）</td>
+          </tr>
+          <tr>
+            <td><strong>Decagon Arcus</strong></td><td>Decagon</td><td>12-03</td>
+            <td><span class="badge closed">闭源</span></td><td>&gt;500B（active 未披露）</td><td>未披露</td><td>Proprietary</td>
+            <td>Decagon platform（demo）</td><td><span style="color:var(--crit)">无权重</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mistral Crashtral</strong></td><td>Mistral</td><td>12-03</td>
+            <td><span class="badge pending">2027-01 放权重</span></td><td>1.5B（另有 29M / 358M）</td><td>n/a</td><td>TBD</td>
+            <td>Mistral 预览 / 合作评估</td><td><span style="color:var(--warn)">未来可</span>（1.5B）</td>
+          </tr>
+          <tr>
+            <td><strong>Prelude 9B</strong></td><td>OpenEuroLLM</td><td>12-03</td>
+            <td><span class="badge open">全开放</span></td><td>9B dense</td><td>256K</td><td>Apache 2.0</td>
+            <td>HF / 数据 / 代码 / logs</td><td><span style="color:var(--good)">可慢跑</span>（Q4 ~5.5GB；CPU 可）</td>
+          </tr>
+          <tr>
+            <td><strong>Molmo 3</strong></td><td>Ai2</td><td>12-03</td>
+            <td><span class="badge open">开放权重</span></td><td>4B / 8B VLM</td><td>n/a</td><td>Apache 2.0</td>
+            <td>HF / Ai2 Playground / vLLM</td><td><span style="color:var(--warn)">4B 可</span>（16GB GPU）</td>
+          </tr>
+          <tr>
+            <td><strong>SOV-Omni-1-Mini</strong></td><td>Salesforce</td><td>12-03</td>
+            <td><span class="badge open">开放权重</span></td><td>31B</td><td>n/a</td><td>Apache 2.0</td>
+            <td>HF / Salesforce</td><td><span style="color:var(--crit)">不可</span>（31B；需 TTS）</td>
+          </tr>
+          <tr>
+            <td><strong>MAI Transcribe 2.5</strong></td><td>Microsoft</td><td>12-03</td>
+            <td><span class="badge closed">闭源 API</span></td><td>未披露（语音）</td><td>n/a</td><td>Proprietary</td>
+            <td>Foundry / OpenRouter / Vercel</td><td><span style="color:var(--good)">API 可用</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">“本机”一列基于 4 vCPU / 7.4GiB RAM / 无 GPU / 35GiB free disk 的现状；Qwen4 的 3-bit resident 数据来自社区实测口径，随上下文长度与 PLE 是否 offload 波动。Q6_K 为 HF blog 口径，ggml-org 仓库当前可见 Q2_K / Q4_K / Q4_K_M / Q8_0，具体以仓库文件为准。</p>
+  </section>
+
+  <!-- ================= OPEN SOURCE ================= -->
+  <section class="section" id="open">
+    <div class="section-head reveal">
+      <div class="section-num">04 / OPEN WEIGHTS</div>
+      <div>
+        <div class="eyebrow">Environment &amp; local feasibility</div>
+        <h2>开源模型要什么环境？先把“文件大小”和“常驻内存”分开</h2>
+        <p class="sub">Qwen4 的营销数字是“18GB 内存能跑”，实际要拆成三件事：下载文件、常驻权重、KV cache。PLE 表可以 mmap 到 SSD，所以“文件 36GB”不等于“内存 36GB”；但 3-bit 的 17–19GB resident 仍然是 7.4GB 本机跨不过去的线。</p>
+      </div>
+    </div>
+
+    <div class="grid-2-1">
+      <div class="chart-card reveal">
+        <div class="chart-head">
+          <h3>Qwen4-35B-A3B：常驻内存阶梯</h3>
+          <span class="note">resident RAM · GB · 社区/厂商口径</span>
+        </div>
+        <svg class="chart" viewBox="0 0 760 330" role="img" aria-label="Qwen4 各量化档位的常驻内存对比">
+          <!-- grid -->
+          <g>
+            <line class="grid" x1="120" y1="30" x2="120" y2="286"></line>
+            <line class="grid" x1="260" y1="30" x2="260" y2="286"></line>
+            <line class="grid" x1="400" y1="30" x2="400" y2="286"></line>
+            <line class="grid" x1="540" y1="30" x2="540" y2="286"></line>
+            <line class="grid" x1="680" y1="30" x2="680" y2="286"></line>
+          </g>
+          <!-- host threshold -->
+          <line x1="161" y1="24" x2="161" y2="292" stroke="#dc3c3d" stroke-width="2" opacity="0.9"></line>
+          <text x="166" y="20" fill="#ff8b8c" font-size="10" font-family="monospace">本机 7.4GB</text>
+          <!-- bars -->
+          <g font-family="monospace" font-size="11">
+            <text x="112" y="52" text-anchor="end" fill="#8ea0b5">2-bit</text>
+            <rect x="120" y="40" width="163" height="16" rx="4" fill="#338ced" data-tip="2-bit UD-IQ2_XXS：下载 23.4GB，resident 约 12–16GB；16GB 设备可试，质量有损"></rect>
+            <text x="292" y="52" fill="#e8eef5">12–16 GB</text>
+
+            <text x="112" y="90" text-anchor="end" fill="#8ea0b5">3-bit</text>
+            <rect x="120" y="78" width="212" height="16" rx="4" fill="#338ced" data-tip="3-bit UD-IQ3_XXS：下载 28.7GB，resident 约 17–19GB；24GB 设备甜点，质量可接受"></rect>
+            <text x="341" y="90" fill="#e8eef5">17–19 GB</text>
+
+            <text x="112" y="128" text-anchor="end" fill="#8ea0b5">Q4_K_M</text>
+            <rect x="120" y="116" width="253" height="16" rx="4" fill="#338ced" data-tip="Q4_K_M：下载 32.9–36GB，PLE mmap 后 resident 约 21.9GB；32GB Mac / 24GB GPU 舒适线"></rect>
+            <text x="382" y="128" fill="#e8eef5">21.9 GB</text>
+
+            <text x="112" y="166" text-anchor="end" fill="#8ea0b5">Q6_K</text>
+            <rect x="120" y="154" width="338" height="16" rx="4" fill="#338ced" data-tip="Q6_K：下载约 51GB，resident 约 29.2GB；建议 48GB 统一内存"></rect>
+            <text x="467" y="166" fill="#e8eef5">29.2 GB</text>
+
+            <text x="112" y="204" text-anchor="end" fill="#8ea0b5">Q8_0</text>
+            <rect x="120" y="192" width="435" height="16" rx="4" fill="#338ced" data-tip="Q8_0：ggml-org 约 49.0GB / Unsloth 约 59.4GB（分片与 PLE 口径差异），resident 约 37.6GB；建议 64GB 统一内存"></rect>
+            <text x="564" y="204" fill="#e8eef5">37.6 GB</text>
+
+            <text x="112" y="242" text-anchor="end" fill="#8ea0b5">BF16</text>
+            <rect x="120" y="230" width="640" height="16" rx="4" fill="#338ced" data-tip="BF16：113.7GB；H200 141GB 单卡可放权重，但长上下文仍需 KV 预算"></rect>
+            <text x="750" y="224" text-anchor="end" fill="#e8eef5" font-weight="600">113.7 GB</text>
+          </g>
+          <g class="tick">
+            <text x="120" y="312" text-anchor="middle">0</text>
+            <text x="260" y="312" text-anchor="middle">25</text>
+            <text x="400" y="312" text-anchor="middle">50</text>
+            <text x="540" y="312" text-anchor="middle">75</text>
+            <text x="680" y="312" text-anchor="middle">100+</text>
+          </g>
+          <text x="400" y="326" text-anchor="middle" class="muted-label">resident RAM（GB，示意；2/3-bit 为区间中值）</text>
+        </svg>
+        <div class="chart-legend">
+          <span class="key"><span class="swatch" style="background:var(--blue)"></span>Qwen4 resident</span>
+          <span class="key"><span class="swatch" style="background:var(--crit)"></span>本机 7.4GB 上限</span>
+        </div>
+        <details class="table-view">
+          <summary>表格视图 / 数据口径</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>档位</th><th class="num">下载</th><th class="num">resident RAM</th><th>建议设备</th><th>备注</th></tr></thead>
+              <tbody>
+                <tr><td>UD-IQ1_S</td><td class="num">21.3GB</td><td class="num">~12–16GB</td><td>16GB</td><td>1-bit 级，质量风险最高</td></tr>
+                <tr><td>UD-IQ2_XXS</td><td class="num">23.4GB</td><td class="num">~12–16GB</td><td>16GB</td><td>2-bit，短上下文可试</td></tr>
+                <tr><td>UD-IQ3_XXS</td><td class="num">28.7GB</td><td class="num">17–19GB</td><td>24GB</td><td>3-bit，社区“甜点”</td></tr>
+                <tr><td>Q4_K_M</td><td class="num">32.9–36GB</td><td class="num">21.9GB</td><td>24GB GPU / 32GB Mac</td><td>默认推荐；PLE 可 mmap</td></tr>
+                <tr><td>Q6_K</td><td class="num">~51GB</td><td class="num">29.2GB</td><td>48GB</td><td>质量更稳</td></tr>
+                <tr><td>Q8_0</td><td class="num">49.0–59.4GB</td><td class="num">37.6GB</td><td>64GB</td><td>接近 BF16；口径差异见注</td></tr>
+                <tr><td>BF16</td><td class="num">113.7GB</td><td class="num">113.7GB</td><td>H200 141GB / 多卡</td><td>服务端基线</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="card host reveal">
+        <h3>本机审计</h3>
+        <dl class="kv">
+          <dt>CPU</dt><dd>4 vCPU · Xeon Platinum（KVM）</dd>
+          <dt>RAM</dt><dd>7.4GiB（可用 ~4.8GiB）</dd>
+          <dt>GPU</dt><dd>无 · 无 CUDA / Metal</dd>
+          <dt>Disk</dt><dd>35GiB free</dd>
+          <dt>结论</dt><dd style="color:var(--crit)">Qwen4 / M4 / MedGemma 26B 均不可实用运行</dd>
+        </dl>
+        <hr class="hr">
+        <h4>还能做什么？</h4>
+        <ul>
+          <li><strong>配置与结构验证</strong>：读 <code>config.json</code>、tokenizer、GGUF metadata，算参数/KV 预算。</li>
+          <li><strong>API 客户端</strong>：Qwen Cloud、MiniMax、OpenRouter；本机只负责网络请求。</li>
+          <li><strong>小模型</strong>：0.5–2B Q4 可 CPU 慢跑（与本轮新模型无关）。</li>
+          <li><strong>垂直小模型冒烟</strong>：MedGemma 2 E4B Q2（3.46GB）理论上可塞进 7.4GB，见下方实测。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout warn reveal">
+      <strong>“18GB 能跑”是真的吗？</strong> 是，但条件是 <strong>3-bit + 短上下文 + PLE 表放 SSD</strong>。官方/社区默认的 Q4 文件是 36–37GB；Q4 的 resident 约 21.9GB。24GB VRAM 是舒适线，16GB 只能 2–3-bit 且质量下降。长上下文还会额外吃 KV：1M 上下文约 8GiB NVFP4 / 10–20GB FP8–BF16（仅 10 层 QSA 的 KV）。所以“18GB 能跑”≠“18GB 能跑 1M”。
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card qwen reveal">
+        <h3>Qwen4 四条本地路线</h3>
+        <p><strong>① llama.cpp / GGUF（最通用）</strong>：Q4_K_M + PLE offload + MTP 投机解码。</p>
+        <pre><code>llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M \
+  --load-mode mmap --lazy-mode on \
+  -ot per_layer_token_embd=CPU \
+  --spec-type draft-mtp --spec-draft-n-max 3</code></pre>
+        <p style="margin-top:12px"><strong>② Ollama（最省事）</strong>：默认 Q4_K_M，36–37GB。</p>
+        <pre><code>ollama pull qwen4:35b-a3b
+ollama run qwen4:35b-a3b</code></pre>
+        <p style="margin-top:12px"><strong>③ vLLM / SGLang（服务端）</strong>：BF16 + MTP，H200 141GB 单卡；64 并发约 2,660 tok/s（vLLM 口径）。</p>
+        <p><strong>④ MLX / oMLX（Apple Silicon）</strong>：4-bit text 版约 36GB 下载；M5 Pro 64GB 实测 110–246 tok/s decode。</p>
+      </div>
+      <div class="card reveal">
+        <h3>为什么 PLE 能放到 SSD？</h3>
+        <p>PLE 是 <strong>只读查表</strong>，不是矩阵乘。每 token 只读 16 行（8 bigram + 8 trigram），每行 128 维。20.5B 参数的表可以放在 CPU RAM 或 NVMe，按需 gather；llama.cpp 用 <code>-ot per_layer_token_embd=CPU</code> 把表钉在 CPU/SSD，GPU 只保留主模型。</p>
+        <p>代价是：随机读放大、首 token 延迟、SSD 寿命。桌面级体验的关键不是算力，而是 <strong>NVMe 随机读 + 足够大的 page cache</strong>。这也是为什么 32GB Mac 比 16GB GPU 更舒服。</p>
+        <div class="quote">“Qwen 4 is downloadable. MiniMax M4 is a promise.”<cite>— DEV Community, 2026-12-04</cite></div>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 12px;font-size:1.2rem" class="reveal">MedGemma 2：医疗模型的“环境”是许可 + VPC</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>版本</th><th>参数</th><th>上下文</th><th>BF16 内存</th><th>4-bit</th><th>硬件</th><th>获取</th></tr></thead>
+        <tbody>
+          <tr><td><strong>26B-A4B</strong></td><td>25.2B / 3.8B active · 128 experts top-8 + 1 shared</td><td>128K（架构 256K）</td><td>~58GB</td><td>—</td><td>单卡 80GB+（H100 / A100 / RTX PRO 6000）</td><td>HF gated / Vertex AI Model Garden</td></tr>
+          <tr><td><strong>E4B</strong></td><td>4.5B effective / ~8B incl. PLE · 42 层</td><td>128K</td><td>~18GB</td><td>4–5GB</td><td>24GB GPU / 24GB Mac；4-bit 可上 Pixel 11 Pro / Galaxy S26</td><td>HF gated / LiteRT-LM / AI Edge Gallery</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">MedGemma 2 的代码是 Apache 2.0，权重是 HAI-DEF 门控许可（不是 OSI）。它明确“不用于直接临床诊断/治疗”；26B 的公开评测以 agentic benchmark 为主，没有公开 MedQA/MedMCQA 等医学知识分数。</p>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card med reveal">
+        <h3>MedGemma 2 E4B 能否在本机冒烟？</h3>
+        <p>权重 Q2 3.46GB / Q4 5.65GB + llama.cpp CPU，Q4 峰值 RSS ~5.0GB，能塞进 7.4GB。限制是：HAI-DEF 门控、无 GPU、实测解码仅 0.5–0.6 tok/s；只适合“模型能加载”的冒烟，不适合任何实际任务。</p>
+        <div id="local-test-card" class="callout crit" style="margin-bottom:0">
+          <strong>本机实测 · Q2 / Q4：</strong> Q2（3.46GB）与 Q4（5.65GB）都能加载（Q4 RSS ~5.0GB），但两者都输出连续 <code>&lt;unused32&gt;</code>；<br>
+          prompt 1.2–3.0 t/s、generation 0.5–0.6 t/s。<br>
+          问题不在量化，而是本地 llama.cpp b375（2026-09 源码）对 Gemma 4 E4B 的 shared-KV / per-layer embedding 支持不完整。<br>
+          结论：7.4GB 能“塞下”，但当前工具链不能“用好”；需更新 llama.cpp 后重试。
+        </div>
+      </div>
+      <div class="card m4 reveal">
+        <h3>MiniMax M4：连“本地”都不成立</h3>
+        <p>2.74T 参数，FP4 约 1.37TB、FP8 约 2.74TB、BF16 约 5.48TB。按 141GB H200 算，<strong>FP4 至少要 10 张</strong>才放得下权重，BF16 要 ~39 张；还没算 KV、激活和专家并行通信。当前没有权重，只有 API。</p>
+        <p>所以 M4 的“环境要求”不是一张显卡，而是：<strong>API key + 网络</strong>。本地自托管要等权重、许可证和至少一个机柜。</p>
+        <p class="micro">API：$0.80 / $3.10 每 M token；缓存读 $0.05；国内 ¥5 / ¥20 / ¥0.3。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSED ================= -->
+  <section class="section" id="closed">
+    <div class="section-head reveal">
+      <div class="section-num">05 / CLOSED MODELS</div>
+      <div>
+        <div class="eyebrow">Where to try</div>
+        <h2>闭源模型：没有新 frontier 首发，但“体验渠道”比以往更分层</h2>
+        <p class="sub">这一窗口的闭源侧只有两个真正的新东西（均在 12-03 发布）：Decagon Arcus（垂直客服编排模型）和 Microsoft MAI Transcribe 2.5（语音）。前沿闭源 LLM 没有在 12-05 首发；GPT-6.2、Gemini 4、Claude Opus 5.5 仍在售，只是渠道和套餐在变化。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card arcus reveal">
+        <div class="card-head">
+          <h3>Decagon Arcus · 500B+ 客服编排模型</h3>
+          <div class="badges"><span class="badge closed">闭源</span><span class="badge">垂直 agent</span></div>
+        </div>
+        <p>Arcus 不直接“聊天”，它读企业的 <strong>Agent Operating Procedures（AOP）</strong>，决定客服 agent 的下一步：调用哪个工具、说什么、何时升级人工。覆盖 chat / email / voice。</p>
+        <dl class="kv">
+          <dt>训练</dt><dd>在模拟企业环境里做 multi-turn RL（从生产失败模式构建）+ on-policy self-distillation</dd>
+          <dt>评测</dt><dd>adherence-bench：100 tasks × 5 家模拟企业 = 500 个 task×business cell；每 cell 5 trials，5/5 全过才算 pass；逐步 rubric</dd>
+          <dt>成绩</dt><dd>75.6%（378/500 cells；trial 级约 1,890/2,500）· $0.0107/task · 1.55s 估算延迟</dd>
+          <dt>对比</dt><dd>GPT-6.2 Sol 73.6% / $0.0428 / 2.82s；Claude Opus 5.5 68.8% / $0.1586 / 4.48s</dd>
+          <dt>体验</dt><dd>Decagon 平台 demo；无公开权重、无 standalone API 价目</dd>
+        </dl>
+        <div class="callout warn" style="margin-bottom:0">
+          <strong>怎么读这个 75.6%：</strong> 更高绝对分其实存在——Gemini 4 Hydrogen ~84–89.6%、Carbon 86.4%、Claude Fable 5.2 82.8%、GPT-6.2 Astra 81.6%，但延迟 4.6–22.7s、成本 11–55×。Arcus 的卖点是“够用的流程遵循 + 1/4 成本 + 1/3 延迟”，不是绝对 SOTA。且 95% CI 68.8–82.4（按 cell 聚类），与 Opus/Sol 重叠；benchmark 由 vendor 自建，Opus 5.5 既当 judge 又被评。
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head">
+          <h3>Microsoft MAI Transcribe 2.5 · 语音，不是 LLM</h3>
+          <div class="badges"><span class="badge closed">闭源 API</span><span class="badge">speech</span></div>
+        </div>
+        <p>65 语言、1 小时音频 &lt;6 秒、FLEURS 平均 WER 4.5%、最多 10,000 个 keyword bias、说话人分离。它不是 LLM，但它是这一窗口内最“可立即用”的闭源模型发布之一（12-03 发布，12-05 集中报道）。</p>
+        <dl class="kv">
+          <dt>价格</dt><dd>$0.10 / 小时音频（促销价，年底前；之后未公布）</dd>
+          <dt>渠道</dt><dd>Microsoft Foundry / Azure Speech fast transcription API；OpenRouter；Microsoft Labs；Vercel</dd>
+          <dt>状态</dt><dd>Public preview（官方“available now”与 Foundry“preview”口径略有差异）</dd>
+          <dt>适合</dt><dd>会议纪要、呼叫中心分析、字幕、专业术语转写</dd>
+        </dl>
+        <div class="callout" style="margin-bottom:0">
+          <strong>体验建议：</strong> 先在 Foundry 用 <code>enhancedMode.model = MAI-Transcribe-2.5</code> 做 1 小时样音；再对比 GPT-Transcribe（~$0.27/h）和 Gemini 3.5 Transcribe。注意 preview 状态和促销价到期后的价格风险。
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:32px 0 12px;font-size:1.2rem" class="reveal">前沿闭源模型：现在去哪体验</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>模型</th><th>定位</th><th>体验渠道</th><th>门槛 / 价格</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GPT-6.2 Astra / Sol</strong></td><td>OpenAI 前沿闭源</td><td><a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> · <a href="https://platform.openai.com" target="_blank" rel="noopener">platform.openai.com</a> · Azure / Bedrock · <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a></td><td>订阅 / API 按 token</td><td>12-05 无新首发；GPT-6 家族已进入 Grok Build / Copilot 等第三方</td></tr>
+          <tr><td><strong>Gemini 4 Carbon / Hydrogen / Neon / Live</strong></td><td>Google 前沿闭源</td><td><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> · <a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a> · <a href="https://cloud.google.com/vertex-ai" target="_blank" rel="noopener">Vertex AI</a></td><td>AI Pro / Ultra 订阅；API 按 token</td><td>Neon 12-04 向全球 Pro/Ultra 开放；Gluon 只是代码泄露，未发布</td></tr>
+          <tr><td><strong>Claude Opus 5.5 / Fable 5.2</strong></td><td>Anthropic 前沿闭源</td><td><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> · <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> · Bedrock / Vertex</td><td>订阅 / API</td><td>长程 coding 仍是强项；Opus 5.6 只是传闻，无官方日期</td></tr>
+          <tr><td><strong>Grok 4.7 / 4.8 beta</strong></td><td>xAI 闭源</td><td><a href="https://grok.com" target="_blank" rel="noopener">grok.com</a> · <a href="https://x.ai/api" target="_blank" rel="noopener">x.ai API</a> · Grok Build</td><td>订阅 / API</td><td>Grok 4.8 传闻 12-09，未确认；Grok Build 已接入 GPT-6 家族</td></tr>
+          <tr><td><strong>MiniMax M4</strong></td><td>API-only 的“开放权重承诺”</td><td><a href="https://platform.minimax.io" target="_blank" rel="noopener">platform.minimax.io</a> · <a href="https://code.minimax.io" target="_blank" rel="noopener">code.minimax.io</a> · <a href="https://www.minimax.io/m-plan" target="_blank" rel="noopener">M Plan</a> · OpenRouter</td><td>$0.80 / $3.10 每 M token；缓存 $0.05</td><td>今天按闭源用；权重等安全评估，几周内</td></tr>
+          <tr><td><strong>Qwen4-Max</strong></td><td>阿里闭源旗舰</td><td><a href="https://chat.qwen.ai" target="_blank" rel="noopener">chat.qwen.ai</a> · <a href="https://www.qwencloud.com" target="_blank" rel="noopener">qwencloud.com</a> · OpenRouter</td><td>$1.50 / $4.50 每 M token</td><td>Qwen4 系列的闭源大盘；开源的是 35B-A3B</td></tr>
+          <tr><td><strong>Decagon Arcus</strong></td><td>闭源垂直客服</td><td><a href="https://decagon.ai" target="_blank" rel="noopener">decagon.ai</a>（demo）· <a href="https://adherencebench.com" target="_blank" rel="noopener">adherencebench.com</a>（benchmark）</td><td>企业平台报价</td><td>无公开权重/API 价目；benchmark 可自行跑</td></tr>
+          <tr><td><strong>MAI Transcribe 2.5</strong></td><td>闭源语音</td><td><a href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" rel="noopener">Microsoft Foundry</a> / Azure Speech · OpenRouter · Vercel</td><td>$0.10 / 小时（促销）</td><td>不是 LLM；适合转写与会议分析</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">聚合器：OpenRouter 一个 key 可同时对比 Qwen4、M4、GPT-6、Gemini 4、Claude；适合做 A/B，但注意数据留存与地区可用性。企业采购优先看官方云市场（Azure / Vertex / Bedrock）的合规与 VPC 能力。</p>
+
+    <div class="callout violet reveal">
+      <strong>闭源侧的一句话洞察：</strong> 12-05 没有“更强的闭源模型”发布，但有“更便宜的闭源垂直模型”和“更便宜的语音 API”。前沿能力竞争暂歇，成本/延迟/渠道竞争在加速。
+    </div>
+  </section>
+
+  <!-- ================= EVALS ================= -->
+  <section class="section" id="evals">
+    <div class="section-head reveal">
+      <div class="section-num">06 / EVALUATION</div>
+      <div>
+        <div class="eyebrow">Benchmarks, reviews, insight</div>
+        <h2>评测全景：榜单在涨，真实口碑在“打折”</h2>
+        <p class="sub">这一轮评测有三个特征：厂商自测占绝对主导、第三方只覆盖少数模型、社区实测集中在“本地能不能跑”和“agent 能不能稳住”。下面把官方数字、第三方数字、社区反馈分开摆。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="chart-card reveal">
+        <div class="chart-head">
+          <h3>智能 vs 成本：Qwen4 在 Pareto 前沿，M4 在“中价高位”</h3>
+          <span class="note">AA Intelligence Index v5.0.2 · $/task</span>
+        </div>
+        <svg class="chart" viewBox="0 0 760 360" role="img" aria-label="Artificial Analysis 智能指数与每任务成本散点图">
+          <g>
+            <line class="grid" x1="80" y1="300" x2="720" y2="300"></line>
+            <line class="grid" x1="80" y1="246" x2="720" y2="246"></line>
+            <line class="grid" x1="80" y1="192" x2="720" y2="192"></line>
+            <line class="grid" x1="80" y1="138" x2="720" y2="138"></line>
+            <line class="grid" x1="80" y1="84" x2="720" y2="84"></line>
+            <line class="grid" x1="80" y1="30" x2="720" y2="30"></line>
+            <line class="axis" x1="80" y1="30" x2="80" y2="300"></line>
+            <line class="axis" x1="80" y1="300" x2="720" y2="300"></line>
+          </g>
+          <!-- y ticks -->
+          <g class="tick">
+            <text x="72" y="304" text-anchor="end">15</text>
+            <text x="72" y="250" text-anchor="end">25</text>
+            <text x="72" y="196" text-anchor="end">35</text>
+            <text x="72" y="142" text-anchor="end">45</text>
+            <text x="72" y="88" text-anchor="end">55</text>
+            <text x="72" y="34" text-anchor="end">65</text>
+          </g>
+          <!-- x ticks -->
+          <g class="tick">
+            <text x="80" y="320" text-anchor="middle">$0</text>
+            <text x="240" y="320" text-anchor="middle">$1</text>
+            <text x="400" y="320" text-anchor="middle">$2</text>
+            <text x="560" y="320" text-anchor="middle">$3</text>
+            <text x="720" y="320" text-anchor="middle">$4</text>
+          </g>
+          <!-- points: x = 80 + cost/4*640; y = 300 - (index-15)/50*270 -->
+          <!-- Qwen4: 0.55,25 -> x168, y246 -->
+          <circle cx="168" cy="246" r="7" fill="#338ced" stroke="#0b0f14" stroke-width="2" tabindex="0" role="img" aria-label="Qwen4-35B-A3B · AA 25 · $0.55/task · 175M output tokens" data-tip="Qwen4-35B-A3B · AA 25 · $0.55/task · 175M output tokens"></circle>
+          <text x="180" y="242" class="value" fill="#9ecbff">Qwen4-35B-A3B · 25</text>
+          <text x="180" y="256" class="muted-label">$0.55 · 最便宜的 25 分</text>
+          <!-- Qwen3.8-27B: 3.30,20 -> x608, y273 -->
+          <circle cx="608" cy="273" r="6" fill="#8ea0b5" stroke="#0b0f14" stroke-width="2" tabindex="0" role="img" aria-label="Qwen3.8-27B · AA 20 · 约 $3.3/task · 上一代" data-tip="Qwen3.8-27B · AA 20 · 约 $3.3/task · 上一代"></circle>
+          <text x="620" y="269" class="muted-label">Qwen3.8-27B · 20</text>
+          <!-- M4: 1.74,47 -> x358, y127 -->
+          <circle cx="358" cy="127" r="8" fill="#e76624" stroke="#0b0f14" stroke-width="2" tabindex="0" role="img" aria-label="MiniMax M4 · AA 47 · $1.74/task · API only" data-tip="MiniMax M4 · AA 47 · $1.74/task · API only"></circle>
+          <text x="370" y="123" class="value" fill="#ffc09c">MiniMax M4 · 47</text>
+          <text x="370" y="137" class="muted-label">$1.74 · 开放权重“soon”</text>
+          <!-- Kimi: 3.68,47 -> x669, y127 -->
+          <circle cx="669" cy="127" r="6" fill="#8ea0b5" stroke="#0b0f14" stroke-width="2" tabindex="0" role="img" aria-label="Kimi K3.1 Pro · AA 47 · $3.68/task · 开放权重" data-tip="Kimi K3.1 Pro · AA 47 · $3.68/task · 开放权重"></circle>
+          <text x="657" y="113" class="muted-label" text-anchor="end">Kimi K3.1 Pro · 47</text>
+          <!-- Qwen4-Max: 3.27,43 -> x603, y149 -->
+          <circle cx="603" cy="149" r="6" fill="#8ea0b5" stroke="#0b0f14" stroke-width="2" tabindex="0" role="img" aria-label="Qwen4-Max · AA 43 · $3.27/task · 闭源旗舰" data-tip="Qwen4-Max · AA 43 · $3.27/task · 闭源旗舰"></circle>
+          <text x="615" y="145" class="muted-label">Qwen4-Max · 43</text>
+          <!-- annotation -->
+          <text x="96" y="58" class="muted-label">↑ 更聪明</text>
+          <text x="96" y="72" class="muted-label">← 更便宜</text>
+        </svg>
+        <div class="chart-legend">
+          <span class="key"><span class="swatch" style="background:var(--blue)"></span>Qwen4</span>
+          <span class="key"><span class="swatch" style="background:var(--orange)"></span>MiniMax M4</span>
+          <span class="key"><span class="swatch" style="background:#8ea0b5"></span>其他参考模型</span>
+        </div>
+        <details class="table-view">
+          <summary>表格视图 / 数据口径</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>模型</th><th class="num">AA Index</th><th class="num">$/task</th><th>状态</th></tr></thead>
+              <tbody>
+                <tr><td>Qwen4-35B-A3B</td><td class="num">25</td><td class="num">0.55</td><td>Apache 2.0</td></tr>
+                <tr><td>Qwen3.8-27B</td><td class="num">20</td><td class="num">~3.30</td><td>上一代开放权重</td></tr>
+                <tr><td>MiniMax M4</td><td class="num">47</td><td class="num">1.74</td><td>API only</td></tr>
+                <tr><td>Kimi K3.1 Pro</td><td class="num">47</td><td class="num">3.68</td><td>开放权重</td></tr>
+                <tr><td>Qwen4-Max</td><td class="num">43</td><td class="num">3.27</td><td>闭源旗舰</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="card reveal">
+        <h3>怎么读这张图</h3>
+        <p><strong>Qwen4 是“成本前沿”</strong>：25 分本身不算高，但 $0.55/task 让它成为同价位最聪明的模型；代价是极度 verbose（175M output tokens）和 14.3 min/task 的墙钟时间。</p>
+        <p><strong>M4 是“中价高位”</strong>：47 分与 Kimi K3.1 Pro 并列开放权重竞品第一，但权重尚未发布；$1.74/task 只有 Kimi 的 47%，AA 只能按 API 标。</p>
+        <p><strong>闭源前沿仍是另一个量级</strong>：Claude Fable 5.2 65 分、Opus 5.5 约 60+、GPT-6.2 / Gemini 4 在 50–60 区间；<strong>最好的开放权重 API（M4）落后 18 分，可下载的 Qwen4 落后 40 分</strong>。</p>
+        <p class="micro">AA 的“成本”是按 7:2:1 缓存/输入/输出混合估算的每 Index 任务成本，不等同于企业实际账单。</p>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 12px;font-size:1.2rem" class="reveal">Qwen4 官方 12 项：和上一代 6:6，赢在“仓库级”，输在“终端级”</h3>
+    <div class="table-wrap reveal">
+      <table class="bench-table">
+        <thead><tr><th>Benchmark</th><th>Qwen4-35B-A3B</th><th>Qwen3.8-Flash-Next</th><th>Qwen3.8-27B</th><th>Inkling2 Mini</th><th>读法</th></tr></thead>
+        <tbody>
+          <tr><td>DeepSWE v1.1</td>
+            <td class="bcell win"><div class="v">61.8</div><div class="bar"><i style="width:61.8%"></i></div></td>
+            <td class="bcell"><div class="v">58.7</div><div class="bar"><i style="width:58.7%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">42.2</div><div class="bar"><i style="width:42.2%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">48.2</div><div class="bar"><i style="width:48.2%;background:#8ea0b5"></i></div></td>
+            <td>仓库级软件工程，Qwen4 赢</td></tr>
+          <tr><td>Terminal Bench 4.1</td>
+            <td class="bcell lose"><div class="v">21.2</div><div class="bar"><i style="width:21.2%"></i></div></td>
+            <td class="bcell win"><div class="v">24.2</div><div class="bar"><i style="width:24.2%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">5.6</div><div class="bar"><i style="width:5.6%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">5.6</div><div class="bar"><i style="width:5.6%;background:#8ea0b5"></i></div></td>
+            <td>终端交互，Flash-Next 仍强</td></tr>
+          <tr><td>FrontierCode-AA 2.0</td>
+            <td class="bcell lose"><div class="v">16.1</div><div class="bar"><i style="width:16.1%"></i></div></td>
+            <td class="bcell win"><div class="v">27.1</div><div class="bar"><i style="width:27.1%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">14.9</div><div class="bar"><i style="width:14.9%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">15.1</div><div class="bar"><i style="width:15.1%;background:#8ea0b5"></i></div></td>
+            <td>高难 frontier code，差距最大</td></tr>
+          <tr><td>NL2Repo</td>
+            <td class="bcell win"><div class="v">51.7</div><div class="bar"><i style="width:51.7%"></i></div></td>
+            <td class="bcell"><div class="v">48.1</div><div class="bar"><i style="width:48.1%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">42.3</div><div class="bar"><i style="width:42.3%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">41.8</div><div class="bar"><i style="width:41.8%;background:#8ea0b5"></i></div></td>
+            <td>自然语言到仓库，Qwen4 赢</td></tr>
+          <tr><td>Work360</td>
+            <td class="bcell lose"><div class="v">42.9</div><div class="bar"><i style="width:42.9%"></i></div></td>
+            <td class="bcell win"><div class="v">43.7</div><div class="bar"><i style="width:43.7%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">37.1</div><div class="bar"><i style="width:37.1%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">30.4</div><div class="bar"><i style="width:30.4%;background:#8ea0b5"></i></div></td>
+            <td>职业工作流，略输</td></tr>
+          <tr><td>APEX Agents v1.1</td>
+            <td class="bcell lose"><div class="v">59.0</div><div class="bar"><i style="width:59%"></i></div></td>
+            <td class="bcell win"><div class="v">61.0</div><div class="bar"><i style="width:61%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">47.5</div><div class="bar"><i style="width:47.5%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">50.9</div><div class="bar"><i style="width:50.9%;background:#8ea0b5"></i></div></td>
+            <td>专业 agent 任务，略输</td></tr>
+          <tr><td>AA-Briefcase v1.1 (Elo)</td>
+            <td class="bcell lose"><div class="v">1486</div><div class="bar"><i style="width:92.9%"></i></div></td>
+            <td class="bcell win"><div class="v">1567</div><div class="bar"><i style="width:97.9%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">1391</div><div class="bar"><i style="width:86.9%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">1263</div><div class="bar"><i style="width:78.9%;background:#8ea0b5"></i></div></td>
+            <td>职业交付物，略输</td></tr>
+          <tr><td>AutomationBench-AA</td>
+            <td class="bcell win"><div class="v">57.9</div><div class="bar"><i style="width:57.9%"></i></div></td>
+            <td class="bcell"><div class="v">55.9</div><div class="bar"><i style="width:55.9%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">48.2</div><div class="bar"><i style="width:48.2%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">41.8</div><div class="bar"><i style="width:41.8%;background:#8ea0b5"></i></div></td>
+            <td>任务自动化，Qwen4 赢</td></tr>
+          <tr><td>HealthBench Professional</td>
+            <td class="bcell win"><div class="v">47.4</div><div class="bar"><i style="width:47.4%"></i></div></td>
+            <td class="bcell"><div class="v">34.8</div><div class="bar"><i style="width:34.8%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">29.8</div><div class="bar"><i style="width:29.8%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">45.7</div><div class="bar"><i style="width:45.7%;background:#8ea0b5"></i></div></td>
+            <td>医疗推理，Qwen4 赢</td></tr>
+          <tr><td>GPQA</td>
+            <td class="bcell lose"><div class="v">86.9</div><div class="bar"><i style="width:86.9%"></i></div></td>
+            <td class="bcell win"><div class="v">91.7</div><div class="bar"><i style="width:91.7%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">89.2</div><div class="bar"><i style="width:89.2%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">86.9</div><div class="bar"><i style="width:86.9%;background:#8ea0b5"></i></div></td>
+            <td>研究生级知识，略输</td></tr>
+          <tr><td>Chartography</td>
+            <td class="bcell win"><div class="v">27.8</div><div class="bar"><i style="width:27.8%"></i></div></td>
+            <td class="bcell"><div class="v">24.6</div><div class="bar"><i style="width:24.6%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">27.8</div><div class="bar"><i style="width:27.8%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">22.1</div><div class="bar"><i style="width:22.1%;background:#8ea0b5"></i></div></td>
+            <td>图表理解，并列</td></tr>
+          <tr><td>VideoIndex</td>
+            <td class="bcell win"><div class="v">52.9</div><div class="bar"><i style="width:52.9%"></i></div></td>
+            <td class="bcell"><div class="v">51.4</div><div class="bar"><i style="width:51.4%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">51.9</div><div class="bar"><i style="width:51.9%;background:#8ea0b5"></i></div></td>
+            <td class="bcell"><div class="v">44.0</div><div class="bar"><i style="width:44%;background:#8ea0b5"></i></div></td>
+            <td>视频理解，Qwen4 赢</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">官方模型卡自测；Qwen4 与 Flash-Next 6:6，但赢的 6 项集中在仓库级 coding、健康、图表、视频；输的 6 项集中在 terminal / frontier code / 职业交付。AA 的独立 25 分与“非常 verbose”是重要反证。</p>
+
+    <div class="grid-3" style="margin-top:16px">
+      <div class="card tight reveal">
+        <h4>HN 社区：同尺寸新 SOTA</h4>
+        <p>~732 pts / 165+ comments。正面：“27B 可以退休”“Apache 2.0 + 本地 100 tok/s”。负面：prompt adherence 差、Blender UV / 3js tool-use 失败、Q4 在自测 coding 上不如 3.8-27B。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>Frandroid 独立实测：82.9/100</h4>
+        <p>110K token 文档 60 秒读完（1,921 tok/s prefill）；本地第一；但闭源 Opus 5.5 / GPT-6.2 99.8/100，仍领先约 17 分（99.8 vs 82.9）。MTP 2 draft tokens +16%，>2 收益崩溃。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>AA 的反证：25 分 + 极度 verbose</h4>
+        <p>175M output tokens、14.3 min/task、AA-Omniscience 18.9%、MLCR-AA 5.6%。它便宜，但“每任务墙钟”和“事实回忆”是硬伤。</p>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 12px;font-size:1.2rem" class="reveal">MiniMax M4：开放权重竞品第一（权重未放），长程 coding 落后闭源 25–31 分</h3>
+    <div class="grid-2-1">
+      <div class="chart-card reveal">
+        <div class="chart-head">
+          <h3>M4 与“当项最佳闭源”的差距</h3>
+          <span class="note">percentage points · 越短越好</span>
+        </div>
+        <svg class="chart" viewBox="0 0 760 420" role="img" aria-label="MiniMax M4 与最佳闭源模型在九个基准上的差距">
+          <g>
+            <line class="grid" x1="200" y1="24" x2="200" y2="386"></line>
+            <line class="grid" x1="320" y1="24" x2="320" y2="386"></line>
+            <line class="grid" x1="440" y1="24" x2="440" y2="386"></line>
+            <line class="grid" x1="560" y1="24" x2="560" y2="386"></line>
+            <line class="grid" x1="680" y1="24" x2="680" y2="386"></line>
+          </g>
+          <g font-family="monospace" font-size="11">
+            <text x="192" y="44" text-anchor="end" fill="#8ea0b5">FrontierCode-AA</text>
+            <rect x="200" y="34" width="158" height="14" rx="3" fill="#e76624" data-tip="M4 33.0 vs Claude Fable 5.2 48.8 → 差 15.8 分"></rect>
+            <text x="366" y="45" fill="#e8eef5">15.8</text>
+
+            <text x="192" y="84" text-anchor="end" fill="#8ea0b5">Terminal Bench 4.1</text>
+            <rect x="200" y="74" width="86" height="14" rx="3" fill="#e76624" data-tip="M4 56.6 vs Gemini 4 Neon 65.2 → 差 8.6 分"></rect>
+            <text x="294" y="85" fill="#e8eef5">8.6</text>
+
+            <text x="192" y="124" text-anchor="end" fill="#8ea0b5">SWE-Marathon v1.2</text>
+            <rect x="200" y="114" width="293" height="14" rx="3" fill="#e76624" data-tip="M4 44.0 vs Claude Fable 5.2 73.3 → 差 29.3 分"></rect>
+            <text x="501" y="125" fill="#e8eef5">29.3</text>
+
+            <text x="192" y="164" text-anchor="end" fill="#8ea0b5">Frontier SWE-v2</text>
+            <rect x="200" y="154" width="311" height="14" rx="3" fill="#e76624" data-tip="M4 38.8 vs Claude Fable 5.2 69.9 → 差 31.1 分"></rect>
+            <text x="519" y="165" fill="#e8eef5">31.1</text>
+
+            <text x="192" y="204" text-anchor="end" fill="#8ea0b5">ProgramBench</text>
+            <rect x="200" y="194" width="250" height="14" rx="3" fill="#e76624" data-tip="M4 40.0 vs Claude Opus 5.5 65.0 → 差 25.0 分"></rect>
+            <text x="458" y="205" fill="#e8eef5">25.0</text>
+
+            <text x="192" y="244" text-anchor="end" fill="#8ea0b5">OSWorld v2.1</text>
+            <rect x="200" y="234" width="93" height="14" rx="3" fill="#e76624" data-tip="M4 80.0 vs Claude Fable 5.2 89.3 → 差 9.3 分"></rect>
+            <text x="301" y="245" fill="#e8eef5">9.3</text>
+
+            <text x="192" y="284" text-anchor="end" fill="#8ea0b5">Frontier Finance</text>
+            <rect x="200" y="274" width="25" height="14" rx="3" fill="#e76624" data-tip="M4 64.1 vs Gemini 4 Neon 66.6 → 差 2.5 分"></rect>
+            <text x="233" y="285" fill="#e8eef5">2.5</text>
+
+            <text x="192" y="324" text-anchor="end" fill="#8ea0b5">Razavi-Bench</text>
+            <rect x="200" y="314" width="34" height="14" rx="3" fill="#e76624" data-tip="M4 94.3 vs Claude Opus 5.5 97.7 → 差 3.4 分"></rect>
+            <text x="242" y="325" fill="#e8eef5">3.4</text>
+
+            <text x="192" y="364" text-anchor="end" fill="#8ea0b5">Posttrain Bench</text>
+            <rect x="200" y="354" width="64" height="14" rx="3" fill="#e76624" data-tip="M4 38.2 vs Claude Fable 5.2 44.6 → 差 6.4 分"></rect>
+            <text x="272" y="365" fill="#e8eef5">6.4</text>
+          </g>
+          <g class="tick">
+            <text x="200" y="400" text-anchor="middle">0</text>
+            <text x="320" y="400" text-anchor="middle">10</text>
+            <text x="440" y="400" text-anchor="middle">20</text>
+            <text x="560" y="400" text-anchor="middle">30</text>
+            <text x="680" y="400" text-anchor="middle">40</text>
+          </g>
+          <text x="440" y="416" text-anchor="middle" class="muted-label">与当项最佳闭源的差距（百分点）</text>
+        </svg>
+        <p class="table-note">数据来自 MiniMax 技术报告 Table 2（厂商自测）。长程 coding 三项差距 25–31 分；finance / chip / OSWorld 只差 2.5–9.3 分。Table 2 共 30 项，上图选 9 项百分比基准，完整表见技术报告。</p>
+        <details class="table-view">
+          <summary>表格视图 / 逐项对比</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Benchmark</th><th class="num">M4</th><th class="num">最佳闭源</th><th class="num">差距</th></tr></thead>
+              <tbody>
+                <tr><td>FrontierCode-AA</td><td class="num">33.0</td><td class="num">48.8</td><td class="num">15.8</td></tr>
+                <tr><td>Terminal Bench 4.1</td><td class="num">56.6</td><td class="num">65.2</td><td class="num">8.6</td></tr>
+                <tr><td>SWE-Marathon v1.2</td><td class="num">44.0</td><td class="num">73.3</td><td class="num">29.3</td></tr>
+                <tr><td>Frontier SWE-v2</td><td class="num">38.8</td><td class="num">69.9</td><td class="num">31.1</td></tr>
+                <tr><td>ProgramBench</td><td class="num">40.0</td><td class="num">65.0</td><td class="num">25.0</td></tr>
+                <tr><td>OSWorld v2.1</td><td class="num">80.0</td><td class="num">89.3</td><td class="num">9.3</td></tr>
+                <tr><td>Frontier Finance</td><td class="num">64.1</td><td class="num">66.6</td><td class="num">2.5</td></tr>
+                <tr><td>Razavi-Bench</td><td class="num">94.3</td><td class="num">97.7</td><td class="num">3.4</td></tr>
+                <tr><td>Posttrain Bench</td><td class="num">38.2</td><td class="num">44.6</td><td class="num">6.4</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="card reveal">
+        <h3>M4 的“强”与“弱”</h3>
+        <p><strong>强：</strong>在 MiniMax 对比的开放权重竞品中 27/30 项领先（厂商自测）；Code Arena 1725、DesignArena 1440；OSWorld 80.0；Frontier Finance 64.1 超过 Opus 5.5 / GPT-6.2 Sol；AA 47，与 Kimi 并列开放权重竞品第一（M4 权重未放）。</p>
+        <p><strong>弱：</strong>没有任何一项 overall SOTA；长程 coding 落后闭源 25–31 分；ProgramBench 40 vs Opus 65；SWE-Marathon 44 vs Fable 73.3。它不是“开源版 Opus”，更像“开源版高性价比全能选手”。</p>
+        <p><strong>信任：</strong>HN 讨论约 250+ pts，最尖锐的评论是“M2/M3 benchmark overfit，真实使用不成立”；加上权重未放、OpenRouter 数据留存旧闻、M3 随机中文 bug，M4 的口碑是“先证明，再相信”。</p>
+        <div class="quote">“M4 could be the new open-weight king — if the benchmarks hold, which was sadly not the case for M3.”<cite>— HN 讨论，转述</cite></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="chart-card reveal">
+        <div class="chart-head">
+          <h3>MedGemma 2：每个尺寸都比 base 强，但只强一点</h3>
+          <span class="note">Google 自测 · 百分比</span>
+        </div>
+        <svg class="chart" viewBox="0 0 760 300" role="img" aria-label="MedGemma 2 与 Gemma 4 base 在四个基准上的对比">
+          <g>
+            <line class="grid" x1="210" y1="24" x2="210" y2="250"></line>
+            <line class="grid" x1="360" y1="24" x2="360" y2="250"></line>
+            <line class="grid" x1="510" y1="24" x2="510" y2="250"></line>
+            <line class="grid" x1="660" y1="24" x2="660" y2="250"></line>
+          </g>
+          <g font-family="monospace" font-size="11">
+            <text x="202" y="44" text-anchor="end" fill="#8ea0b5">MedAgentBench 26B</text>
+            <rect x="210" y="34" width="417" height="12" rx="3" fill="#00a888" data-tip="MedGemma 2 26B 86.3 vs Gemma 4 26B 81.3"></rect>
+            <rect x="210" y="50" width="393" height="8" rx="2" fill="#8ea0b5" data-tip="Gemma 4 26B 81.3"></rect>
+            <text x="635" y="44" fill="#e8eef5">86.3 / 81.3</text>
+
+            <text x="202" y="94" text-anchor="end" fill="#8ea0b5">MedCalc-Bench 26B</text>
+            <rect x="210" y="84" width="352" height="12" rx="3" fill="#00a888" data-tip="MedGemma 2 26B 72.8 vs Gemma 4 26B 66.2"></rect>
+            <rect x="210" y="100" width="320" height="8" rx="2" fill="#8ea0b5" data-tip="Gemma 4 26B 66.2"></rect>
+            <text x="570" y="94" fill="#e8eef5">72.8 / 66.2</text>
+
+            <text x="202" y="144" text-anchor="end" fill="#8ea0b5">MedAgentBench E4B</text>
+            <rect x="210" y="134" width="258" height="12" rx="3" fill="#00a888" data-tip="MedGemma 2 E4B 53.3 vs Gemma 4 E4B 48.7"></rect>
+            <rect x="210" y="150" width="235" height="8" rx="2" fill="#8ea0b5" data-tip="Gemma 4 E4B 48.7"></rect>
+            <text x="476" y="144" fill="#e8eef5">53.3 / 48.7</text>
+
+            <text x="202" y="194" text-anchor="end" fill="#8ea0b5">MedQA E4B</text>
+            <rect x="210" y="184" width="398" height="12" rx="3" fill="#00a888" data-tip="MedGemma 2 E4B 82.3 vs Gemma 4 E4B 74.0"></rect>
+            <rect x="210" y="200" width="358" height="8" rx="2" fill="#8ea0b5" data-tip="Gemma 4 E4B 74.0"></rect>
+            <text x="616" y="194" fill="#e8eef5">82.3 / 74.0</text>
+          </g>
+          <g class="tick">
+            <text x="210" y="266" text-anchor="middle">0</text>
+            <text x="360" y="266" text-anchor="middle">25</text>
+            <text x="510" y="266" text-anchor="middle">50</text>
+            <text x="660" y="266" text-anchor="middle">75</text>
+          </g>
+          <text x="435" y="290" text-anchor="middle" class="muted-label">准确率 / 通过率（%）</text>
+        </svg>
+        <div class="chart-legend">
+          <span class="key"><span class="swatch" style="background:var(--aqua)"></span>MedGemma 2</span>
+          <span class="key"><span class="swatch" style="background:#8ea0b5"></span>Gemma 4 base</span>
+        </div>
+        <p class="table-note">MedGemma 1.5 4B 的 MedQA 为 69.1；E4B 的 82.3 是跨代提升最大的一项。26B 没有公开 MedQA 等知识型分数，只有 agentic benchmarks。</p>
+        <details class="table-view">
+          <summary>表格视图 / 对比数据</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Benchmark</th><th class="num">MedGemma 2</th><th class="num">Gemma 4 base</th><th class="num">差值</th></tr></thead>
+              <tbody>
+                <tr><td>MedAgentBench 26B</td><td class="num">86.3</td><td class="num">81.3</td><td class="num">+5.0</td></tr>
+                <tr><td>MedCalc-Bench 26B</td><td class="num">72.8</td><td class="num">66.2</td><td class="num">+6.6</td></tr>
+                <tr><td>MedAgentBench E4B</td><td class="num">53.3</td><td class="num">48.7</td><td class="num">+4.6</td></tr>
+                <tr><td>MedQA E4B</td><td class="num">82.3</td><td class="num">74.0</td><td class="num">+8.3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="card reveal">
+        <h3>MedGemma 2 的“开放”要打引号</h3>
+        <p><strong>是 open-weight，不是 open-source。</strong>代码 Apache 2.0，权重 HAI-DEF 门控；禁止可能导致 Google 被视为医疗器械制造商的用途；用户需自行承担 sandbox、验证、合规。</p>
+        <p><strong>评测选择性公开。</strong>26B 的 MedAgentBench 86.3、MedCalc 72.8、EHRQA 97.7 很亮眼，但没有 MedQA/MedMCQA/MMLU-Med/PubMedQA；Google 自测、无独立复现。</p>
+        <p><strong>产品路径是 VPC，不是聊天框。</strong>HF gated + Vertex AI Model Garden；E4B 走 LiteRT / AI Edge Gallery。它不是一个“医疗版 ChatGPT”，而是医院/保险/药企的 agent 基座。</p>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 12px;font-size:1.2rem" class="reveal">Arcus：流程遵循的“便宜快”，但统计上并不压倒</h3>
+    <div class="grid-2-1">
+      <div class="chart-card reveal">
+        <div class="chart-head">
+          <h3>Arcus vs 前沿闭源：通过率、成本、延迟</h3>
+          <span class="note">adherence-bench · 气泡=延迟</span>
+        </div>
+        <svg class="chart" viewBox="0 0 760 340" role="img" aria-label="Arcus 与 GPT-6.2 Sol、Claude Opus 5.5 在流程遵循通过率、成本和延迟上的对比">
+          <g>
+            <line class="grid" x1="80" y1="280" x2="720" y2="280"></line>
+            <line class="grid" x1="80" y1="220" x2="720" y2="220"></line>
+            <line class="grid" x1="80" y1="160" x2="720" y2="160"></line>
+            <line class="grid" x1="80" y1="100" x2="720" y2="100"></line>
+            <line class="grid" x1="80" y1="40" x2="720" y2="40"></line>
+            <line class="axis" x1="80" y1="40" x2="80" y2="280"></line>
+            <line class="axis" x1="80" y1="280" x2="720" y2="280"></line>
+          </g>
+          <g class="tick">
+            <text x="72" y="284" text-anchor="end">65</text>
+            <text x="72" y="224" text-anchor="end">70</text>
+            <text x="72" y="164" text-anchor="end">75</text>
+            <text x="72" y="104" text-anchor="end">80</text>
+            <text x="72" y="44" text-anchor="end">85</text>
+          </g>
+          <g class="tick">
+            <text x="80" y="300" text-anchor="middle">$0.01</text>
+            <text x="293" y="300" text-anchor="middle">$0.03</text>
+            <text x="506" y="300" text-anchor="middle">$0.08</text>
+            <text x="720" y="300" text-anchor="middle">$0.20</text>
+          </g>
+          <!-- x log scale: 0.01->80, 0.2->720; y 65->280, 85->40 -->
+          <!-- Arcus: 0.0107 -> x89; 75.6 -> y168; latency 1.55 -> r 12 -->
+          <circle cx="89" cy="168" r="13" fill="#9887ef" stroke="#0b0f14" stroke-width="2" tabindex="0" role="img" aria-label="Arcus · 75.6% · $0.0107/task · 1.55s" data-tip="Arcus · 75.6% · $0.0107/task · 1.55s"></circle>
+          <text x="108" y="164" class="value" fill="#d9d0ff">Arcus · 75.6%</text>
+          <text x="108" y="178" class="muted-label">$0.0107 · 1.55s</text>
+          <!-- Sol: 0.0428 -> x372; 73.6 -> y186; latency 2.82 -> r 17 -->
+          <circle cx="372" cy="186" r="17" fill="#8ea0b5" stroke="#0b0f14" stroke-width="2" tabindex="0" role="img" aria-label="GPT-6.2 Sol · 73.6% · $0.0428/task · 2.82s" data-tip="GPT-6.2 Sol · 73.6% · $0.0428/task · 2.82s"></circle>
+          <text x="394" y="182" class="muted-label">GPT-6.2 Sol · 73.6%</text>
+          <text x="394" y="196" class="muted-label">$0.0428 · 2.82s</text>
+          <!-- Opus: 0.1586 -> x666; 68.8 -> y236; latency 4.48 -> r 22 -->
+          <circle cx="666" cy="236" r="22" fill="#8ea0b5" stroke="#0b0f14" stroke-width="2" tabindex="0" role="img" aria-label="Claude Opus 5.5 · 68.8% · $0.1586/task · 4.48s" data-tip="Claude Opus 5.5 · 68.8% · $0.1586/task · 4.48s"></circle>
+          <text x="638" y="282" class="muted-label" text-anchor="end">Claude Opus 5.5 · 68.8%</text>
+          <text x="638" y="294" class="muted-label" text-anchor="end">$0.1586 · 4.48s</text>
+        </svg>
+        <p class="table-note">气泡越大 = 延迟越高。Arcus 的 95% CI 为 68.8–82.4，与 Sol 73.6 / Opus 68.8 重叠；Gemini 4 Hydrogen/Carbon、Claude Fable 5.2、GPT-6.2 Astra 绝对分更高，但成本 11–55×、延迟 4.6–22.7s。</p>
+        <details class="table-view">
+          <summary>表格视图 / 成本与延迟</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>模型</th><th class="num">通过率</th><th class="num">$/task</th><th class="num">延迟</th></tr></thead>
+              <tbody>
+                <tr><td>Arcus</td><td class="num">75.6%</td><td class="num">$0.0107</td><td class="num">1.55s</td></tr>
+                <tr><td>GPT-6.2 Sol</td><td class="num">73.6%</td><td class="num">$0.0428</td><td class="num">2.82s</td></tr>
+                <tr><td>Claude Opus 5.5</td><td class="num">68.8%</td><td class="num">$0.1586</td><td class="num">4.48s</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+      <div class="card reveal">
+        <h3>Arcus 的启示</h3>
+        <p><strong>企业 agent 的 KPI 变了。</strong>不是“回答得多好”，而是“每一步是否按 SOP 走、单位成本多少、延迟多少”。adherence-bench 把“流程遵循”拆成逐步 rubric，这是一个有价值的新维度。</p>
+        <p><strong>但 benchmark 是 vendor 定义的。</strong>5 家模拟企业、100 个任务、Opus 5.5 当 judge；Arcus 的分数与竞品 CI 重叠；“流程遵循”不等于“问题解决”或“客户满意”。</p>
+        <p><strong>闭源垂直模型的打法：</strong>不拼通用能力，拼“流程知识 + 单位经济性 + 平台集成”。Arcus 不公开权重，也不单独卖 API，而是嵌进 Decagon 平台。</p>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 12px;font-size:1.2rem" class="reveal">七条 Insight</h3>
+    <div class="grid-2">
+      <div class="card tight reveal"><h4>1. “可下载”成为新的护城河</h4><p>Qwen4 的领先不只在分数，而在“今天就能 <code>ollama pull</code>”。M4 的技术报告更硬，但“weights soon”让它暂时失去自托管场景。开放权重的时间差，就是产品差。</p></div>
+      <div class="card tight reveal"><h4>2. active params 是最容易被误读的指标</h4><p>Qwen4 3.8B active / 57B stored；M4 66B active / 2.74T stored。买硬件看 stored + KV + PLE/专家并行，不要只看 active。</p></div>
+      <div class="card tight reveal"><h4>3. 开放权重与闭源前沿差 18–40 AA 分</h4><p>M4 47、Qwen4 25 vs Claude Fable 5.2 65：最好的开放权重 API 落后 18 分，可下载的 Qwen4 落后 40 分。但价格差 10–100×。对大多数企业，“80 分的成本”比“95 分的价格”更重要。</p></div>
+      <div class="card tight reveal"><h4>4. 小模型赢在仓库级，输在终端级</h4><p>Qwen4 赢 DeepSWE/NL2Repo，输 Terminal Bench/FrontierCode。长程 agent 的瓶颈不是知识，而是交互稳定性、错误恢复、工具使用。</p></div>
+      <div class="card tight reveal"><h4>5. M4 的创新是系统 co-design，不是参数</h4><p>MSA2 + MFlashKV + 国产芯片适配，把“HBM 不够”变成“SSD 来凑”。这比 2.74T 本身更值得学。</p></div>
+      <div class="card tight reveal"><h4>6. 垂直模型：流程遵循 &gt; 回答质量</h4><p>Arcus 的 75.6% 不是最高分，但它把成本压到 1/4、延迟压到 1/3。企业愿意为“稳定按 SOP 执行”付费，而不是为“更会聊天”付费。</p></div>
+      <div class="card tight reveal"><h4>7. 评测素养是新的工程能力</h4><p>厂商自测、vendor benchmark、CI 重叠、judge 同族、preview 状态、促销价——每一项都能让“榜单第一”贬值。先看口径，再看分数。</p></div>
+      <div class="card tight reveal"><h4>8. 本地部署是内存层级问题</h4><p>Qwen4 把 PLE 放 SSD，M4 把 KV 放 SSD。未来的“本地大模型”不是“一张大显卡”，而是“GPU + 大内存 + NVMe + 好的 page cache 策略”。</p></div>
+    </div>
+  </section>
+
+  <!-- ================= QWEN4 DEEP DIVE ================= -->
+  <section class="section" id="qwen4">
+    <div class="section-head reveal">
+      <div class="section-num">07 / QWEN4</div>
+      <div>
+        <div class="eyebrow">Architecture deep dive</div>
+        <h2>Qwen4 深潜：40 层里，只有 10 层在“记上下文”</h2>
+        <p class="sub">Qwen4 的核心不是“35B”这个数字，而是把序列建模拆成两条时间线：30 层 Gated DeltaNet 用固定大小的状态“读完整段历史”，10 层 Qwen Sparse Attention 只保留 KV cache、按块回看。再叠加 PLE 稀疏查表和 4 流 gated residual，把“计算 / 存储 / 稳定性”分别优化。</p>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal" style="margin-bottom:16px">
+      <div class="card qwen">
+        <h3>一张图看懂 40 层</h3>
+        <p><strong>10 × [3 × (GDN → MoE) + 1 × (QSA → MoE)]</strong>。前 3 层是线性注意力，状态固定；第 4 层是稀疏注意力，KV 随上下文增长。每层后面都接 MoE（256 routed + 1 shared，top-8）。</p>
+        <div class="legend-row">
+          <span class="k"><span class="d" style="background:var(--aqua)"></span>Gated DeltaNet · 30 层 · 固定状态</span>
+          <span class="k"><span class="d" style="background:var(--blue)"></span>Qwen Sparse Attention · 10 层 · KV cache</span>
+          <span class="k"><span class="d" style="background:var(--violet)"></span>MoE · 每层</span>
+        </div>
+        <p class="micro" style="margin-top:10px">口径注：模型卡写 3B activated，HF blog / AA 写 ~3.8B active；本报告用 3.8B 对齐 HF/AA。</p>
+      </div>
+      <div class="card">
+        <h3>三个“记忆”分别放在哪</h3>
+        <dl class="kv">
+          <dt>GDN 状态</dt><dd>30 层 × 32 V heads × 128 × 128 ≈ 15.7M 值 ≈ 30MB BF16 / 60MB FP32（每序列，与上下文无关）</dd>
+          <dt>QSA KV</dt><dd>10 层 × 2 KV heads × 256 dim × 2 × 2B ≈ 20KB/token；1M ≈ 20GB BF16 / 10GB FP8 / ~6.5GB NVFP4</dd>
+          <dt>PLE 表</dt><dd>160M 行 × 128 dim ≈ 20.5B 参数；每 token 只读 16 行；可放 CPU RAM / SSD</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Animation 1: layer stack -->
+    <div class="anim reveal" id="qwen-stack-anim">
+      <div class="anim-head">
+        <div class="t">动画 1 · 一个 token 穿过 40 层</div>
+        <div class="s">GDN 状态固定 · QSA KV 增长 · MoE 每层路由</div>
+      </div>
+      <div class="anim-stage">
+        <div class="qstack">
+          <div id="qstack-layers" class="qstack-layers" aria-label="Qwen4 40 层结构"></div>
+          <div class="qstack-side">
+            <div class="meter">
+              <div class="ml">当前层</div>
+              <div class="mv" id="qstack-layer-label">layer 0 · input</div>
+              <div class="mb"><i id="qstack-layer-bar" style="width:0%"></i></div>
+            </div>
+            <div class="meter">
+              <div class="ml">固定状态（GDN 累计）</div>
+              <div class="mv" id="qstack-state">0 MB</div>
+              <div class="mb"><i id="qstack-state-bar" style="width:0%;background:var(--aqua)"></i></div>
+            </div>
+            <div class="meter">
+              <div class="ml">KV cache（QSA 累计）</div>
+              <div class="mv" id="qstack-kv">0 KB / token</div>
+              <div class="mb"><i id="qstack-kv-bar" style="width:0%;background:var(--blue)"></i></div>
+            </div>
+            <div class="meter">
+              <div class="ml">当前 token 的专家</div>
+              <div class="mv" id="qstack-experts">—</div>
+              <div class="qstate" id="qstack-expert-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anim-controls">
+        <button id="qstack-play" aria-pressed="false">播放</button>
+        <button id="qstack-step">单步</button>
+        <button id="qstack-reset">重置</button>
+        <span class="anim-status" id="qstack-status">点“播放”看 token 如何穿过 GDN / QSA / MoE</span>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 10px;font-size:1.2rem" class="reveal">① Gated DeltaNet：把历史压进一个固定大小的矩阵</h3>
+    <div class="grid-2">
+      <div class="card reveal">
+        <p>GDN 维护一个状态矩阵 <code>S_t ∈ R^{128×128}</code>（每个 value head 一个）。读 token 时做三件事：<strong>衰减</strong>旧状态、<strong>擦除</strong>与当前 key 相关的旧关联、<strong>写入</strong>新的 key-value。输出是 query 对状态的读出。</p>
+        <div class="gdn-formula">
+          S<sub>t</sub> = α<sub>t</sub> · S<sub>t−1</sub> · (I − β<sub>t</sub> k<sub>t</sub> k<sub>t</sub><sup>T</sup>) + β<sub>t</sub> v<sub>t</sub> k<sub>t</sub><sup>T</sup><br>
+          o<sub>t</sub> = S<sub>t</sub> q<sub>t</sub>
+        </div>
+        <p style="margin-top:12px">Qwen4 的配置：<strong>16 个 QK heads / 32 个 V heads</strong>，head dim 128，前面接一个 kernel=4 的 depthwise short conv。30 层 GDN 的状态总量约 <strong>30MB BF16/序列</strong>，与 1M 上下文无关——这是它敢开 1M 的底气。</p>
+        <p>代价：状态是“有损压缩”。它擅长长程召回/流式，但不保证精确找回某个 token；所以每 4 层保留 1 层 QSA 做“精确回看”。</p>
+      </div>
+      <div class="card reveal">
+        <div class="anim" style="margin:0">
+          <div class="anim-head"><div class="t">动画 2 · 一次 delta 更新</div><div class="s">decay → erase → write → read</div></div>
+          <div class="anim-stage">
+            <div class="gdn-wrap">
+              <div id="gdn-grid" class="gdn-matrix" aria-label="GDN 状态矩阵"></div>
+              <div>
+                <div class="gdn-steps">
+                  <div class="gdn-step" id="gdn-step-0"><strong>1 · decay</strong>：α 乘旧状态，远距离信息变淡</div>
+                  <div class="gdn-step" id="gdn-step-1"><strong>2 · erase</strong>：k kᵀ 找到旧关联并减掉</div>
+                  <div class="gdn-step" id="gdn-step-2"><strong>3 · write</strong>：β v kᵀ 写入新关联</div>
+                  <div class="gdn-step" id="gdn-step-3"><strong>4 · read</strong>：q 从状态里读出 o</div>
+                </div>
+                <div class="anim-status" id="gdn-status" style="text-align:left;margin-top:10px">状态大小恒定；不存 KV。</div>
+              </div>
+            </div>
+          </div>
+          <div class="anim-controls">
+            <button id="gdn-play" aria-pressed="false">播放</button>
+            <button id="gdn-step-btn">单步</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 10px;font-size:1.2rem" class="reveal">② Qwen Sparse Attention：4-token 块 + top-512 + 未完成块</h3>
+    <div class="grid-2">
+      <div class="card reveal">
+        <p>QSA 只保留 10 层。它把上下文切成 <strong>4-token 的非重叠块</strong>，用一个很小的 indexer（4 个 Q heads + 1 个共享 K head，dim 128）给每个块打分，选 <strong>top-512 块 = 2048 tokens</strong>，再让主注意力（16 Q heads / 2 KV heads，dim 256，RoPE 64）在这些块上做精确 softmax。</p>
+        <div class="gdn-formula">
+          score(i, b) = Σ<sub>h=1..4</sub> ReLU(q<sub>i</sub><sup>h</sup> · k̄<sub>b</sub><sup>h</sup>) / √128<br>
+          A<sub>i</sub> = TopK<sub>b</sub> score(i, b), 512<br>
+          S<sub>i</sub> = ⋃<sub>b∈A<sub>i</sub></sub> B<sub>b</sub> ∪ frontier block
+        </div>
+        <p style="margin-top:12px"><strong>关键细节：</strong> 选中的 512 个块是 2048 tokens；当前未完成的块（最多 3 个 token）永远保留，所以有效可见 token 上界是 <code>512×4 + 3 = 2051</code>。当序列短于 2051 时，块数不足 512，等价于 dense attention，保证训练/推理一致。</p>
+        <p><strong>不是从零训练：</strong> 先用 full attention 预训练，256K CPT 时冻结 backbone、蒸馏 indexer（~2B tokens / 1000 steps），再联合稀疏训练（~200B tokens / 8000 steps），loss gap ~1e-4。</p>
+      </div>
+      <div class="card reveal">
+        <div class="anim" style="margin:0">
+          <div class="anim-head"><div class="t">动画 3 · 块选择与精确回看</div><div class="s">score → top-512 → attention</div></div>
+          <div class="anim-stage">
+            <div id="qsa-seq" class="qsa-seq" aria-label="QSA 4-token 块"></div>
+            <div id="qsa-bars" class="qsa-bars" aria-label="块分数"></div>
+            <div class="qsa-readout">
+              <span class="pill y">indexer 4Q / 1KV · d128</span>
+              <span class="pill b">main 16Q / 2KV · d256</span>
+              <span class="pill g">top-512 blocks = 2048 tokens</span>
+            </div>
+            <div class="anim-status" id="qsa-status" style="text-align:left;margin-top:8px">4-token 块平均 → 打分 → 选块 → 读 token</div>
+          </div>
+          <div class="anim-controls">
+            <button id="qsa-play" aria-pressed="false">播放</button>
+            <button id="qsa-step-btn">单步</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 10px;font-size:1.2rem" class="reveal">③ PLE：20.5B 参数的“查表记忆”，每 token 只读 16 行</h3>
+    <div class="grid-2">
+      <div class="card reveal">
+        <p>PLE（Per-Layer n-gram Embedding）是一张 <strong>只读哈希表</strong>：160,003,584 行 × 128 维 ≈ 20.5B 参数，注入在第 2 层。每个 token 用最近 2/3 个 token 的哈希，读 <strong>8 行 bigram + 8 行 trigram = 16 行</strong>，拼成 2048 维，经 GroupRMSNorm + sigmoid gate + depthwise causal conv（kernel 4, dilation 3）写进 4 条残差流。</p>
+        <div class="gdn-formula">
+          h = (x<sub>t</sub>·m<sub>0</sub>) ⊕ (x<sub>t−1</sub>·m<sub>1</sub>) ⊕ (x<sub>t−2</sub>·m<sub>2</sub>) mod 2<sup>64</sup><br>
+          e = concat<sub>h=1..16</sub> E<sub>h</sub>[h mod V<sub>h</sub>] ∈ R<sup>2048</sup><br>
+          y = x + sigmoid(g) ⊙ e + silu(DWConv1d(e; k=4, dilation=3))
+        </div>
+        <p style="margin-top:12px"><strong>为什么能放 SSD：</strong> 没有矩阵乘，只有 16 次随机查表；表是只读的，可以 mmap。Q4 的 PLE 表约 11.5GB，主模型 Q4 约 24GB；把 PLE 钉在 CPU/SSD，GPU 只保留主模型，这就是“36GB 文件、22GB resident”的来源。</p>
+      </div>
+      <div class="card reveal">
+        <div class="anim" style="margin:0">
+          <div class="anim-head"><div class="t">动画 4 · 16 行查表</div><div class="s">8 bigram + 8 trigram → 2048 维</div></div>
+          <div class="anim-stage">
+            <div id="ple-tokens" class="ple-tokens"></div>
+            <div id="ple-grid" class="ple-grid" aria-label="PLE 哈希表"></div>
+            <div class="anim-status" id="ple-status" style="text-align:left;margin-top:8px">等待 token…</div>
+          </div>
+          <div class="anim-controls">
+            <button id="ple-play" aria-pressed="false">播放</button>
+            <button id="ple-step-btn">下一个 token</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 10px;font-size:1.2rem" class="reveal">④ 4 流 Gated Residual：给残差流开四条车道</h3>
+    <div class="grid-2">
+      <div class="card reveal">
+        <p>每个 token 的 2048 维 embedding 被复制成 <strong>4 条残差流</strong>。每次进 attention/MoE 前，一个 learned gate 把 4 条流混合成一个输入；block 输出再按每条流独立的 scalar gate 写回。混合器是 <strong>rank-256 低秩</strong>（config <code>hc_count=4</code>, <code>hc_lowrank=256</code>）。</p>
+        <p>这不是“更深的残差”，而是“更宽的信息通道”：不同流可以承载不同尺度/模态/任务的信息，写回门控让模型自己决定“这次更新写进哪条流、写多少”。副作用是训练更稳、对 FP8 残差存储更友好；代价是额外参数和 kernel 复杂度。</p>
+      </div>
+      <div class="card reveal">
+        <svg class="diagram" viewBox="0 0 760 260" role="img" aria-label="Qwen4 四流 gated residual 示意">
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5f7288"></path></marker>
+          </defs>
+          <g font-family="monospace" font-size="11">
+            <text x="10" y="30" fill="#8ea0b5">4 × 2048</text>
+            <text x="10" y="70" fill="#338ced">stream 1</text>
+            <text x="10" y="105" fill="#338ced">stream 2</text>
+            <text x="10" y="140" fill="#338ced">stream 3</text>
+            <text x="10" y="175" fill="#338ced">stream 4</text>
+            <line x1="80" y1="62" x2="250" y2="112" stroke="#2c3e52" stroke-width="1.5" marker-end="url(#arrow)"></line>
+            <line x1="80" y1="97" x2="250" y2="112" stroke="#2c3e52" stroke-width="1.5" marker-end="url(#arrow)"></line>
+            <line x1="80" y1="132" x2="250" y2="112" stroke="#2c3e52" stroke-width="1.5" marker-end="url(#arrow)"></line>
+            <line x1="80" y1="167" x2="250" y2="112" stroke="#2c3e52" stroke-width="1.5" marker-end="url(#arrow)"></line>
+            <rect x="255" y="90" width="92" height="44" rx="8" fill="#0d141b" stroke="#338ced"></rect>
+            <text x="301" y="108" text-anchor="middle" fill="#9ecbff">read gate</text>
+            <text x="301" y="122" text-anchor="middle" fill="#5f7288" font-size="9">rank 256</text>
+            <line x1="347" y1="112" x2="430" y2="112" stroke="#338ced" stroke-width="1.5" marker-end="url(#arrow)"></line>
+            <rect x="435" y="86" width="118" height="52" rx="8" fill="#0d141b" stroke="#9887ef"></rect>
+            <text x="494" y="106" text-anchor="middle" fill="#d9d0ff">Attention / MoE</text>
+            <text x="494" y="121" text-anchor="middle" fill="#5f7288" font-size="9">one input</text>
+            <line x1="553" y1="112" x2="620" y2="62" stroke="#2c3e52" stroke-width="1.5" marker-end="url(#arrow)"></line>
+            <line x1="553" y1="112" x2="620" y2="97" stroke="#2c3e52" stroke-width="1.5" marker-end="url(#arrow)"></line>
+            <line x1="553" y1="112" x2="620" y2="132" stroke="#2c3e52" stroke-width="1.5" marker-end="url(#arrow)"></line>
+            <line x1="553" y1="112" x2="620" y2="167" stroke="#2c3e52" stroke-width="1.5" marker-end="url(#arrow)"></line>
+            <rect x="625" y="50" width="70" height="24" rx="6" fill="#0d141b" stroke="#00a888"></rect>
+            <text x="660" y="66" text-anchor="middle" fill="#9fe3c4" font-size="9">write g1</text>
+            <rect x="625" y="85" width="70" height="24" rx="6" fill="#0d141b" stroke="#00a888"></rect>
+            <text x="660" y="101" text-anchor="middle" fill="#9fe3c4" font-size="9">write g2</text>
+            <rect x="625" y="120" width="70" height="24" rx="6" fill="#0d141b" stroke="#00a888"></rect>
+            <text x="660" y="136" text-anchor="middle" fill="#9fe3c4" font-size="9">write g3</text>
+            <rect x="625" y="155" width="70" height="24" rx="6" fill="#0d141b" stroke="#00a888"></rect>
+            <text x="660" y="171" text-anchor="middle" fill="#9fe3c4" font-size="9">write g4</text>
+            <circle r="4" fill="#e76624"><animateMotion dur="3.2s" repeatCount="indefinite" path="M80,62 L255,112 L435,112 L625,62"></animateMotion></circle>
+            <circle r="4" fill="#e76624"><animateMotion dur="3.2s" begin="0.4s" repeatCount="indefinite" path="M80,97 L255,112 L435,112 L625,97"></animateMotion></circle>
+            <circle r="4" fill="#e76624"><animateMotion dur="3.2s" begin="0.8s" repeatCount="indefinite" path="M80,132 L255,112 L435,112 L625,132"></animateMotion></circle>
+            <circle r="4" fill="#e76624"><animateMotion dur="3.2s" begin="1.2s" repeatCount="indefinite" path="M80,167 L255,112 L435,112 L625,167"></animateMotion></circle>
+          </g>
+        </svg>
+        <p class="table-note">4 条流不是“并行层”，而是同一个 block 的 4 份残差副本；read gate 混合，write gate 分配。</p>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 10px;font-size:1.2rem" class="reveal">⑤ MTP + 视觉编码器：小模块，大杠杆</h3>
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>MTP 投机解码</h3>
+        <p>Qwen4 带一个 1 层 MTP head，训练时预测多步 draft token；推理时先让 draft 猜 2–3 个 token，主模型一次 forward 验证。HF 在 M5 Q4 上测 3 draft tokens <strong>+22%</strong>；Frandroid 在 RTX Spark 上 2 tokens <strong>+16%</strong>（57.8→67.3 tok/s），>2 收益崩溃。</p>
+        <p>它不是“更快的模型”，而是“更少的串行 forward”。draft 数量要按硬件/任务调，不是越多越好。</p>
+      </div>
+      <div class="card reveal">
+        <h3>视觉编码器</h3>
+        <p>27 层 ViT，hidden 1152，16×16 patch；2×2 spatial merge → 一个 visual token 对应 32×32 像素区域；视频 2 fps，成对帧再做 temporal merge。图像/视频 token 与文本 token 共享同一个 decoder 和 1M 位置空间。</p>
+        <p>这意味着 Qwen4 的“1M 上下文”是<strong>多模态共享</strong>的：长视频会直接吃掉 token 预算，实际可用文本长度要按视频时长折算。</p>
+      </div>
+    </div>
+
+    <div class="callout crit reveal">
+      <strong>代价与边界：</strong> ① GDN 状态是有损的，精确召回仍依赖 10 层 QSA；② PLE 20.5B 参数让“35B 模型”实际 stored ~57B，Q4 文件 36GB；③ 1M 上下文的 KV 虽降到 ~8GiB NVFP4，但 PLE + 权重带宽让 24GB 设备只能跑短/中上下文；④ QSA 是“后训练改装”，不是从零稀疏，极限长程仍可能退化；⑤ 官方 12 项里 terminal / frontier code 仍输给 Flash-Next。
+    </div>
+  </section>
+
+  <!-- ================= M4 DEEP DIVE ================= -->
+  <section class="section" id="m4">
+    <div class="section-head reveal">
+      <div class="section-num">08 / MINIMAX M4</div>
+      <div>
+        <div class="eyebrow">Systems co-design deep dive</div>
+        <h2>M4 深潜：2.74T 参数的真正卖点，是“把 HBM 不够变成 SSD 来凑”</h2>
+        <p class="sub">M4 的论文标题里写的是“under compute constraints”。它没有试图把 2.74T 塞进一张卡，而是重新设计了“注意力查什么、KV 放哪里、专家怎么路由、RL 怎么扩”。四个系统级创新，比参数数字更值得读。</p>
+      </div>
+    </div>
+
+    <div class="grid-4 reveal" style="margin-bottom:16px">
+      <div class="card tight m4"><h4>MSA2</h4><p>68 个 attention 层全部采用 MSA2；KV/token 比上一代 MSA 小 4×；prefill +4.48×、decode +8×。</p></div>
+      <div class="card tight m4"><h4>MFlashKV</h4><p>冷 KV 放 SSD，HBM 只留 index/热块；16-token block × 256 dim × 1B = 4KiB 页对齐。</p></div>
+      <div class="card tight m4"><h4>MoE</h4><p>384 routed top-4 + 1 shared；text 用 bias 平衡，vision 用 block-wise expert choice。</p></div>
+      <div class="card tight m4"><h4>MOPD</h4><p>28 个领域 RL expert 并行训练，再多教师 on-policy 蒸馏成一个模型；CISPO。</p></div>
+    </div>
+
+    <h3 style="margin:30px 0 10px;font-size:1.2rem" class="reveal">① MSA2：128 个 Q head 共享 1 个 KV head，再用 16-token 块选 2048 tokens</h3>
+    <div class="grid-2">
+      <div class="card reveal">
+        <p>MSA2 有两条分支：<strong>Index Branch</strong> 用很小的 MQA（16 Q heads / 1 K head，d=128）给 16-token 块打分；<strong>Main Branch</strong> 用 128 Q heads / 1 shared KV head（d=256）在选中的块上做精确 attention。四个改动叠加：</p>
+        <ul>
+          <li><strong>Shared-KV MQA + rotary-free values</strong>：128 个 Q head 共享 1 个 256 维向量；key 保留 64 维 RoPE，value 只用 192 个 non-rotary 维，避免 inverse rotation 在 BF16/FP8 下的舍入误差。</li>
+          <li><strong>16-token 块</strong>：比 MSA 的 128-token 块细 8×；k=128 块 = 2048 tokens。</li>
+          <li><strong>4× 压缩 indexer</strong>：每 4 个 index key 用 learned query 做 softmax pooling 压成 1 个；block score 取 heads/windows 的最大值。</li>
+          <li><strong>2 层 lookahead</strong>：layer n 的块选择在 layer n−2 的 pre-MoE state 上算，把 indexer 计算 + SSD 预取藏到前一层计算后面。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="anim" style="margin:0">
+          <div class="anim-head"><div class="t">动画 5 · MSA2 的 lookahead 时间线</div><div class="s">index at n−2 → prefetch → attention at n</div></div>
+          <div class="anim-stage">
+            <div class="msa2-wrap">
+              <div class="msa2-row">
+                <div class="msa2-label">Index @ n−2</div>
+                <div id="msa2-index" class="msa2-blocks"></div>
+              </div>
+              <div class="msa2-row">
+                <div class="msa2-label">Main @ n</div>
+                <div id="msa2-main" class="msa2-blocks"></div>
+              </div>
+              <div class="msa2-timeline">
+                <div class="msa2-phase" id="msa2-phase-0">1 · score blocks</div>
+                <div class="msa2-phase" id="msa2-phase-1">2 · top-128 + prefetch</div>
+                <div class="msa2-phase" id="msa2-phase-2">3 · exact attention</div>
+              </div>
+              <div class="anim-status" id="msa2-status" style="text-align:left">16-token blocks · 65,536 candidates at 1M · 16-bit IDs</div>
+            </div>
+          </div>
+          <div class="anim-controls">
+            <button id="msa2-play" aria-pressed="false">播放</button>
+            <button id="msa2-step-btn">单步</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 10px;font-size:1.2rem" class="reveal">② MFlashKV：KV cache 的“冷热分层”</h3>
+    <div class="grid-2">
+      <div class="card reveal">
+        <p>即使 MSA2 把 KV 压得很小，多轮长会话仍会超过 HBM。MFlashKV 把<strong>完整历史</strong>放 local/remote SSD，HBM 只保留：当前会话的 compressed index、pinned sink/local blocks、热历史 KV。</p>
+        <p><strong>为什么是 4KiB：</strong> 16-token block × 256 dim × 1 byte = 4096B，正好是一页 SSD。这样一次读取不会放大；1M 上下文只有 65,536 个候选块，block ID 用 16 bit 就够，score+ID 打包成 32 bit 比较。</p>
+        <p><strong>怎么隐藏延迟：</strong> lookahead 在 layer n−2 就知道 layer n 要读哪些块；GPU 发 I/O submission kernel 后立即返回，completion kernel 在 attention 前校验可见性；没有常驻 polling kernel。</p>
+      </div>
+      <div class="card reveal">
+        <div class="anim" style="margin:0">
+          <div class="anim-head"><div class="t">动画 6 · 冷 KV 从 SSD 进入 HBM</div><div class="s">lookahead prefetch · 4KiB pages</div></div>
+          <div class="anim-stage">
+            <div class="fkv-wrap">
+              <div class="fkv-box">
+                <h5>HBM · hot</h5>
+                <div id="fkv-hbm" class="fkv-grid"></div>
+                <div class="fkv-note">index + sink/local + hot KV</div>
+              </div>
+              <div class="fkv-box">
+                <h5>SSD · cold history</h5>
+                <div id="fkv-ssd" class="fkv-grid"></div>
+                <div class="fkv-note">完整历史 · 按 4KiB 页读</div>
+              </div>
+            </div>
+            <div class="anim-status" id="fkv-status" style="text-align:left;margin-top:8px">等待 prefetch…</div>
+          </div>
+          <div class="anim-controls">
+            <button id="fkv-play" aria-pressed="false">播放</button>
+            <button id="fkv-step-btn">单步</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 10px;font-size:1.2rem" class="reveal">③ MoE 与 MOPD：384 个专家，28 个老师，1 个学生</h3>
+    <div class="grid-2">
+      <div class="card reveal">
+        <p>68 层，前 4 层是 dense FFN，其余 64 层是 MoE；每个 MoE 层 384 个 routed experts，top-4 + 1 shared，expert FFN 5120。Text token 用 per-expert bias + bounded signed imbalance counter 做负载均衡；vision token 用 block-wise expert-choice：每个 expert 在 visual block 内选 top-c token，避免因果泄漏，也避免视觉 token 挤占少数专家。</p>
+        <p>后训练是“scale out → scale in”：先并行训练 28 个领域 RL expert（code、finance、chip design、OSWorld…），再用 multi-teacher on-policy distillation（MOPD）合成一个模型。RL 占预训练 compute 的 21%，mid-training 20%。</p>
+      </div>
+      <div class="card reveal">
+        <div class="anim" style="margin:0">
+          <div class="anim-head"><div class="t">动画 7/8 · 路由与蒸馏</div><div class="s">top-4 experts · 28 teachers → 1</div></div>
+          <div class="anim-stage">
+            <div class="moe-wrap" style="margin-bottom:14px">
+              <div id="moe-token-list" class="moe-tokens"></div>
+              <div id="moe-experts" class="moe-grid"></div>
+            </div>
+            <div class="mopd-wrap" style="min-height:auto">
+              <div style="width:100%">
+                <div id="mopd-teachers" class="mopd-teachers"></div>
+                <div class="mopd-flow"></div>
+                <div class="mopd-center">
+                  <div class="big">M4</div>
+                  <div class="small">one unified policy</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="anim-controls">
+            <button id="moe-play" aria-pressed="false">播放</button>
+            <button id="moe-step-btn">下一个 token</button>
+            <span class="anim-status" id="moe-status">router 选 4 routed + 1 shared</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 10px;font-size:1.2rem" class="reveal">④ 训练与量化：Muon、QAT、FP4/FP8</h3>
+    <div class="grid-3">
+      <div class="card tight reveal">
+        <h4>Muon + QK-Norm</h4>
+        <p>2D 矩阵参数用 Muon，embedding/LM head/ViT 用 AdamW；per-head QK-Norm 稳训练。10-step Newton-Schulz 把 1e-5 的奇异值拉回 ~1，解决极早/极晚层的 update RMS 塌陷。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>QAT 从 1M mid-training 开始</h4>
+        <p>routed experts 用 block-scaled FP4（1D block-wise，无 Hadamard）；attention/shared expert 用 FP8；indexer Q/K 用 FP4。训练 forward、RL rollout、推理共享同一套量化，减少 train-serve mismatch。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>MTP → DSpark draft</h4>
+        <p>先训 1 层 MTP 帮主模型收敛，再替换成 5 层 dense DSpark draft；draft loss 不回传主模型，避免扰动主表征。投机解码是 M4 低延迟 serving 的一部分。</p>
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 10px;font-size:1.2rem" class="reveal">⑤ Serving：厂商称在 13% FP4 峰值算力的国产卡上打出 3× GB300 每芯片吞吐</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>指标</th><th>数值</th><th>口径 / 对比</th><th>意义</th></tr></thead>
+        <tbody>
+          <tr><td>单芯片吞吐</td><td><strong>1,589 tok/s/chip</strong></td><td>Ascend 950DT · 100 tok/s/user</td><td>国产卡上的高吞吐 serving</td></tr>
+          <tr><td>对比 Kimi K3.1</td><td><strong>3×</strong></td><td>Kimi 在 GB300 上的吞吐（SemiAnalysis 数据）</td><td>950DT 只有 50% HBM capacity/带宽、13% FP4 峰值算力</td></tr>
+          <tr><td>KV 压缩</td><td><strong>4×</strong></td><td>MSA2 vs MSA</td><td>per-token KV footprint</td></tr>
+          <tr><td>Prefill / Decode</td><td><strong>+4.48× / +8×</strong></td><td>MSA2 vs MSA</td><td>稀疏选择 + shared-KV MQA</td></tr>
+          <tr><td>上下文</td><td><strong>1M</strong></td><td>65,536 个 16-token 候选块</td><td>16-bit block ID；4KiB 页</td></tr>
+          <tr><td>API 价格</td><td><strong>$0.80 / $3.10</strong></td><td>每 M input/output；缓存 $0.05</td><td>列表价约为 Kimi 的 30%；AA 每任务成本为 47%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">厂商自测/博客口径。M4 的“3× GB300”比较的是“每芯片吞吐 @100 tok/s/user”，不是单卡绝对算力；不同模型、不同 batch、不同精度不可直接横比。</p>
+
+    <div class="callout crit reveal">
+      <strong>代价与边界：</strong> ① 权重未放，所有“开放权重竞品第一”暂时不可复现；② 2.74T 即使 FP4 也要 ~1.37TB，个人/小团队无法自托管；③ 68 个 attention 层全稀疏 + SSD KV 对 serving 系统工程要求极高，不是“下载即用”；④ 长程 coding 仍落后闭源 25–31 分；⑤ 公开版削弱 cyber 能力，安全研究需单独申请 Cyber edition。
+    </div>
+  </section>
+
+  <!-- ================= OTHERS ================= -->
+  <section class="section" id="others">
+    <div class="section-head reveal">
+      <div class="section-num">09 / ADJACENT RELEASES</div>
+      <div>
+        <div class="eyebrow">The rest of the window</div>
+        <h2>其他 6 个发布：垂直模型比通用模型更会“找场景”</h2>
+        <p class="sub">它们不是 headline 模型，但代表了 2026 年的另一个趋势：不跟 frontier 拼通用能力，而是把“物理仿真、欧洲语言、3D 视觉、语音动作、机器人边缘、RNA”做成可交付的垂直基座。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="card-head"><h3>Mistral Crashtral · 1.5B 物理仿真</h3><div class="badges"><span class="badge pending">权重 2027-01</span><span class="badge">垂直世界模型</span></div></div>
+        <p>不是 LLM，是<strong>整车正面碰撞 FEA 的代理模型</strong>。输入 mesh，输出节点位移、von Mises 应力、塑性应变；传统 HPC 要数小时，它要数秒。Armadillo 多尺度 transformer 把百万级节点压到 ~10k token。</p>
+        <ul>
+          <li>55,049 次仿真、10 款公开车型；~12M CPU core-hours。</li>
+          <li>1.5B 通用模型比 8 个 per-vehicle specialist 好 2.7% 位移 / 4.8% 塑性应变。</li>
+          <li>OLC error 0.70% vs SMART 0.82%；峰值减速度误差 5.65% vs 7.37%。</li>
+          <li>只支持 full-overlap frontal impact；侧面/后碰/柱碰未覆盖。</li>
+          <li>Stellantis 评估中；权重 2027-01 上 HF。</li>
+        </ul>
+        <p class="micro">为什么值得看：它证明“小模型 + 物理约束 + 高质量仿真数据”可以在垂直工程领域打败大模型通用主义。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><h3>OpenEuroLLM Prelude 9B · 全开放欧洲基座</h3><div class="badges"><span class="badge open">Apache 2.0</span><span class="badge">35 语言</span></div></div>
+        <p>9B dense，Qwen3 架构，35 种欧洲语言；10T tokens，Leonardo 超算 1,024 GPUs；数据、代码、中间 checkpoint、W&B logs 全部公开。这是“fully open”这个词最接近字面的一次。</p>
+        <ul>
+          <li>256K SentencePiece tokenizer；4K → 256K context；WSD schedule。</li>
+          <li>多语平均 ~0.67，与 Qwen3.5 9B 接近；领先 EuroLLM 1.5 9B 2.3–3.7 分、Llama 3.1 8B 8.5–12.2 分。</li>
+          <li>Base model，不是 instruct；无 alignment/safety filtering；知识截止 2025 年底。</li>
+        </ul>
+        <p class="micro">为什么值得看：它把“可复现”做到了极致；对做多语 tokenizer / 数据混合 / 训练稳定性研究的人，是一份罕见的完整样本。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><h3>Ai2 Molmo 3 · 4B/8B 3D VLM</h3><div class="badges"><span class="badge open">Apache 2.0</span><span class="badge">3D grounding</span></div></div>
+        <p>在 Molmo 2 的图像/视频能力上加 3D：点深度、点间距离、表面法线、跨视角匹配、3D bounding box、native segmentation。11 个新 benchmark，数据/代码/权重全放。</p>
+        <ul>
+          <li>8B Depth-Eval 83.0 vs Gemini 4 Argon 62.0；Normal-Eval 74.7% vs Metric3D v2 72.4%。</li>
+          <li>4B 在 26 行中赢 8B 10 行；4B 16GB GPU，8B 24GB。</li>
+          <li>仍输 Gemini 的 CrossPoint / PixMoPoints / 分割 mIoU；长视频有回退。</li>
+        </ul>
+        <p class="micro">为什么值得看：3D 空间理解是机器人/AR/具身智能的入口；开放权重 + 数据 + benchmark 的组合，比单一分数更有价值。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><h3>Salesforce SOV-Omni-1-Mini · 31B 语音 agent</h3><div class="badges"><span class="badge open">Apache 2.0</span><span class="badge">voice-to-action</span></div></div>
+        <p>一个 31B 模型直接“听请求 → 推理 → 调工具”，例如语音更新 CRM 记录。English only，需要单独 TTS 才能语音回复。</p>
+        <p class="micro">为什么值得看：语音 agent 的范式从“ASR → LLM → TTS”三段式，变成“端到端语音理解 + 工具调用”；但语言覆盖和 TTS 仍是缺口。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><h3>Multiverse Ash · 8GB 板上的机器人 VLA</h3><div class="badges"><span class="badge open">开放权重</span><span class="badge">边缘</span></div></div>
+        <p>用 CompactifAI 张量网络压缩 π0.5：Ash-Droid 1.51B / 3.02GB，Ash-Libero 1.46B / 2.92GB，比原模型小 ~60%。8GB Jetson Orin Nano Super 上 ~221–230ms/decision，~2.9GB peak，~21W。</p>
+        <ul>
+          <li>MolmoSpaces 30.8 vs π0.5 20.5；RoboLab 41.8 vs 30.6；LIBERO-PRO 58.1 vs 53.7。</li>
+          <li>尚未上真机；Multiverse 承认大部分提升来自 targeted fine-tuning，不只是压缩。</li>
+          <li>License：年营收 &lt;$20M 免费商用；更大企业需付费。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><h3>NVIDIA CodonFM 5B · RNA 基础模型</h3><div class="badges"><span class="badge open">开放权重</span><span class="badge">生物</span></div></div>
+        <p>密码子级 RNA 基础模型，不是 LLM。它代表“领域 tokenizer + 领域数据 + 领域评测”的垂直基座路线：通用 LLM 的 scaling law 不一定适用于生物序列。</p>
+        <p class="micro">为什么值得看：如果你在做 AI4Science，垂直基座 + 领域工具链比“把 RNA 当文本喂 LLM”更靠谱。</p>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:16px">
+      <strong>一个共同点：</strong> 这 6 个模型都不追求“通用 chat”，而是把<strong>数据、评测、部署形态</strong>绑在一个场景里。Crashtral 绑 FEA、Prelude 绑欧洲语言、Molmo 3 绑 3D、SOV-Omni 绑语音工具、Ash 绑 Jetson、CodonFM 绑 RNA。2026 年的“开放模型”正在从“通用权重”分裂成“垂直基座 + 领域工具链”。
+    </div>
+  </section>
+
+  <!-- ================= DECISION ================= -->
+  <section class="section" id="decision">
+    <div class="section-head reveal">
+      <div class="section-num">10 / DECISION</div>
+      <div>
+        <div class="eyebrow">What should you do</div>
+        <h2>选型建议：按“内存 / 场景 / 合规”三张表做决定</h2>
+        <p class="sub">不要问“哪个模型最强”，先问“我在什么硬件上、要它做什么、能不能承担合规责任”。下面是可直接执行的决策表。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>你的情况</th><th>推荐</th><th>怎么跑 / 怎么用</th><th>不要做什么</th></tr></thead>
+        <tbody>
+          <tr><td><strong>16GB 内存 / 入门 GPU</strong></td><td>MedGemma 2 E4B 4-bit；Qwen4 2-bit（短上下文，很勉强）</td><td>LiteRT-LM / llama.cpp；Qwen4 用 UD-IQ2_XXS，上下文 ≤16K</td><td>不要用 3-bit 跑长 agent（17–19GB 放不下）；不要期待 1M 上下文</td></tr>
+          <tr><td><strong>24GB GPU（3090/4090）</strong></td><td>Qwen4-35B-A3B Q4_K_M；MedGemma 2 E4B</td><td>llama.cpp + PLE offload；vLLM 需 FP8/量化</td><td>不要开 1M 上下文；KV 会吃掉剩余显存</td></tr>
+          <tr><td><strong>32GB Mac（M5 Pro 等）</strong></td><td>Qwen4 Q4_K_M；MLX/oMLX</td><td>M5 Pro 实测 110–246 tok/s decode；MTP 2–3 draft</td><td>不要用 16GB 版跑 Q4；不要信“18GB 跑 1M”</td></tr>
+          <tr><td><strong>48–64GB 统一内存</strong></td><td>Qwen4 Q6/Q8；长上下文</td><td>Q6 29GB / Q8 38GB resident；留 10–20GB 给 KV</td><td>不要把 PLE 全放 GPU；不要无脑拉满 1M</td></tr>
+          <tr><td><strong>80GB GPU（H100/A100）</strong></td><td>MedGemma 2 26B-A4B；Qwen4 FP8</td><td>vLLM / Transformers；MedGemma 走 FHIR/SQL 工具链</td><td>不要把 MedGemma 当临床决策系统</td></tr>
+          <tr><td><strong>只有 API / 无 GPU</strong></td><td>Qwen4（Qwen Cloud）、MiniMax M4、GPT-6.2 / Gemini 4 / Claude</td><td>OpenRouter 做 A/B；官方云做合规</td><td>不要用 API 跑敏感数据而不看留存条款</td></tr>
+          <tr><td><strong>企业客服 / 流程 agent</strong></td><td>Arcus（闭源平台）或 Qwen4 + 自建 SOP 引擎</td><td>先用 adherence-bench 思路做 step-level eval</td><td>不要只看最终解决率；流程违规可能更贵</td></tr>
+          <tr><td><strong>医疗 / 生命科学</strong></td><td>MedGemma 2（VPC）；CodonFM（RNA）</td><td>Vertex AI Model Garden / HF gated；自建 sandbox</td><td>不要跨过 HAI-DEF 的使用限制；不要直接临床</td></tr>
+          <tr><td><strong>欧洲多语 / 合规</strong></td><td>Prelude 9B（全开放）</td><td>HF + 自有数据继续预训练/指令微调</td><td>不要期待 instruct 能力；它是 base model</td></tr>
+          <tr><td><strong>机器人 / 边缘视觉</strong></td><td>Molmo 3（3D 感知）、Ash（VLA）</td><td>4B/8B VLM；Jetson Orin Nano 8GB</td><td>不要把仿真分数当真实机器人成功率</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card qwen reveal">
+        <h3>如果你只做一件事</h3>
+        <p><strong>先跑 Qwen4-35B-A3B 的 Q4。</strong> 它是这一批里唯一“今天下载、今天能干活”的 frontier-class 开放模型。用 llama.cpp + PLE offload，24GB GPU 或 32GB Mac 就能起步；先跑 32K 上下文，别一上来就 1M。</p>
+        <p>如果你的场景是 agent/coding，先用 Terminal Bench / DeepSWE 风格的任务做 20 条自测；Qwen4 在仓库级任务强，在终端交互/复杂 tool use 上可能不如 Flash-Next。</p>
+      </div>
+      <div class="card m4 reveal">
+        <h3>如果你只记一件事</h3>
+        <p><strong>“开放权重”要看仓库，不要看标题。</strong> M4 的 GitHub 只有 README、PDF 和图片；Qwen4 的 HF 有 config、safetensors、GGUF、FP8、tokenizer、day-0 框架支持。两者的“开放”不是同一个东西。</p>
+        <p>同样，MedGemma 2 是 open-weight + HAI-DEF，不是 Apache 2.0；Arcus 是闭源平台。采购/法务要把“权重、许可、数据、责任”四件事分开签。</p>
+      </div>
+    </div>
+
+    <div class="callout good reveal" style="margin-top:16px">
+      <strong>最终判断：</strong> 12-05 窗口的真正意义，不是“又多了几个模型”，而是<strong>开放权重第一次在“可下载、可服务、可评测”三个维度同时追上来了</strong>。Qwen4 证明了 1M 上下文模型的权重量化后可以进 36GB 文件（KV 另算）；M4 证明了国产芯片 + 系统 co-design 可以在厂商口径下打出 3× GB300 的每芯片吞吐；MedGemma 2 证明了垂直 agent 可以进 VPC。闭源前沿仍有 18–40 分优势，但“够用 + 便宜 + 可控”的市场正在被开放权重吃掉。
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="section" id="sources">
+    <div class="section-head reveal">
+      <div class="section-num">11 / SOURCES</div>
+      <div>
+        <div class="eyebrow">Sources &amp; fact check</div>
+        <h2>来源、口径与事实核查</h2>
+        <p class="sub">本报告把“官方自测 / 第三方 / 社区实测 / 传闻”分开标注。所有关键数字都给出可追溯链接；无法确认的传闻不进入结论。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>官方一手</h3>
+        <ul>
+          <li><a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">Qwen4 HF blog</a> · <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">模型卡</a> · <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/config.json" target="_blank" rel="noopener">config.json</a></li>
+          <li><a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF" target="_blank" rel="noopener">ggml-org GGUF</a> · <a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" target="_blank" rel="noopener">Unsloth GGUF</a> · <a href="https://www.alibabacloud.com/help/zh/model-studio/qwen4-35b-a3b" target="_blank" rel="noopener">Qwen Cloud 定价</a></li>
+          <li><a href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener">MiniMax M4 blog</a> · <a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf" target="_blank" rel="noopener">技术报告 PDF</a></li>
+          <li><a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">MedGemma 2 Google Research</a> · <a href="https://blog.google/innovation-and-ai/technology/health/medgemma-2/" target="_blank" rel="noopener">Google blog</a> · <a href="https://huggingface.co/google/medgemma-2-26B-A4B-it" target="_blank" rel="noopener">26B 模型卡</a> · <a href="https://huggingface.co/google/medgemma-2-E4B-it" target="_blank" rel="noopener">E4B 模型卡</a></li>
+          <li><a href="https://decagon.ai/blog/arcus-and-adherence-bench" target="_blank" rel="noopener">Arcus 发布</a> · <a href="https://decagon.ai/blog/how-we-built-arcus" target="_blank" rel="noopener">How we built Arcus</a> · <a href="https://adherencebench.com" target="_blank" rel="noopener">adherence-bench</a></li>
+          <li><a href="https://openeurollm.eu/blog/prelude-announcement" target="_blank" rel="noopener">Prelude 9B</a> · <a href="https://huggingface.co/openeurollm/prelude-base" target="_blank" rel="noopener">HF</a></li>
+          <li><a href="https://allenai.org/blog/molmo3" target="_blank" rel="noopener">Molmo 3</a> · <a href="https://huggingface.co/allenai/Molmo3-8B" target="_blank" rel="noopener">HF</a></li>
+          <li><a href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" rel="noopener">MAI Transcribe 2.5</a></li>
+          <li><a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model" target="_blank" rel="noopener">Ash</a> · <a href="https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini" target="_blank" rel="noopener">SOV-Omni-1-Mini</a></li>
+          <li><a href="https://arxiv.org/abs/2612.04257" target="_blank" rel="noopener">Crashtral paper</a> · <a href="https://www.techrepublic.com/fr/article/news-mistral-crashtral-ai-frontal-crash-simulation/" target="_blank" rel="noopener">TechRepublic</a></li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>第三方 / 社区</h3>
+        <ul>
+          <li><a href="https://artificialanalysis.ai/models/qwen4-35b-a3b" target="_blank" rel="noopener">Artificial Analysis · Qwen4</a> · <a href="https://artificialanalysis.ai/models/minimax-m4" target="_blank" rel="noopener">M4</a></li>
+          <li><a href="https://llm-stats.com/blog/research/minimax-m4-launch" target="_blank" rel="noopener">LLM Stats · M4 深读</a> · <a href="https://llm-stats.com/models/qwen4-35b-a3b" target="_blank" rel="noopener">Qwen4 页</a></li>
+          <li><a href="https://www.frandroid.com/culture-tech/intelligence-artificielle/3354453_qwen4-face-a-claude-opus-5-5-et-gpt-6-2-jusquou-peut-vraiment-aller-une-ia-gratuite-qui-tourne-sur-votre-ordinateur" target="_blank" rel="noopener">Frandroid 独立实测</a></li>
+          <li><a href="https://news.ycombinator.com/item?id=50755448" target="_blank" rel="noopener">HN · Qwen4</a> · <a href="https://news.ycombinator.com/item?id=50747624" target="_blank" rel="noopener">HN · M4</a></li>
+          <li><a href="https://www.orcarouter.ai/zh-CN/blog/qwen4-35b-a3b-local-gguf-mlx" target="_blank" rel="noopener">OrcaRouter · Qwen4 本地运行</a></li>
+          <li><a href="https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b" target="_blank" rel="noopener">vLLM Qwen4 day-0</a></li>
+          <li><a href="https://neurohive.io/en/news/medgemma-2-google-open-medical-model-gemma-4/" target="_blank" rel="noopener">Neurohive · MedGemma 2</a> · <a href="https://www.beri.net/article/google-medgemma-2-open-health-model-ehr-agents-fhir-tool-calling-medagentbench-26b-moe-e4b-hai-def-terms-model-garden-vpc-health-system-pilot" target="_blank" rel="noopener">BERI · 许可/临床风险</a></li>
+          <li><a href="https://agentsai.fyi/news/decagon-arcus-customer-agent-orchestration-2026-12-05" target="_blank" rel="noopener">AgentsAI · Arcus</a> · <a href="https://www.theblockbeats.info/flash/381095" target="_blank" rel="noopener">BlockBeats</a></li>
+          <li><a href="https://dev.to/ibrahim_moustafa_0b93eaa8/qwen-4-is-downloadable-minimax-m4-is-a-promise-hc0" target="_blank" rel="noopener">“Qwen 4 Is Downloadable, M4 Is a Promise”</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:1.2rem" class="reveal">事实核查表</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>说法</th><th>证据</th><th>口径</th><th>结论</th></tr></thead>
+        <tbody>
+          <tr><td>Qwen4-35B-A3B 是 Apache 2.0，权重可下载</td><td>HF 模型卡 + config + safetensors + GGUF</td><td>官方一手</td><td><span style="color:var(--good)">确认</span></td></tr>
+          <tr><td>Qwen4 “35B” 实际 stored ~57B</td><td>35B 主参数 + 20.5B PLE + 2B MTP；GGUF 文件 36GB</td><td>官方 + 文件体积</td><td><span style="color:var(--good)">确认</span>（“35B”是主参数口径）</td></tr>
+          <tr><td>Qwen4 18GB 内存能跑</td><td>3-bit + 短上下文 + PLE SSD；Q4 resident 21.9GB</td><td>社区实测/厂商</td><td><span style="color:var(--warn)">有条件成立</span></td></tr>
+          <tr><td>MiniMax M4 权重已开放</td><td>GitHub README：“We will release the weights soon.” 无 LICENSE/safetensors</td><td>官方仓库</td><td><span style="color:var(--crit)">不成立</span>（截至 12-05）</td></tr>
+          <tr><td>M4 2.74T / 66B active</td><td>技术报告 + blog</td><td>厂商自测</td><td><span style="color:var(--good)">确认</span>（参数口径）</td></tr>
+          <tr><td>M4 在 950DT 上 3× Kimi on GB300</td><td>MiniMax blog + 技术报告</td><td>厂商口径，Kimi 数据引 SemiAnalysis</td><td><span style="color:var(--warn)">待独立复现</span></td></tr>
+          <tr><td>MedGemma 2 是“开源”</td><td>代码 Apache 2.0；权重 HAI-DEF 门控</td><td>官方</td><td><span style="color:var(--warn)">open-weight，不是 open-source</span></td></tr>
+          <tr><td>MedGemma 2 26B MedAgentBench 86.3</td><td>Google 自测；无独立复现</td><td>厂商自测</td><td><span style="color:var(--warn)">厂商数字</span></td></tr>
+          <tr><td>Arcus 75.6% 超过 GPT-6.2 Sol / Opus 5.5</td><td>Decagon 自建 benchmark；95% CI 68.8–82.4</td><td>厂商自测</td><td><span style="color:var(--warn)">点估计领先，统计重叠</span></td></tr>
+          <tr><td>12-05 有新的前沿闭源 LLM 首发</td><td>多份日报 + 官方渠道未发现</td><td>日期核查</td><td><span style="color:var(--crit)">未发现</span>（仅有垂直/语音）</td></tr>
+          <tr><td>Gemini 4 Gluon / Claude Opus 5.6 / Grok 4.8</td><td>代码泄露 / 传闻 / 无官方日期</td><td>传闻</td><td><span style="color:var(--dim)">不纳入结论</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout reveal" style="margin-top:16px">
+      <strong>方法：</strong> 以 2026-12-05（UTC+8）为观察日，回看 72 小时发布窗口；优先官方模型卡/技术报告/定价页，并交叉核对 Artificial Analysis、LLM Stats、Frandroid、Hacker News、中文 AI 日报与厂商博客。所有“厂商自测”数字都保留原始口径；能交叉验证的写“确认”，只有单一来源的写“厂商数字”，传闻不进入结论。参数/价格为发布时点口径，可能随地区和时间变化。
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="row">
+      <div>
+        <div style="color:var(--text);font-weight:650;margin-bottom:6px">LLM 雷达 · 2026-12-05 窗口</div>
+        <div>开源落地日，闭源静默时。单文件 HTML，所有图表/动画自包含。</div>
+      </div>
+      <div style="text-align:right">
+        <div>生成时间：2026-12-06 · UTC+8</div>
+        <div><a href="#top">回到顶部 ↑</a></div>
+      </div>
+    </div>
+    <div style="margin-top:18px;color:var(--dim);font-size:11px;line-height:1.6">
+      免责声明：本报告是公开信息整理与技术分析，不构成采购、投资或临床建议。厂商自测数字未经独立复现； MedGemma 2 不用于直接临床诊断/治疗；MiniMax M4 权重截至 2026-12-05 尚未发布。
+    </div>
+  </div>
+</footer>
+
