@@ -1,0 +1,31 @@
+{
+  "model": "insilicomedicine/precious3-gpt-multi-modal",
+  "environment": {
+    "cpu": "4 vCPU (Intel Xeon Platinum, QEMU)",
+    "ram_gb": 7.4,
+    "gpu": null,
+    "python": "3.12.3",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6"
+  },
+  "measured": {
+    "params_m": 89.41,
+    "weights_mb": 171,
+    "load_s": 6.35,
+    "prompt_tokens": 32,
+    "prefill_s": 10.15,
+    "decode_tokens": 8,
+    "decode_s": 55.58,
+    "tok_per_s": 0.14,
+    "peak_rss_mb": 891.3,
+    "max_seq_len": 600,
+    "vocab": 63740
+  },
+  "output_prefix": "HLA-DRB4 HLA-DRB4 glutamate receptor antagonist HSPA1A nfkb pathway inhibitor PHRF1 JUN JUN",
+  "caveats": [
+    "Official handler assumes CUDA; this test rewrote config init_device to cpu and float32.",
+    "transformers 4.57 removed LlamaDynamicNTKScalingRotaryEmbedding; a stub was injected because rope=false.",
+    "Greedy decoding repeats tokens; the official handler uses top-k over gene tokens, not chat-style decoding.",
+    "This is a smoke test, not a biomedical benchmark."
+  ]
+}

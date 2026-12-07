@@ -1,0 +1,3362 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 雷达 · 2026-12-07 窗口 | 发布表清零，记忆表在膨胀</title>
+<meta name="description" content="2026-12-07 LLM 雷达：发布审计、0GM-2.0 CMSA 120M 记忆、FLUNG 8B 并行去噪、Precious3GPT 89M 领域模型、Sico-GUI、闭源入口与评测证据等级。">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<style>
+/* ==========================================================================
+   LLM Radar 2026-12-07 — single-file report styles
+   Palette: validated dark categorical set (blue/orange/aqua/violet/yellow)
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --bg: #070b10;
+  --bg-2: #0b0f14;
+  --surface: #0d141b;
+  --surface-2: #111a24;
+  --surface-3: #16212d;
+  --line: #243140;
+  --line-soft: #1a2532;
+  --text: #e8eef5;
+  --muted: #8ea0b5;
+  --dim: #5f7288;
+  --blue: #338ced;
+  --blue-soft: rgba(51, 140, 237, 0.14);
+  --orange: #e76624;
+  --orange-soft: rgba(231, 102, 36, 0.14);
+  --aqua: #00a888;
+  --aqua-soft: rgba(0, 168, 136, 0.14);
+  --violet: #9887ef;
+  --violet-soft: rgba(152, 135, 239, 0.14);
+  --yellow: #d28e05;
+  --yellow-soft: rgba(210, 142, 5, 0.14);
+  --good: #0aac23;
+  --warn: #fbb315;
+  --serious: #f18a59;
+  --crit: #dc3c3d;
+  --qwen: var(--blue);
+  --m4: var(--orange);
+  --med: var(--aqua);
+  --arcus: var(--violet);
+  --closed: #8ea0b5;
+  --radius: 18px;
+  --radius-sm: 10px;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  --mono: "SFMono-Regular", "JetBrains Mono", "Cascadia Code", Consolas, "Liberation Mono", monospace;
+  --sans: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 700px at 12% -10%, rgba(51, 140, 237, 0.13), transparent 60%),
+    radial-gradient(1000px 600px at 92% 6%, rgba(231, 102, 36, 0.10), transparent 55%),
+    radial-gradient(900px 700px at 50% 100%, rgba(0, 168, 136, 0.07), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at 50% 20%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 20%, black 20%, transparent 75%);
+}
+
+::selection { background: rgba(51, 140, 237, 0.35); color: #fff; }
+
+a { color: #8cc4ff; text-decoration: none; }
+a:hover { color: #c4e0ff; text-decoration: underline; text-underline-offset: 3px; }
+
+code, pre, .mono { font-family: var(--mono); font-size: 0.88em; }
+
+code {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  padding: 0.1em 0.38em;
+  color: #cfe3ff;
+}
+
+pre {
+  margin: 14px 0 0;
+  padding: 16px 18px;
+  background: #080d13;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow-x: auto;
+  line-height: 1.55;
+  color: #cfe3ff;
+}
+
+pre code { background: none; border: 0; padding: 0; color: inherit; }
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* ---------- nav ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(7, 11, 16, 0.78);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border-bottom: 1px solid rgba(36, 49, 64, 0.8);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(51, 140, 237, 0.55);
+  position: relative;
+  box-shadow: inset 0 0 18px rgba(51, 140, 237, 0.25);
+}
+
+.brand-mark::before,
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(51, 140, 237, 0.35);
+  inset: 5px;
+}
+
+.brand-mark::after {
+  inset: 11px;
+  background: var(--blue);
+  border: 0;
+  box-shadow: 0 0 12px var(--blue);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+}
+
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+}
+
+.nav-date {
+  color: var(--dim);
+  font-size: 12px;
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, var(--blue), var(--aqua), var(--orange));
+  z-index: 60;
+  box-shadow: 0 0 12px rgba(51, 140, 237, 0.6);
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: 80px 0 56px;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  background: rgba(13, 20, 27, 0.7);
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+
+.kicker .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--aqua);
+  box-shadow: 0 0 10px var(--aqua);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.hero h1 {
+  margin: 22px 0 18px;
+  font-size: clamp(2.7rem, 5.2vw, 4.7rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+}
+
+.hero h1 .grad {
+  white-space: nowrap;
+  background: linear-gradient(100deg, #fff 0%, #9ecbff 42%, #64e0c6 68%, #ffb27d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero .lede {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.16rem);
+  max-width: 680px;
+  margin: 0 0 26px;
+}
+
+.hero .lede strong { color: var(--text); font-weight: 600; }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(13, 20, 27, 0.85);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(51, 140, 237, 0.55);
+  background: rgba(51, 140, 237, 0.12);
+  text-decoration: none;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, rgba(51, 140, 237, 0.95), rgba(0, 168, 136, 0.9));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(51, 140, 237, 0.25);
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 440px;
+  display: grid;
+  place-items: center;
+}
+
+.radar {
+  position: relative;
+  width: min(430px, 90%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(51, 140, 237, 0.18);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(51, 140, 237, 0.12), transparent 62%),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 46px, rgba(51, 140, 237, 0.10) 46px 47px);
+  box-shadow: inset 0 0 80px rgba(51, 140, 237, 0.08), 0 0 120px rgba(51, 140, 237, 0.06);
+}
+
+.radar::before,
+.radar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(51, 140, 237, 0.12);
+}
+
+.radar::after { inset: 18%; border-color: rgba(0, 168, 136, 0.12); }
+
+.sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 300deg, rgba(51, 140, 237, 0.34) 350deg, transparent 360deg);
+  animation: sweep 7s linear infinite;
+  mask-image: radial-gradient(circle, black 0%, black 68%, transparent 69%);
+  -webkit-mask-image: radial-gradient(circle, black 0%, black 68%, transparent 69%);
+}
+
+.radar-core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 28px;
+}
+
+.radar-core .big {
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.radar-core .small {
+  margin-top: 8px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.radar-node {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 14px var(--blue);
+}
+
+.radar-node.n1 { top: 18%; left: 62%; background: var(--orange); box-shadow: 0 0 14px var(--orange); }
+.radar-node.n2 { top: 62%; left: 21%; background: var(--aqua); box-shadow: 0 0 14px var(--aqua); }
+.radar-node.n3 { top: 74%; left: 68%; background: var(--violet); box-shadow: 0 0 14px var(--violet); }
+.radar-node.n4 { top: 38%; left: 30%; background: var(--yellow); box-shadow: 0 0 14px var(--yellow); }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scroll-hint::after {
+  content: "";
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(var(--dim), transparent);
+}
+
+/* ---------- stat strip ---------- */
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: -24px 0 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.stat {
+  background: linear-gradient(180deg, rgba(17, 26, 36, 0.94), rgba(10, 16, 22, 0.94));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px 16px 14px;
+  min-width: 0;
+}
+
+.stat .v {
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.stat .l {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.stat .tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+
+.stat.qwen { border-top-color: rgba(51, 140, 237, 0.65); }
+.stat.m4 { border-top-color: rgba(231, 102, 36, 0.65); }
+.stat.med { border-top-color: rgba(0, 168, 136, 0.65); }
+.stat.host { border-top-color: rgba(220, 60, 61, 0.65); }
+
+/* ---------- sections ---------- */
+
+.section {
+  padding: 72px 0 24px;
+  position: relative;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 28px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 26px;
+}
+
+.section-num {
+  white-space: nowrap;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  padding-top: 6px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 750;
+}
+
+.section-head .sub {
+  color: var(--muted);
+  margin: 8px 0 0;
+  max-width: 820px;
+  font-size: 0.98rem;
+}
+
+.section-head .eyebrow {
+  color: var(--blue);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* ---------- cards & grids ---------- */
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.grid-2-1 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.75fr); gap: 18px; align-items: start; }
+
+.card {
+  background: linear-gradient(180deg, rgba(17, 26, 36, 0.9), rgba(10, 16, 22, 0.92));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  min-width: 0;
+}
+
+.card.tight { padding: 16px; }
+.card.flat { background: rgba(11, 16, 22, 0.62); }
+.card h3 { margin: 0 0 10px; font-size: 1.08rem; letter-spacing: -0.015em; }
+.card h4 { margin: 0 0 8px; font-size: 0.96rem; }
+.card p { margin: 0 0 12px; color: var(--muted); }
+.card p:last-child { margin-bottom: 0; }
+.card ul, .card ol { margin: 8px 0 0; padding-left: 1.15em; color: var(--muted); }
+.card li { margin: 5px 0; }
+.card li strong { color: var(--text); }
+
+.card.qwen { border-top: 2px solid rgba(51, 140, 237, 0.75); }
+.card.m4 { border-top: 2px solid rgba(231, 102, 36, 0.75); }
+.card.med { border-top: 2px solid rgba(0, 168, 136, 0.75); }
+.card.arcus { border-top: 2px solid rgba(152, 135, 239, 0.75); }
+.card.host { border-top: 2px solid rgba(220, 60, 61, 0.75); }
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.card-head h3 { margin: 0; }
+
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+}
+
+.badge.open { color: #9fe3c4; border-color: rgba(0, 168, 136, 0.4); background: var(--aqua-soft); }
+.badge.closed { color: #ffc09c; border-color: rgba(231, 102, 36, 0.4); background: var(--orange-soft); }
+.badge.gated { color: #d9d0ff; border-color: rgba(152, 135, 239, 0.4); background: var(--violet-soft); }
+.badge.pending { color: #ffe0a0; border-color: rgba(251, 179, 21, 0.4); background: rgba(251, 179, 21, 0.10); }
+.badge.blue { color: #b7d9ff; border-color: rgba(51, 140, 237, 0.4); background: var(--blue-soft); }
+
+.kv {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 6px 12px;
+  margin-top: 14px;
+  font-size: 0.9rem;
+}
+
+.kv dt { color: var(--dim); }
+.kv dd { margin: 0; color: var(--text); }
+
+.micro {
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.hr { height: 1px; background: var(--line-soft); margin: 16px 0; border: 0; }
+
+/* ---------- callouts ---------- */
+
+.callout {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  background: rgba(51, 140, 237, 0.06);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: var(--muted);
+  font-size: 0.93rem;
+  margin: 16px 0;
+}
+
+.callout strong { color: var(--text); }
+.callout.warn { border-left-color: var(--warn); background: rgba(251, 179, 21, 0.06); }
+.callout.crit { border-left-color: var(--crit); background: rgba(220, 60, 61, 0.06); }
+.callout.good { border-left-color: var(--good); background: rgba(10, 172, 35, 0.06); }
+.callout.violet { border-left-color: var(--violet); background: rgba(152, 135, 239, 0.06); }
+
+.quote {
+  margin: 14px 0;
+  padding: 14px 18px;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 0 10px 10px 0;
+}
+
+.quote cite {
+  display: block;
+  margin-top: 8px;
+  color: var(--dim);
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+/* ---------- tables ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(8, 13, 19, 0.55);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  min-width: 680px;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+
+th {
+  color: var(--dim);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.025);
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(8px);
+}
+
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+td.center, th.center { text-align: center; }
+td strong { color: var(--text); }
+
+.table-note { color: var(--dim); font-size: 11px; margin-top: 8px; line-height: 1.5; }
+
+.matrix-table { min-width: 980px; }
+
+.matrix-table td:nth-child(3),
+.matrix-table th:nth-child(3) { white-space: nowrap; }
+
+/* benchmark table with inline bars */
+.bench-table td.bcell { min-width: 92px; }
+.bcell .v { font-family: var(--mono); font-size: 12px; }
+.bcell .bar {
+  height: 4px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+.bcell .bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--blue);
+}
+.bcell.win .v { color: #9ecbff; font-weight: 700; }
+.bcell.lose .v { color: var(--muted); }
+
+/* ---------- charts ---------- */
+
+.chart-card {
+  background: linear-gradient(180deg, rgba(17, 26, 36, 0.9), rgba(10, 16, 22, 0.92));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 20px 14px;
+  min-width: 0;
+}
+
+.chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.chart-head h3 { margin: 0; font-size: 1rem; }
+.chart-head .note { color: var(--dim); font-family: var(--mono); font-size: 10px; }
+
+.chart, .diagram { width: 100%; height: auto; display: block; overflow: visible; }
+
+.chart text { font-family: var(--sans); fill: var(--muted); }
+.chart .axis { stroke: #474747; stroke-width: 1; }
+.chart .grid { stroke: #303030; stroke-width: 1; }
+.chart .label { fill: var(--text); font-size: 12px; }
+.chart .tick { fill: var(--muted); font-size: 10px; font-family: var(--mono); }
+.chart .value { fill: var(--text); font-size: 11px; font-family: var(--mono); }
+.chart .muted-label { fill: var(--dim); font-size: 10px; }
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.chart-legend .key { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+details.table-view {
+  margin-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 10px;
+}
+
+details.table-view summary {
+  cursor: pointer;
+  color: var(--dim);
+  font-size: 11px;
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+details.table-view summary:hover { color: var(--muted); }
+details.table-view[open] summary { margin-bottom: 8px; }
+
+.tooltip {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  background: #111a24;
+  border: 1px solid #2c3e52;
+  color: var(--text);
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  max-width: 280px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.tooltip.show { opacity: 1; transform: translateY(0); }
+
+/* ---------- timeline ---------- */
+
+.timeline {
+  position: relative;
+  margin: 18px 0 8px;
+  padding: 8px 0 8px 26px;
+  border-left: 1px solid var(--line);
+}
+
+.tl-item {
+  position: relative;
+  padding: 0 0 22px 18px;
+}
+
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--dim);
+}
+
+.tl-item.open::before { background: var(--aqua); border-color: var(--aqua); box-shadow: 0 0 10px rgba(0, 168, 136, 0.6); }
+.tl-item.closed::before { background: var(--orange); border-color: var(--orange); box-shadow: 0 0 10px rgba(231, 102, 36, 0.6); }
+.tl-item.pending::before { background: var(--yellow); border-color: var(--yellow); box-shadow: 0 0 10px rgba(210, 142, 5, 0.6); }
+.tl-item.adjacent::before { background: var(--violet); border-color: var(--violet); box-shadow: 0 0 10px rgba(152, 135, 239, 0.6); }
+
+.tl-date {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--dim);
+  letter-spacing: 0.05em;
+  margin-bottom: 3px;
+}
+
+.tl-title { font-weight: 650; font-size: 0.96rem; }
+.tl-desc { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+
+/* ---------- animation scaffolding ---------- */
+
+.anim {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #080d13;
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.anim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.anim-head .t { font-size: 0.88rem; font-weight: 600; }
+.anim-head .s { color: var(--dim); font-family: var(--mono); font-size: 10px; }
+
+.anim-stage {
+  position: relative;
+  padding: 16px;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+.anim-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.anim-controls button {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-family: var(--sans);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.anim-controls button:hover { background: var(--surface-3); border-color: #3a4d63; }
+.anim-controls button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); }
+
+.anim-status {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  margin-left: auto;
+  text-align: right;
+  line-height: 1.4;
+}
+
+.anim-status b { color: var(--text); font-weight: 600; }
+
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--dim);
+  font-size: 10px;
+  font-family: var(--mono);
+  margin-top: 10px;
+}
+
+.legend-row .k { display: inline-flex; align-items: center; gap: 5px; }
+.legend-row .d { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+/* Qwen stack animation */
+.qstack {
+  display: grid;
+  grid-template-columns: 100px 300px;
+  justify-content: center;
+  gap: 56px;
+  align-items: start;
+}
+
+.qstack-layers {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+}
+
+.qlayer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 7px;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--dim);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.qlayer .tag { flex: 1; }
+.qlayer.gdn { border-left: 2px solid rgba(0, 168, 136, 0.6); }
+.qlayer.qsa { border-left: 2px solid rgba(51, 140, 237, 0.8); background: rgba(51, 140, 237, 0.04); }
+.qlayer.active { background: rgba(51, 140, 237, 0.16); border-color: rgba(51, 140, 237, 0.7); color: var(--text); transform: translateX(2px); }
+.qlayer.active.gdn { background: rgba(0, 168, 136, 0.16); border-color: rgba(0, 168, 136, 0.7); }
+.qlayer.active::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 10px var(--blue);
+  margin-left: 2px;
+  flex: 0 0 auto;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.qlayer.active.gdn::after { background: var(--aqua); box-shadow: 0 0 10px var(--aqua); }
+
+.qstack-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.meter {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.meter .ml { color: var(--dim); font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; }
+.meter .mv { font-family: var(--mono); font-size: 15px; margin-top: 2px; }
+.meter .mb { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); margin-top: 7px; overflow: hidden; }
+.meter .mb i { display: block; height: 100%; border-radius: 999px; background: var(--blue); transition: width 0.4s ease; }
+
+.qstate {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+  margin-top: 8px;
+  max-width: 160px;
+}
+
+.qstate i {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: rgba(51, 140, 237, 0.08);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.qstate i.hot { background: rgba(51, 140, 237, 0.7); box-shadow: 0 0 8px rgba(51, 140, 237, 0.5); }
+
+/* GDN animation */
+.gdn-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; align-items: start; }
+.gdn-matrix { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; max-width: 360px; }
+.gdn-cell { aspect-ratio: 1; border-radius: 3px; background: #16212d; border: 1px solid #1e2c3b; transition: all 0.25s ease; }
+.gdn-cell.decay { background: #101923; }
+.gdn-cell.erase { background: rgba(220, 60, 61, 0.55); border-color: rgba(220, 60, 61, 0.8); }
+.gdn-cell.write { background: rgba(0, 168, 136, 0.75); border-color: rgba(0, 168, 136, 0.9); box-shadow: 0 0 10px rgba(0, 168, 136, 0.4); }
+.gdn-cell.read { background: rgba(51, 140, 237, 0.8); border-color: rgba(51, 140, 237, 0.9); box-shadow: 0 0 10px rgba(51, 140, 237, 0.4); }
+.gdn-formula { font-family: var(--mono); font-size: 12px; color: #cfe3ff; background: #0b121a; border: 1px solid var(--line); border-radius: 10px; padding: 12px; line-height: 1.7; }
+.gdn-formula .hl { color: var(--aqua); }
+.gdn-steps { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.gdn-step { border: 1px solid var(--line-soft); border-radius: 8px; padding: 8px 10px; color: var(--dim); font-size: 12px; transition: all 0.2s ease; }
+.gdn-step.on { border-color: var(--aqua); color: var(--text); background: rgba(0, 168, 136, 0.08); }
+
+/* QSA animation */
+.qsa-seq { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 12px; }
+.qsa-block { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 3px; border: 1px solid var(--line-soft); border-radius: 6px; transition: all 0.2s ease; }
+.qsa-block i { width: 9px; height: 9px; border-radius: 2px; background: #1b2837; display: block; }
+.qsa-block.scored { border-color: rgba(210, 142, 5, 0.5); }
+.qsa-block.scored i { background: rgba(210, 142, 5, 0.25); }
+.qsa-block.selected { border-color: var(--blue); background: rgba(51, 140, 237, 0.12); box-shadow: 0 0 10px rgba(51, 140, 237, 0.18); }
+.qsa-block.selected i { background: var(--blue); }
+.qsa-block.tail { border-color: var(--aqua); }
+.qsa-block.tail i { background: rgba(0, 168, 136, 0.55); }
+.qsa-bars { display: flex; align-items: flex-end; gap: 3px; height: 56px; margin: 6px 0 4px; }
+.qsa-bars i { flex: 1; background: rgba(210, 142, 5, 0.35); border-radius: 2px 2px 0 0; transition: height 0.3s ease, background 0.2s ease; min-height: 3px; }
+.qsa-bars i.top { background: var(--blue); }
+.qsa-readout { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pill { border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.pill.b { border-color: rgba(51, 140, 237, 0.5); color: #b7d9ff; }
+.pill.g { border-color: rgba(0, 168, 136, 0.5); color: #9fe3c4; }
+.pill.y { border-color: rgba(210, 142, 5, 0.5); color: #ffe0a0; }
+
+/* PLE animation */
+.ple-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; align-items: start; }
+.ple-tokens { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.ple-token { padding: 4px 8px; border: 1px solid var(--line); border-radius: 7px; font-family: var(--mono); font-size: 11px; color: var(--dim); transition: all 0.2s ease; }
+.ple-token.ctx { border-color: rgba(0, 168, 136, 0.5); color: #9fe3c4; }
+.ple-token.cur { border-color: var(--blue); color: #b7d9ff; background: var(--blue-soft); }
+.ple-grid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; }
+.ple-cell { aspect-ratio: 1; border-radius: 1px; background: #141f2b; transition: all 0.2s ease; }
+.ple-cell.bi { background: rgba(51, 140, 237, 0.75); box-shadow: 0 0 6px rgba(51, 140, 237, 0.4); }
+.ple-cell.tri { background: rgba(210, 142, 5, 0.8); box-shadow: 0 0 6px rgba(210, 142, 5, 0.4); }
+.ple-cell.flash { background: #fff; }
+
+/* MSA2 animation */
+.msa2-wrap { display: grid; gap: 14px; }
+.msa2-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: center; }
+.msa2-label { font-family: var(--mono); font-size: 10px; color: var(--dim); }
+.msa2-blocks { display: flex; flex-wrap: wrap; gap: 3px; }
+.msa2-block { width: 14px; height: 14px; border-radius: 3px; background: #182534; border: 1px solid #223144; transition: all 0.2s ease; }
+.msa2-block.hot { background: rgba(231, 102, 36, 0.8); border-color: rgba(231, 102, 36, 0.9); box-shadow: 0 0 8px rgba(231, 102, 36, 0.4); }
+.msa2-block.sel { background: rgba(51, 140, 237, 0.75); border-color: rgba(51, 140, 237, 0.9); box-shadow: 0 0 8px rgba(51, 140, 237, 0.35); }
+.msa2-block.idx { background: rgba(210, 142, 5, 0.65); border-color: rgba(210, 142, 5, 0.85); }
+.msa2-timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+.msa2-phase { border: 1px solid var(--line-soft); border-radius: 8px; padding: 8px 10px; font-size: 11px; color: var(--dim); transition: all 0.2s ease; }
+.msa2-phase.on { border-color: var(--orange); color: var(--text); background: rgba(231, 102, 36, 0.08); }
+
+/* MFlashKV animation */
+.fkv-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fkv-box { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: rgba(255, 255, 255, 0.02); min-height: 140px; }
+.fkv-box h5 { margin: 0 0 8px; font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: 0.06em; text-transform: uppercase; }
+.fkv-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
+.fkv-cell { aspect-ratio: 1.6; border-radius: 2px; background: #172433; border: 1px solid #203044; transition: all 0.25s ease; }
+.fkv-cell.hot { background: rgba(231, 102, 36, 0.7); border-color: rgba(231, 102, 36, 0.9); }
+.fkv-cell.cold { background: rgba(51, 140, 237, 0.22); border-color: rgba(51, 140, 237, 0.35); }
+.fkv-cell.move { background: var(--aqua); border-color: var(--aqua); box-shadow: 0 0 8px rgba(0, 168, 136, 0.5); }
+.fkv-note { color: var(--dim); font-size: 10px; margin-top: 8px; font-family: var(--mono); }
+
+/* MoE animation */
+.moe-wrap { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; align-items: center; }
+.moe-tokens { display: flex; flex-direction: column; gap: 8px; }
+.moe-token { border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font-family: var(--mono); font-size: 11px; color: var(--muted); transition: all 0.2s ease; }
+.moe-token.on { border-color: var(--orange); color: #ffc09c; background: var(--orange-soft); }
+.moe-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+.moe-expert { aspect-ratio: 1; border-radius: 3px; background: #172433; border: 1px solid #203044; transition: all 0.2s ease; }
+.moe-expert.sel { background: rgba(231, 102, 36, 0.8); border-color: rgba(231, 102, 36, 0.9); box-shadow: 0 0 8px rgba(231, 102, 36, 0.35); }
+.moe-expert.shared { background: rgba(0, 168, 136, 0.7); border-color: rgba(0, 168, 136, 0.9); }
+.moe-expert.dim { opacity: 0.35; }
+
+/* MOPD animation */
+.mopd-wrap { position: relative; min-height: 300px; display: grid; place-items: center; }
+.mopd-teachers { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; width: 100%; }
+.mopd-t { border: 1px solid var(--line); border-radius: 8px; padding: 8px 4px; text-align: center; font-family: var(--mono); font-size: 9px; color: var(--dim); transition: all 0.2s ease; }
+.mopd-t.on { border-color: var(--orange); color: #ffc09c; background: var(--orange-soft); box-shadow: 0 0 12px rgba(231, 102, 36, 0.15); }
+.mopd-center { margin: 18px auto; width: 168px; padding: 14px; border: 1px solid rgba(0, 168, 136, 0.5); border-radius: 14px; text-align: center; background: rgba(0, 168, 136, 0.08); }
+.mopd-center .big { font-size: 15px; font-weight: 700; }
+.mopd-center .small { color: var(--dim); font-family: var(--mono); font-size: 10px; margin-top: 3px; }
+.mopd-flow { height: 8px; width: 100%; border-radius: 999px; background: linear-gradient(90deg, transparent, rgba(231, 102, 36, 0.3), rgba(0, 168, 136, 0.45), transparent); }
+
+/* MedGemma loop */
+.loop-wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: stretch; }
+.loop-node { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: rgba(255, 255, 255, 0.02); text-align: center; transition: all 0.2s ease; min-height: 92px; display: flex; flex-direction: column; justify-content: center; }
+.loop-node.on { border-color: var(--aqua); background: rgba(0, 168, 136, 0.08); box-shadow: 0 0 16px rgba(0, 168, 136, 0.1); }
+.loop-node .ic { font-family: var(--mono); font-size: 10px; color: var(--dim); }
+.loop-node .tt { font-size: 12px; font-weight: 600; margin-top: 4px; }
+.loop-node .dd { font-size: 10px; color: var(--dim); margin-top: 3px; }
+.loop-arrow { align-self: center; color: var(--dim); font-size: 16px; text-align: center; }
+
+/* Arcus adherence */
+.arcus-wrap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.a-step { border: 1px solid var(--line); border-radius: 9px; padding: 10px 8px; text-align: center; background: rgba(255, 255, 255, 0.02); transition: all 0.2s ease; }
+.a-step .n { font-family: var(--mono); font-size: 9px; color: var(--dim); }
+.a-step .t { font-size: 11px; margin-top: 4px; }
+.a-step .r { font-family: var(--mono); font-size: 9px; margin-top: 5px; color: var(--dim); }
+.a-step.pass { border-color: rgba(10, 172, 35, 0.6); background: rgba(10, 172, 35, 0.07); }
+.a-step.pass .r { color: #53c556; }
+.a-step.fail { border-color: rgba(220, 60, 61, 0.6); background: rgba(220, 60, 61, 0.07); }
+.a-step.fail .r { color: #ff8b8c; }
+.a-step.skip { border-color: rgba(251, 179, 21, 0.5); background: rgba(251, 179, 21, 0.06); }
+.a-step.skip .r { color: var(--warn); }
+.a-verdict { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--muted); }
+.a-verdict.bad { border-color: rgba(220, 60, 61, 0.5); background: rgba(220, 60, 61, 0.06); }
+
+/* reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- footer ---------- */
+
+.footer {
+  margin-top: 80px;
+  border-top: 1px solid var(--line);
+  padding: 34px 0 60px;
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.footer .row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: baseline; }
+.footer a { color: var(--muted); }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero-visual { min-height: 340px; order: 0; }
+  .radar { width: min(320px, 80%); }
+  .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-2, .grid-3, .grid-4, .grid-2-1 { grid-template-columns: 1fr; }
+  .section-head { grid-template-columns: 58px minmax(0, 1fr); }
+  .section-num { white-space: normal; }
+  .qstack, .gdn-wrap, .ple-wrap, .moe-wrap { grid-template-columns: 1fr; justify-content: stretch; gap: 14px; }
+  .fkv-wrap { grid-template-columns: 1fr; }
+  .loop-wrap { grid-template-columns: repeat(2, 1fr); }
+  .arcus-wrap { grid-template-columns: repeat(2, 1fr); }
+  .mopd-teachers { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 620px) {
+  .shell { width: min(100% - 24px, 1180px); }
+  .topbar-inner { height: 56px; gap: 10px; }
+  .nav-date { display: none; }
+  .nav-links a { font-size: 12px; padding: 6px 8px; }
+  .hero { min-height: auto; padding: 54px 0 40px; }
+  .hero h1 { font-size: clamp(2.2rem, 12vw, 3.4rem); }
+  .stat-strip { grid-template-columns: 1fr; margin-top: 0; }
+  .section { padding-top: 52px; }
+  .section-head { grid-template-columns: 1fr; gap: 4px; }
+  .section-num { padding-top: 0; }
+  .card { padding: 16px; }
+  .loop-wrap, .arcus-wrap { grid-template-columns: 1fr; }
+  .kv { grid-template-columns: 1fr; gap: 2px; }
+  .kv dt { margin-top: 6px; }
+  .qstack-layers { max-height: 360px; }
+  .anim-status { width: 100%; text-align: left; margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+@media print {
+  body { background: #fff; color: #111; }
+  body::before, .topbar, .progress, .hero-visual, .scroll-hint, .anim-controls { display: none !important; }
+  .shell { width: 100%; }
+  .card, .chart-card, .anim { break-inside: avoid; border-color: #ccc; background: #fff; }
+  .hero { min-height: auto; padding: 20px 0; }
+  a { color: #0645ad; }
+}
+
+/* ==========================================================================
+   2026-12-06 additions — audit, timeline, animations, charts
+   ========================================================================== */
+
+/* ---------- shared small text ---------- */
+.ok-text { color: #7ee2b8; }
+.bad-text { color: #ff9b7a; }
+.warn-text { color: #ffd27a; }
+
+.stat-strip.compact { margin-top: 18px; }
+.stat-strip.compact .stat { padding: 14px 16px; }
+.stat-strip.compact .stat .v { font-size: 1.45rem; }
+.stat-strip.compact .stat .l { font-size: 0.78rem; }
+
+/* ---------- audit table ---------- */
+.audit-table { min-width: 860px; }
+.audit-table td:nth-child(2) { white-space: nowrap; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.verdict {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.verdict.ok { color: #9fe3c4; background: rgba(0,168,136,.14); border: 1px solid rgba(0,168,136,.35); }
+.verdict.mis { color: #ffc09c; background: rgba(231,102,36,.14); border: 1px solid rgba(231,102,36,.35); }
+.verdict.rumor { color: #ffe0a0; background: rgba(251,179,21,.10); border: 1px solid rgba(251,179,21,.3); }
+
+/* ---------- chips / timeline ---------- */
+.timeline-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: rgba(13,20,27,.8);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-family: var(--sans);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all .18s ease;
+}
+.chip:hover { color: var(--text); border-color: #3b5068; }
+.chip.active { color: #fff; border-color: rgba(51,140,237,.7); background: rgba(51,140,237,.22); box-shadow: 0 0 0 3px rgba(51,140,237,.08); }
+
+.timeline { position: relative; display: grid; gap: 10px; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 92px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--line) 6%, var(--line) 94%, transparent);
+}
+.tl-item {
+  display: grid;
+  grid-template-columns: 72px 22px minmax(0, 1fr);
+  gap: 0 10px;
+  align-items: start;
+  padding: 8px 0;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.tl-item.filtered { display: none; }
+.tl-date { font-family: var(--mono); font-size: 12px; color: var(--dim); text-align: right; padding-top: 4px; }
+.tl-dot { width: 10px; height: 10px; border-radius: 50%; margin: 6px auto 0; background: var(--muted); box-shadow: 0 0 0 4px rgba(7,11,16,.9); }
+.tl-item.open .tl-dot { background: var(--aqua); }
+.tl-item.closed .tl-dot { background: var(--orange); }
+.tl-item.safety .tl-dot { background: var(--violet); }
+.tl-item.eco .tl-dot { background: var(--blue); }
+.tl-body {
+  border: 1px solid var(--line-soft);
+  background: rgba(13,20,27,.62);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.tl-body h3 { margin: 6px 0 5px; font-size: 0.98rem; letter-spacing: -0.01em; }
+.tl-body p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.6; }
+.tl-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.timeline.compact .tl-body { background: rgba(11,16,22,.45); }
+
+/* ---------- table helpers ---------- */
+.table-toggle-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+.table-toggle {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  cursor: pointer;
+}
+.table-toggle:hover { color: var(--text); border-color: #3b5068; }
+.table-wrap.mini { margin-top: 10px; }
+.table-wrap.mini table { min-width: 520px; }
+
+/* ---------- generic animation shell ---------- */
+.anim-stage {
+  border: 1px solid var(--line-soft);
+  background: radial-gradient(600px 240px at 50% 0%, rgba(51,140,237,.07), transparent 70%), rgba(8,13,19,.55);
+  border-radius: 14px;
+  padding: 18px 16px 12px;
+}
+.anim-readout {
+  margin-top: 14px;
+  border: 1px solid var(--line-soft);
+  background: rgba(7,11,16,.65);
+  border-radius: 10px;
+  padding: 11px 13px;
+  min-height: 72px;
+}
+.anim-readout-title { font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 3px; }
+.anim-readout-body { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+.anim-controls { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.btn.sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+
+/* ---------- Lyra flow ---------- */
+.flow-row { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+.flow-node {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 118px;
+  border: 1px solid var(--line);
+  background: rgba(13,20,27,.8);
+  border-radius: 12px;
+  padding: 12px 10px 10px;
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.flow-node.wide { flex: 1.8 1 0; min-width: 220px; }
+.flow-node.active {
+  border-color: rgba(51,140,237,.8);
+  box-shadow: 0 0 0 3px rgba(51,140,237,.12), 0 8px 30px rgba(51,140,237,.12);
+  transform: translateY(-2px);
+}
+.flow-node .fn-idx { font-family: var(--mono); font-size: 9px; color: var(--dim); display: block; margin-bottom: 4px; }
+.flow-node strong { display: block; font-size: 0.88rem; color: var(--text); }
+.flow-node small { display: block; margin-top: 3px; font-size: 0.68rem; color: var(--dim); line-height: 1.45; }
+.flow-arrow { display: flex; align-items: center; color: var(--dim); font-size: 14px; }
+
+/* ---------- QK / SwiGLU ---------- */
+.qk-stage, .swiglu-stage { padding: 6px 0 0; }
+.qk-stage .chart, .swiglu-stage .chart { max-height: 260px; }
+.qk-stage .btn { margin-top: 4px; }
+
+/* ---------- training ---------- */
+.train-stage { padding: 4px 0 0; }
+.train-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
+.train-metrics > div { border: 1px solid var(--line-soft); background: rgba(7,11,16,.5); border-radius: 9px; padding: 7px 9px; }
+.tm-label { display: block; font-family: var(--mono); font-size: 9px; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+.tm-val { display: block; font-family: var(--mono); font-size: 13px; color: var(--text); margin-top: 2px; }
+
+/* ---------- cache ---------- */
+.cache-stage { display: grid; gap: 12px; }
+.cache-blocks { display: flex; gap: 6px; flex-wrap: wrap; }
+.cache-block {
+  flex: 1 1 0;
+  min-width: 92px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 8px;
+  background: rgba(13,20,27,.75);
+  transition: all .3s ease;
+}
+.cache-block span { display: block; font-size: 0.7rem; color: var(--muted); }
+.cache-block b { display: block; font-family: var(--mono); font-size: 0.95rem; color: var(--text); margin-top: 2px; }
+.cache-block.hit { border-color: rgba(0,168,136,.65); background: rgba(0,168,136,.12); }
+.cache-block.miss { border-color: rgba(231,102,36,.65); background: rgba(231,102,36,.12); }
+.cache-block.expired { border-color: rgba(220,60,61,.65); background: rgba(220,60,61,.12); opacity: .75; }
+.cache-meter { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 12px; background: rgba(7,11,16,.55); }
+.cm-row { display: flex; justify-content: space-between; gap: 10px; font-size: 0.78rem; color: var(--muted); }
+.cm-row b { color: var(--text); font-family: var(--mono); }
+.cm-bar { height: 7px; border-radius: 999px; background: #111a24; overflow: hidden; margin: 6px 0 8px; }
+.cm-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--aqua), var(--blue)); transition: width .5s ease; }
+.cm-note { font-size: 0.72rem; color: var(--dim); margin-top: 6px; }
+
+/* ---------- thinking ---------- */
+.thinking-buttons { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.thinking-bars { display: grid; gap: 9px; }
+.tb-row { display: grid; grid-template-columns: 110px minmax(0,1fr) 54px; gap: 8px; align-items: center; font-size: 0.76rem; color: var(--muted); }
+.tb-track { height: 8px; background: #111a24; border-radius: 999px; overflow: hidden; }
+.tb-track i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--aqua)); transition: width .45s ease; }
+.tb-row b { font-family: var(--mono); font-size: 0.72rem; color: var(--text); text-align: right; }
+
+/* ---------- swarm ---------- */
+.swarm-stage > .anim-readout,
+.swarm-stage > .anim-controls { grid-column: 1 / -1; }
+
+.swarm-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 190px minmax(0,1fr) 180px;
+  grid-template-areas:
+    "orch workers verifier"
+    "readout readout readout"
+    "controls controls controls";
+  gap: 12px 14px;
+  align-items: center;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 16px;
+  background: rgba(8,13,19,.55);
+}
+.swarm-orch { grid-area: orch; border: 1px solid rgba(231,102,36,.45); background: rgba(231,102,36,.08); border-radius: 12px; padding: 12px; }
+.swarm-orch strong { display: block; margin-top: 4px; }
+.swarm-orch small { display: block; color: var(--dim); font-size: .68rem; margin-top: 2px; }
+.swarm-lines { display: none; }
+.swarm-lines i { display: block; height: 1px; background: linear-gradient(90deg, rgba(231,102,36,.5), rgba(51,140,237,.5)); position: relative; }
+.swarm-lines i::after { content: ""; position: absolute; right: 0; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); animation: swarmPulse 1.6s infinite; }
+.swarm-workers { grid-area: workers; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.swarm-worker { border: 1px solid var(--line); background: rgba(13,20,27,.8); border-radius: 10px; padding: 8px 10px; transition: all .3s ease; }
+.swarm-worker b { display: block; font-size: .8rem; margin-top: 3px; }
+.swarm-worker small { display: block; color: var(--dim); font-size: .66rem; }
+.swarm-worker.active { border-color: rgba(51,140,237,.8); box-shadow: 0 0 0 2px rgba(51,140,237,.15); transform: translateX(-3px); }
+.swarm-verifier { grid-area: verifier; border: 1px solid rgba(152,135,239,.4); background: rgba(152,135,239,.08); border-radius: 10px; padding: 9px 10px; }
+.swarm-verifier strong { display: block; margin-top: 3px; font-size: .8rem; }
+.swarm-verifier small { display: block; color: var(--dim); font-size: .66rem; }
+@keyframes swarmPulse { 0% { opacity: .2; transform: translateX(-180px); } 50% { opacity: 1; } 100% { opacity: .2; transform: translateX(0); } }
+
+/* ---------- RAG ---------- */
+.rag-stage { border: 1px solid var(--line-soft); border-radius: 14px; padding: 16px; background: rgba(8,13,19,.55); }
+.rag-row { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; }
+.rag-row.second { margin-top: 12px; }
+.rag-node {
+  flex: 1 1 0; min-width: 96px;
+  border: 1px solid rgba(0,168,136,.3);
+  background: rgba(0,168,136,.06);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  transition: all .25s ease;
+}
+.rag-node span { display: block; font-size: 1.05rem; }
+.rag-node b { display: block; font-size: .76rem; margin-top: 3px; }
+.rag-node small { display: block; color: var(--dim); font-size: .64rem; margin-top: 1px; }
+.rag-node.cloud { border-color: rgba(51,140,237,.35); background: rgba(51,140,237,.06); }
+.rag-node.active { border-color: rgba(0,168,136,.85); box-shadow: 0 0 0 3px rgba(0,168,136,.12); transform: translateY(-2px); }
+.rag-node.cloud.active { border-color: rgba(51,140,237,.85); box-shadow: 0 0 0 3px rgba(51,140,237,.12); }
+.rag-arrow { display: flex; align-items: center; color: var(--dim); font-size: 13px; }
+
+/* ---------- insights ---------- */
+.insight-list { margin: 10px 0 0; padding-left: 1.25em; color: var(--muted); }
+.insight-list li { margin: 9px 0; line-height: 1.65; }
+.insight-list strong { color: var(--text); }
+
+/* ---------- footer ---------- */
+.footer { border-top: 1px solid var(--line-soft); margin-top: 30px; padding: 28px 0 36px; }
+.footer-inner { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+.footer p { margin: 6px 0 0; color: var(--dim); font-size: .78rem; }
+.footer-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; color: var(--dim); font-size: .72rem; font-family: var(--mono); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .swarm-stage { grid-template-columns: 1fr; grid-template-areas: "orch" "lines" "workers" "verifier"; }
+  .swarm-lines { display: none; }
+  .train-metrics { grid-template-columns: repeat(2, 1fr); }
+  .timeline::before { left: 78px; }
+  .tl-item { grid-template-columns: 60px 18px minmax(0,1fr); }
+  .flow-row { flex-direction: column; }
+  .flow-arrow { transform: rotate(90deg); justify-content: center; }
+}
+@media (max-width: 620px) {
+  .grid-2, .grid-3, .grid-4, .grid-2-1 { grid-template-columns: 1fr; }
+  .stat-strip { grid-template-columns: 1fr 1fr; }
+  .hero h1 { font-size: 2.2rem; }
+  .footer-meta { align-items: flex-start; }
+}
+
+/* ---------- Qwen4 layer stack / M4 tier ---------- */
+.layer-stack {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  margin: 10px 0 8px;
+}
+.layer-cell {
+  height: 23px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(17,26,36,.9);
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .18s ease;
+}
+.layer-cell.gdn { background: rgba(51,140,237,.18); border-color: rgba(51,140,237,.35); color: #9ecbff; }
+.layer-cell.qsa { background: rgba(231,102,36,.18); border-color: rgba(231,102,36,.45); color: #ffc09c; }
+.layer-cell.active { box-shadow: 0 0 0 1px #fff inset, 0 0 14px rgba(255,255,255,.18); transform: scale(1.08); z-index: 1; }
+.layer-legend { display: flex; gap: 14px; flex-wrap: wrap; margin: 4px 0 10px; font-size: .72rem; color: var(--muted); }
+.layer-legend .key { display: inline-flex; align-items: center; gap: 5px; }
+.layer-legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.layer-legend i.gdn { background: rgba(51,140,237,.7); }
+.layer-legend i.qsa { background: rgba(231,102,36,.8); }
+.layer-counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+.layer-counts > div { border: 1px solid var(--line-soft); border-radius: 8px; padding: 6px 8px; background: rgba(7,11,16,.45); }
+.layer-counts span { display: block; font-size: .64rem; color: var(--dim); }
+.layer-counts b { display: block; font-family: var(--mono); font-size: .95rem; color: var(--text); }
+.tier-stage { display: grid; gap: 7px; margin: 10px 0 8px; }
+.tier {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 10px;
+  background: rgba(13,20,27,.75);
+  transition: all .25s ease;
+}
+.tier b { display: block; font-size: .78rem; }
+.tier small { display: block; color: var(--dim); font-size: .64rem; margin-top: 1px; }
+.tier > span { font-family: var(--mono); font-size: .68rem; color: var(--muted); white-space: nowrap; }
+.tier.active { border-color: rgba(0,168,136,.75); background: rgba(0,168,136,.09); box-shadow: 0 0 0 2px rgba(0,168,136,.1); }
+
+/* ==========================================================================
+   2026-12-07 additions
+   ========================================================================== */
+
+.note-line { color: var(--dim); font-size: .78rem; line-height: 1.6; }
+.mono-num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* memory pipeline */
+.mem-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr); gap: 16px; align-items: start; }
+.mem-stage { border: 1px solid var(--line); border-radius: 12px; background: #080d13; padding: 14px; min-height: 250px; position: relative; overflow: hidden; }
+.mem-lane { display: grid; grid-template-columns: 86px minmax(0, 1fr) 86px; gap: 10px; align-items: center; margin: 8px 0; }
+.mem-label { font-family: var(--mono); font-size: 9px; color: var(--dim); letter-spacing: .04em; }
+.mem-shelf { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.mem-doc { height: 42px; border: 1px solid #22303f; border-radius: 6px; background: linear-gradient(180deg, rgba(51,140,237,.10), rgba(51,140,237,.03)); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 8px; color: var(--dim); transition: all .25s ease; position: relative; }
+.mem-doc::after { content: ""; position: absolute; left: 5px; right: 5px; bottom: 5px; height: 2px; border-radius: 2px; background: rgba(51,140,237,.25); }
+.mem-doc.hot { border-color: rgba(0,168,136,.8); background: rgba(0,168,136,.16); color: #bff5e5; box-shadow: 0 0 14px rgba(0,168,136,.18); }
+.mem-doc.cold { opacity: .38; }
+.mem-doc.sel { border-color: var(--blue); background: rgba(51,140,237,.22); color: #d8eaff; box-shadow: 0 0 16px rgba(51,140,237,.28); transform: translateY(-2px); }
+.mem-doc.dim { opacity: .22; }
+.mem-router { border: 1px solid rgba(210,142,5,.55); background: rgba(210,142,5,.09); border-radius: 9px; padding: 8px 10px; font-size: .72rem; color: #ffe0a0; text-align: center; }
+.mem-query { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.mem-query button { appearance: none; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); border-radius: 999px; padding: 4px 9px; font-family: var(--mono); font-size: 9px; cursor: pointer; }
+.mem-query button.on { border-color: var(--blue); color: #d8eaff; background: rgba(51,140,237,.15); }
+.mem-side { display: flex; flex-direction: column; gap: 8px; }
+.mem-stat { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 11px; background: rgba(13,20,27,.6); }
+.mem-stat .k { font-family: var(--mono); font-size: 9px; color: var(--dim); letter-spacing: .04em; }
+.mem-stat .v { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+.mem-stat .s { color: var(--muted); font-size: .72rem; margin-top: 2px; line-height: 1.45; }
+.mem-stat.hot { border-color: rgba(0,168,136,.35); }
+.mem-stat.blue { border-color: rgba(51,140,237,.35); }
+.mem-stat.warn { border-color: rgba(210,142,5,.35); }
+.pipe-arrow { height: 18px; display: flex; align-items: center; justify-content: center; color: var(--dim); font-size: 11px; }
+.pipe-arrow::before { content: "↓"; }
+.mem-step-readout { border-left: 2px solid var(--blue); padding: 6px 0 6px 10px; color: var(--muted); font-size: .8rem; line-height: 1.55; min-height: 52px; }
+.mem-step-readout b { color: var(--text); }
+
+/* flow matching board */
+.flow-board { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin: 6px 0 10px; }
+.flow-cell { aspect-ratio: 1.45; border: 1px solid #22303f; border-radius: 5px; background: #0c141d; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 8px; color: var(--dim); transition: all .25s ease; overflow: hidden; }
+.flow-cell.noise { color: #34465b; background: repeating-linear-gradient(135deg, #0b1219 0 4px, #111c27 4px 8px); }
+.flow-cell.locked { border-color: rgba(0,168,136,.65); color: #bff5e5; background: rgba(0,168,136,.12); }
+.flow-cell.active { border-color: var(--orange); color: #ffd8c4; background: rgba(231,102,36,.16); box-shadow: 0 0 10px rgba(231,102,36,.2); }
+.flow-cell.wrong { border-color: rgba(220,60,61,.7); color: #ffb4b4; background: rgba(220,60,61,.12); }
+.flow-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--mono); font-size: 10px; color: var(--dim); }
+.flow-meta b { color: var(--text); }
+.flow-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; margin-top: 8px; }
+.flow-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--orange), var(--aqua)); transition: width .25s ease; }
+.ar-compare { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+.ar-box { border: 1px solid var(--line-soft); border-radius: 9px; padding: 9px 10px; background: rgba(13,20,27,.55); font-size: .74rem; color: var(--muted); }
+.ar-box b { display: block; color: var(--text); font-size: .8rem; margin-bottom: 3px; }
+
+/* omics fusion */
+.omics-wrap { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 10px; align-items: center; }
+.omics-col { display: flex; flex-direction: column; gap: 6px; }
+.stream { border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; background: rgba(13,20,27,.65); transition: all .25s ease; }
+.stream .st { font-size: .7rem; font-weight: 600; }
+.stream .sv { font-family: var(--mono); font-size: .62rem; color: var(--dim); margin-top: 1px; }
+.stream.omics { border-left: 3px solid var(--aqua); }
+.stream.text { border-left: 3px solid var(--blue); }
+.stream.kg { border-left: 3px solid var(--violet); }
+.stream.active { background: rgba(51,140,237,.1); border-color: rgba(51,140,237,.55); transform: translateX(2px); }
+.mapper-stack { display: flex; flex-direction: column; gap: 5px; }
+.mapper { border: 1px dashed rgba(51,140,237,.45); border-radius: 8px; padding: 6px 7px; font-family: var(--mono); font-size: .62rem; color: #b7d9ff; background: rgba(51,140,237,.05); transition: all .25s ease; }
+.mapper.on { border-style: solid; border-color: var(--blue); background: rgba(51,140,237,.16); box-shadow: 0 0 12px rgba(51,140,237,.16); }
+.p3-transformer { display: grid; gap: 3px; }
+.p3-block { height: 9px; border-radius: 2px; background: rgba(0,168,136,.16); border: 1px solid rgba(0,168,136,.22); transition: all .25s ease; }
+.p3-block.on { background: rgba(0,168,136,.55); border-color: rgba(0,168,136,.8); }
+.p3-out { border: 1px solid rgba(231,102,36,.45); border-radius: 9px; padding: 9px; background: rgba(231,102,36,.06); }
+.gene-row { display: grid; grid-template-columns: 42px 1fr; gap: 6px; align-items: center; margin-top: 5px; }
+.gene-label { font-family: var(--mono); font-size: .58rem; color: var(--dim); }
+.gene-list { font-family: var(--mono); font-size: .6rem; color: #ffc09c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* measurement cards */
+.measure-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 10px; }
+.measure { border: 1px solid var(--line-soft); border-radius: 9px; padding: 9px 10px; background: rgba(7,11,16,.55); }
+.measure .k { font-family: var(--mono); font-size: .58rem; color: var(--dim); }
+.measure .v { font-family: var(--mono); font-size: 1.02rem; color: var(--text); margin-top: 2px; }
+.measure .s { color: var(--muted); font-size: .62rem; line-height: 1.35; margin-top: 2px; }
+
+/* evidence ladder */
+.evidence { display: flex; flex-direction: column; gap: 6px; }
+.ev-row { display: grid; grid-template-columns: 130px 1fr 92px; gap: 10px; align-items: center; border: 1px solid var(--line-soft); border-radius: 8px; padding: 8px 10px; background: rgba(13,20,27,.5); }
+.ev-name { font-size: .78rem; font-weight: 600; }
+.ev-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,.06); position: relative; overflow: hidden; }
+.ev-track i { display: block; height: 100%; border-radius: 999px; }
+.ev-track i.vendor { background: var(--orange); opacity: .8; }
+.ev-track i.paper { background: var(--blue); opacity: .8; }
+.ev-track i.indep { background: var(--aqua); opacity: .9; }
+.ev-status { font-family: var(--mono); font-size: .6rem; color: var(--muted); text-align: right; }
+.ev-legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: .64rem; color: var(--dim); margin-top: 4px; }
+.ev-legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 4px; }
+
+/* release calendar */
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal-day { border: 1px solid var(--line-soft); border-radius: 9px; padding: 8px; min-height: 104px; background: rgba(13,20,27,.5); }
+.cal-day.today { border-color: rgba(51,140,237,.7); background: rgba(51,140,237,.07); box-shadow: 0 0 0 2px rgba(51,140,237,.06); }
+.cal-date { font-family: var(--mono); font-size: .65rem; color: var(--dim); display: flex; justify-content: space-between; }
+.cal-date b { color: var(--text); }
+.cal-item { font-size: .6rem; line-height: 1.3; margin-top: 4px; padding: 2px 4px; border-radius: 4px; background: rgba(255,255,255,.04); color: var(--muted); }
+.cal-item.o { border-left: 2px solid var(--aqua); }
+.cal-item.c { border-left: 2px solid var(--orange); }
+.cal-item.r { border-left: 2px solid var(--yellow); }
+.cal-empty { font-family: var(--mono); font-size: .56rem; color: var(--dim); margin-top: 6px; }
+
+/* misc */
+.kv { display: grid; grid-template-columns: 150px 1fr; gap: 6px 12px; font-size: .82rem; }
+.kv dt { color: var(--dim); font-family: var(--mono); font-size: .7rem; }
+.kv dd { margin: 0; color: var(--muted); }
+.small-table th, .small-table td { font-size: .72rem; padding: 6px 8px; }
+.big-quote { font-size: 1.08rem; line-height: 1.55; color: var(--text); border-left: 2px solid var(--blue); padding-left: 14px; margin: 12px 0; }
+.big-quote cite { display: block; margin-top: 6px; color: var(--dim); font-size: .72rem; font-style: normal; font-family: var(--mono); }
+
+@media (max-width: 900px) {
+  .mem-grid, .omics-wrap { grid-template-columns: 1fr; }
+  .measure-grid { grid-template-columns: repeat(2, 1fr); }
+  .cal { grid-template-columns: repeat(2, 1fr); }
+  .ev-row { grid-template-columns: 92px 1fr; }
+  .ev-status { display: none; }
+}
+@media (max-width: 560px) {
+  .flow-board { grid-template-columns: repeat(4, 1fr); }
+  .measure-grid { grid-template-columns: 1fr; }
+  .mem-lane { grid-template-columns: 1fr; }
+  .cal { grid-template-columns: 1fr; }
+}
+
+/* 2026-12-07 fixes: the stylesheet carries two timeline generations */
+.timeline { margin: 0; padding: 8px 0; border-left: 0; }
+.tl-item { padding: 8px 0; }
+.tl-item::before { display: none; }
+.flow-cell { aspect-ratio: auto; height: 54px; }
+@media (max-width: 560px) { .flow-cell { height: 48px; } }
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#overview">概览</a>
+      <a href="#audit">审计</a>
+      <a href="#timeline">时间线</a>
+      <a href="#open">开源</a>
+      <a href="#local">本机</a>
+      <a href="#cmsa">CMSA</a>
+      <a href="#flung">FLUNG</a>
+      <a href="#p3gpt">P3GPT</a>
+      <a href="#closed">闭源</a>
+      <a href="#evals">评测</a>
+      <a href="#decision">选型</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <div class="nav-date">2026-12-07 · UTC+8</div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span class="dot"></span> LLM Radar · 2026-12-07 · Monday after the launch window</div>
+        <h1>发布表清零，<br><span class="grad">记忆表在膨胀</span></h1>
+        <p class="lede">
+          严格按 12-07 当天首发算：<strong>前沿闭源 LLM 为 0，大型开放权重模型也为 0</strong>。
+          当天唯一被包装成“新模型”的 Precious3GPT，权重其实在 2024 年就上了 Hugging Face；0GM-2.0、FLUNG 8B、Sico-GUI 都是 12-03/12-04 的发布，在 12-07 才进入中文媒体和社区视野。
+          但注意力没有空转：一条线是 <strong>0GM-2.0 的 120M token 记忆</strong>，一条线是 <strong>FLUNG 8B 的 128-token 并行去噪</strong>，还有一条是 <strong>89M 参数的生物医学基础模型</strong>。
+          今天的关键词不是“又发了什么”，而是<strong>“模型开始把记忆、生成方式和领域知识拆开卖”</strong>。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#overview">先读一分钟版本 →</a>
+          <a class="btn" href="#audit">看发布审计</a>
+          <a class="btn" href="#cmsa">跳到技术动画</a>
+        </div>
+        <div class="micro" style="margin-top:18px">0 个当天 frontier 首发 · 4 个注意力磁铁 · 1 次本机实测 · 3 个技术深潜 · 6 个可播放/单步动画</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="radar">
+          <div class="sweep"></div>
+          <span class="radar-node n1" data-tip="0GM-2.0：12-03 发布，120M token 记忆，12-07 中文二次报道"></span>
+          <span class="radar-node n2" data-tip="FLUNG 8B：12-04 放权重，128-token 并行去噪"></span>
+          <span class="radar-node n3" data-tip="Sico-GUI：12-04 放权重，0.8B–9B Android GUI agent"></span>
+          <span class="radar-node n4" data-tip="Precious3GPT：权重 2024 年已公开，12-07 是企业发布稿"></span>
+          <div class="radar-core">
+            <div>
+              <div class="big">12·07</div>
+              <div class="small">no launch<br>all memory</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <div class="stat-strip">
+    <div class="stat qwen">
+      <div class="v">0</div>
+      <div class="l">12-07 当天 frontier LLM 首发</div>
+      <div class="tag">闭源 0 · 大型开放权重 0 · 只有发布稿</div>
+    </div>
+    <div class="stat m4">
+      <div class="v">120M</div>
+      <div class="l">0GM-2.0 可检索记忆 token</div>
+      <div class="tag">公司口径；单请求工作上下文 262K</div>
+    </div>
+    <div class="stat med">
+      <div class="v">6.5</div>
+      <div class="l">FLUNG 8B 每次前向生成 token</div>
+      <div class="tag">32 步 + early stop；不是 wall-clock 吞吐</div>
+    </div>
+    <div class="stat host">
+      <div class="v">0.14 tok/s</div>
+      <div class="l">Precious3GPT 89M 本机 CPU 实测</div>
+      <div class="tag">4 vCPU / 7.4GB / 无 GPU · 0.89GB RSS</div>
+    </div>
+  </div>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section class="section" id="overview">
+    <div class="section-head reveal">
+      <div class="section-num">01 / OVERVIEW</div>
+      <div>
+        <div class="eyebrow">One-minute version</div>
+        <h2>先给结论：12-07 不是发布日，是“发布之后的那一天”</h2>
+        <p class="sub">这一天没有新的 frontier 模型，也没有新的大型开放权重。真正发生的是三件事：发布被“可用性”追上、记忆被做成架构、评测被拆成“证据等级”。下面八条是整份报告的主轴。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card qwen reveal">
+        <div class="card-head">
+          <h3>① 严格当天：0 个 frontier 首发</h3>
+          <div class="badges"><span class="badge closed">closed 0</span><span class="badge pending">open 0</span></div>
+        </div>
+        <p>OpenAI、Anthropic、Google、Meta 在 12-07 都没有模型发布；Hugging Face 当日也没有新的大型基座。所谓“12-07 新模型”主要是 <strong>Precious3GPT 的企业发布稿</strong>（权重 2024 年已公开）和 <strong>0GM-2.0 的中文二次报道</strong>（12-03 首发）。</p>
+      </div>
+      <div class="card m4 reveal">
+        <div class="card-head">
+          <h3>② 三个时钟：发布、可用、被看见</h3>
+          <div class="badges"><span class="badge blue">attention lag</span></div>
+        </div>
+        <p>0GM-2.0 在 12-03 由 SiliconANGLE 独家发布、当天 API 可用；12-07 才被中文媒体大规模转载。FLUNG 8B 在 12-04 悄悄放权重；Sico-GUI 也是 12-04。今天的流量，测的是<strong>上周的发布</strong>。</p>
+      </div>
+      <div class="card med reveal">
+        <div class="card-head">
+          <h3>③ 记忆从“上下文长度”变成“架构”</h3>
+          <div class="badges"><span class="badge open">CMSA</span><span class="badge pending">vendor-only</span></div>
+        </div>
+        <p>0GM-2.0 把 120M token 存在可检索记忆里，单请求只保留 262K 工作上下文；CMSA 继承 EverMind 的 MSA：路由键 + top-k 文档选择 + 压缩 KV + document-wise RoPE。它卖的是<strong>记忆容量</strong>，不是“1.2 亿上下文”。</p>
+      </div>
+      <div class="card arcus reveal">
+        <div class="card-head">
+          <h3>④ 非自回归文本生成又回来了一次</h3>
+          <div class="badges"><span class="badge pending">research</span><span class="badge closed">CC BY-NC</span></div>
+        </div>
+        <p>FLUNG 8B 用 variational flow matching 一次去噪 128 个 token，32 步 + early stop 达到 6.5 tok/forward。质量仍明显落后同尺寸自回归模型（MATH 49.7 vs OLMo 3 7B 87.3），但把“文本扩散”从玩具推到了 8B 规模。</p>
+      </div>
+      <div class="card host reveal">
+        <div class="card-head">
+          <h3>⑤ 领域基础模型可以很小</h3>
+          <div class="badges"><span class="badge open">89M</span><span class="badge gated">CC BY-NC</span></div>
+        </div>
+        <p>Precious3GPT 的核心 transformer 只有 89.4M 参数，靠 175B 文本编码器 + 8.2M 知识图谱映射器，在 805 个未见化学扰动实验上声称比 GPT-4o 的预测相似度高约 3 倍。注意：这是<strong>窄任务</strong>，不是通用能力。</p>
+      </div>
+      <div class="card qwen reveal">
+        <div class="card-head">
+          <h3>⑥ GUI agent 是安静的开源赛道</h3>
+          <div class="badges"><span class="badge open">MIT</span><span class="badge blue">0.8B–9B</span></div>
+        </div>
+        <p>微软 12-04 悄悄发布 Sico-GUI 家族，9B 在 AndroidWorld 上 61.5%，0.8B 也有 29.0%。但训练任务本身就是从 AndroidWorld 应用合成的，属于<strong>in-domain</strong>；26.4% 的“完成”声明没过 benchmark 检查。</p>
+      </div>
+      <div class="card m4 reveal">
+        <div class="card-head">
+          <h3>⑦ 闭源前沿进入“发布冻结期”</h3>
+          <div class="badges"><span class="badge closed">no launch</span><span class="badge pending">rumors</span></div>
+        </div>
+        <p>Anthropic 11-30 已暂停前沿模型 general release；12-07 的 Claude 5.6、Gemini 4 Krypton、GPT-6.3 Astra、Grok 4.8 都只是泄露/传闻。今天能用的仍是 Carbon/Neon、GPT-6.2、Opus 5.5、GLM-5.4、Step 5。</p>
+      </div>
+      <div class="card host reveal">
+        <div class="card-head">
+          <h3>⑧ 评测进入“证据等级”时代</h3>
+          <div class="badges"><span class="badge gated">vendor</span><span class="badge blue">paper</span><span class="badge open">independent</span></div>
+        </div>
+        <p>0GM-2.0 只有厂商内部测试；FLUNG 有论文但无第三方复现；P3GPT 有同行评审但任务很窄；Sico-GUI 有技术报告但训练/评测同域；DR Tulu 2 有论文但引用支撑度未被评测。看数字前先看<strong>谁跑的、跑的是什么</strong>。</p>
+      </div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:18px">
+      <strong>一句话版本：</strong>12-07 没有“新模型”，只有“新叙事”。记忆架构（0GM-2.0）、并行去噪（FLUNG 8B）、领域小模型（P3GPT）、GUI agent（Sico-GUI）是四条值得跟的线；但没有一条已经通过独立复现。
+    </div>
+  </section>
+
+  <!-- ================= AUDIT ================= -->
+  <section class="section" id="audit">
+    <div class="section-head reveal">
+      <div class="section-num">02 / RELEASE AUDIT</div>
+      <div>
+        <div class="eyebrow">What actually shipped on 12-07</div>
+        <h2>发布审计：把“12-07 新模型”逐条拆掉</h2>
+        <p class="sub">规则：以权重 repo 创建时间、官方 blog/论文日期、API 可用日期为准，不以媒体报道日为准。下表左边是“12-07 的新闻”，右边是“它真正的首发日”。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th>12-07 的新闻对象</th><th>真正首发</th><th>12-07 发生了什么</th><th>证据</th><th>结论</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Precious3GPT</strong>（英矽智能）</td>
+            <td class="mono-num">权重 2024-06；论文 2026-12-02</td>
+            <td>企业发布“开源基础模型”新闻稿，中文财经媒体集中转载</td>
+            <td>HF repo <code>createdAt 2024-06-05</code>；Aging 论文 12-02 上线</td>
+            <td><span class="badge pending">旧权重 · 新 PR</span></td>
+          </tr>
+          <tr>
+            <td><strong>0GM-2.0</strong>（0G Labs）</td>
+            <td class="mono-num">2026-12-03</td>
+            <td>中文媒体转载 SiliconANGLE 独家，标题“记忆容量 120 倍”</td>
+            <td>SiliconANGLE 12-03；0G Private Computer 当天可用</td>
+            <td><span class="badge closed">二次报道</span></td>
+          </tr>
+          <tr>
+            <td><strong>Sico-GUI</strong>（Microsoft）</td>
+            <td class="mono-num">2026-12-04</td>
+            <td>Gigazine / CNET Japan 等集中报道“微软悄悄发布 Android agent”</td>
+            <td>HF 四个尺寸同日上线；技术报告 11-30 已提交</td>
+            <td><span class="badge closed">二次报道</span></td>
+          </tr>
+          <tr>
+            <td><strong>FLUNG 8B</strong>（Black Forest Labs）</td>
+            <td class="mono-num">2026-12-04</td>
+            <td>社区与博客继续解读“128 token 并行去噪”</td>
+            <td>HF <code>createdAt 2026-12-04</code>；arXiv 2612.06003 12-03</td>
+            <td><span class="badge closed">二次报道</span></td>
+          </tr>
+          <tr>
+            <td><strong>DR Tulu 2</strong>（Ai2）</td>
+            <td class="mono-num">2026-12-01</td>
+            <td>Hugging Face / 社区继续讨论 4B agent 的性价比</td>
+            <td>HF repo 11-30 创建；Ai2 blog 12-01</td>
+            <td><span class="badge closed">二次报道</span></td>
+          </tr>
+          <tr>
+            <td><strong>Amazon Ergo / Qwen4 / MiniMax M4 / Nemotron 4</strong></td>
+            <td class="mono-num">2026-12-01 ～ 12-04</td>
+            <td>“美国大厂加码开放权重”选题把四条旧闻打包</td>
+            <td>re:Invent / Qwen blog / MiniMax blog / GTC</td>
+            <td><span class="badge closed">合集回顾</span></td>
+          </tr>
+          <tr>
+            <td><strong>InfiX-V1</strong>（杨红霞团队）</td>
+            <td class="mono-num">2026-12-01</td>
+            <td>12-07 起开放 API 申请，媒体重新讨论“百万美元训 209B”</td>
+            <td>团队开源公告 12-01；API 申请 12-07</td>
+            <td><span class="badge pending">发布后 6 天</span></td>
+          </tr>
+          <tr>
+            <td><strong>Claude Sonnet/Opus 5.6</strong></td>
+            <td class="mono-num">未发布</td>
+            <td>“2M context、Claude Code 路由配置、12-02 灰度”传闻</td>
+            <td>Anthropic 官方无页面；最早来自单条 X 爆料</td>
+            <td><span class="badge pending">传闻</span></td>
+          </tr>
+          <tr>
+            <td><strong>Gemini 4 Krypton</strong></td>
+            <td class="mono-num">未发布</td>
+            <td>Gemini API 错误信息出现 <code>max</code> thinking tier，高于 <code>xhigh</code></td>
+            <td>Google Cloud 插件代码/单测出现 Krypton、Cobalt；官方无确认</td>
+            <td><span class="badge pending">泄露</span></td>
+          </tr>
+          <tr>
+            <td><strong>GPT-6.3 Astra / Grok 4.8</strong></td>
+            <td class="mono-num">未发布</td>
+            <td>用户 beta、灰度测试、发布窗口传闻</td>
+            <td>OpenAI/xAI 官方无模型卡；仅有二手报道</td>
+            <td><span class="badge pending">传闻</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-note">审计口径：HF repo 的 <code>createdAt</code> 是“权重第一次可下载”的强证据；官方 blog/论文是“首次公开”的强证据；API 可用日介于两者之间。媒体报道日只作为“注意力日期”，不作为发布日。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>为什么 12-07 会这么安静？</h3>
+        <ul>
+          <li><strong>周一效应：</strong>12-05/06 是周末，arXiv 不公告，官方 blog 通常也不在周末发模型；12-07 是“消化周末新闻”的第一天。</li>
+          <li><strong>发布窗口前置：</strong>12-01～12-04 已经把 Qwen4、M4、Ergo、DR Tulu 2、MedGemma 2、FLUNG、Sico-GUI 挤在一起；大厂需要时间让 API/配额/安全评估跟上。</li>
+          <li><strong>安全闸门：</strong>Anthropic 11-30 暂停前沿 general release；Google 的 cyber 变体走 Fairwind；OpenAI 的 Astra 仍在 beta；发布节奏被安全评估拖慢。</li>
+          <li><strong>注意力滞后：</strong>中文媒体对英文独家/悄悄发布的转载通常滞后 3–5 天；12-07 的“新模型”很多是 12-03/04 的稿子。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>今天真正值得记录的三件事</h3>
+        <ol>
+          <li><strong>Precious3GPT 的企业发布稿：</strong>把一篇 12-02 的 Aging 论文包装成“开源基础模型发布”，说明“开源”正在成为生物医药公司的 PR 语言。</li>
+          <li><strong>0GM-2.0 的中文二次传播：</strong>“120 倍记忆”比“262K 工作上下文 + 120M 可检索记忆”更好传播，但后者才是技术事实。</li>
+          <li><strong>年末发布竞赛的传闻密度：</strong>Claude 5.6、Gemini 4 Krypton、GPT-6.3 Astra、Grok 4.8 同时出现在 12-07 的新闻流里，但没有一个官方日期。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section class="section" id="timeline">
+    <div class="section-head reveal">
+      <div class="section-num">03 / TIMELINE</div>
+      <div>
+        <div class="eyebrow">Release vs attention</div>
+        <h2>时间线：发布在 12-01～12-04，回声在 12-05～12-07</h2>
+        <p class="sub">同一张时间线放两条轨道：上半部分是“真正可用的发布”，下半部分是“注意力事件”。点筛选只看开源、闭源或传闻。</p>
+      </div>
+    </div>
+
+    <div class="timeline-controls reveal">
+      <button class="chip active" data-filter="all">全部</button>
+      <button class="chip" data-filter="open">开源 / 开放权重</button>
+      <button class="chip" data-filter="closed">闭源 / API</button>
+      <button class="chip" data-filter="pending">传闻 / 未发布</button>
+    </div>
+
+    <div class="timeline" id="timeline-list">
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-01</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">Apache 2.0</span><span class="badge blue">4B agent</span></div>
+          <h3>Ai2 DR Tulu 2：4B 深度研究 agent</h3>
+          <p>基于 Qwen3.5-4B，纯 RL、无 SFT/蒸馏；10 个 DR benchmark 平均 49.3，9/10 开源第一；模拟搜索训练把每次搜索成本从 ~$4,548 降到 $17.52。技术报告 arXiv 2612.02821。</p>
+        </div>
+      </article>
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-01</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">open weights</span><span class="badge blue">1.1T MoE</span></div>
+          <h3>Amazon Ergo 1.0：AWS 的第一个开放权重旗舰</h3>
+          <p>1.1T total / 55B active，1M context，面向 coding/agent；自定义 Ergo 许可证，Bedrock $1/$3；权重在 HF。自托管是数据中心级，不是个人级。</p>
+        </div>
+      </article>
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-01</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">open weights</span><span class="badge gated">medical</span></div>
+          <h3>Google MedGemma 2：26B-A4B + E4B</h3>
+          <p>医疗多模态模型，E4B 可在手机/笔记本离线跑；12-04 的 12-05 报告已覆盖。它是“开放权重 + 垂直领域”的典型，不是通用 frontier。</p>
+        </div>
+      </article>
+      <article class="tl-item closed reveal" data-kind="closed">
+        <div class="tl-date">12-01</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge closed">closed API</span><span class="badge pending">weights later</span></div>
+          <h3>StepFun Step 5：600B/27B 旗舰正式版</h3>
+          <p>1M context，AA Intelligence Index 40；官方称 token 效率提升、每任务成本降 36%；权重“coming”但无日期。走 StepFun API、Qoder、Command Code。</p>
+        </div>
+      </article>
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-01</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">209B/14B</span><span class="badge blue">$1M pretrain</span></div>
+          <h3>InfiX-V1：百万美元级 209B MoE</h3>
+          <p>杨红霞团队开源 209B total / 14B active MoE，声称预训练算力约一百万美元；12-07 起开放 API 申请。低成本从零训练路线的代表，但独立复现仍少。</p>
+        </div>
+      </article>
+      <article class="tl-item closed reveal" data-kind="closed">
+        <div class="tl-date">12-02</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge closed">closed voice</span><span class="badge blue">0.39s TTFA</span></div>
+          <h3>Google Gemini 4 Live / Live Translate</h3>
+          <p>实时语音模型，首音频延迟 0.39s，比 Gemini 3.8 Live 快 3 倍以上；Tau Voice v2 79.6%；70+ 语言实时翻译。入口：Gemini app、Search Live、AI Studio、Live API。</p>
+        </div>
+      </article>
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-03</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">Apache 2.0</span><span class="badge blue">1M ctx</span></div>
+          <h3>Qwen4-35B-A3B 权重落地</h3>
+          <p>35B main + ~20.5B PLE + ~2B MTP ≈ 56.8B stored / 3.8B active；40 层 GDN+QSA 混合；Q4_K_M 约 33–36GB；HF 趋势榜第一，day-0 llama.cpp/Ollama/vLLM。</p>
+        </div>
+      </article>
+      <article class="tl-item closed reveal" data-kind="closed">
+        <div class="tl-date">12-03</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge closed">API</span><span class="badge pending">weights delayed</span></div>
+          <h3>MiniMax M4：2.74T/66B，API 先行</h3>
+          <p>1M context，原生多模态；MSA2 + MFlashKV + MOPD；AA II 46.7；API $0.80/$3.10。权重因安全评估延后，4-bit 约 1.37TB，个人不可自托管。</p>
+        </div>
+      </article>
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-03</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">Apache 2.0</span><span class="badge blue">VLM</span></div>
+          <h3>Ai2 Molmo 3：4B/8B 3D 视觉语言模型</h3>
+          <p>从 Qwen3 微调，强调 3D 空间理解与 pointing；权重和 vLLM 插件已放，训练数据/代码“coming soon”。</p>
+        </div>
+      </article>
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-03</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge pending">API only</span><span class="badge blue">35B MoE</span></div>
+          <h3>0GM-2.0：120M token 记忆</h3>
+          <p>35B MoE（~3B active），262K 工作上下文 + 120M 可检索记忆；CMSA 继承 MSA；$2/$12 + $3/M memory write；首周仅 0G Private Computer，权重“一周后”上 HF。</p>
+        </div>
+      </article>
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-04</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">CC BY-NC</span><span class="badge blue">flow matching</span></div>
+          <h3>FLUNG 8B：128-token 并行去噪</h3>
+          <p>7.9B/9.0B，1T tokens 从零训练；variational flow matching；默认 4.8 tok/fwd，32 步 + early stop 6.5；单 GPU 可跑，但无 GGUF/MLX/vLLM。</p>
+        </div>
+      </article>
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-04</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">MIT</span><span class="badge blue">GUI agent</span></div>
+          <h3>Microsoft Sico-GUI：0.8B–9B Android agent</h3>
+          <p>0.8B/2B/4B/9B 四个尺寸，9B 在 AndroidWorld 61.5%；七轮 LoRA + 数据-模型共进化；训练任务从 AndroidWorld 应用合成，属于 in-domain。</p>
+        </div>
+      </article>
+      <article class="tl-item closed reveal" data-kind="closed">
+        <div class="tl-date">12-04</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge closed">closed</span><span class="badge blue">285B/17B</span></div>
+          <h3>中国电信 Xing4.1-Preview</h3>
+          <p>285B total / 17B active，1M context，8,192 Ascend 910C 训练；12-04 发布，主要面向政企/云。开放程度与权重未完全公开。</p>
+        </div>
+      </article>
+      <article class="tl-item closed reveal" data-kind="closed">
+        <div class="tl-date">12-05</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge closed">product</span><span class="badge blue">coding agent</span></div>
+          <h3>Mistral Vibe：Le Chat 重构成 coding agent</h3>
+          <p>跑在 Mistral Large 4 上，12-05 发布；不是新基座，而是产品层重构。欧洲闭源阵营开始用“agent 产品”而不是“新模型”竞争。</p>
+        </div>
+      </article>
+      <article class="tl-item closed reveal" data-kind="closed">
+        <div class="tl-date">12-07</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge pending">PR</span><span class="badge gated">biomedical</span></div>
+          <h3>Precious3GPT：企业发布稿</h3>
+          <p>英矽智能在 12-07 发布“开源基础模型”新闻稿；核心 89.4M 参数，175B 文本编码器 + 8.2M KG 映射器；论文 12-02 已上 Aging；权重 2024 年已在 HF。</p>
+        </div>
+      </article>
+      <article class="tl-item pending reveal" data-kind="pending">
+        <div class="tl-date">12-07</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge pending">rumor</span><span class="badge blue">year-end</span></div>
+          <h3>年末发布传闻合集</h3>
+          <p>Claude Sonnet/Opus 5.6（2M context）、Gemini 4 Krypton（max thinking tier）、GPT-6.3 Astra（beta）、Grok 4.8（12-09?）、DeepSeek V5 / GLM-5.5。均无官方日期。</p>
+        </div>
+      </article>
+    </div>
+    <p class="table-note">时间线以 Asia/Shanghai 日期归档；“发布”指权重/API 首次可用，“注意力”指媒体/社区集中报道。12-07 的条目全部是发布稿、二次报道或传闻。</p>
+  </section>
+
+  <!-- ================= OPEN ================= -->
+  <section class="section" id="open">
+    <div class="section-head reveal">
+      <div class="section-num">04 / OPEN WEIGHTS</div>
+      <div>
+        <div class="eyebrow">Can you actually run it?</div>
+        <h2>开源可玩性：先把“open”拆成四个问题</h2>
+        <p class="sub">“开放权重”不等于“能跑”。先问：能不能下载、能不能商用、能不能自托管、能不能改。下面按本机 4 vCPU / 7.4GB RAM / 无 GPU / 23GB 可用磁盘来判定。</p>
+      </div>
+    </div>
+
+    <div class="grid-4 reveal">
+      <div class="card tight">
+        <h4>① 能下载吗？</h4>
+        <p>Qwen4、Ergo、DR Tulu 2、FLUNG、Sico-GUI、P3GPT 都能在 HF 找到权重；0GM-2.0、MiniMax M4、Step 5 仍是 API 或“即将开放”。</p>
+      </div>
+      <div class="card tight">
+        <h4>② 能商用吗？</h4>
+        <p>Apache 2.0：Qwen4、DR Tulu 2、Molmo 3；MIT：Sico-GUI；CC BY-NC：FLUNG、P3GPT（研究 only）；Ergo 是自定义许可证。</p>
+      </div>
+      <div class="card tight">
+        <h4>③ 能自托管吗？</h4>
+        <p>P3GPT 0.18GB、Sico-GUI 0.8B/4B、DR Tulu 2 Q4 可以；FLUNG 18GB 需要 24GB GPU；Qwen4 Q4 33GB、0GM 35B 需要工作站/服务器。</p>
+      </div>
+      <div class="card tight">
+        <h4>④ 能改吗？</h4>
+        <p>Apache/MIT 可以微调、蒸馏、商用；CC BY-NC 只能研究；Ergo 有可接受使用条款；0GM/M4/Step 5 目前不可改。</p>
+      </div>
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:18px">
+      <div class="chart-head">
+        <h3>内存阶梯：从 0.18GB 到 2.2TB</h3>
+        <div class="note">BF16/标注精度下的权重体积 · 对数轴 · 红线是本机 7.4GB</div>
+      </div>
+      <svg class="chart" id="mem-ladder" viewBox="0 0 860 390" role="img" aria-label="模型权重内存阶梯"></svg>
+      <div class="table-toggle-row"><button class="table-toggle" data-target="mem-table">表格视图</button></div>
+      <div class="table-wrap mini" id="mem-table" hidden>
+        <table>
+          <thead><tr><th>模型</th><th>参数</th><th>权重体积</th><th>本机 7.4GB 判定</th><th>运行时</th></tr></thead>
+          <tbody>
+            <tr><td>Precious3GPT</td><td>89.4M</td><td>0.17GB BF16</td><td><span class="badge open">可跑</span></td><td>transformers CPU</td></tr>
+            <tr><td>Sico-GUI-0.8B</td><td>0.8B</td><td>1.6GB BF16 / ~0.5GB Q4</td><td><span class="badge open">可跑</span></td><td>transformers / MLX</td></tr>
+            <tr><td>Sico-GUI-4B</td><td>4B</td><td>8GB BF16 / ~2.5GB Q4</td><td><span class="badge open">可跑 Q4</span></td><td>transformers / MLX</td></tr>
+            <tr><td>DR Tulu 2</td><td>4.54B</td><td>9.1GB BF16 / ~2.7GB Q4</td><td><span class="badge pending">仅基座</span></td><td>vLLM / llama.cpp + 搜索工具</td></tr>
+            <tr><td>FLUNG 8B</td><td>9.03B</td><td>18.1GB BF16</td><td><span class="badge closed">不可</span></td><td>单卡 24GB；无 GGUF</td></tr>
+            <tr><td>0GM-2.0</td><td>35B MoE</td><td>~70GB BF16 / ~18–20GB Q4*</td><td><span class="badge closed">不可</span></td><td>API only；权重未放</td></tr>
+            <tr><td>Qwen4-35B-A3B</td><td>56.8B stored</td><td>113.7GB BF16 / 33–36GB Q4</td><td><span class="badge closed">不可</span></td><td>llama.cpp / vLLM</td></tr>
+            <tr><td>MiniMax M4</td><td>2.74T</td><td>~1.37TB FP4</td><td><span class="badge closed">不可</span></td><td>API only；权重未放</td></tr>
+            <tr><td>Amazon Ergo</td><td>1.1T</td><td>~2.2TB BF16</td><td><span class="badge closed">不可</span></td><td>Bedrock / 数据中心</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">* 0GM-2.0 的 Q4 体积是按 35B 总参数估算，官方未放权重；MoE 的 active 参数省算力不省存储。FLUNG 8B 为 9.0B including embeddings。</p>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card med reveal">
+        <h3>本机最值得试：P3GPT</h3>
+        <p>89M 核心模型，0.17GB 权重，CPU 可加载；缺点是慢（实测 0.14 tok/s）且输出是基因列表，不是聊天。适合验证“领域小模型”路线，不适合当通用助手。</p>
+      </div>
+      <div class="card qwen reveal">
+        <h3>本机第二选择：Sico-GUI-0.8B/4B</h3>
+        <p>MIT 许可，0.8B 约 1.6GB BF16，4B Q4 约 2.5GB；但需要 Android 模拟器/设备跑 GUI 任务，且 61.5% 是 9B 的成绩，小尺寸会明显下降。</p>
+      </div>
+      <div class="card host reveal">
+        <h3>本机不要碰：FLUNG / 0GM / Qwen4</h3>
+        <p>FLUNG 18GB BF16、Qwen4 Q4 33GB、0GM 35B API-only；7.4GB RAM + 无 GPU 的环境连加载都不够。想玩只能租 24GB/48GB GPU 或用 API。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOCAL TEST ================= -->
+  <section class="section" id="local">
+    <div class="section-head reveal">
+      <div class="section-num">05 / LOCAL TEST</div>
+      <div>
+        <div class="eyebrow">Measured, not estimated</div>
+        <h2>本机实测：把 89M 的 Precious3GPT 跑起来</h2>
+        <p class="sub">这不是 benchmark，只是一次“能不能加载、能不能出 token、内存多少”的烟雾测试。环境：4 vCPU、7.4GB RAM、无 GPU、Python 3.12、torch 2.15 CPU、transformers 4.57.6。</p>
+      </div>
+    </div>
+
+    <div class="grid-2-1">
+      <div class="card reveal">
+        <h3>测试方法</h3>
+        <ol>
+          <li>从 HF 镜像下载 <code>insilicomedicine/precious3-gpt-multi-modal</code> 快照（27 个文件，171MB 权重）。</li>
+          <li>官方 config 把 <code>init_device</code> 固定为 <code>cuda</code>，本机无 GPU；复制一份 config 改为 <code>cpu</code>、<code>float32</code>。</li>
+          <li>官方代码从新版 transformers 已删除的 <code>LlamaDynamicNTKScalingRotaryEmbedding</code> 导入；模型 <code>rope=false</code>，用空 stub 绕过。</li>
+          <li>构造 README 里的“70–80 岁男性全血 aging signature”prompt，做 1 次 prefill + 8 次贪心 decode。</li>
+        </ol>
+        <div class="measure-grid">
+          <div class="measure"><div class="k">PARAMS</div><div class="v">89.41M</div><div class="s">实测计数</div></div>
+          <div class="measure"><div class="k">LOAD</div><div class="v">6.35s</div><div class="s">CPU float32</div></div>
+          <div class="measure"><div class="k">PREFILL</div><div class="v">10.15s</div><div class="s">32 prompt tokens</div></div>
+          <div class="measure"><div class="k">DECODE</div><div class="v">0.14 tok/s</div><div class="s">8 tokens / 55.6s</div></div>
+          <div class="measure"><div class="k">PEAK RSS</div><div class="v">891MB</div><div class="s">含 Python/torch</div></div>
+          <div class="measure"><div class="k">MAX SEQ</div><div class="v">600</div><div class="s">config max_seq_len</div></div>
+          <div class="measure"><div class="k">VOCAB</div><div class="v">63,740</div><div class="s">基因/实体 token</div></div>
+          <div class="measure"><div class="k">OUTPUT</div><div class="v">基因名</div><div class="s">不是自然语言</div></div>
+        </div>
+        <p class="note-line" style="margin-top:10px">原始输出前 8 个 token：<code>HLA-DRB4 HLA-DRB4 glutamate receptor antagonist HSPA1A nfkb pathway inhibitor PHRF1 JUN JUN</code>。前两个 token 重复，说明贪心解码在结构化基因词表上容易卡住；官方 handler 用 top-k 一次取 250 个基因，不是逐 token 聊天。</p>
+      </div>
+
+      <div class="card host reveal">
+        <h3>这次实测说明了什么</h3>
+        <ul>
+          <li><strong>能跑：</strong>89M 模型在 4 vCPU 上 6.35s 加载、891MB RSS，证明“领域小模型”不是云端专属。</li>
+          <li><strong>但很慢：</strong>0.14 tok/s 意味着生成 250 个基因 token 要 ~30 分钟；官方 CUDA handler 才是正常用法。</li>
+          <li><strong>代码在腐烂：</strong>官方依赖 transformers 4.35 / torch 2.0.1；新版 transformers 已删掉它 import 的 Llama rotary 类，需要 shim 才能加载。</li>
+          <li><strong>不是通用模型：</strong>600 token 上限、基因词表输出、需要实体 CSV/embedding pickle；把它当 ChatGPT 会失望。</li>
+        </ul>
+        <div class="callout warn" style="margin-top:10px">
+          <strong>复现提示：</strong>不要在模型 repo 目录里直接跑解释器；把 <code>p3gpt</code> 加到 <code>sys.path</code>，脚本放在独立目录。模型代码会 import 本地 <code>mpt_7b</code> 包，且 handler 默认 <code>cuda</code>。
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:18px">
+      <div class="chart-head">
+        <h3>本机能力边界：哪些模型“能加载”不等于“能用”</h3>
+        <div class="note">按 7.4GB RAM 与 23GB 磁盘判定 · 不含 KV cache / 运行时开销</div>
+      </div>
+      <div class="table-wrap small-table">
+        <table>
+          <thead><tr><th>模型</th><th>权重</th><th>加载</th><th>实际可用性</th><th>建议</th></tr></thead>
+          <tbody>
+            <tr><td>Precious3GPT 89M</td><td>0.17GB</td><td><span class="badge open">已实测</span></td><td>能出基因 token，0.14 tok/s</td><td>做离线演示/教学，不做生产</td></tr>
+            <tr><td>Sico-GUI-0.8B</td><td>1.6GB BF16</td><td><span class="badge open">可</span></td><td>需 Android 模拟器 + 截图管线</td><td>验证 GUI agent 流程</td></tr>
+            <tr><td>Sico-GUI-4B Q4</td><td>~2.5GB</td><td><span class="badge pending">可能</span></td><td>4GB 模型 + 图像编码，RAM 紧</td><td>优先 0.8B 或租 GPU</td></tr>
+            <tr><td>DR Tulu 2 Q4</td><td>~2.7GB</td><td><span class="badge pending">可能</span></td><td>128K KV + 搜索工具，CPU 不现实</td><td>只做基座冒烟，不做完整 agent</td></tr>
+            <tr><td>FLUNG 8B</td><td>18.1GB BF16</td><td><span class="badge closed">不可</span></td><td>无 GGUF/MLX/vLLM</td><td>24GB GPU 或云端</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CMSA ================= -->
+  <section class="section" id="cmsa">
+    <div class="section-head reveal">
+      <div class="section-num">06 / MEMORY</div>
+      <div>
+        <div class="eyebrow">0GM-2.0 · Conversational Memory Sparse Attention</div>
+        <h2>技术深潜 ①：120M token 的“记忆”，不是 120M 的上下文</h2>
+        <p class="sub">0GM-2.0 最容易误读的数字是“120 倍记忆”。它真正的结构是：单请求仍只有 262K 工作上下文；120M token 存在外部可检索记忆里，由路由器按需取回。下面把 CMSA 拆成五步。</p>
+      </div>
+    </div>
+
+    <div class="grid-2-1">
+      <div class="card reveal">
+        <h3>先分清三个数字</h3>
+        <dl class="kv">
+          <dt>工作上下文</dt><dd><strong>262,144 tokens</strong>：一次 forward 里模型真正能直接注意到的 token 上限。</dd>
+          <dt>可检索记忆</dt><dd><strong>120M tokens</strong>：跨会话累积的文档/片段，存在 KV/内存层级里，按 query 取回。</dd>
+          <dt>最大输出</dt><dd><strong>65,536 tokens</strong>：单次生成上限，和记忆容量无关。</dd>
+        </dl>
+        <p style="margin-top:10px">类比：上下文是“书桌”，记忆是“书架”。CMSA 不是把 120M token 全铺在桌上，而是让模型学会<strong>什么时候去书架拿哪几本书</strong>。0G Labs 的定价也把“记忆写入”单独计价（$3/M memory-write tokens），说明记忆是持久化资源，不是免费上下文。</p>
+        <div class="callout violet">
+          <strong>关键区别：</strong>RAG 是外部管线（embed → vector DB → top-k → 拼 prompt）；CMSA 是端到端可训练的稀疏注意力，路由键和注意力权重一起训练，不需要单独的 retriever 和阈值。
+        </div>
+      </div>
+
+      <div class="mem-side reveal">
+        <div class="mem-stat hot"><div class="k">MEMORY</div><div class="v">120M</div><div class="s">跨会话可检索 token，公司口径</div></div>
+        <div class="mem-stat blue"><div class="k">WORKING CONTEXT</div><div class="v">262K</div><div class="s">单请求直接注意力窗口</div></div>
+        <div class="mem-stat"><div class="k">PRICE</div><div class="v">$2 / $12</div><div class="s">输入/输出 per M tokens；memory write $3/M</div></div>
+        <div class="mem-stat warn"><div class="k">WEIGHTS</div><div class="v">未放</div><div class="s">首周仅 0G Private Computer；HF “一周后”</div></div>
+      </div>
+    </div>
+
+    <div class="anim reveal" id="cmsa-anim">
+      <div class="anim-head">
+        <div><div class="t">CMSA：一次多跳检索的完整路径</div><div class="s">router → top-k documents → sparse attention → memory interleaving</div></div>
+        <div class="s">可播放 / 单步 / 重置</div>
+      </div>
+      <div class="anim-stage">
+        <div class="mem-grid">
+          <div>
+            <div class="mem-query" id="cmsa-queries">
+              <button class="on" data-q="0">跨文件追踪一个改动</button>
+              <button data-q="1">三周前的产品决策</button>
+              <button data-q="2">多跳人物关系</button>
+            </div>
+            <div class="pipe-arrow"></div>
+            <div class="mem-router" id="cmsa-router">Router：把 query 映射成 routing key，和每篇文档的 routing key 做余弦相似度</div>
+            <div class="pipe-arrow"></div>
+            <div class="mem-shelf" id="cmsa-shelf"></div>
+            <div class="pipe-arrow"></div>
+            <div class="mem-step-readout" id="cmsa-readout"><b>Step 0 · Query arrives.</b> 120M token 记忆里，只有 262K 工作上下文会进入这次 forward；其余内容等待路由。</div>
+          </div>
+          <div class="mem-side">
+            <div class="mem-stat blue"><div class="k">ACTIVE CONTEXT</div><div class="v" id="cmsa-active">0 / 262K</div><div class="s">本轮拼进 attention 的 token</div></div>
+            <div class="mem-stat hot"><div class="k">MEMORY</div><div class="v" id="cmsa-mem">120M</div><div class="s">持久化记忆总量</div></div>
+            <div class="mem-stat"><div class="k">SELECTED</div><div class="v" id="cmsa-sel">0 / 18</div><div class="s">本轮 top-k 文档</div></div>
+            <div class="mem-stat warn"><div class="k">READ COST</div><div class="v" id="cmsa-cost">$0.000</div><div class="s">按 $2/M input 估算</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="anim-controls">
+        <button data-act="play" aria-pressed="false">暂停</button>
+        <button data-act="step">单步</button>
+        <button data-act="reset">重置</button>
+        <div class="anim-status" id="cmsa-status">step 0 / 5 · query</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>五步拆解</h3>
+        <ol>
+          <li><strong>离线编码：</strong>每篇文档切成固定长度 chunk，过 backbone 得到 K/V；对 chunk 做 mean pooling，得到压缩的 <code>K̄</code>、<code>V̄</code>，同时用 Router K Projector 生成 routing key <code>Kᴿ</code>。</li>
+          <li><strong>路由：</strong>query 的 hidden state 与每篇文档的 routing key 做余弦相似度，取 top-k 文档。路由键在 GPU，内容 KV 可以放在 host DRAM/SSD。</li>
+          <li><strong>稀疏注意力：</strong>只对 top-k 文档的 KV 做 attention，加上当前对话的 local window；softmax 在选中的 token 上重新归一化。</li>
+          <li><strong>Document-wise RoPE：</strong>每篇文档的位置索引从 0 开始，而不是全局递增；这样训练 64K 上下文，推理时可以外推到 100M token 而不破坏位置分布。</li>
+          <li><strong>Memory Interleaving：</strong>多跳问题需要“先取 A，发现线索 B，再取 B”。模型在多轮里反复 retrieve → expand → retrieve，而不是一次 top-k 定终身。</li>
+        </ol>
+      </div>
+      <div class="card reveal">
+        <h3>0GM-2.0 继承了什么、改了什么</h3>
+        <ul>
+          <li><strong>继承：</strong>MSA 的稀疏注意力、document-wise RoPE、KV 压缩、Memory Parallel、Memory Interleaving；MSA 原论文在 4B 模型上验证到 100M token。</li>
+          <li><strong>放大：</strong>0G 把方法搬到 35B MoE（~3B active），记忆上限 120M，工作上下文 262K；官方称 10 个长记忆 benchmark 全部优于 4B 版本。</li>
+          <li><strong>产品化：</strong>把记忆写入单独计价，面向“跨周/跨月 coding agent”场景；API 兼容 OpenAI。</li>
+          <li><strong>没公开：</strong>CMSA 具体加在多少层、top-k 是多少、路由键维度、Memory Parallel 的硬件配置、120M 记忆的实际延迟曲线。</li>
+        </ul>
+        <div class="callout warn" style="margin-top:10px"><strong>证据状态：</strong>所有对比都是 0G 内部测试；没有第三方复现，也没有公开的 model card/技术报告。CTO 在采访里说“如果每个数字都赢，读者应该怀疑”——他们保留了 TriviaQA 的败绩，但这不等于独立验证。</div>
+      </div>
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:18px">
+      <div class="chart-head">
+        <h3>厂商口径：0GM-2.0 在 10 个长记忆 benchmark 上的胜负</h3>
+        <div class="note">公司内部测试 · 不是独立复现 · 只列相对胜负，不伪造具体分数</div>
+      </div>
+      <div class="table-wrap small-table">
+        <table>
+          <thead><tr><th>对手</th><th>胜负</th><th>唯一稳定败项</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Opus 5.5 / Fable 5.2 / GPT-6 Astra</td><td><strong>7 / 10</strong></td><td>TriviaQA；对 Opus/Fable/Astra 还输 NarrativeQA、PopQA</td><td>总平均最高；对手用共享 RAG，0GM 用自己的记忆</td></tr>
+            <tr><td>Claude Sonnet 5.5 / GPT-6.1 Terra</td><td><strong>9 / 10</strong></td><td>MuSiQue 领先最大</td><td>0GM 称 MuSiQue 从 2.69 → 4.48（5 分制）</td></tr>
+            <tr><td>Claude Haiku 5.5 / DeepSeek V4.1 Flash / GLM 5.3 Flash / MiMo 2.6 Flash</td><td><strong>10 / 10</strong></td><td>无</td><td>其中三个对手总参数最多大 15 倍</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">“7/10、9/10、10/10”是胜场数，不是分数；不同 benchmark 的难度和权重未公开。MuSiQue 是 2–4 跳的多跳 QA，最能体现记忆路由；TriviaQA 是单点事实查找，更吃预训练记忆，所以 0GM 输得合理。</p>
+    </div>
+  </section>
+
+  <!-- ================= FLUNG ================= -->
+  <section class="section" id="flung">
+    <div class="section-head reveal">
+      <div class="section-num">07 / LANGUAGE FLOW</div>
+      <div>
+        <div class="eyebrow">FLUNG 8B · variational flow matching</div>
+        <h2>技术深潜 ②：一次去噪 128 个 token，文本生成不再只能“从左到右”</h2>
+        <p class="sub">FLUNG 8B 是 Black Forest Labs（FLUX 团队）的第一语言模型。它把图像生成的 flow matching 搬到文本：先把 128 个 token 位置全填成噪声，再让所有位置一起迭代去噪。关键不是“快 13 倍”的营销数字，而是它把<strong>生成顺序</strong>变成了可学习的对象。</p>
+      </div>
+    </div>
+
+    <div class="grid-2-1">
+      <div class="card reveal">
+        <h3>自回归 vs 语言流</h3>
+        <div class="ar-compare">
+          <div class="ar-box"><b>自回归（GPT/LLaMA）</b>一次 forward 只产出 1 个 token；128 个 token 要 128 次 forward。因果注意力保证每个 token 只看左边，训练信号密集、稳定。</div>
+          <div class="ar-box"><b>语言流（FLUNG）</b>一次 forward 并行更新 128 个位置；每个位置从噪声逐步变成 token。训练目标是 variational flow matching，推理是 32–64 步去噪。</div>
+        </div>
+        <p style="margin-top:10px">FLUNG 的关键修正：<strong>把高斯观测模型换成 categorical 观测模型</strong>，用 cross-entropy 训练；每个位置在最终步之前都可以被改写。再加一个固定的 embedding radius，建立“可解码边界” <code>t*</code>——否则 embedding 会越训越大，模型在 t=0.9 就能从噪声里读出 token，去噪过程失去意义。</p>
+        <div class="callout violet"><strong>为什么重要：</strong>如果文本生成可以并行，推理成本就不再随输出长度线性增长；但质量、KV cache、可控性和训练稳定性都要重新设计。FLUNG 是研究 artifact，不是产品。</div>
+      </div>
+      <div class="mem-side reveal">
+        <div class="mem-stat blue"><div class="k">PARAMS</div><div class="v">7.9B</div><div class="s">9.0B including embeddings</div></div>
+        <div class="mem-stat hot"><div class="k">BLOCK</div><div class="v">128</div><div class="s">一次并行去噪的 token 数</div></div>
+        <div class="mem-stat"><div class="k">TOK/FWD</div><div class="v">4.8–6.5</div><div class="s">默认 / 32 步 + early stop</div></div>
+        <div class="mem-stat warn"><div class="k">LICENSE</div><div class="v">CC BY-NC</div><div class="s">研究 only；无 GGUF/MLX/vLLM</div></div>
+      </div>
+    </div>
+
+    <div class="anim reveal" id="flung-anim">
+      <div class="anim-head">
+        <div><div class="t">128-token 块的去噪过程（缩略为 32 格）</div><div class="s">noise → parallel refinement → token lock → early stop</div></div>
+        <div class="s">可播放 / 单步 / 重置</div>
+      </div>
+      <div class="anim-stage">
+        <div class="flow-meta"><span>step <b id="flung-step">0</b> / 8</span><span>locked <b id="flung-locked">0</b> / 32</span><span>tok/fwd <b id="flung-tpf">—</b></span><span id="flung-phase">noise</span></div>
+        <div class="flow-board" id="flung-board" aria-label="FLUNG 并行去噪格子"></div>
+        <div class="flow-bar"><i id="flung-bar" style="width:0%"></i></div>
+        <div class="mem-step-readout" id="flung-readout" style="margin-top:10px"><b>Step 0 · 全噪。</b>32 个位置都是噪声；模型还不知道要写什么。真实 FLUNG 的块大小是 128。</div>
+      </div>
+      <div class="anim-controls">
+        <button data-act="play" aria-pressed="false">暂停</button>
+        <button data-act="step">单步</button>
+        <button data-act="reset">重置</button>
+        <div class="anim-status" id="flung-status">step 0 / 8 · noise</div>
+      </div>
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:18px">
+      <div class="chart-head">
+        <h3>FLUNG 8B 的零样本结果：并行换来了什么、又牺牲了什么</h3>
+        <div class="note">论文口径 · 3 seed 均值 · temp 0.3 / top-p 0.9 · 不是独立复现</div>
+      </div>
+      <div class="table-wrap small-table">
+        <table>
+          <thead><tr><th>设置</th><th>tok/fwd</th><th>GSM8K</th><th>MATH</th><th>HumanEval</th><th>IFEval</th><th>MT-Bench</th></tr></thead>
+          <tbody>
+            <tr><td>64 步 + early stop（默认）</td><td>4.8</td><td>87.9</td><td>50.5</td><td>70.7</td><td>76.0</td><td>5.68</td></tr>
+            <tr><td>64 步（full）</td><td>2.0</td><td>88.9</td><td>51.0</td><td>71.7</td><td>76.3</td><td>5.78</td></tr>
+            <tr><td>32 步 + early stop</td><td>6.5</td><td>88.5</td><td>49.7</td><td>70.3</td><td>75.6</td><td>5.71</td></tr>
+            <tr><td>32 步（full）</td><td>4.0</td><td>89.1</td><td>50.3</td><td>70.5</td><td>76.1</td><td>5.64</td></tr>
+            <tr><td><strong>OLMo 3 7B（AR 对照）</strong></td><td>1.0</td><td>—</td><td><strong>87.3</strong></td><td>—</td><td>—</td><td><strong>8.14</strong></td></tr>
+            <tr><td><strong>LLaDA 8B（离散扩散）</strong></td><td>—</td><td>—</td><td>31.9</td><td>40.9</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">FLUNG 明显强于 LLaDA 8B/Dream 7B 这类离散扩散，但 MATH 50 分离同尺寸自回归 OLMo 3 7B 的 87.3 分还差很远。4.8/6.5 tok/fwd 是“每次前向平均产出多少 token”，不是端到端吞吐；论文没有给 wall-clock。</p>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>社区正面</h3>
+        <p>“FLUX 团队把图像生成的直觉带进文本，128-token 块 + 并行去噪是真正不同的路线。”——r/StableDiffusion 的技术讨论主要集中在 flow matching 的工程实现，而不是跑分。</p>
+      </div>
+      <div class="card reveal">
+        <h3>社区质疑</h3>
+        <p>“0.82T 预训练 token 对 8B 模型来说严重欠训练；非自回归在质量上仍是巨大劣势。”——r/StableDiffusion 高赞评论；也有人指出它更像“128-token 块的半自回归”，可以复用 KV cache。</p>
+      </div>
+      <div class="card reveal">
+        <h3>我的判断</h3>
+        <p>FLUNG 的价值在“可研究的第二条生成轴”，不在替代 GPT。短期最适合做 draft model、prompt enhancer、并行重写；商用受 CC BY-NC 限制，生产部署要等量化/推理生态。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= P3GPT ================= -->
+  <section class="section" id="p3gpt">
+    <div class="section-head reveal">
+      <div class="section-num">08 / DOMAIN MODEL</div>
+      <div>
+        <div class="eyebrow">Precious3GPT · 89M core, 175B text encoder</div>
+        <h2>技术深潜 ③：89M 参数的“数字实验室”，为什么能对标大模型</h2>
+        <p class="sub">Precious3GPT 不是聊天模型，而是“给定实验元数据，生成 omics 差异签名”的领域生成器。它的 89.4M 核心 transformer 只负责建模生物实体之间的关系；语言和知识图谱由两个冻结的模态映射器注入。</p>
+      </div>
+    </div>
+
+    <div class="grid-2-1">
+      <div class="card reveal">
+        <h3>结构：一个 360 维的窄 Transformer</h3>
+        <dl class="kv">
+          <dt>核心架构</dt><dd>MPT（MosaicML Pretrained Transformer），decoder-only，ALiBi 位置偏置，无 RoPE。</dd>
+          <dt>规模</dt><dd>36 层，d_model 360，36 个 attention heads，FFN expansion 5，vocab 63,740，max_seq_len 600。</dd>
+          <dt>参数量</dt><dd>89.41M（实测）；官方称核心 89.4M。</dd>
+          <dt>模态映射</dt><dd>文本：GenePT / text-embedding-ada-002 4096 维 → 360；知识图谱：HGT 360 维 → 360；三层 MLP，训练时冻结 transformer。</dd>
+          <dt>输入</dt><dd>结构化 omics prompt：组织、疾病 EFO、化合物、剂量、时间、年龄、性别、物种、up/down 基因列表。</dd>
+          <dt>输出</dt><dd>top-k 基因 token（官方 handler 一次取 250 个 up + 250 个 down），不是自然语言。</dd>
+        </dl>
+        <div class="callout good"><strong>为什么小：</strong>它不需要“记住整个互联网”，只需要记住 1.2M 个 omics 观测里“实体—扰动—签名”的统计关系。Chinchilla 比例下，89M 参数配 ~1B token 量级正好；语言知识交给冻结的 175B 文本编码器。</div>
+      </div>
+
+      <div class="mem-side reveal">
+        <div class="mem-stat hot"><div class="k">CORE</div><div class="v">89.4M</div><div class="s">36 × 360 transformer</div></div>
+        <div class="mem-stat blue"><div class="k">TEXT ENCODER</div><div class="v">175B</div><div class="s">GenePT / ada-002，冻结</div></div>
+        <div class="mem-stat"><div class="k">KG MAPPER</div><div class="v">8.2M</div><div class="s">HGT 360-dim</div></div>
+        <div class="mem-stat warn"><div class="k">TRAINING</div><div class="v">1.2M</div><div class="s">omics 观测 · 3 物种 · 5×A6000</div></div>
+      </div>
+    </div>
+
+    <div class="anim reveal" id="p3-anim">
+      <div class="anim-head">
+        <div><div class="t">P3GPT 的三路模态融合</div><div class="s">omics tokens + text embeddings + knowledge graph → MPT → gene signature</div></div>
+        <div class="s">可播放 / 单步 / 重置</div>
+      </div>
+      <div class="anim-stage">
+        <div class="omics-wrap">
+          <div class="omics-col">
+            <div class="stream omics" id="p3-s0"><div class="st">Omics prompt</div><div class="sv">&lt;tissue&gt; &lt;efo&gt; &lt;drug&gt; &lt;dose&gt; &lt;age&gt;</div></div>
+            <div class="stream text" id="p3-s1"><div class="st">Text modality</div><div class="sv">GenePT 4096-d</div></div>
+            <div class="stream kg" id="p3-s2"><div class="st">Knowledge graph</div><div class="sv">HGT 360-d</div></div>
+          </div>
+          <div>
+            <div class="mapper-stack">
+              <div class="mapper" id="p3-m0">MLP 4096 → 360</div>
+              <div class="mapper" id="p3-m1">MLP 360 → 360</div>
+              <div class="mapper" id="p3-m2">mean-pool per gene list</div>
+            </div>
+            <div class="pipe-arrow"></div>
+            <div class="p3-transformer" id="p3-blocks"></div>
+            <div class="note-line" style="margin-top:6px">36 × MPT block · d_model 360 · ALiBi · 600 ctx</div>
+          </div>
+          <div class="p3-out">
+            <div class="st" style="font-size:.72rem;font-weight:600">Generated signature</div>
+            <div class="gene-row"><div class="gene-label">UP</div><div class="gene-list" id="p3-up">—</div></div>
+            <div class="gene-row"><div class="gene-label">DOWN</div><div class="gene-list" id="p3-down">—</div></div>
+            <div class="note-line" style="margin-top:8px">top-k gene tokens；不是自然语言解释</div>
+          </div>
+        </div>
+        <div class="mem-step-readout" id="p3-readout" style="margin-top:12px"><b>Step 0 · Prompt.</b> 输入是结构化实验元数据；up/down 为空时，模型生成差异基因列表。</div>
+      </div>
+      <div class="anim-controls">
+        <button data-act="play" aria-pressed="false">暂停</button>
+        <button data-act="step">单步</button>
+        <button data-act="reset">重置</button>
+        <div class="anim-status" id="p3-status">step 0 / 5 · prompt</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>评测：同行评审，但任务很窄</h3>
+        <ul>
+          <li><strong>论文：</strong>Galkin et al., <em>Aging</em> 2026;18:1624–1647，DOI 10.18632/aging.206447；12-02 上线，12-07 企业发布稿。</li>
+          <li><strong>主结果：</strong>在 805 个未见化学扰动实验上，预测的差异表达签名与真实结果的相似度约为 GPT-4o 的 3 倍；在基因功能/定位注释上优于 BioGPT-Large、OpenBioLLM-8B。</li>
+          <li><strong>范围：</strong>3 个物种（人、鼠、猕猴）、569 个组织/细胞系、635 个健康状态、22k 小分子；跨物种只覆盖人类基因的同源基因。</li>
+          <li><strong>绝对相似度：</strong>论文自报 Jaccard 约 0.04——统计上显著，但离“替代湿实验”很远。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>批评与边界</h3>
+        <ul>
+          <li><strong>“3 倍”是任务特定：</strong>不能读成“P3GPT 比 GPT-4o 聪明 3 倍”；它比的是特定扰动签名相似度。</li>
+          <li><strong>不能比较两个条件：</strong>论文自认无法评估条件之间的相似性，限制信息在相似实体间传播。</li>
+          <li><strong>数值能力弱：</strong>不擅长数值运算；部分 target ID 失败来自训练数据覆盖不足。</li>
+          <li><strong>复现门槛：</strong>官方依赖旧版 transformers/torch，handler 默认 CUDA；本机需改 config + shim 才能跑。</li>
+          <li><strong>许可：</strong>CC BY-NC 4.0，商用需授权；模型卡里的“175.1B”是含文本编码器的系统总量，容易被误读成核心参数。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSED ================= -->
+  <section class="section" id="closed">
+    <div class="section-head reveal">
+      <div class="section-num">09 / CLOSED MODELS</div>
+      <div>
+        <div class="eyebrow">Where to try the current frontier</div>
+        <h2>闭源体验：12-07 没有新模型，但入口比上周更清楚</h2>
+        <p class="sub">今天没有闭源首发；能体验的仍是 11 月到 12 月初的旗舰。下表把“入口、免费层、中国大陆可用性、证据状态”放在一起，避免只看跑分。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>模型</th><th>定位 / 证据</th><th>体验入口</th><th>免费层</th><th>中国大陆</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Gemini 4 Carbon</strong></td>
+            <td>Google 最强推理/编程/科研；AA II 60.1；付费</td>
+            <td>Google AI Studio、Vertex AI、Gemini app（AI Ultra）、Antigravity、GitHub Copilot/Cursor</td>
+            <td>无免费 API；AI Ultra 订阅</td>
+            <td><span class="badge closed">官方不支持</span></td>
+          </tr>
+          <tr>
+            <td><strong>Gemini 4 Neon</strong></td>
+            <td>中档主力；AA II 61.6（xhigh）；1M ctx</td>
+            <td>AI Studio、Vertex AI、Gemini app（AI Pro/Ultra）、Search AI Mode</td>
+            <td>AI Studio 有限试用；无免费 API</td>
+            <td><span class="badge closed">官方不支持</span></td>
+          </tr>
+          <tr>
+            <td><strong>Gemini 4 Live</strong></td>
+            <td>实时语音/翻译；TTFA 0.39s；Tau Voice v2 79.6%</td>
+            <td>Gemini app、Search Live、AI Studio、Gemini Live API</td>
+            <td>Gemini app 免费层逐步开放</td>
+            <td><span class="badge pending">部分灰度</span></td>
+          </tr>
+          <tr>
+            <td><strong>GPT-6.2 Sol</strong></td>
+            <td>日常 coding/写作/多步任务；AA II 57.3；$2/$10</td>
+            <td>ChatGPT（Plus/Pro/Business/Enterprise）、Codex、OpenAI API</td>
+            <td>ChatGPT 免费层有限；API 无免费</td>
+            <td><span class="badge closed">官方不支持</span></td>
+          </tr>
+          <tr>
+            <td><strong>Claude Opus 5.5 / Fable 5.2</strong></td>
+            <td>Opus 5.5 AA 59.1；Fable 5.2 AA 64.8（当前最高）</td>
+            <td>claude.ai、Anthropic API、Amazon Bedrock、Google Vertex AI</td>
+            <td>claude.ai 有限免费层；API 付费</td>
+            <td><span class="badge closed">官方不支持</span></td>
+          </tr>
+          <tr>
+            <td><strong>GLM-5.4</strong></td>
+            <td>智谱旗舰；750B Loop Transformer；AA II 42；权重未开</td>
+            <td>Z.ai API、GLM Coding Plan、SCNet、OrcaRouter</td>
+            <td>有试用额度；Coding Plan 订阅</td>
+            <td><span class="badge open">可用</span></td>
+          </tr>
+          <tr>
+            <td><strong>Step 5</strong></td>
+            <td>阶跃旗舰；600B/27B；AA II 40；$1/$2.70</td>
+            <td>StepFun API、Qoder、Command Code</td>
+            <td>API 试用；无免费长期层</td>
+            <td><span class="badge open">可用</span></td>
+          </tr>
+          <tr>
+            <td><strong>Grok 4.8</strong></td>
+            <td>传闻 12-09 发布；xAI 未确认</td>
+            <td>X / Grok app（当前仍是旧版）</td>
+            <td>X Premium 附带</td>
+            <td><span class="badge pending">传闻</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-note">“官方不支持中国大陆”指厂商官网/API 的直接服务区域；第三方路由可能可用，但涉及 ToS、数据出境、支付和延迟风险，报告不推荐作为生产依赖。AA 分数为 Artificial Analysis Intelligence Index，版本/端点不同会有差异。</p>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card m4 reveal">
+        <h3>年末传闻：Claude 5.6</h3>
+        <p>传闻 Sonnet/Opus 5.6 把上下文翻倍到 2M，Claude Code 源码出现路由配置，12-02 起灰度。Anthropic 官方没有任何 5.6 页面；最早来源是单条 X 爆料。可信度：<strong>低</strong>。</p>
+      </div>
+      <div class="card qwen reveal">
+        <h3>年末传闻：Gemini 4 Krypton</h3>
+        <p>Gemini API 错误信息出现 <code>max</code> thinking tier（高于 <code>xhigh</code>），Google Cloud 插件代码/单测出现 Krypton、Cobalt。没有官方模型卡或日期。可信度：<strong>中低</strong>（代码痕迹真实，发布未确认）。</p>
+      </div>
+      <div class="card host reveal">
+        <h3>年末传闻：GPT-6.3 Astra / Grok 4.8</h3>
+        <p>GPT-6.3 Astra 在用户 beta 测试；Grok 4.8 传闻 12-09。两者都没有官方模型卡、价格或 API 文档。可信度：<strong>低</strong>。不要为传闻留预算。</p>
+      </div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:18px">
+      <strong>体验建议：</strong>同一条 prompt 至少在两个入口跑：① Gemini 4 Neon（长上下文/搜索）；② GPT-6.2 Sol 或 Claude Opus 5.5（coding/写作）；③ GLM-5.4 或 Step 5（中文/成本敏感）。记录 thinking tokens、首 token 延迟、失败重试次数，而不是只记“感觉聪明”。
+    </div>
+  </section>
+
+  <!-- ================= EVALS ================= -->
+  <section class="section" id="evals">
+    <div class="section-head reveal">
+      <div class="section-num">10 / EVALS</div>
+      <div>
+        <div class="eyebrow">What the numbers actually support</div>
+        <h2>评测全景：把“跑分”拆成证据等级</h2>
+        <p class="sub">今天的模型分三类：只有厂商内部测试（0GM-2.0）、有论文但无独立复现（FLUNG、DR Tulu 2、Sico-GUI）、有同行评审但任务很窄（P3GPT）。把它们放进同一张 AA 榜，是 category error。</p>
+      </div>
+    </div>
+
+    <div class="chart-card reveal">
+      <div class="chart-head">
+        <h3>AA Intelligence Index：能放在同一把尺子上的模型</h3>
+        <div class="note">Artificial Analysis v5.0.2 口径 · 越高越聪明 · 颜色区分开放/闭源</div>
+      </div>
+      <svg class="chart" id="aa-bars" viewBox="0 0 860 460" role="img" aria-label="AA Intelligence Index 条形图"></svg>
+      <div class="chart-legend">
+        <span class="key"><i style="background:#e76624"></i>闭源旗舰</span>
+        <span class="key"><i style="background:#338ced"></i>开放权重 / 可自托管</span>
+        <span class="key"><i style="background:#9887ef"></i>API-only / 权重未放</span>
+        <span class="key"><i style="background:#00a888"></i>端侧 / 小模型</span>
+      </div>
+      <div class="table-toggle-row"><button class="table-toggle" data-target="aa-table-1207">表格视图</button></div>
+      <div class="table-wrap mini" id="aa-table-1207" hidden>
+        <table>
+          <thead><tr><th>模型</th><th>AA II</th><th>类型</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Fable 5.2</td><td>64.8</td><td>闭源</td><td>当前最高；$26.54/任务</td></tr>
+            <tr><td>Gemini 4 Neon xhigh</td><td>61.6</td><td>闭源</td><td>$6.44/任务</td></tr>
+            <tr><td>Gemini 4 Carbon high</td><td>60.1</td><td>闭源</td><td>~$4.90/任务</td></tr>
+            <tr><td>Claude Opus 5.5</td><td>59.1</td><td>闭源</td><td>$10.04/任务</td></tr>
+            <tr><td>GPT-6.2 Sol</td><td>57.3</td><td>闭源</td><td>$1.01/任务</td></tr>
+            <tr><td>MiniMax M4</td><td>46.7</td><td>API-only</td><td>权重延后</td></tr>
+            <tr><td>Kimi K3.1 Pro</td><td>46.6</td><td>闭源/API</td><td>$3.68/任务</td></tr>
+            <tr><td>GLM-5.4</td><td>42</td><td>闭源/API</td><td>权重未开；$5.08/任务</td></tr>
+            <tr><td>Step 5</td><td>40</td><td>闭源/API</td><td>600B/27B；$1.48/任务</td></tr>
+            <tr><td>Amazon Ergo</td><td>38.0</td><td>开放权重</td><td>自定义 license</td></tr>
+            <tr><td>Qwen4-35B-A3B</td><td>24.7</td><td>开放权重</td><td>Apache 2.0</td></tr>
+            <tr><td>MiniCPM5-15B-A2.5B</td><td>10.9</td><td>开放权重</td><td>端侧</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">AA 版本更新会重跑/重加权，跨版本分数不可直接相减。GLM-5.4 的 42 与 Step 5 的 40 来自 v5.0.2；Fable/Neon/Carbon/Opus/GPT-6.2 沿用 12-06 报告的 AA 口径，端点和 thinking 档位不同会有 ±1–2 分差异。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>证据阶梯：谁跑的数字？</h3>
+        <div class="evidence">
+          <div class="ev-row"><div class="ev-name">0GM-2.0</div><div class="ev-track"><i class="vendor" style="width:33%"></i></div><div class="ev-status">vendor only</div></div>
+          <div class="ev-row"><div class="ev-name">FLUNG 8B</div><div class="ev-track"><i class="paper" style="width:66%"></i></div><div class="ev-status">paper, no re-run</div></div>
+          <div class="ev-row"><div class="ev-name">P3GPT</div><div class="ev-track"><i class="paper" style="width:66%"></i></div><div class="ev-status">peer-reviewed</div></div>
+          <div class="ev-row"><div class="ev-name">Sico-GUI</div><div class="ev-track"><i class="paper" style="width:50%"></i></div><div class="ev-status">in-domain</div></div>
+          <div class="ev-row"><div class="ev-name">DR Tulu 2</div><div class="ev-track"><i class="paper" style="width:66%"></i></div><div class="ev-status">paper, no re-run</div></div>
+          <div class="ev-row"><div class="ev-name">Gemini / Claude / GPT</div><div class="ev-track"><i class="indep" style="width:100%"></i></div><div class="ev-status">AA + Arena</div></div>
+        </div>
+        <div class="ev-legend"><span><i style="background:#e76624"></i>厂商内部</span><span><i style="background:#338ced"></i>论文/技术报告</span><span><i style="background:#00a888"></i>独立 meta-eval</span></div>
+        <p class="note-line" style="margin-top:8px">“论文”不等于独立复现：FLUNG、DR Tulu 2 的对比表都是作者自己跑的；P3GPT 经过 Aging 同行评审，但任务范围窄；Sico-GUI 的训练任务与评测同域。</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>社区反馈：四条最值得听的质疑</h3>
+        <div class="quote">“0.82T 预训练 token 对 8B 模型来说严重欠训练；非自回归在质量上仍是巨大劣势。”<cite>— r/StableDiffusion 对 FLUNG 的评价</cite></div>
+        <div class="quote">“61.5% 是在 AndroidWorld 应用上合成的任务里测的；26.4% 的‘完成’其实没过检查。”<cite>— Sico-GUI 评测分析</cite></div>
+        <div class="quote">“3 倍是特定扰动签名相似度，不是通用能力；Jaccard 绝对值只有 0.04。”<cite>— P3GPT 论文与评述</cite></div>
+        <div class="quote">“benchmark 测的是答案对不对，不测引用到底支不支持这句话。”<cite>— 腾讯云开发者对 DR Tulu 2 的批评</cite></div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>0GM-2.0：最需要独立复现</h3>
+        <p>优势：记忆路由是真实架构创新，MSA 有论文和开源 4B 权重可核。风险：35B 版本没有模型卡/技术报告，对比用共享 RAG，TriviaQA 稳定输，代币价格在发布后下跌。建议：先用 API 做小规模 A/B，不要把它写进架构假设。</p>
+      </div>
+      <div class="card reveal">
+        <h3>FLUNG 8B：最值得研究</h3>
+        <p>优势：8B 规模、从零训练、论文/权重/代码齐全，flow matching 的工程细节可复现。风险：质量落后 AR、无量化/推理生态、CC BY-NC。建议：24GB GPU 上做并行 draft/重写实验，不做生产。</p>
+      </div>
+      <div class="card reveal">
+        <h3>P3GPT：最容易被误读</h3>
+        <p>优势：89M 就能生成结构化 omics 签名，CPU 可跑，论文可查。风险：600 ctx、基因词表输出、旧依赖、CC BY-NC、绝对相似度低。建议：当作“领域小模型 + 冻结文本编码器”的案例，不要当通用生物医学助手。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:18px">
+      <h3>八条 Insight</h3>
+      <ol class="insight-list">
+        <li><strong>发布日是一个分布，不是一个点。</strong>权重可下载、API 可用、媒体可看见、社区可复现，是四个不同日期。0GM-2.0 的 12-03/12-07、P3GPT 的 2024/12-02/12-07 都是典型。</li>
+        <li><strong>“记忆”正在替代“上下文”成为新的营销单位。</strong>120M memory 与 1M context 不是同一件事；前者是检索容量，后者是单次注意力窗口。买之前问：每请求 active token 多少？记忆写入怎么计价？</li>
+        <li><strong>并行生成是研究轴，不是产品轴。</strong>FLUNG 的 6.5 tok/fwd 很亮眼，但 MATH 50 分、无 GGUF/MLX/vLLM、CC BY-NC，离“便宜快速的生产模型”还有距离。</li>
+        <li><strong>领域小模型靠“分解知识”取胜。</strong>P3GPT 把语言知识外包给冻结的 175B 文本编码器，自己只学 89M 的实体-扰动关系；这和“所有知识塞进一个 LLM”是相反路线。</li>
+        <li><strong>GUI agent 的分数高度依赖任务来源。</strong>Sico-GUI 的训练任务从 AndroidWorld 应用合成，61.5% 是 in-domain；跨 App、跨设备、跨 Android 版本会显著下降。</li>
+        <li><strong>证据等级比分数更重要。</strong>厂商内部测试、论文自测、同行评审、独立 meta-eval 是四级；0GM 在 Level 1，FLUNG/DR Tulu 2 在 Level 2，P3GPT 在 Level 2.5，闭源旗舰在 Level 3。</li>
+        <li><strong>闭源前沿在冻结，开放差距在“任务形状”上缩小。</strong>最好的开放 M4 46.7 vs 最好闭源 Fable 64.8，差 18 分；但在长记忆、GUI、生物医学这些垂直任务上，开放/半开放模型已经能打。</li>
+        <li><strong>成本要按“任务 + 记忆写入”算。</strong>0GM 的 $2/$12 只是 token 价，memory write 另收 $3/M；Step 5 的 $1/$2.70 配 53% token 节省；Qwen4 的 $0.06/$0.36 配高 verbosity。单价不等于账单。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= DECISION ================= -->
+  <section class="section" id="decision">
+    <div class="section-head reveal">
+      <div class="section-num">11 / DECISION</div>
+      <div>
+        <div class="eyebrow">Choose by constraint, not by leaderboard</div>
+        <h2>选型：按内存、任务和合规，不按“最强”</h2>
+        <p class="sub">12-07 没有新模型，所以选型表和上周基本一致；变化的是“记忆/并行/领域模型”三条新路线开始进入候选集。下面给的是约束优先的建议。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>场景</th><th>首选</th><th>备选</th><th>不要用</th><th>理由</th></tr></thead>
+        <tbody>
+          <tr><td>跨周/跨月 coding agent 记忆</td><td>0GM-2.0 API（试点）</td><td>Qwen4 + 外部 RAG / 文件索引</td><td>把 120M memory 当 120M context</td><td>CMSA 值得试，但无独立评测/权重；先用小规模 A/B</td></tr>
+          <tr><td>本地 Android 自动化</td><td>Sico-GUI-0.8B/4B</td><td>Sico-GUI-9B（租 GPU）</td><td>直接跨 App 泛化</td><td>MIT、尺寸全、可微调；但 in-domain，需自建评测</td></tr>
+          <tr><td>生物医学 omics 签名</td><td>Precious3GPT 89M</td><td>专用生物模型 + 湿实验验证</td><td>当通用生物医学聊天</td><td>CPU 可跑、结构化输出；绝对相似度低，必须实验验证</td></tr>
+          <tr><td>深度研究/带引用报告</td><td>DR Tulu 2 4B + 引用核验</td><td>Gemini 4 Neon + Search</td><td>只看 benchmark 平均分</td><td>4B 性价比高；但 benchmark 不测引用支撑度</td></tr>
+          <tr><td>前沿 coding / 复杂 agent</td><td>Gemini 4 Carbon / Claude Opus 5.5</td><td>GPT-6.2 Sol（成本更低）</td><td>为传闻中的 5.6/Krypton 留预算</td><td>已有独立评测；新模型未发布</td></tr>
+          <tr><td>中文 / 成本敏感 API</td><td>GLM-5.4 / Step 5</td><td>Qwen4 API / MiniMax M4</td><td>用 AA 总分替代任务评测</td><td>中文/价格优势；但 thinking 默认开、verbose</td></tr>
+          <tr><td>非自回归文本研究</td><td>FLUNG 8B（24GB GPU）</td><td>LLaDA / Dream 7B</td><td>生产部署</td><td>论文/权重齐全；质量、许可、推理生态都不成熟</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>如果只有 7.4GB RAM</h3>
+        <p>优先 P3GPT（已验证）和 Sico-GUI-0.8B；不要碰 FLUNG/Qwen4/0GM 本地。把云端 API 当作“大模型后端”，本机只做预处理、检索和评测。</p>
+      </div>
+      <div class="card reveal">
+        <h3>如果有 24GB GPU</h3>
+        <p>可以玩 FLUNG 8B（BF16 18GB）和 DR Tulu 2 4B（BF16 9GB + 128K KV 要算）；Qwen4 Q4 33GB 仍不够，至少 48GB。</p>
+      </div>
+      <div class="card reveal">
+        <h3>如果有 80GB×2</h3>
+        <p>Qwen4 Q4、0GM 35B（若放权重）、Ergo 仍不够（2.2TB）；Ergo/M4 是数据中心级，不是单机模型。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="section" id="sources">
+    <div class="section-head reveal">
+      <div class="section-num">12 / SOURCES</div>
+      <div>
+        <div class="eyebrow">Primary sources, secondary coverage, and caveats</div>
+        <h2>来源、口径与事实核查</h2>
+        <p class="sub">采集截止：2026-12-08 03:00 Asia/Shanghai（2026-12-07 19:00 UTC）。发布日以 HF repo 创建时间、官方 blog/论文、API 可用日为准；媒体日只作注意力参考。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>一手来源</h3>
+        <ul class="source-list">
+          <li><a href="https://siliconangle.com/2026/12/03/exclusive-0g-labs-unveils-0gm-2-0-ai-model-with-120-times-the-memory-of-leading-ai-models/">SiliconANGLE · 0G Labs unveils 0GM-2.0（2026-12-03）</a></li>
+          <li><a href="https://pc.0g.ai/zh-Hant/models/0gm-2.0">0G Private Computer · 0GM-2.0 模型页</a></li>
+          <li><a href="https://arxiv.org/abs/2603.23516">arXiv 2603.23516 · MSA: Memory Sparse Attention to 100M Tokens</a></li>
+          <li><a href="https://huggingface.co/EverMind-AI/MSA-4B">HF · EverMind-AI/MSA-4B（MSA 开源 4B 权重）</a></li>
+          <li><a href="https://huggingface.co/black-forest-labs/flung-8b">HF · black-forest-labs/flung-8b</a></li>
+          <li><a href="https://arxiv.org/abs/2612.06003">arXiv 2612.06003 · Towards Training Your Language Flow Model from Scratch</a></li>
+          <li><a href="https://bfl.ai/research/flung">BFL · FLUNG research page</a></li>
+          <li><a href="https://huggingface.co/insilicomedicine/precious3-gpt-multi-modal">HF · insilicomedicine/precious3-gpt-multi-modal</a></li>
+          <li><a href="https://www.aging-us.com/article/206447/text">Aging · Precious3GPT paper（2026;18:1624–1647）</a></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/43131103/">PubMed 43131103</a></li>
+          <li><a href="https://huggingface.co/microsoft/Sico-GUI-9B">HF · microsoft/Sico-GUI-9B</a></li>
+          <li><a href="https://allenai.org/blog/dr-tulu2">Ai2 · Introducing DR Tulu 2（2026-12-01）</a></li>
+          <li><a href="https://huggingface.co/allenai/DR-Tulu2-4B">HF · allenai/DR-Tulu2-4B</a></li>
+          <li><a href="https://arxiv.org/abs/2612.02821">arXiv 2612.02821 · DR Tulu 2</a></li>
+          <li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">HF · Qwen/Qwen4-35B-A3B</a></li>
+          <li><a href="https://huggingface.co/Amazon-FMR/Ergo">HF · Amazon-FMR/Ergo</a></li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>评测、闭源入口与二次报道</h3>
+        <ul class="source-list">
+          <li><a href="https://artificialanalysis.ai/models/glm-5-4">Artificial Analysis · GLM-5.4</a></li>
+          <li><a href="https://artificialanalysis.ai/models/step-5">Artificial Analysis · Step 5</a></li>
+          <li><a href="https://artificialanalysis.ai/models/gemini-4-neon">Artificial Analysis · Gemini 4 Neon</a></li>
+          <li><a href="https://artificialanalysis.ai/models/minimax-m4">Artificial Analysis · MiniMax M4</a></li>
+          <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Google blog · Gemini 4 Neon</a></li>
+          <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live/">Google blog · Gemini 4 Live</a></li>
+          <li><a href="https://help.openai.com/en/articles/9624314-model-release-notes">OpenAI · Model Release Notes</a></li>
+          <li><a href="https://www.anthropic.com/news">Anthropic · News</a></li>
+          <li><a href="https://www.stepfun.com/step-5">StepFun · Step 5</a></li>
+          <li><a href="https://www.zhiding.cn/ai/2026/1207/3208675.shtml">智顶网 · 0GM-2.0 中文报道（2026-12-07）</a></li>
+          <li><a href="https://finance.sina.com.cn/jjxw/2026-12-07/doc-inkcifnq3362728.shtml">新浪财经 · 英矽智能发布 Precious3GPT（2026-12-07）</a></li>
+          <li><a href="https://gigazine.net/gsc_news/en/20261207-microsoft-sico-gui/">Gigazine · Microsoft Sico-GUI（2026-12-07）</a></li>
+          <li><a href="https://www.reddit.com/r/StableDiffusion/comments/1ycvrw2/black_forest_labs_released_there_first_llm_flung8b/">r/StableDiffusion · FLUNG 8B 讨论</a></li>
+          <li><a href="https://cloud.tencent.com.cn/developer/article/2802605">腾讯云开发者 · DR Tulu 2 的引用支撑度批评</a></li>
+          <li><a href="https://en.theblockbeats.news/flash/381440">BlockBeats · 年末发布传闻合集（2026-12-07）</a></li>
+          <li><a href="https://omniakey.com/blog/claude-sonnet-5-6-release-date">omniakey · Claude Sonnet 5.6 核查（无官方确认）</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:18px">
+      <strong>事实核查声明：</strong>① 0GM-2.0 的 120M memory、262K context、价格、benchmark 胜负均来自 0G Labs/SiliconANGLE，未见独立复现；② FLUNG 的分数来自论文/模型卡，非第三方复现；③ P3GPT 的“3 倍”是 805 个化学扰动实验上的签名相似度，不是通用能力；④ Sico-GUI 的 61.5% 是 AndroidWorld in-domain，训练任务与评测同源；⑤ Claude 5.6 / Gemini 4 Krypton / GPT-6.3 Astra / Grok 4.8 均为传闻或泄露，无官方发布。⑥ 本机实测仅代表 4 vCPU/7.4GB 环境，不可外推到 GPU。
+    </div>
+
+    <div class="callout reveal" style="margin-top:10px">
+      <strong>方法与复现：</strong>本报告为单文件 HTML，无 CDN、无追踪；图表/动画由内联 SVG/CSS/JS 生成。P3GPT 本机测试脚本在 <code>local-test/run_p3gpt.py</code>，模型快照在 <code>local-test/p3gpt</code>（不随仓库提交，避免 171MB 权重）。构建命令：<code>python3 build.py</code>。
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>LLM 雷达 · 公开信息整理与技术分析，不构成采购/投资/安全建议。模型/价格/可用性可能随时变化，引用前请回到一手来源核对。</div>
+    <div class="mono">2026-12-07 · single-file HTML · no CDN · no tracking</div>
+  </footer>
+
+</main>
+
+<script>
+/* ==========================================================================
+   LLM Radar 2026-12-07 — interactions & self-contained animations
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SVGNS = 'http://www.w3.org/2000/svg';
+
+  function svgEl(tag, attrs, text) {
+    const n = document.createElementNS(SVGNS, tag);
+    if (attrs) Object.keys(attrs).forEach((k) => n.setAttribute(k, attrs[k]));
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  /* ---------- tooltip ---------- */
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  document.body.appendChild(tooltip);
+
+  function showTip(target, x, y) {
+    const text = target.getAttribute('data-tip');
+    if (!text) return;
+    tooltip.textContent = text;
+    tooltip.classList.add('show');
+    const pad = 14;
+    const rect = tooltip.getBoundingClientRect();
+    let left = x + pad;
+    let top = y + pad;
+    if (left + rect.width > window.innerWidth - 8) left = x - rect.width - pad;
+    if (top + rect.height > window.innerHeight - 8) top = y - rect.height - pad;
+    tooltip.style.left = Math.max(8, left) + 'px';
+    tooltip.style.top = Math.max(8, top) + 'px';
+  }
+
+  function hideTip() { tooltip.classList.remove('show'); }
+
+  document.addEventListener('mouseover', (e) => {
+    const t = e.target.closest('[data-tip]');
+    if (t) showTip(t, e.clientX, e.clientY);
+  });
+  document.addEventListener('mousemove', (e) => {
+    const t = e.target.closest('[data-tip]');
+    if (t) showTip(t, e.clientX, e.clientY);
+  });
+  document.addEventListener('mouseout', (e) => {
+    if (e.target.closest('[data-tip]')) hideTip();
+  });
+  document.addEventListener('focusin', (e) => {
+    const t = e.target.closest('[data-tip]');
+    if (t) {
+      const r = t.getBoundingClientRect();
+      showTip(t, r.left + r.width / 2, r.top);
+    }
+  });
+  document.addEventListener('focusout', hideTip);
+
+  /* ---------- reveal ---------- */
+  const revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('in'));
+  }
+
+  /* ---------- progress + active nav ---------- */
+  const progress = $('#progress');
+  function onScroll() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - window.innerHeight;
+    const p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    if (progress) progress.style.width = p.toFixed(2) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const navLinks = $$('.nav-links a');
+  const sections = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    const navIO = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+    sections.forEach((s) => navIO.observe(s));
+  }
+
+  /* ---------- animation registry ---------- */
+  const anims = {};
+
+  function makeAnim(id, opts) {
+    const root = document.getElementById(id);
+    if (!root) return null;
+    let timer = null;
+    let playing = false;
+    let userPaused = false;
+    let index = 0;
+
+    function setPlaying(v) {
+      playing = v;
+      const btn = root.querySelector('[data-act="play"]');
+      if (btn) {
+        btn.textContent = v ? '暂停' : '播放';
+        btn.setAttribute('aria-pressed', String(v));
+      }
+    }
+
+    function tick() {
+      try {
+        index = opts.tick(index);
+      } catch (err) {
+        /* keep page alive */
+      }
+    }
+
+    function play() {
+      if (playing) return;
+      if (reduceMotion) { tick(); setPlaying(false); return; }
+      setPlaying(true);
+      timer = window.setInterval(tick, opts.interval || 1400);
+    }
+
+    function pause() {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+      setPlaying(false);
+    }
+
+    function step() {
+      pause();
+      userPaused = true;
+      tick();
+    }
+
+    function reset() {
+      pause();
+      userPaused = false;
+      index = 0;
+      if (opts.reset) opts.reset();
+    }
+
+    root.querySelectorAll('[data-act="play"]').forEach((b) => b.addEventListener('click', () => {
+      if (playing) { userPaused = true; pause(); } else { userPaused = false; play(); }
+    }));
+    root.querySelectorAll('[data-act="step"]').forEach((b) => b.addEventListener('click', step));
+    root.querySelectorAll('[data-act="reset"]').forEach((b) => b.addEventListener('click', reset));
+
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !userPaused && !playing) play();
+          if (!entry.isIntersecting && playing) pause();
+        });
+      }, { threshold: 0.2 });
+      io.observe(root);
+    }
+
+    if (opts.reset) opts.reset();
+    anims[id] = { play, pause, step, reset, root };
+    return anims[id];
+  }
+
+  /* ======================================================================
+     1. CMSA memory pipeline
+     ====================================================================== */
+  (function cmsa() {
+    const root = $('#cmsa-anim');
+    if (!root) return;
+    const shelf = $('#cmsa-shelf');
+    const router = $('#cmsa-router');
+    const readout = $('#cmsa-readout');
+    const status = $('#cmsa-status');
+    const activeEl = $('#cmsa-active');
+    const memEl = $('#cmsa-mem');
+    const selEl = $('#cmsa-sel');
+    const costEl = $('#cmsa-cost');
+    const queryBtns = $$('#cmsa-queries button');
+
+    const N = 18;
+    const docs = [];
+    for (let i = 0; i < N; i++) {
+      const d = document.createElement('div');
+      d.className = 'mem-doc';
+      d.textContent = 'D' + String(i + 1).padStart(2, '0');
+      shelf.appendChild(d);
+      docs.push(d);
+    }
+    const queries = [
+      { label: '跨文件追踪一个改动', picks: [2, 8, 13], hop: [5, 11] },
+      { label: '三周前的产品决策', picks: [1, 6, 15], hop: [9, 16] },
+      { label: '多跳人物关系', picks: [4, 10, 17], hop: [2, 13] }
+    ];
+    const state = { q: 0, stage: 0 };
+
+    const steps = [
+      '<b>Step 0 · Query arrives.</b> 120M token 记忆里，只有 262K 工作上下文会进入这次 forward；其余内容等待路由。',
+      '<b>Step 1 · Offline encode.</b> 每篇文档切成 chunk，过 backbone 得到 K/V；mean pooling 成压缩的 K̄/V̄，并生成 routing key Kᴿ。',
+      '<b>Step 2 · Route.</b> query hidden state 与 18 篇文档的 routing key 做余弦相似度；router 只读 GPU 上的小索引，不读全部内容 KV。',
+      '<b>Step 3 · Top-k.</b> 取相似度最高的 3 篇文档；其余 15 篇被 dim。top-k 是学出来的，不是固定关键词匹配。',
+      '<b>Step 4 · Sparse attention.</b> 只对 3 篇文档的 KV + 当前 local window 做 attention；softmax 在选中的 token 上重新归一化。',
+      '<b>Step 5 · Write + interleave.</b> 新对话写入记忆（4K tokens）；多跳问题触发第二轮 retrieve，取回 hop 文档。'
+    ];
+
+    function clear() {
+      docs.forEach((d) => d.classList.remove('cold', 'sel', 'hot', 'dim'));
+    }
+
+    function render() {
+      clear();
+      const q = queries[state.q];
+      const s = state.stage;
+      let active = '0 / 262K';
+      let mem = '120M';
+      let sel = '0 / 18';
+      let cost = '$0.000';
+      router.textContent = 'Router：把 query 映射成 routing key，和每篇文档的 routing key 做余弦相似度';
+
+      if (s === 1) {
+        docs.forEach((d) => d.classList.add('cold'));
+        active = '0 / 262K';
+        router.textContent = 'K̄ / V̄ / Kᴿ 已生成：内容 KV 可放 DRAM，routing key 留在 GPU';
+      } else if (s === 2) {
+        router.textContent = 'cosine(Q, Kᴿ) · 18 篇文档打分中…';
+        active = '0 / 262K';
+      } else if (s === 3) {
+        docs.forEach((d, i) => d.classList.add(q.picks.includes(i) ? 'sel' : 'dim'));
+        active = '24K / 262K';
+        sel = '3 / 18';
+        cost = '$0.000048';
+        router.textContent = 'top-3 selected：D' + q.picks.map((i) => String(i + 1).padStart(2, '0')).join(' · D');
+      } else if (s === 4) {
+        docs.forEach((d, i) => {
+          if (q.picks.includes(i)) d.classList.add('hot');
+          else d.classList.add('dim');
+        });
+        active = '96K / 262K';
+        sel = '3 / 18';
+        cost = '$0.000192';
+        router.textContent = 'sparse attention over selected KV + local window';
+      } else if (s === 5) {
+        docs.forEach((d, i) => {
+          if (q.picks.includes(i)) d.classList.add('hot');
+          else d.classList.add('dim');
+        });
+        q.hop.forEach((i) => {
+          docs[i].classList.remove('dim');
+          docs[i].classList.add('sel');
+        });
+        active = '128K / 262K';
+        sel = '3 + 2 / 18';
+        mem = '120M + 4K';
+        cost = '$0.000256';
+        router.textContent = 'memory write + second hop：retrieve → expand → retrieve';
+      }
+
+      activeEl.textContent = active;
+      memEl.textContent = mem;
+      selEl.textContent = sel;
+      costEl.textContent = cost;
+      readout.innerHTML = steps[s];
+      status.textContent = 'step ' + s + ' / 5 · ' + ['query', 'encode', 'route', 'top-k', 'attend', 'write+hop'][s];
+      queryBtns.forEach((b, i) => b.classList.toggle('on', i === state.q));
+    }
+
+    queryBtns.forEach((b) => b.addEventListener('click', () => {
+      state.q = Number(b.dataset.q);
+      state.stage = 1;
+      render();
+    }));
+
+    makeAnim('cmsa-anim', {
+      interval: 2300,
+      tick() {
+        state.stage = (state.stage + 1) % 6;
+        render();
+        return state.stage;
+      },
+      reset() {
+        state.stage = 0;
+        render();
+      }
+    });
+  })();
+
+  /* ======================================================================
+     2. FLUNG denoising board
+     ====================================================================== */
+  (function flung() {
+    const root = $('#flung-anim');
+    if (!root) return;
+    const board = $('#flung-board');
+    const stepEl = $('#flung-step');
+    const lockedEl = $('#flung-locked');
+    const tpfEl = $('#flung-tpf');
+    const phaseEl = $('#flung-phase');
+    const bar = $('#flung-bar');
+    const readout = $('#flung-readout');
+    const status = $('#flung-status');
+
+    const tokens = ['THE', 'TRAIN', 'LEAVES', 'AT', '9:40', 'AND', 'ARRIVES', 'AT', '13:15', '.', 'HOW', 'LONG', 'IS', 'THE', 'TRIP', 'IN', 'MINUTES', '?', 'FLOW', 'MATCHING', 'DECODES', 'ALL', 'TOKENS', 'IN', 'PARALLEL', '.', 'EARLY', 'STOP', 'SAVES', 'STEPS', '.', 'END'];
+    const order = [4, 0, 8, 2, 12, 6, 16, 10, 20, 14, 24, 18, 28, 22, 1, 5, 9, 13, 17, 21, 25, 29, 3, 7, 11, 15, 19, 23, 27, 31, 26, 30];
+    const lockAt = [0, 0, 4, 10, 17, 23, 28, 31, 32];
+    const cells = tokens.map(() => {
+      const c = document.createElement('div');
+      c.className = 'flow-cell noise';
+      c.textContent = '░';
+      board.appendChild(c);
+      return c;
+    });
+    const texts = [
+      '<b>Step 0 · 全噪。</b>32 个位置都是噪声；模型还不知道要写什么。真实 FLUNG 的块大小是 128。',
+      '<b>Step 1 · 第一次前向。</b>所有位置同时预测；高置信位置开始锁定，低置信位置继续当噪声。',
+      '<b>Step 2 · 并行精修。</b>每个位置都能看到整块上下文（双向），不是从左到右。',
+      '<b>Step 3 · 结构浮现。</b>标点、数字、常见词先锁定；语义依赖的位置还在迭代。',
+      '<b>Step 4 · 中段。</b>early stop 开始生效：连续 4 步 argmax 不变的位置提前退出。',
+      '<b>Step 5 · 大部分锁定。</b>剩余位置只做小幅修正；此时 tok/fwd 已明显高于 1。',
+      '<b>Step 6 · 接近完成。</b>32 步设置下，平均 6.5 个 token / forward。',
+      '<b>Step 7 · 收尾。</b>所有位置锁定；如果还有位置在抖，说明模型不确定。',
+      '<b>Step 8 · 完成。</b>128-token 块一次生成；下一个块重新从噪声开始。'
+    ];
+
+    function render() {
+      const s = state.stage;
+      const locked = lockAt[s];
+      cells.forEach((c, i) => {
+        c.className = 'flow-cell';
+        const rank = order.indexOf(i);
+        if (rank < locked) {
+          c.classList.add('locked');
+          c.textContent = tokens[i];
+        } else {
+          c.classList.add('noise');
+          c.textContent = '░';
+        }
+        if (rank >= Math.max(0, locked - 3) && rank < locked) c.classList.add('active');
+      });
+      stepEl.textContent = s;
+      lockedEl.textContent = locked;
+      tpfEl.textContent = s === 0 ? '—' : (2 + s * 0.56).toFixed(1);
+      phaseEl.textContent = s === 0 ? 'noise' : s < 4 ? 'denoise' : s < 8 ? 'early stop' : 'done';
+      bar.style.width = (s / 8 * 100) + '%';
+      readout.innerHTML = texts[s];
+      status.textContent = 'step ' + s + ' / 8 · ' + phaseEl.textContent;
+    }
+    const state = { stage: 0 };
+
+    makeAnim('flung-anim', {
+      interval: 1500,
+      tick() {
+        state.stage = (state.stage + 1) % 9;
+        render();
+        return state.stage;
+      },
+      reset() {
+        state.stage = 0;
+        render();
+      }
+    });
+  })();
+
+  /* ======================================================================
+     3. P3GPT modality fusion
+     ====================================================================== */
+  (function p3gpt() {
+    const root = $('#p3-anim');
+    if (!root) return;
+    const blocksRoot = $('#p3-blocks');
+    const s0 = $('#p3-s0'), s1 = $('#p3-s1'), s2 = $('#p3-s2');
+    const m0 = $('#p3-m0'), m1 = $('#p3-m1'), m2 = $('#p3-m2');
+    const up = $('#p3-up'), down = $('#p3-down');
+    const readout = $('#p3-readout');
+    const status = $('#p3-status');
+    const blocks = [];
+    for (let i = 0; i < 36; i++) {
+      const b = document.createElement('div');
+      b.className = 'p3-block';
+      blocksRoot.appendChild(b);
+      blocks.push(b);
+    }
+    blocksRoot.style.gridTemplateColumns = 'repeat(12, 1fr)';
+    const state = { stage: 0 };
+    const upGenes = 'PTGDR2 CABYR MGAM TMED9 SHOX2 MAT1A MUC5AC GASK1B CYP1A2';
+    const downGenes = 'MB OR10V1 OR51H1 GOLGA6L10 OR6M1 CDX4 OR4C45 SPRR2A SPDYE9';
+    const texts = [
+      '<b>Step 0 · Prompt.</b> 输入是结构化实验元数据；up/down 为空时，模型生成差异基因列表。',
+      '<b>Step 1 · Omics tokens.</b> 组织、疾病、化合物、剂量、年龄等被切成特殊 token；这是模型的原生输入。',
+      '<b>Step 2 · Text mapper.</b> 基因名先过 GenePT/ada-002 得到 4096 维文本向量，再投影到 360 维；transformer 冻结。',
+      '<b>Step 3 · KG mapper.</b> 同一批基因过知识图谱 HGT 得到 360 维向量；两个模态按 gene list 做 mean-pool。',
+      '<b>Step 4 · MPT 生成。</b>36 层、360 维的窄 transformer 在 600 token 上下文里生成 up/down 基因 token。',
+      '<b>Step 5 · Output.</b> 输出 top-k 基因符号；不是解释、不是置信区间，必须用湿实验验证。'
+    ];
+
+    function render() {
+      const s = state.stage;
+      s0.classList.toggle('active', s <= 1);
+      s1.classList.toggle('active', s === 2);
+      s2.classList.toggle('active', s === 3);
+      m0.classList.toggle('on', s >= 2);
+      m1.classList.toggle('on', s >= 3);
+      m2.classList.toggle('on', s >= 3);
+      blocks.forEach((b, i) => b.classList.toggle('on', s >= 4 && i < 36));
+      up.textContent = s >= 4 ? upGenes : '—';
+      down.textContent = s >= 5 ? downGenes : '—';
+      readout.innerHTML = texts[s];
+      status.textContent = 'step ' + s + ' / 5 · ' + ['prompt', 'omics', 'text', 'kg', 'mpt', 'output'][s];
+    }
+
+    makeAnim('p3-anim', {
+      interval: 1900,
+      tick() {
+        state.stage = (state.stage + 1) % 6;
+        render();
+        return state.stage;
+      },
+      reset() {
+        state.stage = 0;
+        render();
+      }
+    });
+  })();
+
+  /* ======================================================================
+     4. Memory ladder chart
+     ====================================================================== */
+  (function memLadder() {
+    const svg = $('#mem-ladder');
+    if (!svg) return;
+    const data = [
+      ['Precious3GPT 89M', 0.17, '#00a888', '0.17GB'],
+      ['Sico-GUI 0.8B', 1.6, '#00a888', '1.6GB'],
+      ['Sico-GUI 4B Q4', 2.5, '#00a888', '2.5GB'],
+      ['DR Tulu 2 4B', 9.1, '#e76624', '9.1GB'],
+      ['FLUNG 8B', 18.1, '#e76624', '18.1GB'],
+      ['0GM-2.0 35B Q4*', 19, '#dc3c3d', '~19GB'],
+      ['Qwen4 Q4', 34.5, '#dc3c3d', '34.5GB'],
+      ['MiniMax M4 FP4', 1370, '#dc3c3d', '1.37TB'],
+      ['Amazon Ergo BF16', 2200, '#dc3c3d', '2.2TB']
+    ];
+    const W = 860, H = 390, left = 210, right = 800, top = 44, rowH = 35;
+    const minL = -1, maxL = Math.log10(3000);
+    const x = (v) => left + ((Math.log10(v) - minL) / (maxL - minL)) * (right - left);
+
+    [0.1, 1, 10, 100, 1000].forEach((t) => {
+      const gx = x(t);
+      svg.appendChild(svgEl('line', { x1: gx, y1: top - 8, x2: gx, y2: H - 52, class: 'grid' }));
+      svg.appendChild(svgEl('text', { x: gx, y: H - 30, class: 'tick', 'text-anchor': 'middle' }, t >= 1000 ? '1TB' : t + 'GB'));
+    });
+
+    data.forEach((d, i) => {
+      const y = top + i * rowH;
+      const w = Math.max(3, x(d[1]) - left);
+      svg.appendChild(svgEl('text', { x: left - 10, y: y + 14, class: 'label', 'text-anchor': 'end' }, d[0]));
+      svg.appendChild(svgEl('rect', { x: left, y: y, width: w, height: 18, rx: 4, fill: d[2], opacity: 0.82 }));
+      svg.appendChild(svgEl('text', { x: left + w + 7, y: y + 14, class: 'value' }, d[3]));
+    });
+
+    const hx = x(7.4);
+    svg.appendChild(svgEl('line', { x1: hx, y1: top - 14, x2: hx, y2: H - 52, stroke: '#dc3c3d', 'stroke-width': 1.5, 'stroke-dasharray': '5 5' }));
+    svg.appendChild(svgEl('text', { x: hx + 6, y: top - 18, class: 'tick', fill: '#ff9b7a' }, 'host 7.4GB'));
+    svg.appendChild(svgEl('text', { x: 14, y: 22, class: 'muted-label' }, 'weight footprint · log scale · * 0GM Q4 is estimated'));
+  })();
+
+  /* ======================================================================
+     5. AA bars
+     ====================================================================== */
+  (function aaBars() {
+    const svg = $('#aa-bars');
+    if (!svg) return;
+    const data = [
+      ['Claude Fable 5.2', 64.8, '#e76624'],
+      ['Gemini 4 Neon xhigh', 61.6, '#e76624'],
+      ['Gemini 4 Carbon high', 60.1, '#e76624'],
+      ['Claude Opus 5.5', 59.1, '#e76624'],
+      ['GPT-6.2 Sol', 57.3, '#e76624'],
+      ['MiniMax M4', 46.7, '#9887ef'],
+      ['Kimi K3.1 Pro', 46.6, '#8ea0b5'],
+      ['GLM-5.4', 42, '#e76624'],
+      ['Step 5', 40, '#e76624'],
+      ['Amazon Ergo', 38, '#338ced'],
+      ['Qwen4-35B-A3B', 24.7, '#338ced'],
+      ['MiniCPM5-15B', 10.9, '#00a888']
+    ];
+    const W = 860, H = 460, left = 238, right = 810, top = 32, rowH = 33;
+    const maxV = 70;
+    const x = (v) => left + (v / maxV) * (right - left);
+
+    [0, 20, 40, 60].forEach((t) => {
+      svg.appendChild(svgEl('line', { x1: x(t), y1: top - 8, x2: x(t), y2: H - 34, class: 'grid' }));
+      svg.appendChild(svgEl('text', { x: x(t), y: H - 12, class: 'tick', 'text-anchor': 'middle' }, String(t)));
+    });
+
+    data.forEach((d, i) => {
+      const y = top + i * rowH;
+      svg.appendChild(svgEl('text', { x: left - 12, y: y + 13, class: 'label', 'text-anchor': 'end' }, d[0]));
+      svg.appendChild(svgEl('rect', { x: left, y: y, width: Math.max(2, x(d[1]) - left), height: 17, rx: 4, fill: d[2], opacity: 0.84 }));
+      svg.appendChild(svgEl('text', { x: x(d[1]) + 7, y: y + 13, class: 'value' }, d[1].toFixed(1)));
+    });
+
+    svg.appendChild(svgEl('text', { x: 14, y: 20, class: 'muted-label' }, 'AA Intelligence Index v5.0.2 · higher is better'));
+  })();
+
+  /* ======================================================================
+     6. Timeline filter
+     ====================================================================== */
+  (function timelineFilter() {
+    const buttons = $$('.timeline-controls .chip');
+    const items = $$('#timeline-list .tl-item');
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
+      buttons.forEach((b) => b.classList.toggle('active', b === btn));
+      const f = btn.dataset.filter;
+      items.forEach((it) => it.classList.toggle('filtered', f !== 'all' && it.dataset.kind !== f));
+    }));
+  })();
+
+  /* ======================================================================
+     7. Table toggles
+     ====================================================================== */
+  $$('.table-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      const show = target.hasAttribute('hidden');
+      if (show) target.removeAttribute('hidden'); else target.setAttribute('hidden', '');
+      btn.textContent = show ? '图表视图' : '表格视图';
+    });
+  });
+
+})();
+
+</script>
+</body>
+</html>

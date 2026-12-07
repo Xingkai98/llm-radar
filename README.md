@@ -7,7 +7,9 @@
 ## 在线看
 
 - 首页：https://xingkai98.github.io/llm-radar/
-- 最新（2026-12-06）：https://xingkai98.github.io/llm-radar/2026-12-06/
+- 最新（2026-12-07）：https://xingkai98.github.io/llm-radar/2026-12-07/
+- 时间线：https://xingkai98.github.io/llm-radar/timeline.html
+- 2026-12-06：https://xingkai98.github.io/llm-radar/2026-12-06/
 - 2026-12-05：https://xingkai98.github.io/llm-radar/2026-12-05/
 - 2026-12-04：https://xingkai98.github.io/llm-radar/2026-12-04/
 
@@ -15,6 +17,7 @@
 
 | 日期 | 主题 | 核心内容 |
 |---|---|---|
+| [2026-12-07](2026-12-07/) | 发布表清零，记忆表在膨胀 | 发布审计（当天 0 frontier 首发、P3GPT 旧权重新 PR）、0GM-2.0 CMSA 120M 记忆、FLUNG 8B 并行去噪、Sico-GUI、P3GPT 89M 本机实测、闭源入口与证据阶梯 |
 | [2026-12-06](2026-12-06/) | 静默日：没有新模型，只有注意力在追赶 | 发布审计（当天 0 frontier 首发）、Lyra-326M 二次爆红、Gemini 4 Neon 100T tokens、M4 Harness 将开源、OpenAI/Anthropic 密码学声明、Qwen4/M4 结构补课、浏览器 RAG |
 | [2026-12-05](2026-12-05/) | 开源落地日，闭源静默时 | Qwen4-35B-A3B 权重落地、MiniMax M4 API、MedGemma 2、Decagon Arcus、Qwen4 GDN/QSA/PLE 动画、M4 MSA2/MFlashKV 动画 |
 | [2026-12-04](2026-12-04/) | 2.74T 与 35B 同日：两种“开放” | MiniMax M4、Qwen4-35B-A3B、星辰 Xing4.1-Preview、MiniCPM5、M4 系统级 co-design、Qwen4 混合架构 |
