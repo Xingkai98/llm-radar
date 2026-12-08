@@ -1,0 +1,3622 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 雷达 · 2026-12-08 窗口 | 560B 的 MIT，与收紧的开放</title>
+<meta name="description" content="2026-12-08 LLM 雷达：Ling-3.2-flash 560B/25B MIT 开放权重、KDA/Gated MLA 混合注意力、Nemotron Sigma 连续扩散、Cascade 级联 RL、HappyWan 与 Copilot Fusion 闭源入口、评测证据等级与本机可行性审计。">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<style>
+/* ==========================================================================
+   LLM Radar 2026-12-07 — single-file report styles
+   Palette: validated dark categorical set (blue/orange/aqua/violet/yellow)
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --bg: #070b10;
+  --bg-2: #0b0f14;
+  --surface: #0d141b;
+  --surface-2: #111a24;
+  --surface-3: #16212d;
+  --line: #243140;
+  --line-soft: #1a2532;
+  --text: #e8eef5;
+  --muted: #8ea0b5;
+  --dim: #5f7288;
+  --blue: #338ced;
+  --blue-soft: rgba(51, 140, 237, 0.14);
+  --orange: #e76624;
+  --orange-soft: rgba(231, 102, 36, 0.14);
+  --aqua: #00a888;
+  --aqua-soft: rgba(0, 168, 136, 0.14);
+  --violet: #9887ef;
+  --violet-soft: rgba(152, 135, 239, 0.14);
+  --yellow: #d28e05;
+  --yellow-soft: rgba(210, 142, 5, 0.14);
+  --good: #0aac23;
+  --warn: #fbb315;
+  --serious: #f18a59;
+  --crit: #dc3c3d;
+  --qwen: var(--blue);
+  --m4: var(--orange);
+  --med: var(--aqua);
+  --arcus: var(--violet);
+  --closed: #8ea0b5;
+  --radius: 18px;
+  --radius-sm: 10px;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  --mono: "SFMono-Regular", "JetBrains Mono", "Cascadia Code", Consolas, "Liberation Mono", monospace;
+  --sans: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 700px at 12% -10%, rgba(51, 140, 237, 0.13), transparent 60%),
+    radial-gradient(1000px 600px at 92% 6%, rgba(231, 102, 36, 0.10), transparent 55%),
+    radial-gradient(900px 700px at 50% 100%, rgba(0, 168, 136, 0.07), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at 50% 20%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 20%, black 20%, transparent 75%);
+}
+
+::selection { background: rgba(51, 140, 237, 0.35); color: #fff; }
+
+a { color: #8cc4ff; text-decoration: none; }
+a:hover { color: #c4e0ff; text-decoration: underline; text-underline-offset: 3px; }
+
+code, pre, .mono { font-family: var(--mono); font-size: 0.88em; }
+
+code {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  padding: 0.1em 0.38em;
+  color: #cfe3ff;
+}
+
+pre {
+  margin: 14px 0 0;
+  padding: 16px 18px;
+  background: #080d13;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow-x: auto;
+  line-height: 1.55;
+  color: #cfe3ff;
+}
+
+pre code { background: none; border: 0; padding: 0; color: inherit; }
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* ---------- nav ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(7, 11, 16, 0.78);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border-bottom: 1px solid rgba(36, 49, 64, 0.8);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(51, 140, 237, 0.55);
+  position: relative;
+  box-shadow: inset 0 0 18px rgba(51, 140, 237, 0.25);
+}
+
+.brand-mark::before,
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(51, 140, 237, 0.35);
+  inset: 5px;
+}
+
+.brand-mark::after {
+  inset: 11px;
+  background: var(--blue);
+  border: 0;
+  box-shadow: 0 0 12px var(--blue);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+}
+
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+}
+
+.nav-date {
+  color: var(--dim);
+  font-size: 12px;
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, var(--blue), var(--aqua), var(--orange));
+  z-index: 60;
+  box-shadow: 0 0 12px rgba(51, 140, 237, 0.6);
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: 80px 0 56px;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  background: rgba(13, 20, 27, 0.7);
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+
+.kicker .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--aqua);
+  box-shadow: 0 0 10px var(--aqua);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.hero h1 {
+  margin: 22px 0 18px;
+  font-size: clamp(2.7rem, 5.2vw, 4.7rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+}
+
+.hero h1 .grad {
+  white-space: nowrap;
+  background: linear-gradient(100deg, #fff 0%, #9ecbff 42%, #64e0c6 68%, #ffb27d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero .lede {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.16rem);
+  max-width: 680px;
+  margin: 0 0 26px;
+}
+
+.hero .lede strong { color: var(--text); font-weight: 600; }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(13, 20, 27, 0.85);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(51, 140, 237, 0.55);
+  background: rgba(51, 140, 237, 0.12);
+  text-decoration: none;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, rgba(51, 140, 237, 0.95), rgba(0, 168, 136, 0.9));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(51, 140, 237, 0.25);
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 440px;
+  display: grid;
+  place-items: center;
+}
+
+.radar {
+  position: relative;
+  width: min(430px, 90%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(51, 140, 237, 0.18);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(51, 140, 237, 0.12), transparent 62%),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 46px, rgba(51, 140, 237, 0.10) 46px 47px);
+  box-shadow: inset 0 0 80px rgba(51, 140, 237, 0.08), 0 0 120px rgba(51, 140, 237, 0.06);
+}
+
+.radar::before,
+.radar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(51, 140, 237, 0.12);
+}
+
+.radar::after { inset: 18%; border-color: rgba(0, 168, 136, 0.12); }
+
+.sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 300deg, rgba(51, 140, 237, 0.34) 350deg, transparent 360deg);
+  animation: sweep 7s linear infinite;
+  mask-image: radial-gradient(circle, black 0%, black 68%, transparent 69%);
+  -webkit-mask-image: radial-gradient(circle, black 0%, black 68%, transparent 69%);
+}
+
+.radar-core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 28px;
+}
+
+.radar-core .big {
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.radar-core .small {
+  margin-top: 8px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.radar-node {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 14px var(--blue);
+}
+
+.radar-node.n1 { top: 18%; left: 62%; background: var(--orange); box-shadow: 0 0 14px var(--orange); }
+.radar-node.n2 { top: 62%; left: 21%; background: var(--aqua); box-shadow: 0 0 14px var(--aqua); }
+.radar-node.n3 { top: 74%; left: 68%; background: var(--violet); box-shadow: 0 0 14px var(--violet); }
+.radar-node.n4 { top: 38%; left: 30%; background: var(--yellow); box-shadow: 0 0 14px var(--yellow); }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scroll-hint::after {
+  content: "";
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(var(--dim), transparent);
+}
+
+/* ---------- stat strip ---------- */
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: -24px 0 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.stat {
+  background: linear-gradient(180deg, rgba(17, 26, 36, 0.94), rgba(10, 16, 22, 0.94));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px 16px 14px;
+  min-width: 0;
+}
+
+.stat .v {
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.stat .l {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.stat .tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+
+.stat.qwen { border-top-color: rgba(51, 140, 237, 0.65); }
+.stat.m4 { border-top-color: rgba(231, 102, 36, 0.65); }
+.stat.med { border-top-color: rgba(0, 168, 136, 0.65); }
+.stat.host { border-top-color: rgba(220, 60, 61, 0.65); }
+
+/* ---------- sections ---------- */
+
+.section {
+  padding: 72px 0 24px;
+  position: relative;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 28px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 26px;
+}
+
+.section-num {
+  white-space: nowrap;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  padding-top: 6px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 750;
+}
+
+.section-head .sub {
+  color: var(--muted);
+  margin: 8px 0 0;
+  max-width: 820px;
+  font-size: 0.98rem;
+}
+
+.section-head .eyebrow {
+  color: var(--blue);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* ---------- cards & grids ---------- */
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.grid-2-1 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.75fr); gap: 18px; align-items: start; }
+
+.card {
+  background: linear-gradient(180deg, rgba(17, 26, 36, 0.9), rgba(10, 16, 22, 0.92));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  min-width: 0;
+}
+
+.card.tight { padding: 16px; }
+.card.flat { background: rgba(11, 16, 22, 0.62); }
+.card h3 { margin: 0 0 10px; font-size: 1.08rem; letter-spacing: -0.015em; }
+.card h4 { margin: 0 0 8px; font-size: 0.96rem; }
+.card p { margin: 0 0 12px; color: var(--muted); }
+.card p:last-child { margin-bottom: 0; }
+.card ul, .card ol { margin: 8px 0 0; padding-left: 1.15em; color: var(--muted); }
+.card li { margin: 5px 0; }
+.card li strong { color: var(--text); }
+
+.card.qwen { border-top: 2px solid rgba(51, 140, 237, 0.75); }
+.card.m4 { border-top: 2px solid rgba(231, 102, 36, 0.75); }
+.card.med { border-top: 2px solid rgba(0, 168, 136, 0.75); }
+.card.arcus { border-top: 2px solid rgba(152, 135, 239, 0.75); }
+.card.host { border-top: 2px solid rgba(220, 60, 61, 0.75); }
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.card-head h3 { margin: 0; }
+
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+}
+
+.badge.open { color: #9fe3c4; border-color: rgba(0, 168, 136, 0.4); background: var(--aqua-soft); }
+.badge.closed { color: #ffc09c; border-color: rgba(231, 102, 36, 0.4); background: var(--orange-soft); }
+.badge.gated { color: #d9d0ff; border-color: rgba(152, 135, 239, 0.4); background: var(--violet-soft); }
+.badge.pending { color: #ffe0a0; border-color: rgba(251, 179, 21, 0.4); background: rgba(251, 179, 21, 0.10); }
+.badge.blue { color: #b7d9ff; border-color: rgba(51, 140, 237, 0.4); background: var(--blue-soft); }
+
+.kv {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 6px 12px;
+  margin-top: 14px;
+  font-size: 0.9rem;
+}
+
+.kv dt { color: var(--dim); }
+.kv dd { margin: 0; color: var(--text); }
+
+.micro {
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.hr { height: 1px; background: var(--line-soft); margin: 16px 0; border: 0; }
+
+/* ---------- callouts ---------- */
+
+.callout {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  background: rgba(51, 140, 237, 0.06);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: var(--muted);
+  font-size: 0.93rem;
+  margin: 16px 0;
+}
+
+.callout strong { color: var(--text); }
+.callout.warn { border-left-color: var(--warn); background: rgba(251, 179, 21, 0.06); }
+.callout.crit { border-left-color: var(--crit); background: rgba(220, 60, 61, 0.06); }
+.callout.good { border-left-color: var(--good); background: rgba(10, 172, 35, 0.06); }
+.callout.violet { border-left-color: var(--violet); background: rgba(152, 135, 239, 0.06); }
+
+.quote {
+  margin: 14px 0;
+  padding: 14px 18px;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 0 10px 10px 0;
+}
+
+.quote cite {
+  display: block;
+  margin-top: 8px;
+  color: var(--dim);
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+/* ---------- tables ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(8, 13, 19, 0.55);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  min-width: 680px;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+
+th {
+  color: var(--dim);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.025);
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(8px);
+}
+
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+td.center, th.center { text-align: center; }
+td strong { color: var(--text); }
+
+.table-note { color: var(--dim); font-size: 11px; margin-top: 8px; line-height: 1.5; }
+
+.matrix-table { min-width: 980px; }
+
+.matrix-table td:nth-child(3),
+.matrix-table th:nth-child(3) { white-space: nowrap; }
+
+/* benchmark table with inline bars */
+.bench-table td.bcell { min-width: 92px; }
+.bcell .v { font-family: var(--mono); font-size: 12px; }
+.bcell .bar {
+  height: 4px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+.bcell .bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--blue);
+}
+.bcell.win .v { color: #9ecbff; font-weight: 700; }
+.bcell.lose .v { color: var(--muted); }
+
+/* ---------- charts ---------- */
+
+.chart-card {
+  background: linear-gradient(180deg, rgba(17, 26, 36, 0.9), rgba(10, 16, 22, 0.92));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 20px 14px;
+  min-width: 0;
+}
+
+.chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.chart-head h3 { margin: 0; font-size: 1rem; }
+.chart-head .note { color: var(--dim); font-family: var(--mono); font-size: 10px; }
+
+.chart, .diagram { width: 100%; height: auto; display: block; overflow: visible; }
+
+.chart text { font-family: var(--sans); fill: var(--muted); }
+.chart .axis { stroke: #474747; stroke-width: 1; }
+.chart .grid { stroke: #303030; stroke-width: 1; }
+.chart .label { fill: var(--text); font-size: 12px; }
+.chart .tick { fill: var(--muted); font-size: 10px; font-family: var(--mono); }
+.chart .value { fill: var(--text); font-size: 11px; font-family: var(--mono); }
+.chart .muted-label { fill: var(--dim); font-size: 10px; }
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.chart-legend .key { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+details.table-view {
+  margin-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 10px;
+}
+
+details.table-view summary {
+  cursor: pointer;
+  color: var(--dim);
+  font-size: 11px;
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+details.table-view summary:hover { color: var(--muted); }
+details.table-view[open] summary { margin-bottom: 8px; }
+
+.tooltip {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  background: #111a24;
+  border: 1px solid #2c3e52;
+  color: var(--text);
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  max-width: 280px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.tooltip.show { opacity: 1; transform: translateY(0); }
+
+/* ---------- timeline ---------- */
+
+.timeline {
+  position: relative;
+  margin: 18px 0 8px;
+  padding: 8px 0 8px 26px;
+  border-left: 1px solid var(--line);
+}
+
+.tl-item {
+  position: relative;
+  padding: 0 0 22px 18px;
+}
+
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--dim);
+}
+
+.tl-item.open::before { background: var(--aqua); border-color: var(--aqua); box-shadow: 0 0 10px rgba(0, 168, 136, 0.6); }
+.tl-item.closed::before { background: var(--orange); border-color: var(--orange); box-shadow: 0 0 10px rgba(231, 102, 36, 0.6); }
+.tl-item.pending::before { background: var(--yellow); border-color: var(--yellow); box-shadow: 0 0 10px rgba(210, 142, 5, 0.6); }
+.tl-item.adjacent::before { background: var(--violet); border-color: var(--violet); box-shadow: 0 0 10px rgba(152, 135, 239, 0.6); }
+
+.tl-date {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--dim);
+  letter-spacing: 0.05em;
+  margin-bottom: 3px;
+}
+
+.tl-title { font-weight: 650; font-size: 0.96rem; }
+.tl-desc { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+
+/* ---------- animation scaffolding ---------- */
+
+.anim {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #080d13;
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.anim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.anim-head .t { font-size: 0.88rem; font-weight: 600; }
+.anim-head .s { color: var(--dim); font-family: var(--mono); font-size: 10px; }
+
+.anim-stage {
+  position: relative;
+  padding: 16px;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+.anim-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.anim-controls button {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-family: var(--sans);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.anim-controls button:hover { background: var(--surface-3); border-color: #3a4d63; }
+.anim-controls button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); }
+
+.anim-status {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  margin-left: auto;
+  text-align: right;
+  line-height: 1.4;
+}
+
+.anim-status b { color: var(--text); font-weight: 600; }
+
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--dim);
+  font-size: 10px;
+  font-family: var(--mono);
+  margin-top: 10px;
+}
+
+.legend-row .k { display: inline-flex; align-items: center; gap: 5px; }
+.legend-row .d { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+/* Qwen stack animation */
+.qstack {
+  display: grid;
+  grid-template-columns: 100px 300px;
+  justify-content: center;
+  gap: 56px;
+  align-items: start;
+}
+
+.qstack-layers {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+}
+
+.qlayer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 7px;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--dim);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.qlayer .tag { flex: 1; }
+.qlayer.gdn { border-left: 2px solid rgba(0, 168, 136, 0.6); }
+.qlayer.qsa { border-left: 2px solid rgba(51, 140, 237, 0.8); background: rgba(51, 140, 237, 0.04); }
+.qlayer.active { background: rgba(51, 140, 237, 0.16); border-color: rgba(51, 140, 237, 0.7); color: var(--text); transform: translateX(2px); }
+.qlayer.active.gdn { background: rgba(0, 168, 136, 0.16); border-color: rgba(0, 168, 136, 0.7); }
+.qlayer.active::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 10px var(--blue);
+  margin-left: 2px;
+  flex: 0 0 auto;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.qlayer.active.gdn::after { background: var(--aqua); box-shadow: 0 0 10px var(--aqua); }
+
+.qstack-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.meter {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.meter .ml { color: var(--dim); font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; }
+.meter .mv { font-family: var(--mono); font-size: 15px; margin-top: 2px; }
+.meter .mb { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); margin-top: 7px; overflow: hidden; }
+.meter .mb i { display: block; height: 100%; border-radius: 999px; background: var(--blue); transition: width 0.4s ease; }
+
+.qstate {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+  margin-top: 8px;
+  max-width: 160px;
+}
+
+.qstate i {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: rgba(51, 140, 237, 0.08);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.qstate i.hot { background: rgba(51, 140, 237, 0.7); box-shadow: 0 0 8px rgba(51, 140, 237, 0.5); }
+
+/* GDN animation */
+.gdn-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; align-items: start; }
+.gdn-matrix { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; max-width: 360px; }
+.gdn-cell { aspect-ratio: 1; border-radius: 3px; background: #16212d; border: 1px solid #1e2c3b; transition: all 0.25s ease; }
+.gdn-cell.decay { background: #101923; }
+.gdn-cell.erase { background: rgba(220, 60, 61, 0.55); border-color: rgba(220, 60, 61, 0.8); }
+.gdn-cell.write { background: rgba(0, 168, 136, 0.75); border-color: rgba(0, 168, 136, 0.9); box-shadow: 0 0 10px rgba(0, 168, 136, 0.4); }
+.gdn-cell.read { background: rgba(51, 140, 237, 0.8); border-color: rgba(51, 140, 237, 0.9); box-shadow: 0 0 10px rgba(51, 140, 237, 0.4); }
+.gdn-formula { font-family: var(--mono); font-size: 12px; color: #cfe3ff; background: #0b121a; border: 1px solid var(--line); border-radius: 10px; padding: 12px; line-height: 1.7; }
+.gdn-formula .hl { color: var(--aqua); }
+.gdn-steps { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.gdn-step { border: 1px solid var(--line-soft); border-radius: 8px; padding: 8px 10px; color: var(--dim); font-size: 12px; transition: all 0.2s ease; }
+.gdn-step.on { border-color: var(--aqua); color: var(--text); background: rgba(0, 168, 136, 0.08); }
+
+/* QSA animation */
+.qsa-seq { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 12px; }
+.qsa-block { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 3px; border: 1px solid var(--line-soft); border-radius: 6px; transition: all 0.2s ease; }
+.qsa-block i { width: 9px; height: 9px; border-radius: 2px; background: #1b2837; display: block; }
+.qsa-block.scored { border-color: rgba(210, 142, 5, 0.5); }
+.qsa-block.scored i { background: rgba(210, 142, 5, 0.25); }
+.qsa-block.selected { border-color: var(--blue); background: rgba(51, 140, 237, 0.12); box-shadow: 0 0 10px rgba(51, 140, 237, 0.18); }
+.qsa-block.selected i { background: var(--blue); }
+.qsa-block.tail { border-color: var(--aqua); }
+.qsa-block.tail i { background: rgba(0, 168, 136, 0.55); }
+.qsa-bars { display: flex; align-items: flex-end; gap: 3px; height: 56px; margin: 6px 0 4px; }
+.qsa-bars i { flex: 1; background: rgba(210, 142, 5, 0.35); border-radius: 2px 2px 0 0; transition: height 0.3s ease, background 0.2s ease; min-height: 3px; }
+.qsa-bars i.top { background: var(--blue); }
+.qsa-readout { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pill { border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.pill.b { border-color: rgba(51, 140, 237, 0.5); color: #b7d9ff; }
+.pill.g { border-color: rgba(0, 168, 136, 0.5); color: #9fe3c4; }
+.pill.y { border-color: rgba(210, 142, 5, 0.5); color: #ffe0a0; }
+
+/* PLE animation */
+.ple-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; align-items: start; }
+.ple-tokens { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.ple-token { padding: 4px 8px; border: 1px solid var(--line); border-radius: 7px; font-family: var(--mono); font-size: 11px; color: var(--dim); transition: all 0.2s ease; }
+.ple-token.ctx { border-color: rgba(0, 168, 136, 0.5); color: #9fe3c4; }
+.ple-token.cur { border-color: var(--blue); color: #b7d9ff; background: var(--blue-soft); }
+.ple-grid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; }
+.ple-cell { aspect-ratio: 1; border-radius: 1px; background: #141f2b; transition: all 0.2s ease; }
+.ple-cell.bi { background: rgba(51, 140, 237, 0.75); box-shadow: 0 0 6px rgba(51, 140, 237, 0.4); }
+.ple-cell.tri { background: rgba(210, 142, 5, 0.8); box-shadow: 0 0 6px rgba(210, 142, 5, 0.4); }
+.ple-cell.flash { background: #fff; }
+
+/* MSA2 animation */
+.msa2-wrap { display: grid; gap: 14px; }
+.msa2-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: center; }
+.msa2-label { font-family: var(--mono); font-size: 10px; color: var(--dim); }
+.msa2-blocks { display: flex; flex-wrap: wrap; gap: 3px; }
+.msa2-block { width: 14px; height: 14px; border-radius: 3px; background: #182534; border: 1px solid #223144; transition: all 0.2s ease; }
+.msa2-block.hot { background: rgba(231, 102, 36, 0.8); border-color: rgba(231, 102, 36, 0.9); box-shadow: 0 0 8px rgba(231, 102, 36, 0.4); }
+.msa2-block.sel { background: rgba(51, 140, 237, 0.75); border-color: rgba(51, 140, 237, 0.9); box-shadow: 0 0 8px rgba(51, 140, 237, 0.35); }
+.msa2-block.idx { background: rgba(210, 142, 5, 0.65); border-color: rgba(210, 142, 5, 0.85); }
+.msa2-timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+.msa2-phase { border: 1px solid var(--line-soft); border-radius: 8px; padding: 8px 10px; font-size: 11px; color: var(--dim); transition: all 0.2s ease; }
+.msa2-phase.on { border-color: var(--orange); color: var(--text); background: rgba(231, 102, 36, 0.08); }
+
+/* MFlashKV animation */
+.fkv-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fkv-box { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: rgba(255, 255, 255, 0.02); min-height: 140px; }
+.fkv-box h5 { margin: 0 0 8px; font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: 0.06em; text-transform: uppercase; }
+.fkv-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
+.fkv-cell { aspect-ratio: 1.6; border-radius: 2px; background: #172433; border: 1px solid #203044; transition: all 0.25s ease; }
+.fkv-cell.hot { background: rgba(231, 102, 36, 0.7); border-color: rgba(231, 102, 36, 0.9); }
+.fkv-cell.cold { background: rgba(51, 140, 237, 0.22); border-color: rgba(51, 140, 237, 0.35); }
+.fkv-cell.move { background: var(--aqua); border-color: var(--aqua); box-shadow: 0 0 8px rgba(0, 168, 136, 0.5); }
+.fkv-note { color: var(--dim); font-size: 10px; margin-top: 8px; font-family: var(--mono); }
+
+/* MoE animation */
+.moe-wrap { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; align-items: center; }
+.moe-tokens { display: flex; flex-direction: column; gap: 8px; }
+.moe-token { border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font-family: var(--mono); font-size: 11px; color: var(--muted); transition: all 0.2s ease; }
+.moe-token.on { border-color: var(--orange); color: #ffc09c; background: var(--orange-soft); }
+.moe-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+.moe-expert { aspect-ratio: 1; border-radius: 3px; background: #172433; border: 1px solid #203044; transition: all 0.2s ease; }
+.moe-expert.sel { background: rgba(231, 102, 36, 0.8); border-color: rgba(231, 102, 36, 0.9); box-shadow: 0 0 8px rgba(231, 102, 36, 0.35); }
+.moe-expert.shared { background: rgba(0, 168, 136, 0.7); border-color: rgba(0, 168, 136, 0.9); }
+.moe-expert.dim { opacity: 0.35; }
+
+/* MOPD animation */
+.mopd-wrap { position: relative; min-height: 300px; display: grid; place-items: center; }
+.mopd-teachers { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; width: 100%; }
+.mopd-t { border: 1px solid var(--line); border-radius: 8px; padding: 8px 4px; text-align: center; font-family: var(--mono); font-size: 9px; color: var(--dim); transition: all 0.2s ease; }
+.mopd-t.on { border-color: var(--orange); color: #ffc09c; background: var(--orange-soft); box-shadow: 0 0 12px rgba(231, 102, 36, 0.15); }
+.mopd-center { margin: 18px auto; width: 168px; padding: 14px; border: 1px solid rgba(0, 168, 136, 0.5); border-radius: 14px; text-align: center; background: rgba(0, 168, 136, 0.08); }
+.mopd-center .big { font-size: 15px; font-weight: 700; }
+.mopd-center .small { color: var(--dim); font-family: var(--mono); font-size: 10px; margin-top: 3px; }
+.mopd-flow { height: 8px; width: 100%; border-radius: 999px; background: linear-gradient(90deg, transparent, rgba(231, 102, 36, 0.3), rgba(0, 168, 136, 0.45), transparent); }
+
+/* MedGemma loop */
+.loop-wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: stretch; }
+.loop-node { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: rgba(255, 255, 255, 0.02); text-align: center; transition: all 0.2s ease; min-height: 92px; display: flex; flex-direction: column; justify-content: center; }
+.loop-node.on { border-color: var(--aqua); background: rgba(0, 168, 136, 0.08); box-shadow: 0 0 16px rgba(0, 168, 136, 0.1); }
+.loop-node .ic { font-family: var(--mono); font-size: 10px; color: var(--dim); }
+.loop-node .tt { font-size: 12px; font-weight: 600; margin-top: 4px; }
+.loop-node .dd { font-size: 10px; color: var(--dim); margin-top: 3px; }
+.loop-arrow { align-self: center; color: var(--dim); font-size: 16px; text-align: center; }
+
+/* Arcus adherence */
+.arcus-wrap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.a-step { border: 1px solid var(--line); border-radius: 9px; padding: 10px 8px; text-align: center; background: rgba(255, 255, 255, 0.02); transition: all 0.2s ease; }
+.a-step .n { font-family: var(--mono); font-size: 9px; color: var(--dim); }
+.a-step .t { font-size: 11px; margin-top: 4px; }
+.a-step .r { font-family: var(--mono); font-size: 9px; margin-top: 5px; color: var(--dim); }
+.a-step.pass { border-color: rgba(10, 172, 35, 0.6); background: rgba(10, 172, 35, 0.07); }
+.a-step.pass .r { color: #53c556; }
+.a-step.fail { border-color: rgba(220, 60, 61, 0.6); background: rgba(220, 60, 61, 0.07); }
+.a-step.fail .r { color: #ff8b8c; }
+.a-step.skip { border-color: rgba(251, 179, 21, 0.5); background: rgba(251, 179, 21, 0.06); }
+.a-step.skip .r { color: var(--warn); }
+.a-verdict { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--muted); }
+.a-verdict.bad { border-color: rgba(220, 60, 61, 0.5); background: rgba(220, 60, 61, 0.06); }
+
+/* reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- footer ---------- */
+
+.footer {
+  margin-top: 80px;
+  border-top: 1px solid var(--line);
+  padding: 34px 0 60px;
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.footer .row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: baseline; }
+.footer a { color: var(--muted); }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero-visual { min-height: 340px; order: 0; }
+  .radar { width: min(320px, 80%); }
+  .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-2, .grid-3, .grid-4, .grid-2-1 { grid-template-columns: 1fr; }
+  .section-head { grid-template-columns: 58px minmax(0, 1fr); }
+  .section-num { white-space: normal; }
+  .qstack, .gdn-wrap, .ple-wrap, .moe-wrap { grid-template-columns: 1fr; justify-content: stretch; gap: 14px; }
+  .fkv-wrap { grid-template-columns: 1fr; }
+  .loop-wrap { grid-template-columns: repeat(2, 1fr); }
+  .arcus-wrap { grid-template-columns: repeat(2, 1fr); }
+  .mopd-teachers { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 620px) {
+  .shell { width: min(100% - 24px, 1180px); }
+  .topbar-inner { height: 56px; gap: 10px; }
+  .nav-date { display: none; }
+  .nav-links a { font-size: 12px; padding: 6px 8px; }
+  .hero { min-height: auto; padding: 54px 0 40px; }
+  .hero h1 { font-size: clamp(2.2rem, 12vw, 3.4rem); }
+  .stat-strip { grid-template-columns: 1fr; margin-top: 0; }
+  .section { padding-top: 52px; }
+  .section-head { grid-template-columns: 1fr; gap: 4px; }
+  .section-num { padding-top: 0; }
+  .card { padding: 16px; }
+  .loop-wrap, .arcus-wrap { grid-template-columns: 1fr; }
+  .kv { grid-template-columns: 1fr; gap: 2px; }
+  .kv dt { margin-top: 6px; }
+  .qstack-layers { max-height: 360px; }
+  .anim-status { width: 100%; text-align: left; margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+@media print {
+  body { background: #fff; color: #111; }
+  body::before, .topbar, .progress, .hero-visual, .scroll-hint, .anim-controls { display: none !important; }
+  .shell { width: 100%; }
+  .card, .chart-card, .anim { break-inside: avoid; border-color: #ccc; background: #fff; }
+  .hero { min-height: auto; padding: 20px 0; }
+  a { color: #0645ad; }
+}
+
+/* ==========================================================================
+   2026-12-06 additions — audit, timeline, animations, charts
+   ========================================================================== */
+
+/* ---------- shared small text ---------- */
+.ok-text { color: #7ee2b8; }
+.bad-text { color: #ff9b7a; }
+.warn-text { color: #ffd27a; }
+
+.stat-strip.compact { margin-top: 18px; }
+.stat-strip.compact .stat { padding: 14px 16px; }
+.stat-strip.compact .stat .v { font-size: 1.45rem; }
+.stat-strip.compact .stat .l { font-size: 0.78rem; }
+
+/* ---------- audit table ---------- */
+.audit-table { min-width: 860px; }
+.audit-table td:nth-child(2) { white-space: nowrap; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.verdict {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.verdict.ok { color: #9fe3c4; background: rgba(0,168,136,.14); border: 1px solid rgba(0,168,136,.35); }
+.verdict.mis { color: #ffc09c; background: rgba(231,102,36,.14); border: 1px solid rgba(231,102,36,.35); }
+.verdict.rumor { color: #ffe0a0; background: rgba(251,179,21,.10); border: 1px solid rgba(251,179,21,.3); }
+
+/* ---------- chips / timeline ---------- */
+.timeline-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: rgba(13,20,27,.8);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-family: var(--sans);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all .18s ease;
+}
+.chip:hover { color: var(--text); border-color: #3b5068; }
+.chip.active { color: #fff; border-color: rgba(51,140,237,.7); background: rgba(51,140,237,.22); box-shadow: 0 0 0 3px rgba(51,140,237,.08); }
+
+.timeline { position: relative; display: grid; gap: 10px; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 92px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--line) 6%, var(--line) 94%, transparent);
+}
+.tl-item {
+  display: grid;
+  grid-template-columns: 72px 22px minmax(0, 1fr);
+  gap: 0 10px;
+  align-items: start;
+  padding: 8px 0;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.tl-item.filtered { display: none; }
+.tl-date { font-family: var(--mono); font-size: 12px; color: var(--dim); text-align: right; padding-top: 4px; }
+.tl-dot { width: 10px; height: 10px; border-radius: 50%; margin: 6px auto 0; background: var(--muted); box-shadow: 0 0 0 4px rgba(7,11,16,.9); }
+.tl-item.open .tl-dot { background: var(--aqua); }
+.tl-item.closed .tl-dot { background: var(--orange); }
+.tl-item.safety .tl-dot { background: var(--violet); }
+.tl-item.eco .tl-dot { background: var(--blue); }
+.tl-body {
+  border: 1px solid var(--line-soft);
+  background: rgba(13,20,27,.62);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.tl-body h3 { margin: 6px 0 5px; font-size: 0.98rem; letter-spacing: -0.01em; }
+.tl-body p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.6; }
+.tl-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.timeline.compact .tl-body { background: rgba(11,16,22,.45); }
+
+/* ---------- table helpers ---------- */
+.table-toggle-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+.table-toggle {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  cursor: pointer;
+}
+.table-toggle:hover { color: var(--text); border-color: #3b5068; }
+.table-wrap.mini { margin-top: 10px; }
+.table-wrap.mini table { min-width: 520px; }
+
+/* ---------- generic animation shell ---------- */
+.anim-stage {
+  border: 1px solid var(--line-soft);
+  background: radial-gradient(600px 240px at 50% 0%, rgba(51,140,237,.07), transparent 70%), rgba(8,13,19,.55);
+  border-radius: 14px;
+  padding: 18px 16px 12px;
+}
+.anim-readout {
+  margin-top: 14px;
+  border: 1px solid var(--line-soft);
+  background: rgba(7,11,16,.65);
+  border-radius: 10px;
+  padding: 11px 13px;
+  min-height: 72px;
+}
+.anim-readout-title { font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 3px; }
+.anim-readout-body { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+.anim-controls { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.btn.sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+
+/* ---------- Lyra flow ---------- */
+.flow-row { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+.flow-node {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 118px;
+  border: 1px solid var(--line);
+  background: rgba(13,20,27,.8);
+  border-radius: 12px;
+  padding: 12px 10px 10px;
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.flow-node.wide { flex: 1.8 1 0; min-width: 220px; }
+.flow-node.active {
+  border-color: rgba(51,140,237,.8);
+  box-shadow: 0 0 0 3px rgba(51,140,237,.12), 0 8px 30px rgba(51,140,237,.12);
+  transform: translateY(-2px);
+}
+.flow-node .fn-idx { font-family: var(--mono); font-size: 9px; color: var(--dim); display: block; margin-bottom: 4px; }
+.flow-node strong { display: block; font-size: 0.88rem; color: var(--text); }
+.flow-node small { display: block; margin-top: 3px; font-size: 0.68rem; color: var(--dim); line-height: 1.45; }
+.flow-arrow { display: flex; align-items: center; color: var(--dim); font-size: 14px; }
+
+/* ---------- QK / SwiGLU ---------- */
+.qk-stage, .swiglu-stage { padding: 6px 0 0; }
+.qk-stage .chart, .swiglu-stage .chart { max-height: 260px; }
+.qk-stage .btn { margin-top: 4px; }
+
+/* ---------- training ---------- */
+.train-stage { padding: 4px 0 0; }
+.train-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
+.train-metrics > div { border: 1px solid var(--line-soft); background: rgba(7,11,16,.5); border-radius: 9px; padding: 7px 9px; }
+.tm-label { display: block; font-family: var(--mono); font-size: 9px; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+.tm-val { display: block; font-family: var(--mono); font-size: 13px; color: var(--text); margin-top: 2px; }
+
+/* ---------- cache ---------- */
+.cache-stage { display: grid; gap: 12px; }
+.cache-blocks { display: flex; gap: 6px; flex-wrap: wrap; }
+.cache-block {
+  flex: 1 1 0;
+  min-width: 92px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 8px;
+  background: rgba(13,20,27,.75);
+  transition: all .3s ease;
+}
+.cache-block span { display: block; font-size: 0.7rem; color: var(--muted); }
+.cache-block b { display: block; font-family: var(--mono); font-size: 0.95rem; color: var(--text); margin-top: 2px; }
+.cache-block.hit { border-color: rgba(0,168,136,.65); background: rgba(0,168,136,.12); }
+.cache-block.miss { border-color: rgba(231,102,36,.65); background: rgba(231,102,36,.12); }
+.cache-block.expired { border-color: rgba(220,60,61,.65); background: rgba(220,60,61,.12); opacity: .75; }
+.cache-meter { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 12px; background: rgba(7,11,16,.55); }
+.cm-row { display: flex; justify-content: space-between; gap: 10px; font-size: 0.78rem; color: var(--muted); }
+.cm-row b { color: var(--text); font-family: var(--mono); }
+.cm-bar { height: 7px; border-radius: 999px; background: #111a24; overflow: hidden; margin: 6px 0 8px; }
+.cm-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--aqua), var(--blue)); transition: width .5s ease; }
+.cm-note { font-size: 0.72rem; color: var(--dim); margin-top: 6px; }
+
+/* ---------- thinking ---------- */
+.thinking-buttons { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.thinking-bars { display: grid; gap: 9px; }
+.tb-row { display: grid; grid-template-columns: 110px minmax(0,1fr) 54px; gap: 8px; align-items: center; font-size: 0.76rem; color: var(--muted); }
+.tb-track { height: 8px; background: #111a24; border-radius: 999px; overflow: hidden; }
+.tb-track i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--aqua)); transition: width .45s ease; }
+.tb-row b { font-family: var(--mono); font-size: 0.72rem; color: var(--text); text-align: right; }
+
+/* ---------- swarm ---------- */
+.swarm-stage > .anim-readout,
+.swarm-stage > .anim-controls { grid-column: 1 / -1; }
+
+.swarm-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 190px minmax(0,1fr) 180px;
+  grid-template-areas:
+    "orch workers verifier"
+    "readout readout readout"
+    "controls controls controls";
+  gap: 12px 14px;
+  align-items: center;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 16px;
+  background: rgba(8,13,19,.55);
+}
+.swarm-orch { grid-area: orch; border: 1px solid rgba(231,102,36,.45); background: rgba(231,102,36,.08); border-radius: 12px; padding: 12px; }
+.swarm-orch strong { display: block; margin-top: 4px; }
+.swarm-orch small { display: block; color: var(--dim); font-size: .68rem; margin-top: 2px; }
+.swarm-lines { display: none; }
+.swarm-lines i { display: block; height: 1px; background: linear-gradient(90deg, rgba(231,102,36,.5), rgba(51,140,237,.5)); position: relative; }
+.swarm-lines i::after { content: ""; position: absolute; right: 0; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); animation: swarmPulse 1.6s infinite; }
+.swarm-workers { grid-area: workers; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.swarm-worker { border: 1px solid var(--line); background: rgba(13,20,27,.8); border-radius: 10px; padding: 8px 10px; transition: all .3s ease; }
+.swarm-worker b { display: block; font-size: .8rem; margin-top: 3px; }
+.swarm-worker small { display: block; color: var(--dim); font-size: .66rem; }
+.swarm-worker.active { border-color: rgba(51,140,237,.8); box-shadow: 0 0 0 2px rgba(51,140,237,.15); transform: translateX(-3px); }
+.swarm-verifier { grid-area: verifier; border: 1px solid rgba(152,135,239,.4); background: rgba(152,135,239,.08); border-radius: 10px; padding: 9px 10px; }
+.swarm-verifier strong { display: block; margin-top: 3px; font-size: .8rem; }
+.swarm-verifier small { display: block; color: var(--dim); font-size: .66rem; }
+@keyframes swarmPulse { 0% { opacity: .2; transform: translateX(-180px); } 50% { opacity: 1; } 100% { opacity: .2; transform: translateX(0); } }
+
+/* ---------- RAG ---------- */
+.rag-stage { border: 1px solid var(--line-soft); border-radius: 14px; padding: 16px; background: rgba(8,13,19,.55); }
+.rag-row { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; }
+.rag-row.second { margin-top: 12px; }
+.rag-node {
+  flex: 1 1 0; min-width: 96px;
+  border: 1px solid rgba(0,168,136,.3);
+  background: rgba(0,168,136,.06);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  transition: all .25s ease;
+}
+.rag-node span { display: block; font-size: 1.05rem; }
+.rag-node b { display: block; font-size: .76rem; margin-top: 3px; }
+.rag-node small { display: block; color: var(--dim); font-size: .64rem; margin-top: 1px; }
+.rag-node.cloud { border-color: rgba(51,140,237,.35); background: rgba(51,140,237,.06); }
+.rag-node.active { border-color: rgba(0,168,136,.85); box-shadow: 0 0 0 3px rgba(0,168,136,.12); transform: translateY(-2px); }
+.rag-node.cloud.active { border-color: rgba(51,140,237,.85); box-shadow: 0 0 0 3px rgba(51,140,237,.12); }
+.rag-arrow { display: flex; align-items: center; color: var(--dim); font-size: 13px; }
+
+/* ---------- insights ---------- */
+.insight-list { margin: 10px 0 0; padding-left: 1.25em; color: var(--muted); }
+.insight-list li { margin: 9px 0; line-height: 1.65; }
+.insight-list strong { color: var(--text); }
+
+/* ---------- footer ---------- */
+.footer { border-top: 1px solid var(--line-soft); margin-top: 30px; padding: 28px 0 36px; }
+.footer-inner { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+.footer p { margin: 6px 0 0; color: var(--dim); font-size: .78rem; }
+.footer-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; color: var(--dim); font-size: .72rem; font-family: var(--mono); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .swarm-stage { grid-template-columns: 1fr; grid-template-areas: "orch" "lines" "workers" "verifier"; }
+  .swarm-lines { display: none; }
+  .train-metrics { grid-template-columns: repeat(2, 1fr); }
+  .timeline::before { left: 78px; }
+  .tl-item { grid-template-columns: 60px 18px minmax(0,1fr); }
+  .flow-row { flex-direction: column; }
+  .flow-arrow { transform: rotate(90deg); justify-content: center; }
+}
+@media (max-width: 620px) {
+  .grid-2, .grid-3, .grid-4, .grid-2-1 { grid-template-columns: 1fr; }
+  .stat-strip { grid-template-columns: 1fr 1fr; }
+  .hero h1 { font-size: 2.2rem; }
+  .footer-meta { align-items: flex-start; }
+}
+
+/* ---------- Qwen4 layer stack / M4 tier ---------- */
+.layer-stack {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  margin: 10px 0 8px;
+}
+.layer-cell {
+  height: 23px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(17,26,36,.9);
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .18s ease;
+}
+.layer-cell.gdn { background: rgba(51,140,237,.18); border-color: rgba(51,140,237,.35); color: #9ecbff; }
+.layer-cell.qsa { background: rgba(231,102,36,.18); border-color: rgba(231,102,36,.45); color: #ffc09c; }
+.layer-cell.active { box-shadow: 0 0 0 1px #fff inset, 0 0 14px rgba(255,255,255,.18); transform: scale(1.08); z-index: 1; }
+.layer-legend { display: flex; gap: 14px; flex-wrap: wrap; margin: 4px 0 10px; font-size: .72rem; color: var(--muted); }
+.layer-legend .key { display: inline-flex; align-items: center; gap: 5px; }
+.layer-legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.layer-legend i.gdn { background: rgba(51,140,237,.7); }
+.layer-legend i.qsa { background: rgba(231,102,36,.8); }
+.layer-counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+.layer-counts > div { border: 1px solid var(--line-soft); border-radius: 8px; padding: 6px 8px; background: rgba(7,11,16,.45); }
+.layer-counts span { display: block; font-size: .64rem; color: var(--dim); }
+.layer-counts b { display: block; font-family: var(--mono); font-size: .95rem; color: var(--text); }
+.tier-stage { display: grid; gap: 7px; margin: 10px 0 8px; }
+.tier {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 10px;
+  background: rgba(13,20,27,.75);
+  transition: all .25s ease;
+}
+.tier b { display: block; font-size: .78rem; }
+.tier small { display: block; color: var(--dim); font-size: .64rem; margin-top: 1px; }
+.tier > span { font-family: var(--mono); font-size: .68rem; color: var(--muted); white-space: nowrap; }
+.tier.active { border-color: rgba(0,168,136,.75); background: rgba(0,168,136,.09); box-shadow: 0 0 0 2px rgba(0,168,136,.1); }
+
+/* ==========================================================================
+   2026-12-07 additions
+   ========================================================================== */
+
+.note-line { color: var(--dim); font-size: .78rem; line-height: 1.6; }
+.mono-num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* memory pipeline */
+.mem-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr); gap: 16px; align-items: start; }
+.mem-stage { border: 1px solid var(--line); border-radius: 12px; background: #080d13; padding: 14px; min-height: 250px; position: relative; overflow: hidden; }
+.mem-lane { display: grid; grid-template-columns: 86px minmax(0, 1fr) 86px; gap: 10px; align-items: center; margin: 8px 0; }
+.mem-label { font-family: var(--mono); font-size: 9px; color: var(--dim); letter-spacing: .04em; }
+.mem-shelf { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.mem-doc { height: 42px; border: 1px solid #22303f; border-radius: 6px; background: linear-gradient(180deg, rgba(51,140,237,.10), rgba(51,140,237,.03)); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 8px; color: var(--dim); transition: all .25s ease; position: relative; }
+.mem-doc::after { content: ""; position: absolute; left: 5px; right: 5px; bottom: 5px; height: 2px; border-radius: 2px; background: rgba(51,140,237,.25); }
+.mem-doc.hot { border-color: rgba(0,168,136,.8); background: rgba(0,168,136,.16); color: #bff5e5; box-shadow: 0 0 14px rgba(0,168,136,.18); }
+.mem-doc.cold { opacity: .38; }
+.mem-doc.sel { border-color: var(--blue); background: rgba(51,140,237,.22); color: #d8eaff; box-shadow: 0 0 16px rgba(51,140,237,.28); transform: translateY(-2px); }
+.mem-doc.dim { opacity: .22; }
+.mem-router { border: 1px solid rgba(210,142,5,.55); background: rgba(210,142,5,.09); border-radius: 9px; padding: 8px 10px; font-size: .72rem; color: #ffe0a0; text-align: center; }
+.mem-query { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.mem-query button { appearance: none; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); border-radius: 999px; padding: 4px 9px; font-family: var(--mono); font-size: 9px; cursor: pointer; }
+.mem-query button.on { border-color: var(--blue); color: #d8eaff; background: rgba(51,140,237,.15); }
+.mem-side { display: flex; flex-direction: column; gap: 8px; }
+.mem-stat { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 11px; background: rgba(13,20,27,.6); }
+.mem-stat .k { font-family: var(--mono); font-size: 9px; color: var(--dim); letter-spacing: .04em; }
+.mem-stat .v { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+.mem-stat .s { color: var(--muted); font-size: .72rem; margin-top: 2px; line-height: 1.45; }
+.mem-stat.hot { border-color: rgba(0,168,136,.35); }
+.mem-stat.blue { border-color: rgba(51,140,237,.35); }
+.mem-stat.warn { border-color: rgba(210,142,5,.35); }
+.pipe-arrow { height: 18px; display: flex; align-items: center; justify-content: center; color: var(--dim); font-size: 11px; }
+.pipe-arrow::before { content: "↓"; }
+.mem-step-readout { border-left: 2px solid var(--blue); padding: 6px 0 6px 10px; color: var(--muted); font-size: .8rem; line-height: 1.55; min-height: 52px; }
+.mem-step-readout b { color: var(--text); }
+
+/* flow matching board */
+.flow-board { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin: 6px 0 10px; }
+.flow-cell { aspect-ratio: 1.45; border: 1px solid #22303f; border-radius: 5px; background: #0c141d; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 8px; color: var(--dim); transition: all .25s ease; overflow: hidden; }
+.flow-cell.noise { color: #34465b; background: repeating-linear-gradient(135deg, #0b1219 0 4px, #111c27 4px 8px); }
+.flow-cell.locked { border-color: rgba(0,168,136,.65); color: #bff5e5; background: rgba(0,168,136,.12); }
+.flow-cell.active { border-color: var(--orange); color: #ffd8c4; background: rgba(231,102,36,.16); box-shadow: 0 0 10px rgba(231,102,36,.2); }
+.flow-cell.wrong { border-color: rgba(220,60,61,.7); color: #ffb4b4; background: rgba(220,60,61,.12); }
+.flow-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--mono); font-size: 10px; color: var(--dim); }
+.flow-meta b { color: var(--text); }
+.flow-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; margin-top: 8px; }
+.flow-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--orange), var(--aqua)); transition: width .25s ease; }
+.ar-compare { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+.ar-box { border: 1px solid var(--line-soft); border-radius: 9px; padding: 9px 10px; background: rgba(13,20,27,.55); font-size: .74rem; color: var(--muted); }
+.ar-box b { display: block; color: var(--text); font-size: .8rem; margin-bottom: 3px; }
+
+/* omics fusion */
+.omics-wrap { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 10px; align-items: center; }
+.omics-col { display: flex; flex-direction: column; gap: 6px; }
+.stream { border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; background: rgba(13,20,27,.65); transition: all .25s ease; }
+.stream .st { font-size: .7rem; font-weight: 600; }
+.stream .sv { font-family: var(--mono); font-size: .62rem; color: var(--dim); margin-top: 1px; }
+.stream.omics { border-left: 3px solid var(--aqua); }
+.stream.text { border-left: 3px solid var(--blue); }
+.stream.kg { border-left: 3px solid var(--violet); }
+.stream.active { background: rgba(51,140,237,.1); border-color: rgba(51,140,237,.55); transform: translateX(2px); }
+.mapper-stack { display: flex; flex-direction: column; gap: 5px; }
+.mapper { border: 1px dashed rgba(51,140,237,.45); border-radius: 8px; padding: 6px 7px; font-family: var(--mono); font-size: .62rem; color: #b7d9ff; background: rgba(51,140,237,.05); transition: all .25s ease; }
+.mapper.on { border-style: solid; border-color: var(--blue); background: rgba(51,140,237,.16); box-shadow: 0 0 12px rgba(51,140,237,.16); }
+.p3-transformer { display: grid; gap: 3px; }
+.p3-block { height: 9px; border-radius: 2px; background: rgba(0,168,136,.16); border: 1px solid rgba(0,168,136,.22); transition: all .25s ease; }
+.p3-block.on { background: rgba(0,168,136,.55); border-color: rgba(0,168,136,.8); }
+.p3-out { border: 1px solid rgba(231,102,36,.45); border-radius: 9px; padding: 9px; background: rgba(231,102,36,.06); }
+.gene-row { display: grid; grid-template-columns: 42px 1fr; gap: 6px; align-items: center; margin-top: 5px; }
+.gene-label { font-family: var(--mono); font-size: .58rem; color: var(--dim); }
+.gene-list { font-family: var(--mono); font-size: .6rem; color: #ffc09c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* measurement cards */
+.measure-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 10px; }
+.measure { border: 1px solid var(--line-soft); border-radius: 9px; padding: 9px 10px; background: rgba(7,11,16,.55); }
+.measure .k { font-family: var(--mono); font-size: .58rem; color: var(--dim); }
+.measure .v { font-family: var(--mono); font-size: 1.02rem; color: var(--text); margin-top: 2px; }
+.measure .s { color: var(--muted); font-size: .62rem; line-height: 1.35; margin-top: 2px; }
+
+/* evidence ladder */
+.evidence { display: flex; flex-direction: column; gap: 6px; }
+.ev-row { display: grid; grid-template-columns: 130px 1fr 92px; gap: 10px; align-items: center; border: 1px solid var(--line-soft); border-radius: 8px; padding: 8px 10px; background: rgba(13,20,27,.5); }
+.ev-name { font-size: .78rem; font-weight: 600; }
+.ev-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,.06); position: relative; overflow: hidden; }
+.ev-track i { display: block; height: 100%; border-radius: 999px; }
+.ev-track i.vendor { background: var(--orange); opacity: .8; }
+.ev-track i.paper { background: var(--blue); opacity: .8; }
+.ev-track i.indep { background: var(--aqua); opacity: .9; }
+.ev-status { font-family: var(--mono); font-size: .6rem; color: var(--muted); text-align: right; }
+.ev-legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: .64rem; color: var(--dim); margin-top: 4px; }
+.ev-legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 4px; }
+
+/* release calendar */
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal-day { border: 1px solid var(--line-soft); border-radius: 9px; padding: 8px; min-height: 104px; background: rgba(13,20,27,.5); }
+.cal-day.today { border-color: rgba(51,140,237,.7); background: rgba(51,140,237,.07); box-shadow: 0 0 0 2px rgba(51,140,237,.06); }
+.cal-date { font-family: var(--mono); font-size: .65rem; color: var(--dim); display: flex; justify-content: space-between; }
+.cal-date b { color: var(--text); }
+.cal-item { font-size: .6rem; line-height: 1.3; margin-top: 4px; padding: 2px 4px; border-radius: 4px; background: rgba(255,255,255,.04); color: var(--muted); }
+.cal-item.o { border-left: 2px solid var(--aqua); }
+.cal-item.c { border-left: 2px solid var(--orange); }
+.cal-item.r { border-left: 2px solid var(--yellow); }
+.cal-empty { font-family: var(--mono); font-size: .56rem; color: var(--dim); margin-top: 6px; }
+
+/* misc */
+.kv { display: grid; grid-template-columns: 150px 1fr; gap: 6px 12px; font-size: .82rem; }
+.kv dt { color: var(--dim); font-family: var(--mono); font-size: .7rem; }
+.kv dd { margin: 0; color: var(--muted); }
+.small-table th, .small-table td { font-size: .72rem; padding: 6px 8px; }
+.big-quote { font-size: 1.08rem; line-height: 1.55; color: var(--text); border-left: 2px solid var(--blue); padding-left: 14px; margin: 12px 0; }
+.big-quote cite { display: block; margin-top: 6px; color: var(--dim); font-size: .72rem; font-style: normal; font-family: var(--mono); }
+
+@media (max-width: 900px) {
+  .mem-grid, .omics-wrap { grid-template-columns: 1fr; }
+  .measure-grid { grid-template-columns: repeat(2, 1fr); }
+  .cal { grid-template-columns: repeat(2, 1fr); }
+  .ev-row { grid-template-columns: 92px 1fr; }
+  .ev-status { display: none; }
+}
+@media (max-width: 560px) {
+  .flow-board { grid-template-columns: repeat(4, 1fr); }
+  .measure-grid { grid-template-columns: 1fr; }
+  .mem-lane { grid-template-columns: 1fr; }
+  .cal { grid-template-columns: 1fr; }
+}
+
+/* 2026-12-07 fixes: the stylesheet carries two timeline generations */
+.timeline { margin: 0; padding: 8px 0; border-left: 0; }
+.tl-item { padding: 8px 0; }
+.tl-item::before { display: none; }
+.flow-cell { aspect-ratio: auto; height: 54px; }
+@media (max-width: 560px) { .flow-cell { height: 48px; } }
+
+/* ==========================================================================
+   2026-12-08 additions — Ling hybrid stack / Sigma latent / Cascade meter
+   ========================================================================== */
+
+/* ---------- Ling hybrid layer stack ---------- */
+.ling-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 18px;
+  align-items: start;
+}
+
+.ling-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ling-dense {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid rgba(0, 168, 136, 0.35);
+  background: rgba(0, 168, 136, 0.07);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #9fe3c4;
+}
+
+.ling-block {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 7px;
+  align-items: center;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 5px 7px;
+  background: rgba(13, 20, 27, 0.45);
+  transition: border-color .25s ease, background .25s ease, transform .25s ease;
+}
+
+.ling-block.active {
+  border-color: rgba(51, 140, 237, 0.8);
+  background: rgba(51, 140, 237, 0.08);
+  transform: translateX(2px);
+}
+
+.ling-block .lb {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--dim);
+  text-align: right;
+}
+
+.ling-block.active .lb { color: var(--text); }
+
+.ling-cells {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.ling-cell {
+  height: 18px;
+  border-radius: 3px;
+  border: 1px solid #22303f;
+  background: #0c141d;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.ling-cell.kda {
+  border-color: rgba(51, 140, 237, 0.35);
+  background: rgba(51, 140, 237, 0.14);
+}
+
+.ling-cell.mla {
+  border-color: rgba(231, 102, 36, 0.55);
+  background: rgba(231, 102, 36, 0.22);
+}
+
+.ling-cell.dense {
+  border-color: rgba(0, 168, 136, 0.45);
+  background: rgba(0, 168, 136, 0.16);
+}
+
+.ling-block.active .ling-cell.kda {
+  background: rgba(51, 140, 237, 0.5);
+  box-shadow: 0 0 8px rgba(51, 140, 237, 0.35);
+  animation: lingWave .9s ease both;
+}
+
+.ling-block.active .ling-cell.mla {
+  background: rgba(231, 102, 36, 0.7);
+  box-shadow: 0 0 10px rgba(231, 102, 36, 0.45);
+  animation: lingWave .9s ease both;
+}
+
+.ling-block.active .ling-cell:nth-child(2) { animation-delay: .06s; }
+.ling-block.active .ling-cell:nth-child(3) { animation-delay: .12s; }
+.ling-block.active .ling-cell:nth-child(4) { animation-delay: .18s; }
+.ling-block.active .ling-cell:nth-child(5) { animation-delay: .24s; }
+.ling-block.active .ling-cell:nth-child(6) { animation-delay: .30s; }
+.ling-block.active .ling-cell:nth-child(7) { animation-delay: .36s; }
+.ling-block.active .ling-cell:nth-child(8) { animation-delay: .42s; }
+
+@keyframes lingWave {
+  0% { opacity: .35; transform: scaleY(.7); }
+  60% { opacity: 1; transform: scaleY(1.12); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+.ling-side {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.ling-side .meter .s {
+  color: var(--dim);
+  font-size: .68rem;
+  line-height: 1.45;
+  margin-top: 5px;
+}
+
+.ling-side .meter .mv { font-size: 1.25rem; }
+
+/* ---------- Sigma continuous diffusion ---------- */
+.sigma-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 16px;
+  align-items: start;
+}
+
+.sigma-latent-wrap {
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 10px;
+  background: rgba(7, 11, 16, 0.55);
+}
+
+.sigma-latent-wrap .ml {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .06em;
+  color: var(--dim);
+}
+
+.latent-strip {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 92px;
+  margin-top: 8px;
+}
+
+.latent-strip i {
+  flex: 1 1 0;
+  height: 20%;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, rgba(152, 135, 239, .95), rgba(51, 140, 237, .35));
+  transition: height .35s ease, opacity .35s ease;
+  opacity: .55;
+}
+
+.sigma-latent-note {
+  margin-top: 8px;
+  color: var(--dim);
+  font-size: .68rem;
+  line-height: 1.5;
+}
+
+/* ---------- Cascade RL meter ---------- */
+.cascade-meter {
+  margin-top: 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: rgba(7, 11, 16, 0.55);
+}
+
+.cm-bar { position: relative; }
+
+.cm-bar em {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--orange);
+  box-shadow: 0 0 8px rgba(231, 102, 36, .6);
+}
+
+.cascade-meter .cm-bar i {
+  background: linear-gradient(90deg, var(--blue), var(--aqua));
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .ling-wrap, .sigma-grid { grid-template-columns: 1fr; }
+  .ling-side { order: 2; }
+  .sigma-latent-wrap { order: 2; }
+  .flow-row#cascade-flow { flex-direction: column; }
+  .flow-row#cascade-flow .flow-arrow { transform: rotate(90deg); justify-content: center; }
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#overview">概览</a>
+      <a href="#audit">审计</a>
+      <a href="#timeline">时间线</a>
+      <a href="#open">开源</a>
+      <a href="#local">本机</a>
+      <a href="#ling">Ling 架构</a>
+      <a href="#sigma">Sigma 扩散</a>
+      <a href="#cascade">Cascade RL</a>
+      <a href="#closed">闭源</a>
+      <a href="#evals">评测</a>
+      <a href="#decision">选型</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <div class="nav-date">2026-12-08 · UTC+8</div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span class="dot"></span> LLM Radar · 2026-12-08 · 开放的定义在分叉</div>
+        <h1>560B 的 MIT，<br><span class="grad">与收紧的开放</span></h1>
+        <p class="lede">
+          严格按 12-08 当天算：<strong>真正的新开放权重 LLM 只有一份</strong>——蚂蚁 <strong>Ling-3.2-flash</strong>，560B total / 25B active，原生多模态，1M context，<strong>MIT</strong>，575GB FP8。
+          同一天，NVIDIA 的 <strong>Nemotron-Labs-Sigma</strong> 与 <strong>Nemotron-Cascade</strong> 是 NeurIPS 舞台上的旧发布回声；闭源侧没有新旗舰，只有 <strong>HappyWan</strong> 视频 API 和 <strong>Copilot Fusion</strong> 路由产品。
+          更有意思的是方向：蚂蚁把 560B 以 MIT 放开，MiniMax 却在讨论 M4 权重“可能不放”，OpenAI/Anthropic 在谈“刹车仪表盘”。<strong>开放与安全，正在同一天分叉。</strong>
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#overview">先读一分钟版本 →</a>
+          <a class="btn" href="#audit">看发布审计</a>
+          <a class="btn" href="#ling">跳到技术动画</a>
+        </div>
+        <div class="micro" style="margin-top:18px">1 个真·新开放权重 LLM · 0 个闭源 LLM 首发 · 3 个技术深潜 · 3 个可播放动画 · 2 个图表 · 1 次本机可行性审计</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="radar">
+          <div class="sweep"></div>
+          <span class="radar-node n1" data-tip="Ling-3.2-flash：560B/25B，MIT，575GB FP8，1M ctx；12-08 凌晨官方开放权重"></span>
+          <span class="radar-node n2" data-tip="Nemotron-Labs-Sigma：8B 连续扩散 LM；权重 11-20 已发，12-07 NeurIPS 展示"></span>
+          <span class="radar-node n3" data-tip="Nemotron-Cascade：14B 级联 RL；2025 论文，NeurIPS 2026 最佳论文"></span>
+          <span class="radar-node n4" data-tip="MiniMax M4：2.74T/66B；12-08 报道称权重可能因安全评估不放"></span>
+          <div class="radar-core">
+            <div>
+              <div class="big">12·08</div>
+              <div class="small">one real drop<br>open split</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <div class="stat-strip">
+    <div class="stat qwen">
+      <div class="v">1</div>
+      <div class="l">12-08 真·新开放权重 LLM</div>
+      <div class="tag">Ling-3.2-flash · 其余为回声/邻接发布</div>
+    </div>
+    <div class="stat m4">
+      <div class="v">560B / 25B</div>
+      <div class="l">Ling 总参数 / 每 token 激活</div>
+      <div class="tag">63 KDA + 9 Gated MLA + 4 dense</div>
+    </div>
+    <div class="stat med">
+      <div class="v">575GB</div>
+      <div class="l">Ling FP8 权重体积</div>
+      <div class="tag">54 shards · MIT · 1M ctx</div>
+    </div>
+    <div class="stat host">
+      <div class="v">0</div>
+      <div class="l">12-08 闭源 LLM 首发</div>
+      <div class="tag">只有视频 API / 编码路由 / 治理声明</div>
+    </div>
+  </div>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section class="section" id="overview">
+    <div class="section-head reveal">
+      <div class="section-num">01 / OVERVIEW</div>
+      <div>
+        <div class="eyebrow">One-minute version</div>
+        <h2>先给结论：不是“模型大爆发”，是“开放的定义在分叉”</h2>
+        <p class="sub">这一天有一条真发布、三条技术线、四次日期错位。下面八条是整份报告的主轴；每条都标注“谁说的、哪天能用”。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card qwen reveal">
+        <div class="card-head">
+          <h3>① 严格当天：1 个真·新开放权重 LLM</h3>
+          <div class="badges"><span class="badge open">MIT</span><span class="badge blue">560B/25B</span></div>
+        </div>
+        <p>Ling-3.2-flash 的 HF repo 在 <strong>12-07 02:55 UTC</strong>（北京时间 10:55）创建，官方开放权重公告约 14 小时后、即 <strong>12-08 00:55 北京时间</strong>。API 从 11-05 就已可用。按“官方开放公告”归入 12-08，并在审计表保留 repo 时间。</p>
+      </div>
+      <div class="card m4 reveal">
+        <div class="card-head">
+          <h3>② 三条技术线，只有一条是新权重</h3>
+          <div class="badges"><span class="badge open">Ling</span><span class="badge pending">Sigma</span><span class="badge gated">Cascade</span></div>
+        </div>
+        <p><strong>Ling</strong> 是 7:1 混合线性注意力 + 512 专家 MoE；<strong>Sigma</strong> 是 16 维连续扩散、块生成；<strong>Cascade</strong> 是五阶段级联 RL。后两者在 NeurIPS 2026 被集中展示，但权重/论文都不是 12-08 首发。</p>
+      </div>
+      <div class="card med reveal">
+        <div class="card-head">
+          <h3>③ Ling：开源权重，但不是开源科学</h3>
+          <div class="badges"><span class="badge open">MIT</span><span class="badge pending">no tech report</span></div>
+        </div>
+        <p>575GB FP8、54 个 shard、MIT 许可，商用/微调都允许；但没有技术报告，训练数据、配方、评测细节缺失。模型卡给了架构和厂商 benchmark，独立复现只有零星 hands-on。它更像“开放权重 + 闭源配方”。</p>
+      </div>
+      <div class="card arcus reveal">
+        <div class="card-head">
+          <h3>④ 7:1 混合注意力：1M context 的工程答案</h3>
+          <div class="badges"><span class="badge blue">KDA</span><span class="badge closed">Gated MLA</span></div>
+        </div>
+        <p>76 层 = 4 dense + 63 KDA + 9 Gated MLA。KDA 用固定大小的 recurrent state 替代逐 token 增长的 KV；只有 9 层 Gated MLA 保留全局 softmax 和增长的 KV cache。1M context 因此从“全层 KV 爆炸”变成“9 层 KV + 63 层状态”。</p>
+      </div>
+      <div class="card host reveal">
+        <div class="card-head">
+          <h3>⑤ Sigma：扩散 LM 的速度是真的，质量是研究级</h3>
+          <div class="badges"><span class="badge pending">8B</span><span class="badge closed">GPU-only</span></div>
+        </div>
+        <p>16 维连续 token embedding、32–64 token 块、NFE 2/4/8/16 蒸馏；数学 16 token/forward、代码 4 token/forward；GB200 上 3.46× 自推测加速。但 AIME24 23.33、AIME25 17.00，10 任务均值 59.14 没超过前代 NLD 的 59.92。</p>
+      </div>
+      <div class="card qwen reveal">
+        <div class="card-head">
+          <h3>⑥ Cascade：14B 学生超过 671B 教师</h3>
+          <div class="badges"><span class="badge gated">NeurIPS best paper</span><span class="badge open">open models</span></div>
+        </div>
+        <p>RLHF → IF-RL → Math RL → Code RL → SWE RL 五阶段顺序 RL；14B-Thinking 在 LiveCodeBench v6 拿到 74.6，超过教师 DeepSeek-R1-0528 的 73.3；IOI 2025 模拟赛 343.37 分。论文是 2025-12 的，2026 年才颁奖。</p>
+      </div>
+      <div class="card m4 reveal">
+        <div class="card-head">
+          <h3>⑦ 开放策略分叉：一边 MIT，一边收口</h3>
+          <div class="badges"><span class="badge open">Ant</span><span class="badge closed">MiniMax</span></div>
+        </div>
+        <p>蚂蚁把 560B 以 MIT 放开；MiniMax 安全负责人说 M4 的高级密码分析能力只给受审研究人员，权重可能因安全阈值不放；DeepSeek 也在考虑对最强模型收口。开放权重不再是默认选项，而是安全评估后的商业决策。</p>
+      </div>
+      <div class="card host reveal">
+        <div class="card-head">
+          <h3>⑧ 本机 7.4GB：今天的大模型一个都跑不了</h3>
+          <div class="badges"><span class="badge closed">no GPU</span><span class="badge pending">API only</span></div>
+        </div>
+        <p>Ling FP8 575GB、Q4 估算 ~290GB；Sigma 8B BF16 ~17GB 且只支持 CUDA 自定义代码；Qwen4 Q4 33–36GB；Cascade 8B Q4 ~5GB、运行约 6.8GB，是唯一“理论边缘”。本机最现实的是 API 和云端 GPU，不是本地权重。</p>
+      </div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:18px">
+      <strong>一句话版本：</strong>12-08 的真发布只有 Ling-3.2-flash 一份；Sigma/Cascade 是 NeurIPS 的技术展台，Gemini 3.8 Flash 是 9 月旧闻，Xing4.1 是 12-04 的开放权重。今天真正的新东西不是“更多模型”，而是<strong>“开放权重”开始分层：MIT 全开、API 开放、权重延迟、完全闭源，四种状态在同一天的新闻流里同时出现</strong>。
+    </div>
+  </section>
+
+  <!-- ================= AUDIT ================= -->
+  <section class="section" id="audit">
+    <div class="section-head reveal">
+      <div class="section-num">02 / RELEASE AUDIT</div>
+      <div>
+        <div class="eyebrow">What actually shipped on 12-08</div>
+        <h2>发布审计：把“12-08 新模型”逐条拆掉</h2>
+        <p class="sub">规则：以 HF repo 创建时间、官方 blog/论文日期、API 可用日为准，不以媒体报道日为准。下表左边是“12-08 的新闻”，右边是“它真正的首发日”。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="audit-table">
+        <thead>
+          <tr><th>12-08 的新闻对象</th><th>真正首发</th><th>12-08 发生了什么</th><th>证据</th><th>结论</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ling-3.2-flash</strong>（蚂蚁 inclusionAI）</td>
+            <td class="mono-num">repo 12-07 02:55 UTC；公告 12-08 00:55 CST</td>
+            <td>官方开放权重：560B/25B，MIT，575GB FP8，1M ctx，原生多模态</td>
+            <td>HF repo createdAt；模型卡；API 11-05 已可用</td>
+            <td><span class="verdict ok">真·新权重</span></td>
+          </tr>
+          <tr>
+            <td><strong>Nemotron-Labs-Sigma</strong>（NVIDIA）</td>
+            <td class="mono-num">2026-11-20</td>
+            <td>NeurIPS 2026 展示连续扩散 LM；14 个 checkpoint 被重新讨论</td>
+            <td>MarkTechPost 11-20；NVIDIA blog 12-07；arXiv 2610.02665</td>
+            <td><span class="verdict mis">旧权重 · 新舞台</span></td>
+          </tr>
+          <tr>
+            <td><strong>Nemotron-Cascade</strong>（NVIDIA）</td>
+            <td class="mono-num">论文 2025-12-15；模型 2025-12</td>
+            <td>NeurIPS 2026 最佳论文；14B/8B 与训练数据被重新推荐</td>
+            <td>arXiv 2512.13607；NVIDIA blog 12-07；HF collection</td>
+            <td><span class="verdict mis">旧论文 · 新奖项</span></td>
+          </tr>
+          <tr>
+            <td><strong>Xing4.1-Preview</strong>（中国电信）</td>
+            <td class="mono-num">2026-12-04</td>
+            <td>中文日报与分析师笔记集中报道 285B/17B、Apache 2.0、1M ctx</td>
+            <td>天翼 AI 平台 12-04；HF/ModelScope 权重；12-08 媒体</td>
+            <td><span class="verdict mis">二次报道</span></td>
+          </tr>
+          <tr>
+            <td><strong>腾讯 Hy4 / HyProver</strong></td>
+            <td class="mono-num">Hy4 11-20；HyProver 12-04</td>
+            <td>12-08 日报再次汇总“Hy4 解 52 题、HyProver 再解 12/13 题”</td>
+            <td>腾讯混元公告；GitHub Hyra-results；IT之家</td>
+            <td><span class="verdict mis">二次报道</span></td>
+          </tr>
+          <tr>
+            <td><strong>Gemini 3.8 Flash</strong>（Google）</td>
+            <td class="mono-num">2026-09-02</td>
+            <td>聚合站以“12-08 发布”重发；benchmark 与 9 月官方稿基本一致</td>
+            <td>Google blog 9-02；AI Studio 文档；官方价格页</td>
+            <td><span class="verdict mis">日期错位</span></td>
+          </tr>
+          <tr>
+            <td><strong>Vidu S3</strong>（生数科技）</td>
+            <td class="mono-num">2026-12-07</td>
+            <td>实时数字人/视频编辑四档权重开源；12-08 中文日报扩散</td>
+            <td>HF GensPI/Vidu-S3；arXiv 2612.05429；12-07 仓库</td>
+            <td><span class="verdict mis">邻接发布 · 非 LLM</span></td>
+          </tr>
+          <tr>
+            <td><strong>Cohere Transcribe 2</strong></td>
+            <td class="mono-num">2026-12-07</td>
+            <td>2B ASR 开放权重、Apache 2.0；12-08 英文日报集中报道</td>
+            <td>HF CohereLabs；Cohere blog；12-08 汇总</td>
+            <td><span class="verdict mis">邻接发布 · 非 LLM</span></td>
+          </tr>
+          <tr>
+            <td><strong>HappyWan</strong>（阿里）</td>
+            <td class="mono-num">2026-12-08</td>
+            <td>45 秒单次直出视频模型 API；闭源，按秒计费</td>
+            <td>阿里云 Model Studio 文档；ECNS 12-08；21 世纪经济报道</td>
+            <td><span class="verdict ok">真发布 · 非 LLM</span></td>
+          </tr>
+          <tr>
+            <td><strong>Copilot Fusion</strong>（GitHub）</td>
+            <td class="mono-num">2026-12-07（美东）</td>
+            <td>GA 到所有 Copilot 计划；按 turn 路由模型/工作流/推理档</td>
+            <td>GitHub blog；AA Coding Agent Index v2.1；12-08 报道</td>
+            <td><span class="verdict mis">产品发布 · 非基座</span></td>
+          </tr>
+          <tr>
+            <td><strong>MiniMax M4 限制</strong></td>
+            <td class="mono-num">M4 API 12-03；限制报道 12-07/08</td>
+            <td>高级密码分析只给受审研究人员；权重因安全评估延迟/可能不放</td>
+            <td>SCMP；MiniMax 安全负责人；AFP/India Today</td>
+            <td><span class="verdict mis">政策事件</span></td>
+          </tr>
+          <tr>
+            <td><strong>OpenAI / Anthropic 速度计</strong></td>
+            <td class="mono-num">2026-12-08</td>
+            <td>首次公开“模型进展指标”，但单位/阈值不一致；Google 未披露</td>
+            <td>AFP 12-08；MIT Tech Review 引述；IndexBox</td>
+            <td><span class="verdict mis">治理事件</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-note">审计口径：HF repo 的 <code>createdAt</code> 是“权重第一次可下载”的强证据；官方 blog/论文是“首次公开”的强证据；API 可用日介于两者之间。Ling 的时间跨了 UTC 与 CST，报告按“官方开放公告”归入 12-08，但保留 repo 的 12-07 UTC 时间，避免把“可下载”和“被宣布”混为一谈。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>为什么 12-08 看起来“很热闹”，实际只有一条真发布？</h3>
+        <ul>
+          <li><strong>NeurIPS 2026 在悉尼（12-07～12-12）：</strong>NVIDIA 把 Sigma、Cascade、STRATA、GR00T 2 等模型集中摆展台；媒体把“展会日”写成“发布日”。</li>
+          <li><strong>中文日报的聚合惯性：</strong>12-08 的日报把 12-04 的 Xing4.1、12-07 的 Vidu/Cohere、11-20 的 Hy4 一起打包，形成“模型很多”的错觉。</li>
+          <li><strong>聚合站的日期漂移：</strong>Gemini 3.8 Flash 实际是 9 月 2 日发布，12-08 的聚合稿只改了日期和标题，benchmark 仍是 9 月那套。</li>
+          <li><strong>产品发布冒充模型发布：</strong>HappyWan 是视频 API，Copilot Fusion 是路由器；两者都不是新基座，但都在 12-08 的“AI 新闻”里占头条。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>今天真正值得记录的四个变化</h3>
+        <ol>
+          <li><strong>开放权重分层：</strong>MIT 全开（Ling）、Apache 2.0（Xing4.1/Qwen4）、自定义许可（Sigma/Cascade）、API-only（M4）、权重延迟（M4/DeepSeek 顶级模型）。</li>
+          <li><strong>1M context 的架构共识：</strong>Ling 用 7:1 KDA:MLA，Xing4.1 用 MLA+DSA，Qwen4 用 GDN+QSA；纯 softmax 全层 attention 正在被混合线性注意力替代。</li>
+          <li><strong>扩散 LM 从论文走向“可下载”：</strong>Sigma 的 14 个 checkpoint 让研究者能在 12GB/24GB 显卡上复现块生成；但质量、上下文、工具链仍是研究级。</li>
+          <li><strong>安全评估成为发布闸门：</strong>MiniMax 的密码分析能力限制、OpenAI/Anthropic 的速度计、NSA 的 PQC 警告，正在把“是否开放权重”变成安全决策，而不是市场决策。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section class="section" id="timeline">
+    <div class="section-head reveal">
+      <div class="section-num">03 / TIMELINE</div>
+      <div>
+        <div class="eyebrow">Release vs attention</div>
+        <h2>时间线：发布在 12-04～12-07，回声在 12-08</h2>
+        <p class="sub">同一张时间线放三条轨道：真正可用的发布、闭源/产品事件、注意力事件。点筛选只看开源、闭源或传闻。</p>
+      </div>
+    </div>
+
+    <div class="timeline-controls reveal">
+      <button class="chip active" data-filter="all">全部</button>
+      <button class="chip" data-filter="open">开源 / 开放权重</button>
+      <button class="chip" data-filter="closed">闭源 / 产品</button>
+      <button class="chip" data-filter="pending">传闻 / 未确认</button>
+    </div>
+
+    <div class="timeline" id="timeline-list">
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-04</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">Apache 2.0</span><span class="badge blue">285B/17B</span></div>
+          <h3>中国电信 Xing4.1-Preview：285B 开放权重</h3>
+          <p>1M ctx，MLA + DeepSeek Sparse Attention，8,192 颗昇腾 910C + MindSpore 训练；SuperCLUE agent 96.2（第 3）、coding 73.3（第 3）。权重在 HF/ModelScope，API 走天翼 AI 与硅基流动（12-15 前免费）。<strong>12-08 复核：此前时间线把它标成 closed，已修正为 Apache 2.0 开放权重。</strong></p>
+        </div>
+      </article>
+      <article class="tl-item closed reveal" data-kind="closed">
+        <div class="tl-date">12-04</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge closed">math CoT</span><span class="badge open">HyProver</span></div>
+          <h3>腾讯 Hy4 原始数学思维链 + HyProver</h3>
+          <p>HYM140 的 140 道开放数学题中 Hy4 独立解 52 道，HyProver 再解 12–13 道；公开 702MB 原始轨迹（含失败）。Hy4 权重 11-20 已开，12-08 是二次报道。</p>
+        </div>
+      </article>
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-05</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">community</span><span class="badge blue">QAT/MLX</span></div>
+          <h3>Qwen4 量化生态继续膨胀</h3>
+          <p>Qwen4-35B-A3B 的 QAT 5.2-bit MLX 社区版把磁盘压到 ~34.47GiB、M5 Pro 48GB 上常驻 ~22.7GiB；官方 MTP 权重带来 15–20% 加速。不是新基座，但让 35B 在 48GB Mac 上可玩。</p>
+        </div>
+      </article>
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-07</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">open weights</span><span class="badge blue">video</span></div>
+          <h3>Vidu S3 四档权重</h3>
+          <p>Avatar Pro 132.8B/23.6B active（W4A8）、Avatar Mini 19.2B、Editing Pro 125B/15.8B、Editing Mini 12.8B；1080p 实时流，8×32GB GPU 起。非 LLM，但是 12-08 日报里最常见的“开源”邻接项。</p>
+        </div>
+      </article>
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-07</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">Apache 2.0</span><span class="badge blue">ASR</span></div>
+          <h3>Cohere Transcribe 2 / Nano</h3>
+          <p>2B ASR + 450M Nano，Apache 2.0，14 语言、词级时间戳；HF Open ASR 英文集 4.39% WER，Nano 5.22%。非 LLM，但 12-08 英文简报把它当作“当日开源发布”。</p>
+        </div>
+      </article>
+      <article class="tl-item closed reveal" data-kind="closed">
+        <div class="tl-date">12-07</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge closed">GA</span><span class="badge blue">router</span></div>
+          <h3>GitHub Copilot Fusion GA</h3>
+          <p>按 turn 选择模型、工作流（Single/Cascade/Critique）和推理档（Standard/High/Max）；AA Coding Agent Index v2.1 第 1（60 分，$4.13/任务）。只测了 Max + CLI，普通档未测。</p>
+        </div>
+      </article>
+      <article class="tl-item open reveal" data-kind="open">
+        <div class="tl-date">12-08</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge open">MIT</span><span class="badge blue">560B/25B</span></div>
+          <h3>Ling-3.2-flash 官方开放权重</h3>
+          <p>HF repo 12-07 10:55 CST 已可下载，官方公告 12-08 00:55 CST；560B total / 25B active，1M ctx，原生文本/图像/视频，575GB FP8。API 11-05 起可用，¥2/¥6/¥0.4 cached。</p>
+        </div>
+      </article>
+      <article class="tl-item closed reveal" data-kind="closed">
+        <div class="tl-date">12-08</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge closed">video API</span><span class="badge pending">not LLM</span></div>
+          <h3>阿里 HappyWan：45 秒单次直出</h3>
+          <p>480P/720P/1080P，¥0.3/0.6/1.2 每秒；支持 70 个多模态参考、首尾帧、视频延展与时间戳编辑；5 并发/500 排队。闭源，权重未放。</p>
+        </div>
+      </article>
+      <article class="tl-item pending reveal" data-kind="pending">
+        <div class="tl-date">12-08</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge pending">safety</span><span class="badge closed">M4</span></div>
+          <h3>MiniMax M4 限制升级</h3>
+          <p>安全负责人称高级密码分析只给受审研究人员，M4 权重延迟、可能因“关键安全阈值”不放；公共 API 的 hacking/cryptanalysis 能力被裁剪。DeepSeek 也在考虑对最强模型收口。</p>
+        </div>
+      </article>
+      <article class="tl-item pending reveal" data-kind="pending">
+        <div class="tl-date">12-08</div><div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="badge pending">governance</span><span class="badge blue">no model</span></div>
+          <h3>OpenAI / Anthropic “速度计”</h3>
+          <p>两家首次公开模型进展指标，但对单位和刹车阈值意见不一；Google 未披露，只引用 Hassabis 的行业 watchdog 提案。不是模型发布，是治理叙事。</p>
+        </div>
+      </article>
+    </div>
+    <p class="table-note">时间线以 Asia/Shanghai 日期归档；“发布”指权重/API 首次可用，“注意力”指媒体/社区集中报道。12-08 的开源轨道只有 Ling 一条是真·新权重；其余是 12-04～12-07 的发布在 12-08 被看见。</p>
+  </section>
+
+  <!-- ================= OPEN ================= -->
+  <section class="section" id="open">
+    <div class="section-head reveal">
+      <div class="section-num">04 / OPEN WEIGHTS</div>
+      <div>
+        <div class="eyebrow">Can you actually run it?</div>
+        <h2>开源可玩性：先看“能不能下载”，再看“能不能跑”</h2>
+        <p class="sub">“开放权重”不等于“能跑”。先问：能不能下载、能不能商用、能不能自托管、能不能改。下面按本机 4 vCPU / 7.4GB RAM / 无 GPU / 15GB 可用磁盘来判定。</p>
+      </div>
+    </div>
+
+    <div class="grid-4 reveal">
+      <div class="card tight">
+        <h4>① 能下载吗？</h4>
+        <p>Ling、Xing4.1、Qwen4、Hy4、Sigma、Cascade 都能在 HF/ModelScope 找到；M4 权重延迟，MiniMax 说可能不放；HappyWan 完全闭源。</p>
+      </div>
+      <div class="card tight">
+        <h4>② 能商用吗？</h4>
+        <p>MIT：Ling；Apache 2.0：Xing4.1、Qwen4；NVIDIA Open Model License：Sigma、Cascade；自定义/社区许可：Vidu S3。M4 目前只有受限 API。</p>
+      </div>
+      <div class="card tight">
+        <h4>③ 能自托管吗？</h4>
+        <p>Ling 需要 8×141GB 或 4×B300；Xing4.1 285B 需要多卡；Qwen4 Q4 33–36GB；Sigma 8B 需要 24GB GPU + 自定义 CUDA 代码；Cascade 8B Q4 ~5GB，是唯一接近本机的。</p>
+      </div>
+      <div class="card tight">
+        <h4>④ 能改吗？</h4>
+        <p>MIT/Apache 可以微调、蒸馏、商用；NVIDIA 许可允许研究/商用但有限制；M4 的“Cyber edition”只给受审机构；Ling 没有技术报告，改起来靠 config 和社区。</p>
+      </div>
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:18px">
+      <div class="chart-head">
+        <h3>内存阶梯：从 5GB 到 1.5TB</h3>
+        <div class="note">标注精度下的权重体积 · 对数轴 · 红线是本机 7.4GB</div>
+      </div>
+      <svg class="chart" id="mem-ladder" viewBox="0 0 860 400" role="img" aria-label="模型权重内存阶梯"></svg>
+      <div class="table-toggle-row"><button class="table-toggle" data-target="mem-table">表格视图</button></div>
+      <div class="table-wrap mini" id="mem-table" hidden>
+        <table>
+          <thead><tr><th>模型</th><th>参数</th><th>权重体积</th><th>本机 7.4GB 判定</th><th>运行时</th></tr></thead>
+          <tbody>
+            <tr><td>Nemotron-Cascade-8B</td><td>8.19B dense</td><td>5.0GB Q4 / 3.4GB IQ3</td><td><span class="badge pending">理论边缘</span></td><td>llama.cpp / Ollama</td></tr>
+            <tr><td>Nemotron-Labs-Sigma-8B</td><td>8.5B</td><td>~17GB BF16</td><td><span class="badge closed">不可</span></td><td>transformers + CUDA only</td></tr>
+            <tr><td>Qwen4-35B-A3B</td><td>56.8B stored / 3.8B active</td><td>33–36GB Q4</td><td><span class="badge closed">不可</span></td><td>llama.cpp / MLX / vLLM</td></tr>
+            <tr><td>Ling-3.2-flash</td><td>560B / 25B active</td><td>575GB FP8；~290GB Q4 估算</td><td><span class="badge closed">不可</span></td><td>vLLM / SGLang</td></tr>
+            <tr><td>Xing4.1-Preview</td><td>285B / 17B active</td><td>~570GB BF16；~143GB NVFP4</td><td><span class="badge closed">不可</span></td><td>vLLM plugin / API</td></tr>
+            <tr><td>Tencent Hy4</td><td>770B / 49B active</td><td>~1.54TB BF16</td><td><span class="badge closed">不可</span></td><td>vLLM / API</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Q4 按 ~0.5 byte/param、IQ3 按 ~0.42 byte/param 估算；MoE 的 active 参数省算力不省存储。Ling 的 575GB 是官方 FP8；Q4 体积是按 560B 总参数估算，官方未提供 GGUF。Sigma 的 8B 指 ~8.5B 参数。</p>
+    </div>
+
+    <div class="table-wrap reveal" style="margin-top:18px">
+      <table>
+        <thead><tr><th>模型</th><th>参数 / 激活</th><th>许可</th><th>最小自托管</th><th>官方运行时</th><th>本机结论</th><th>获取方式</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Ling-3.2-flash</strong></td>
+            <td>560B / 25B</td>
+            <td><span class="badge open">MIT</span></td>
+            <td>8×141GB H20-3e/H200 或 4×B300/GB300</td>
+            <td>vLLM / SGLang</td>
+            <td><span class="badge closed">不可</span></td>
+            <td>HF；Ant Ling API；OpenRouter</td>
+          </tr>
+          <tr>
+            <td><strong>Xing4.1-Preview</strong></td>
+            <td>285B / 17B</td>
+            <td><span class="badge open">Apache 2.0</span></td>
+            <td>多卡 H20/H200 级（NVFP4 约 143GB）</td>
+            <td>vLLM plugin</td>
+            <td><span class="badge closed">不可</span></td>
+            <td>HF/ModelScope；天翼 AI；硅基流动</td>
+          </tr>
+          <tr>
+            <td><strong>Qwen4-35B-A3B</strong></td>
+            <td>56.8B stored / 3.8B</td>
+            <td><span class="badge open">Apache 2.0</span></td>
+            <td>48GB Mac（QAT MLX）或 48GB GPU（Q4）</td>
+            <td>llama.cpp / MLX / vLLM</td>
+            <td><span class="badge closed">不可</span></td>
+            <td>HF；Ollama/Unsloth；API</td>
+          </tr>
+          <tr>
+            <td><strong>Tencent Hy4</strong></td>
+            <td>770B / 49B</td>
+            <td><span class="badge open">Apache 2.0*</span></td>
+            <td>数据中心多卡</td>
+            <td>vLLM</td>
+            <td><span class="badge closed">不可</span></td>
+            <td>HF/ModelScope；腾讯云 API</td>
+          </tr>
+          <tr>
+            <td><strong>Nemotron-Labs-Sigma-8B</strong></td>
+            <td>8.5B</td>
+            <td><span class="badge gated">NVIDIA Open</span></td>
+            <td>24GB GPU（BF16）</td>
+            <td>自定义 transformers（CUDA）</td>
+            <td><span class="badge closed">不可</span></td>
+            <td>HF；NVIDIA NIM/云</td>
+          </tr>
+          <tr>
+            <td><strong>Nemotron-Cascade-8B</strong></td>
+            <td>8.19B dense</td>
+            <td><span class="badge gated">NVIDIA Open</span></td>
+            <td>8–12GB GPU 或 ~8GB RAM CPU</td>
+            <td>llama.cpp / Ollama / vLLM</td>
+            <td><span class="badge pending">理论边缘</span></td>
+            <td>HF；Ollama</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-note">* Hy4 的许可证在部分来源写作 Apache 2.0，部分写作“Tencent Hy license（基于 Apache 2.0 加大规模 MaaS 条款）”；商用前以 HF 模型卡为准。Ling 的 575GB FP8 是官方数字；Q4 估算只用于判断“本机是否可能”，不代表官方量化已发布。</p>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card qwen reveal">
+        <h3>今天唯一值得“云上试”的开源模型：Ling</h3>
+        <p>560B/25B 的容量、1M ctx、原生图像/视频输入，适合长文档、跨模态检索、批处理。先走 OpenRouter 免费档（20 req/min、50 次/天）或 Ant Ling API（¥2/¥6），不要一上来自托管 8 卡。</p>
+      </div>
+      <div class="card med reveal">
+        <h3>最值得“研究”的开源模型：Sigma</h3>
+        <p>14 个 checkpoint、3B/8B、连续扩散 + 块生成；3B 在 12GB 卡上可跑，8B 需要 24GB。它不是产品，是研究平台；先读 arXiv 2610.02665 和 config，再决定是否投入。</p>
+      </div>
+      <div class="card host reveal">
+        <h3>最值得“本机试”的开源模型：Cascade 8B</h3>
+        <p>Q4_K_M 约 5.0GB、运行约 6.8GB；llama.cpp/Ollama 直接支持。7.4GB 机器会非常紧（要关掉其他进程、用 2K ctx），但它是今天唯一有可能在无 GPU 环境跑起来的“今天相关”模型。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOCAL ================= -->
+  <section class="section" id="local">
+    <div class="section-head reveal">
+      <div class="section-num">05 / LOCAL AUDIT</div>
+      <div>
+        <div class="eyebrow">Measured, not assumed</div>
+        <h2>本机可行性审计：7.4GB 到底能干什么</h2>
+        <p class="sub">这不是 benchmark，而是“能不能加载、需要多少内存、运行时是否支持”的可行性审计。环境：4 vCPU、7.4GB RAM（约 3.8GB available）、4GB swap、无 GPU、15GB 可用磁盘、llama.cpp build 375。</p>
+      </div>
+    </div>
+
+    <div class="grid-2-1">
+      <div class="card reveal">
+        <h3>审计方法</h3>
+        <ol>
+          <li><strong>权重体积：</strong>BF16 = 2 bytes/param；FP8 = 1；Q4 ≈ 0.5；IQ3 ≈ 0.42。MoE 按总参数算存储，不按 active 算。</li>
+          <li><strong>运行时开销：</strong>llama.cpp 需要权重 + KV cache + 计算 buffer；7B 级 Q4 通常要 6–8GB，14B Q4 要 10–12GB。</li>
+          <li><strong>架构支持：</strong>Ling 的 KDA/Gated MLA 需要 vLLM/SGLang（llama.cpp 上游未支持 Ling-3.2）；Sigma 的 <code>nemotron_labs_sigma</code> 需要 <code>trust_remote_code=True</code> 和 CUDA bf16，CPU 路径不可用。</li>
+          <li><strong>实际下载测试：</strong>尝试从 HF 镜像拉取 Cascade-8B IQ3_XXS（3.37GB），在采集窗口内只到 ~69MB（约 1.1MB/s），未完成；因此 Cascade 不给“实测 tok/s”，只给内存/运行时判定。</li>
+          <li><strong>本机基线：</strong>作为对照，用 llama.cpp 跑已有的 MedGemma 2 E4B Q2（3.5GB）做 24-token 冒烟：峰值 RSS 3.47GB，prompt 1.0 t/s、generation 0.2 t/s，耗时 4 分钟；纯文本输入缺少图像/模板，输出为 unused token。这说明即使 4B 级模型，本机也只适合冒烟，不适合交互。</li>
+        </ol>
+        <div class="measure-grid">
+          <div class="measure"><div class="k">HOST RAM</div><div class="v">7.4GB</div><div class="s">available ~3.8GB</div></div>
+          <div class="measure"><div class="k">SWAP</div><div class="v">4.0GB</div><div class="s">已用 1.5GB</div></div>
+          <div class="measure"><div class="k">DISK</div><div class="v">15GB</div><div class="s">可用</div></div>
+          <div class="measure"><div class="k">GPU</div><div class="v">0</div><div class="s">纯 CPU</div></div>
+          <div class="measure"><div class="k">LLAMA.CPP</div><div class="v">b375</div><div class="s">CPU build</div></div>
+          <div class="measure"><div class="k">NETWORK</div><div class="v">~1.1MB/s</div><div class="s">HF 镜像实测</div></div>
+          <div class="measure"><div class="k">LING FP8</div><div class="v">575GB</div><div class="s">磁盘都不够</div></div>
+          <div class="measure"><div class="k">4B Q2 BASELINE</div><div class="v">0.2 tok/s</div><div class="s">3.47GB RSS · 4 分钟/24 tok</div></div>
+        </div>
+      </div>
+
+      <div class="card host reveal">
+        <h3>结论：能跑什么，不能跑什么</h3>
+        <ul>
+          <li><strong>不能跑 Ling：</strong>575GB FP8 已经超过 15GB 磁盘 38 倍；Q4 估算 ~290GB，仍然差一个数量级。只能 API 或 8 卡云实例。</li>
+          <li><strong>不能跑 Sigma：</strong>8B BF16 ~17GB，且官方实现是 CUDA bf16、自定义 <code>trust_remote_code</code>；没有 CPU/GGUF/量化路径。3B 也要 12GB 级显卡。</li>
+          <li><strong>不能跑 Qwen4-35B：</strong>Q4 33–36GB；社区 QAT MLX 也要 22.7GB 常驻 + 48GB Mac。7.4GB 连 KV cache 都不够。</li>
+          <li><strong>理论边缘 Cascade-8B：</strong>Q4_K_M 5.0GB + 运行时约 6.8GB；7.4GB 机器要关掉桌面/浏览器、用 2K ctx、接受 swap。IQ3_XXS 3.37GB 更稳，但质量下降。</li>
+          <li><strong>实际可用路径：</strong>Ling 走 OpenRouter/Ant API；Sigma 租 24GB GPU；Cascade 8B 本机 Q4；Xing4.1 走硅基流动免费档（12-15 前）。</li>
+        </ul>
+        <div class="callout warn" style="margin-top:10px">
+          <strong>诚实标注：</strong>本次没有完成 Cascade 下载，Cascade 的“能/不能”是按权重体积、运行时支持和官方硬件要求推算的；作为对照，4B Q2 基线实测只有 0.2 tok/s（3.47GB RSS），说明本机即使跑小模型也只适合冒烟。下一天如果网络允许，会补上 Cascade-8B 的本机实测。
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal" style="margin-top:18px">
+      <table>
+        <thead><tr><th>模型</th><th>权重</th><th>运行内存（估）</th><th>本机判定</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>Nemotron-Cascade-8B Q4</td><td>5.0GB</td><td>~6.8GB</td><td><span class="badge pending">理论边缘</span></td><td>llama.cpp 支持；7.4GB 需极限腾内存</td></tr>
+          <tr><td>Nemotron-Cascade-8B IQ3</td><td>3.37GB</td><td>~5.0GB</td><td><span class="badge open">可尝试</span></td><td>质量下降，但能加载</td></tr>
+          <tr><td>Nemotron-Labs-Sigma-3B</td><td>~7.6GB BF16</td><td>~9GB + CUDA</td><td><span class="badge closed">不可</span></td><td>无 CPU 路径；bf16 CUDA only</td></tr>
+          <tr><td>Qwen4-35B-A3B Q4</td><td>33–36GB</td><td>~40GB</td><td><span class="badge closed">不可</span></td><td>权重就超过 RAM 5 倍</td></tr>
+          <tr><td>Ling-3.2-flash FP8</td><td>575GB</td><td>600GB+</td><td><span class="badge closed">不可</span></td><td>磁盘/内存/GPU 全不够</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note">运行内存是权重 + KV + 计算 buffer 的粗估，不含操作系统；MoE 的 active 参数只降低算力，不降低权重存储。Cascade 的 8.19B 是 dense（基于 Qwen3-8B-Base），不是 MoE。</p>
+    </div>
+  </section>
+
+  <!-- ================= LING ================= -->
+  <section class="section" id="ling">
+    <div class="section-head reveal">
+      <div class="section-num">06 / TECHNICAL DEEP DIVE · LING</div>
+      <div>
+        <div class="eyebrow">7 KDA + 1 Gated MLA, repeated 9 times</div>
+        <h2>技术深潜 ①：Ling 如何把 1M context 塞进 9 层 KV</h2>
+        <p class="sub">Ling-3.2-flash 的核心不是“560B”这个数字，而是 76 层的混合注意力：4 层 dense 之后，9 个重复块，每块 7 层 KDA（线性注意力）+ 1 层 Gated MLA（全局 softmax）。只有 Gated MLA 的 KV cache 随 context 增长。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>先看问题：全层 softmax 的 KV 账单</h3>
+        <p>标准 Transformer 每层都缓存 K/V，context 翻倍，KV cache 翻倍；1M context 下，KV cache 往往比权重还大。MLA 通过低秩压缩降低每层 KV，但仍然是“每层都随 context 增长”。Ling 的解法是<strong>把大多数层换成线性注意力</strong>：KDA 的 state 大小只与 head 维度有关，与 context 长度无关。</p>
+        <div class="gdn-formula" style="margin-top:10px">
+          KDA（Kimi Delta Attention）：<br>
+          S<sub>t</sub> = (I − β<sub>t</sub> k<sub>t</sub> k<sub>t</sub><sup>T</sup>) · Diag(α<sub>t</sub>) · S<sub>t−1</sub> + β<sub>t</sub> k<sub>t</sub> v<sub>t</sub><sup>T</sup><br>
+          o<sub>t</sub> = S<sub>t</sub><sup>T</sup> q<sub>t</sub><br>
+          <span class="hl">α<sub>t</sub> ∈ (0,1)<sup>d_k</sup>：每个特征维度独立遗忘；β<sub>t</sub>：标量写入率。</span>
+        </div>
+        <p style="margin-top:10px">直觉：KDA 维护一个“可擦写、可遗忘”的矩阵记忆 S；读的时候用 q 取，写的时候用 k/v 更新。它不需要保存历史 token 的 K/V，所以 state 是固定大小。代价是<strong>记忆容量有限</strong>，需要 Gated MLA 层做全局检索补偿。</p>
+      </div>
+      <div class="card reveal">
+        <h3>再看配比：为什么是 7:1，而不是全 KDA？</h3>
+        <p>纯线性注意力在长上下文检索、精确引用、复杂推理上会丢信息；纯 softmax 的 KV 又太贵。Ling 的选择是每 8 层放 1 层 Gated MLA，形成 7:1。Gated MLA 提供全局 softmax 注意力，并用输出门控制“读多少”：</p>
+        <div class="gdn-formula" style="margin-top:10px">
+          Gated MLA：<br>
+          ō = MLA(x)；y = W<sub>o</sub>[ σ(W<sub>g</sub>x) ⊙ ō ]<br>
+          <span class="hl">σ(W_g x)：每个 token 对 MLA 输出做通道级门控。</span>
+        </div>
+        <ul style="margin-top:10px">
+          <li><strong>4 层 dense：</strong>输入嵌入/早期特征，不参与混合比例。</li>
+          <li><strong>63 层 KDA：</strong>固定大小 state，负责大多数局部/中程建模。</li>
+          <li><strong>9 层 Gated MLA：</strong>全局 softmax + 增长 KV，负责检索与长程依赖。</li>
+          <li><strong>MoE：</strong>512 routed + 1 shared，8 routed active；25B active / 560B total。</li>
+          <li><strong>多模态：</strong>27 层 ViT（BF16）+ MLP projector → 4096 维共享空间；LM 主体是 block FP8。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="anim reveal" id="ling-anim">
+      <div class="anim-head">
+        <div>
+          <div class="t">Ling-3.2-flash · 76 层混合注意力走查</div>
+          <div class="s">4 dense + 9 × (7 KDA + 1 Gated MLA)</div>
+        </div>
+        <div class="anim-status" id="ling-status">step 0 / 9 · dense</div>
+      </div>
+      <div class="anim-stage">
+        <div class="ling-wrap">
+          <div class="ling-stack" id="ling-stack" aria-label="Ling 层堆栈"></div>
+          <div class="ling-side">
+            <div class="meter">
+              <div class="ml">KV-BEARING LAYERS</div>
+              <div class="mv" id="ling-kv">0 / 9</div>
+              <div class="mb"><i id="ling-kv-bar" style="width:0%"></i></div>
+              <div class="s">只有 Gated MLA 层的 KV 随 context 增长</div>
+            </div>
+            <div class="meter">
+              <div class="ml">KDA STATE</div>
+              <div class="mv" id="ling-state">constant</div>
+              <div class="mb"><i style="width:100%;background:var(--aqua)"></i></div>
+              <div class="s">d_k × d_v / head，与 context 长度无关</div>
+            </div>
+            <div class="meter">
+              <div class="ml">CONTEXT</div>
+              <div class="mv">1M</div>
+              <div class="mb"><i style="width:100%;background:var(--violet)"></i></div>
+              <div class="s">YaRN 外推；官方称 1M</div>
+            </div>
+            <div class="mem-step-readout" id="ling-readout"><b>Step 0 · dense 前四层。</b>输入 token 先过 4 层 dense；这里还没有 KDA/MLA 的分工。</div>
+          </div>
+        </div>
+      </div>
+      <div class="anim-controls">
+        <button data-act="play" aria-pressed="false">暂停</button>
+        <button data-act="step">单步</button>
+        <button data-act="reset">重置</button>
+        <button id="ling-mode">对照：全 MLA（假设）</button>
+        <div class="anim-status" id="ling-status-2">9 个块 · 每块 7 KDA + 1 MLA</div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card qwen reveal">
+        <h3>它解决了什么</h3>
+        <p>1M context 下，只有 9 层需要保存随 context 增长的 KV；63 层用固定 state。对长文档、代码仓库、视频帧序列，显存曲线从“每层都涨”变成“9 层涨 + 63 层平”。</p>
+      </div>
+      <div class="card med reveal">
+        <h3>它没有解决什么</h3>
+        <p>KDA state 不是免费的：每个 head 仍有 d_k × d_v 的矩阵；head 数、层数、精度都会影响常驻内存。官方没有技术报告，1M 下的检索质量、state 溢出、长程遗忘都缺少独立评测。</p>
+      </div>
+      <div class="card host reveal">
+        <h3>工程细节</h3>
+        <p>官方 SGLang 镜像 <code>lmsysorg/sglang:ling-3.2-flash</code>；8×141GB H20-3e/H200 或 4×B300/GB300；vLLM/SGLang day-0；DSpark 自推测解码（block size 5，accept &gt;3.5）在 Hopper 上约 280 tok/s @30K（厂商口径）。</p>
+      </div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:18px">
+      <strong>架构来源与不确定性：</strong>层数、专家数、hidden size 来自 HF <code>config.json</code>/模型卡；KDA 公式来自 Kimi Linear（arXiv 2510.26692）与社区架构文档；Ling 官方没有技术报告，训练数据、KDA 的具体变体、Gated MLA 的压缩维度都未公开。动画里的“9 层 KV”是架构事实，不代表“KV 内存只有 9/72”；KDA state 仍占常驻内存。
+    </div>
+  </section>
+
+  <!-- ================= SIGMA ================= -->
+  <section class="section" id="sigma">
+    <div class="section-head reveal">
+      <div class="section-num">07 / TECHNICAL DEEP DIVE · SIGMA</div>
+      <div>
+        <div class="eyebrow">Text diffusion, but in 16 continuous dimensions</div>
+        <h2>技术深潜 ②：Sigma 把文本当成图像来“去噪”</h2>
+        <p class="sub">Nemotron-Labs-Sigma 不是自回归模型：它把 32–64 个 token 组成一个块，在 16 维连续 token embedding 空间里从高斯噪声去噪，一次前向生成多个 token。权重 11-20 已发，12-07 在 NeurIPS 展示；今天被中文媒体当作“新模型”再报了一次。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>和 AR / 离散扩散的区别</h3>
+        <ul>
+          <li><strong>AR：</strong>一次一个 token，从左到右；KV cache 随生成长度增长；错误可以早发现、早回退。</li>
+          <li><strong>离散扩散（LLaDA/Dream）：</strong>在 token ID / mask 空间去噪；块内并行，但离散采样不可微，需要 mask/absorbing 过程。</li>
+          <li><strong>Sigma：</strong>在 <strong>16 维连续 embedding</strong> 空间去噪；denoiser 和 token embedding 联合学习；用 DDPM/DDIM + self-conditioning；块提交后写入标准 KV cache。</li>
+        </ul>
+        <p style="margin-top:8px">连续空间的好处：可以去噪、可以插值、可以用 score/CFG 引导；坏处：需要把连续向量重新映射回 token，训练目标更复杂，且块内错误会“横向传播”。</p>
+      </div>
+      <div class="card reveal">
+        <h3>速度与质量的账</h3>
+        <div class="table-wrap mini" style="margin-top:0">
+          <table>
+            <thead><tr><th>指标</th><th>数值</th><th>口径</th></tr></thead>
+            <tbody>
+              <tr><td>块大小</td><td>32–64 token</td><td>论文/模型卡</td></tr>
+              <tr><td>数学 tokens/forward</td><td>16</td><td>蒸馏模型</td></tr>
+              <tr><td>代码 tokens/forward</td><td>4</td><td>蒸馏模型</td></tr>
+              <tr><td>自推测加速</td><td>3.46×</td><td>8B vs AR，GB200</td></tr>
+              <tr><td>GSM8K</td><td>88.44</td><td>8B NFE-8，厂商</td></tr>
+              <tr><td>HumanEval</td><td>65.18</td><td>8B NFE-8，厂商</td></tr>
+              <tr><td>MBPP</td><td>62.60</td><td>8B NFE-8，厂商</td></tr>
+              <tr><td>AIME24 / 25</td><td>23.33 / 17.00</td><td>明显弱项</td></tr>
+              <tr><td>10 任务均值</td><td>59.14</td><td>vs NLD 59.92</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="anim reveal" id="sigma-anim">
+      <div class="anim-head">
+        <div>
+          <div class="t">Sigma-8B · 一个 32-token 块的去噪过程</div>
+          <div class="s">16-d continuous embedding · NFE 8 · block commit → KV cache</div>
+        </div>
+        <div class="anim-status" id="sigma-status">step 0 / 8 · noise</div>
+      </div>
+      <div class="anim-stage">
+        <div class="sigma-grid">
+          <div>
+            <div class="flow-meta" style="margin-bottom:6px">
+              <span>step <b id="sigma-step">0</b> / 8</span>
+              <span>NFE <b id="sigma-nfe">8</b></span>
+              <span>tok/fwd <b id="sigma-tpf">—</b></span>
+              <span>speedup <b id="sigma-speed">1.0×</b></span>
+              <span id="sigma-phase">noise</span>
+            </div>
+            <div class="flow-board" id="sigma-board" aria-label="Sigma 块去噪格子"></div>
+            <div class="flow-bar"><i id="sigma-bar" style="width:0%"></i></div>
+          </div>
+          <div class="sigma-latent-wrap">
+            <div class="ml">16-D TOKEN EMBEDDING</div>
+            <div class="latent-strip" id="sigma-latent" aria-label="16 维连续 token embedding"></div>
+            <div class="sigma-latent-note">每一根柱子是一个维度；从高斯噪声收敛到目标 token 的连续表示。块内所有位置共享同一个 denoiser。</div>
+          </div>
+        </div>
+        <div class="mem-step-readout" id="sigma-readout" style="margin-top:10px"><b>Step 0 · 全噪。</b>32 个位置都是 16 维高斯噪声；模型还不知道要写什么。</div>
+      </div>
+      <div class="anim-controls">
+        <button data-act="play" aria-pressed="false">暂停</button>
+        <button data-act="step">单步</button>
+        <button data-act="reset">重置</button>
+        <div class="anim-status" id="sigma-status-2">块内并行 · 不是从左到右</div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card med reveal">
+        <h3>真正的创新点</h3>
+        <p>不是“扩散 LM”这个概念，而是<strong>连续 16 维 token embedding + 从 AR 权重 warm-start</strong>。这让 denoiser 不必从零学语言，且块提交后能回到标准 KV cache，兼容现有推理栈的骨架。</p>
+      </div>
+      <div class="card host reveal">
+        <h3>结构性缺陷</h3>
+        <p>块内 token 是一起提交的：一个坏 token 会污染同块其他 15 个位置，错误“横向传播”；AR 是“早错早发现”，块扩散是“晚错晚发现”。在 agent/重写型任务里，省下的前向次数可能被返工吃掉。</p>
+      </div>
+      <div class="card arcus reveal">
+        <h3>能不能玩</h3>
+        <p>3B 约 12GB 显卡、8B 约 24GB；必须 <code>trust_remote_code=True</code> + CUDA bf16；没有 GGUF/CPU/量化；distilled checkpoint 的 NFE 固定（4 就是 4，不能改成 8）。适合研究，不适合生产。</p>
+      </div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:18px">
+      <strong>评测口径：</strong>Sigma 的 benchmark 全部是 NVIDIA 自己的 harness；base 8B 模型卡没有完整 benchmark 表，只有 instruct 版的 10 任务均值。AIME 23.33/17.00 是明显弱项；官方称“最快模式改的是速度，不是答案”，因为 distilled 模型的 NFE 固定，降低 NFE 不是质量旋钮。暂无第三方复现。
+    </div>
+  </section>
+
+  <!-- ================= CASCADE ================= -->
+  <section class="section" id="cascade">
+    <div class="section-head reveal">
+      <div class="section-num">08 / TECHNICAL DEEP DIVE · CASCADE</div>
+      <div>
+        <div class="eyebrow">A 14B student beating a 671B teacher</div>
+        <h2>技术深潜 ③：Cascade RL 的“配方 > 参数”</h2>
+        <p class="sub">Nemotron-Cascade 的核心不是新架构，而是训练顺序：先 RLHF，再指令跟随、数学、代码、SWE 五个阶段，每个阶段只用一个领域的 prompt，顺序级联而不是混批。14B-Thinking 在 LiveCodeBench 上超过了它的 671B 教师 DeepSeek-R1-0528。</p>
+      </div>
+    </div>
+
+    <div class="anim reveal" id="cascade-anim">
+      <div class="anim-head">
+        <div>
+          <div class="t">Cascade RL · 五阶段训练流水线</div>
+          <div class="s">RLHF → IF-RL → Math RL → Code RL → SWE RL</div>
+        </div>
+        <div class="anim-status" id="cascade-status">step 0 / 5 · SFT baseline</div>
+      </div>
+      <div class="anim-stage">
+        <div class="flow-row" id="cascade-flow">
+          <div class="flow-node" data-stage="1"><span class="fn-idx">01</span><strong>RLHF</strong><small>人类偏好对齐；14B LCB v6 63.1 → 72.3</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" data-stage="2"><span class="fn-idx">02</span><strong>IF-RL</strong><small>严格指令跟随；/think 与 /no_think 双模式</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" data-stage="3"><span class="fn-idx">03</span><strong>Math RL</strong><small>长度课程 24K → 32K → 40K</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" data-stage="4"><span class="fn-idx">04</span><strong>Code RL</strong><small>竞赛编程；Codeforces 1932</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" data-stage="5"><span class="fn-idx">05</span><strong>SWE RL</strong><small>软件工程；LCB v6 74.6</small></div>
+        </div>
+        <div class="cascade-meter">
+          <div class="cm-row"><span>LiveCodeBench v6</span><b><span id="cascade-lcb">63.1</span> / 教师 73.3</b></div>
+          <div class="cm-bar"><i id="cascade-bar" style="width:63.1%"></i><em id="cascade-teacher" style="left:73.3%"></em></div>
+          <div class="cm-note">教师 = DeepSeek-R1-0528（671B）；学生 = Nemotron-Cascade-14B-Thinking。条上的竖线是教师分数。</div>
+        </div>
+        <div class="mem-step-readout" id="cascade-readout" style="margin-top:10px"><b>Step 0 · SFT baseline。</b>14B 学生从 Qwen3-14B-Base 出发，先做多阶段 SFT；LCB v6 63.1，距离教师 73.3 还很远。</div>
+      </div>
+      <div class="anim-controls">
+        <button data-act="play" aria-pressed="false">暂停</button>
+        <button data-act="step">单步</button>
+        <button data-act="reset">重置</button>
+        <div class="anim-status" id="cascade-status-2">on-policy GRPO · no KL · 16K→32K ctx</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>为什么顺序 RL 有效？</h3>
+        <ul>
+          <li><strong>不混批：</strong>DeepSeek-R1/Qwen3 把多领域 prompt 混在一个 batch；Cascade 每个阶段只做一个领域，reward 更干净，超参更好调。</li>
+          <li><strong>RLHF 先做：</strong>论文发现 RLHF 作为前置阶段能显著提升后续推理；14B 仅 RLHF 就把 LCB v6 从 63.1 拉到 72.3。</li>
+          <li><strong>不遗忘：</strong>后续领域 RLVR 很少破坏前面领域，甚至会互相增强；这是“顺序”而不是“多任务”的关键经验。</li>
+          <li><strong>严格 on-policy：</strong>verl + GRPO，无 KL penalty；SFT 先把 ctx 从 16K 扩到 32K，数学 RL 再用 24K→32K→40K 的长度课程。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>数字与边界</h3>
+        <ul>
+          <li><strong>14B-Thinking：</strong>LCB v5 77.5（教师 74.8）、v6 74.6（教师 73.3）、Codeforces 1932（约 97.2 百分位）。</li>
+          <li><strong>IOI 2025：</strong>343.37 分，达到银牌线；但这是模拟赛制，用 128K thinking budget + 每题 50 次提交的迭代管线，不是官方现场奖牌。</li>
+          <li><strong>8B unified：</strong>LCB v5 74.3、v6 71.1、AIME24 89.5、IFEval 90.2；用 /think 与 /no_think 切换推理/直答。</li>
+          <li><strong>发布状态：</strong>论文 2025-12-15，NeurIPS 2026 最佳论文；模型和训练数据在 HF collection，NVIDIA Open Model License。不是 12-08 新发布。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:18px">
+      <strong>Insight：</strong>Cascade 是“配方 > 参数”的最强证据之一：同样的 Qwen3 底座，只改 RL 的顺序和领域切分，14B 就能在代码上超过 671B 教师。但它也说明<strong>“最佳论文”不等于“新模型”</strong>——这篇论文在 2025 年 12 月就公开了，2026 年 12 月才拿到 NeurIPS 奖。
+    </div>
+  </section>
+
+  <!-- ================= CLOSED ================= -->
+  <section class="section" id="closed">
+    <div class="section-head reveal">
+      <div class="section-num">09 / CLOSED MODELS</div>
+      <div>
+        <div class="eyebrow">No new closed LLM, but two real products</div>
+        <h2>闭源体验：没有新旗舰，只有新入口和新刹车</h2>
+        <p class="sub">12-08 没有闭源 LLM 首发。真正的闭源发布是阿里的 HappyWan 视频 API 和 GitHub 的 Copilot Fusion 路由产品；前沿 LLM 仍是 11 月的 GPT-6.2、Gemini 4、Claude Fable 5.2 等。下表把“入口、免费层、中国大陆可用性”放在一起。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>模型 / 产品</th><th>定位 / 证据</th><th>体验入口</th><th>免费层</th><th>中国大陆</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Gemini 4 Neon</strong></td>
+            <td>Google 中档主力；AA II 61.6；1M ctx</td>
+            <td>Google AI Studio、Vertex AI、Gemini app（AI Pro/Ultra）、Search AI Mode</td>
+            <td>AI Studio 有限试用；无免费 API</td>
+            <td><span class="badge closed">官方不支持</span></td>
+          </tr>
+          <tr>
+            <td><strong>Gemini 4 Carbon</strong></td>
+            <td>Google 最强推理/编程；AA II 60.1</td>
+            <td>AI Studio、Vertex AI、Gemini app（AI Ultra）、Antigravity</td>
+            <td>无免费 API；AI Ultra 订阅</td>
+            <td><span class="badge closed">官方不支持</span></td>
+          </tr>
+          <tr>
+            <td><strong>GPT-6.2 Sol</strong></td>
+            <td>日常 coding/写作/多步任务；AA II 57.3；$2/$10</td>
+            <td>ChatGPT（Plus/Pro/Business）、Codex、OpenAI API</td>
+            <td>ChatGPT 免费层有限；API 无免费</td>
+            <td><span class="badge closed">官方不支持</span></td>
+          </tr>
+          <tr>
+            <td><strong>Claude Fable 5.2 / Opus 5.5</strong></td>
+            <td>Fable 5.2 AA 64.8（当前最高）；Opus 5.5 AA 59.1</td>
+            <td>claude.ai、Anthropic API、Amazon Bedrock、Google Vertex AI</td>
+            <td>claude.ai 有限免费层；API 付费</td>
+            <td><span class="badge closed">官方不支持</span></td>
+          </tr>
+          <tr>
+            <td><strong>GLM-5.4</strong></td>
+            <td>智谱旗舰；750B Loop Transformer；AA II 42；权重未开</td>
+            <td>Z.ai API、GLM Coding Plan、SCNet、OrcaRouter</td>
+            <td>有试用额度；Coding Plan 订阅</td>
+            <td><span class="badge open">可用</span></td>
+          </tr>
+          <tr>
+            <td><strong>Step 5</strong></td>
+            <td>阶跃旗舰；600B/27B；AA II 40；$1/$2.70</td>
+            <td>StepFun API、Qoder、Command Code</td>
+            <td>API 试用；无免费长期层</td>
+            <td><span class="badge open">可用</span></td>
+          </tr>
+          <tr>
+            <td><strong>Kimi K3.1 Pro</strong></td>
+            <td>Moonshot 旗舰；AA II 46.6；1M ctx；agentic 强</td>
+            <td>Kimi app、Moonshot API、OpenRouter</td>
+            <td>Kimi app 免费层；API 付费</td>
+            <td><span class="badge open">可用</span></td>
+          </tr>
+          <tr>
+            <td><strong>MiniMax M4</strong></td>
+            <td>2.74T/66B；AA II 46.7；高级密码分析受限</td>
+            <td>MiniMax API；Cyber edition 仅受审机构</td>
+            <td>无免费长期层；公共 API 能力裁剪</td>
+            <td><span class="badge open">可用（受限）</span></td>
+          </tr>
+          <tr>
+            <td><strong>Xing4.1-Preview</strong></td>
+            <td>285B/17B；Apache 2.0 开放权重；1M ctx</td>
+            <td>天翼 AI 开放平台、硅基流动、星辰 TokenHub</td>
+            <td>硅基流动 12-15 前免费；平台 10 亿 token 活动</td>
+            <td><span class="badge open">可用</span></td>
+          </tr>
+          <tr>
+            <td><strong>HappyWan</strong></td>
+            <td>45 秒单次直出视频；480P/720P/1080P</td>
+            <td>阿里云 Model Studio、happywan.cn、Qwen AI、LibTV、Flova</td>
+            <td>无免费长期层；按秒计费</td>
+            <td><span class="badge open">可用</span></td>
+          </tr>
+          <tr>
+            <td><strong>Copilot Fusion</strong></td>
+            <td>按 turn 路由模型/工作流；AA Coding Agent #1（60 分，$4.13/任务）</td>
+            <td>GitHub Copilot（GA 到所有计划，CLI/IDE）</td>
+            <td>随 Copilot 计划；Max 档需更高计划</td>
+            <td><span class="badge pending">部分可用</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-note">“官方不支持中国大陆”指厂商官网/API 的直接服务区域；第三方路由可能可用，但涉及 ToS、数据出境、支付和延迟风险，报告不推荐作为生产依赖。AA 分数为 Artificial Analysis Intelligence Index v5.0.2，端点/thinking 档不同会有 ±1–2 分差异。</p>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card m4 reveal">
+        <h3>HappyWan：今天唯一“真发布”的闭源模型</h3>
+        <p>45 秒单次直出，70 个多模态参考，480P/720P/1080P；¥0.3/0.6/1.2 每秒，45 秒 1080P 约 ¥54。5 并发/500 排队。它是视频模型，不是 LLM；权重未放，只能 API。</p>
+      </div>
+      <div class="card qwen reveal">
+        <h3>Copilot Fusion：路由层的胜利</h3>
+        <p>不是更强的基座，而是按 turn 选模型/工作流/推理档；AA Coding Agent Index 60 分、$4.13/任务、7.7M tokens、30 分钟。95% prompt-cache 命中。注意：只测了 Max + CLI，普通档未测。</p>
+      </div>
+      <div class="card host reveal">
+        <h3>刹车仪表盘：没有模型的发布</h3>
+        <p>OpenAI/Anthropic 首次公开模型进展指标，但对单位和阈值意见不一；Google 未披露。MiniMax/DeepSeek 在讨论收口。闭源前沿的竞争，暂时从“模型能力”转向“治理叙事”。</p>
+      </div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:18px">
+      <strong>体验建议：</strong>同一条 prompt 至少在两个入口跑：① Gemini 4 Neon（长上下文/搜索）；② GPT-6.2 Sol 或 Claude Fable 5.2（coding/写作）；③ GLM-5.4 / Step 5 / Kimi K3.1 Pro（中文/成本敏感）；④ Xing4.1-Preview（国产开放权重，硅基流动 12-15 前免费）。记录 thinking tokens、首 token 延迟、失败重试次数，而不是只记“感觉聪明”。
+    </div>
+  </section>
+
+  <!-- ================= EVALS ================= -->
+  <section class="section" id="evals">
+    <div class="section-head reveal">
+      <div class="section-num">10 / EVALS</div>
+      <div>
+        <div class="eyebrow">What the numbers actually support</div>
+        <h2>评测全景：把“跑分”拆成证据等级</h2>
+        <p class="sub">今天的模型分四类：厂商自测（Ling 的大部分 benchmark、Sigma、HappyWan）、独立 meta-eval（Ling 的 AA II、Copilot Fusion 的 AA index）、论文/最佳论文（Cascade）、社区 hands-on（Ling 的延迟与工具调用）。把它们放进同一张表，是 category error。</p>
+      </div>
+    </div>
+
+    <div class="chart-card reveal">
+      <div class="chart-head">
+        <h3>AA Intelligence Index：Ling 在什么位置</h3>
+        <div class="note">Artificial Analysis v5.0.2 口径 · 越高越聪明 · 颜色区分开放/闭源/API</div>
+      </div>
+      <svg class="chart" id="aa-bars" viewBox="0 0 860 500" role="img" aria-label="AA Intelligence Index 条形图"></svg>
+      <div class="chart-legend">
+        <span class="key"><i style="background:#e76624"></i>闭源旗舰</span>
+        <span class="key"><i style="background:#338ced"></i>开放权重 / 可自托管</span>
+        <span class="key"><i style="background:#9887ef"></i>API-only / 权重未放</span>
+        <span class="key"><i style="background:#00a888"></i>端侧 / 小模型</span>
+      </div>
+      <div class="table-toggle-row"><button class="table-toggle" data-target="aa-table-1208">表格视图</button></div>
+      <div class="table-wrap mini" id="aa-table-1208" hidden>
+        <table>
+          <thead><tr><th>模型</th><th>AA II</th><th>类型</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Fable 5.2</td><td>64.8</td><td>闭源</td><td>当前最高；$26.54/任务</td></tr>
+            <tr><td>Gemini 4 Neon xhigh</td><td>61.6</td><td>闭源</td><td>$6.44/任务</td></tr>
+            <tr><td>Gemini 4 Carbon high</td><td>60.1</td><td>闭源</td><td>~$4.90/任务</td></tr>
+            <tr><td>Claude Opus 5.5</td><td>59.1</td><td>闭源</td><td>$10.04/任务</td></tr>
+            <tr><td>GPT-6.2 Sol</td><td>57.3</td><td>闭源</td><td>$1.01/任务</td></tr>
+            <tr><td>MiniMax M4</td><td>46.7</td><td>API-only</td><td>权重延迟</td></tr>
+            <tr><td>Kimi K3.1 Pro</td><td>46.6</td><td>闭源/API</td><td>$3.68/任务</td></tr>
+            <tr><td>GLM-5.4</td><td>42</td><td>闭源/API</td><td>权重未开</td></tr>
+            <tr><td>Step 5</td><td>40</td><td>闭源/API</td><td>600B/27B</td></tr>
+            <tr><td>Tencent Hy4</td><td>35</td><td>开放权重</td><td>770B/49B</td></tr>
+            <tr><td>Ling-3.2-flash</td><td>33</td><td>开放权重</td><td>560B/25B；MIT</td></tr>
+            <tr><td>DeepSeek V4.1 Flash</td><td>32</td><td>开放权重</td><td>对比基线</td></tr>
+            <tr><td>Qwen4-35B-A3B</td><td>24.7</td><td>开放权重</td><td>Apache 2.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">AA 版本更新会重跑/重加权，跨版本分数不可直接相减。Ling 的 33 是 AA 独立 index；模型卡里的 DeepSWE/Terminal-Bench/GDP.pdf 是厂商自测。Hy4 的 35、DeepSeek V4.1 Flash 的 32 用于定位，不代表同一 harness 的严格对比。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>Ling：厂商 benchmark vs 社区 hands-on</h3>
+        <div class="table-wrap mini" style="margin-top:0">
+          <table>
+            <thead><tr><th>维度</th><th>数字</th><th>谁跑的</th></tr></thead>
+            <tbody>
+              <tr><td>AA Intelligence Index</td><td>33（Ling-3.1 30）</td><td>Artificial Analysis</td></tr>
+              <tr><td>DeepSWE</td><td>72.1%（↑59.7%）</td><td>厂商</td></tr>
+              <tr><td>Terminal-Bench-Science 0.1</td><td>19.1%（↑4.3%）</td><td>厂商</td></tr>
+              <tr><td>GDP.pdf all-pass</td><td>24.8%（↑12.6%）</td><td>厂商</td></tr>
+              <tr><td>OmniDocBench 1.5</td><td>92.1</td><td>厂商</td></tr>
+              <tr><td>平均延迟</td><td>121–151s</td><td>llmtest.io</td></tr>
+              <tr><td>6 个 one-shot</td><td>6/6 成功，76 分钟</td><td>hypeorcode</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note-line" style="margin-top:8px">社区最集中的两条批评：① benchmark 只挑视觉/文档，缺少文本推理对比，疑似 cherry-picking；② 长上下文工具调用在 ~20% context 就开始“卡住”，出现大量 <code>\n\n\n\n</code>。优点：MIT、1M ctx、多模态、免费档可用。</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>证据阶梯：谁跑的数字？</h3>
+        <div class="evidence">
+          <div class="ev-row"><div class="ev-name">Ling（厂商）</div><div class="ev-track"><i class="vendor" style="width:33%"></i></div><div class="ev-status">vendor</div></div>
+          <div class="ev-row"><div class="ev-name">Ling（AA）</div><div class="ev-track"><i class="indep" style="width:100%"></i></div><div class="ev-status">independent</div></div>
+          <div class="ev-row"><div class="ev-name">Sigma</div><div class="ev-track"><i class="paper" style="width:66%"></i></div><div class="ev-status">paper, no re-run</div></div>
+          <div class="ev-row"><div class="ev-name">Cascade</div><div class="ev-track"><i class="paper" style="width:90%"></i></div><div class="ev-status">peer-reviewed</div></div>
+          <div class="ev-row"><div class="ev-name">Copilot Fusion</div><div class="ev-track"><i class="indep" style="width:80%"></i></div><div class="ev-status">AA index</div></div>
+          <div class="ev-row"><div class="ev-name">HappyWan</div><div class="ev-track"><i class="vendor" style="width:25%"></i></div><div class="ev-status">vendor</div></div>
+        </div>
+        <div class="ev-legend"><span><i style="background:#e76624"></i>厂商内部</span><span><i style="background:#338ced"></i>论文/技术报告</span><span><i style="background:#00a888"></i>独立 meta-eval</span></div>
+        <p class="note-line" style="margin-top:8px">“论文”不等于独立复现：Sigma 的对比表是 NVIDIA 自己跑的；Cascade 经过 NeurIPS 评审，但 IOI 是模拟赛制；Copilot Fusion 的 AA index 只覆盖 Max + CLI。</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>社区反馈：五条最值得听的质疑</h3>
+        <div class="quote">“benchmark 里 DeepSeek 1017 和 GLM 5.3 都快和 Opus 5 Max 同级了，这不可信。”<cite>— r/LLM 对 Ling 发布帖的高赞质疑</cite></div>
+        <div class="quote">“工具调用在 20% context 就开始窒息，大量空行然后挂起。”<cite>— r/LLM 用户对 Ling 长上下文的实测</cite></div>
+        <div class="quote">“免费但很慢：平均 121–151 秒，DeepSeek V4.1 Flash 是 11.6 秒。”<cite>— llmtest.io 的 Ling hands-on</cite></div>
+        <div class="quote">“这是研究发布，不是产品；3B 值得一张 12GB 卡，8B 要 24GB，别放进 serving path。”<cite>— dev.to 对 Sigma 的评价</cite></div>
+        <div class="quote">“块内错误会横向传播：一个坏 token 让另外 15 个一起错；AR 早错早发现，块扩散晚错晚发现。”<cite>— 腾讯云开发者对块生成的结构性批评</cite></div>
+      </div>
+      <div class="card reveal">
+        <h3>成本 / 任务：比单价更诚实</h3>
+        <ul>
+          <li><strong>Ling API：</strong>官方 ¥2/¥6/¥0.4 cached；OpenRouter $0.30/$0.90/$0.06；免费档 20 req/min、50 次/天（&lt;10 credits）。</li>
+          <li><strong>Ling 自托管：</strong>8×141GB 或 4×B300；按云价，单小时成本远高于 API，除非你有稳定高吞吐。</li>
+          <li><strong>Sigma：</strong>3B/8B 单卡可跑，但只有 CUDA bf16；研究成本是 GPU 小时，不是 token。</li>
+          <li><strong>Cascade：</strong>8B Q4 本机可尝试；14B 需要 24GB 级 GPU；训练配方开源，复现成本主要是 RL 算力。</li>
+          <li><strong>Copilot Fusion：</strong>$4.13/任务（Max），比 Claude Code + Opus 5.5 的 $12.61 低 67%；但只测了 Max + CLI。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:18px">
+      <h3>八条 Insight</h3>
+      <ol class="insight-list">
+        <li><strong>“开放权重”正在分层。</strong>MIT 全开（Ling）、Apache 2.0（Xing4.1/Qwen4）、自定义许可（Sigma/Cascade）、API-only（M4）、权重延迟（M4/DeepSeek 顶级）。买之前先问“是哪一层”，不要只看“open”这个词。</li>
+        <li><strong>Ling 是“开放权重 + 闭源配方”。</strong>权重可下载、可商用、可微调；但没有技术报告，训练数据/配方/评测细节缺失。它降低了“用”的门槛，没有降低“懂”的门槛。</li>
+        <li><strong>1M context 的默认答案变成混合线性注意力。</strong>Ling 7:1 KDA:MLA、Xing4.1 MLA+DSA、Qwen4 GDN+QSA；纯 softmax 全层 attention 在 1M 下太贵。下一轮竞争是“线性层比例”和“全局层位置”，不是单纯堆层数。</li>
+        <li><strong>KDA 省的是“随 context 增长”的 KV，不是全部内存。</strong>63 层仍有固定 state；head 数、d_k、d_v、精度决定常驻内存。把“9 层 KV”理解成“KV 只有 9/72”会低估显存。</li>
+        <li><strong>扩散 LM 的速度是真的，质量是研究级。</strong>Sigma 16 token/forward、3.46× 加速很亮眼；但 AIME 23/17、10 任务均值 59.14 没超过前代，4K ctx、GPU-only、无 GGUF/量化。块内错误横向传播是结构性缺陷，不是调参能解决的。</li>
+        <li><strong>Cascade 证明“配方 > 参数”。</strong>14B 在 LCB 上超过 671B 教师，RLHF 前置阶段单独贡献 9.2 分；但这是 2025 年的论文，2026 年才颁奖。不要把“最佳论文”当“新发布”。</li>
+        <li><strong>闭源前沿的新闻从模型转向治理。</strong>12-08 没有新闭源 LLM；OpenAI/Anthropic 在谈速度计，MiniMax/DeepSeek 在谈收口，Google 没披露。产品层创新（Copilot Fusion 路由、HappyWan 视频）比基座发布更活跃。</li>
+        <li><strong>评测要按任务形状，不按总分。</strong>Ling 的 33 分是中游，但 1M ctx + 多模态 + MIT 在批处理场景有价值；Sigma 的 59.14 是 4K ctx 的短任务；Cascade 的 IOI 是模拟赛制；Copilot Fusion 只测了 Max + CLI。先问“谁跑的、跑的是什么”，再看数字。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= DECISION ================= -->
+  <section class="section" id="decision">
+    <div class="section-head reveal">
+      <div class="section-num">11 / DECISION</div>
+      <div>
+        <div class="eyebrow">Choose by constraint, not by leaderboard</div>
+        <h2>选型：按内存、任务和合规，不按“最强”</h2>
+        <p class="sub">12-08 只有一个新开放权重 LLM，所以选型表的变化不大；真正变化的是“开放权重”的许可/安全状态。下面给的是约束优先的建议。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>场景</th><th>首选</th><th>备选</th><th>不要用</th><th>理由</th></tr></thead>
+        <tbody>
+          <tr><td>长文档 / 跨模态批处理</td><td>Ling-3.2-flash API</td><td>Xing4.1-Preview（硅基流动免费档）</td><td>本机自托管 Ling</td><td>1M ctx + 图像/视频输入；575GB 不是单机能碰的</td></tr>
+          <tr><td>成本敏感的 coding / agent</td><td>DeepSeek V4.1 Flash / Qwen4 API</td><td>GLM-5.4 / Step 5</td><td>为 Ling 的 33 分付 frontier 价</td><td>Ling 的 AA 33 是中游，延迟 121–151s</td></tr>
+          <tr><td>本机 CPU 实验</td><td>Cascade-8B IQ3/Q4</td><td>更小的 4B Q2 基线</td><td>Ling / Sigma / Qwen4</td><td>只有 Cascade 8B 在 7.4GB 边缘；其余差一个数量级</td></tr>
+          <tr><td>48GB Mac 本地</td><td>Qwen4-35B-A3B QAT MLX</td><td>Qwen4 Q4 + llama.cpp</td><td>Ling Q4（~290GB）</td><td>22.7GB 常驻 + PLE SSD offload；生态成熟</td></tr>
+          <tr><td>扩散 LM 研究</td><td>Sigma-3B（12GB GPU）</td><td>Sigma-8B（24GB GPU）</td><td>生产 serving</td><td>连续扩散 + 块生成；质量、ctx、工具链都未成熟</td></tr>
+          <tr><td>数学 / 代码推理研究</td><td>Cascade-14B-Thinking（24GB GPU）</td><td>Cascade-8B（12GB GPU）</td><td>把 IOI 模拟分当官方奖牌</td><td>五阶段 RL 配方 + 训练数据全开；14B 超 671B 教师</td></tr>
+          <tr><td>视频生成</td><td>HappyWan API（1080P ¥1.2/s）</td><td>Vidu S3 自托管（8×32GB）</td><td>用 LLM 做视频</td><td>45 秒单次直出；闭源 vs 开放权重两条路</td></tr>
+          <tr><td>编码 agent 路由</td><td>Copilot Fusion Max</td><td>Claude Code + Fable 5.2</td><td>只看 Fusion 的 60 分不看 Max 档</td><td>AA index #1、$4.13/任务；但只测了 Max + CLI</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-4" style="margin-top:18px">
+      <div class="card tight reveal">
+        <h3>如果只有 7.4GB RAM</h3>
+        <p>首选 Cascade-8B IQ3（3.37GB）做冒烟；Q4 要关掉其他进程。Ling/Sigma/Qwen4 不要碰本地，直接用 API。</p>
+      </div>
+      <div class="card tight reveal">
+        <h3>如果有 24GB GPU</h3>
+        <p>Sigma-8B（BF16 ~17GB）和 Cascade-14B（Q4 ~9GB）都能跑；Ling 仍然不够，Qwen4 Q4 也不够（33–36GB）。</p>
+      </div>
+      <div class="card tight reveal">
+        <h3>如果有 8×141GB</h3>
+        <p>Ling FP8 可以自托管；Xing4.1 NVFP4 约 143GB，4 卡级；Hy4 770B 仍需更多卡。先算吞吐再算单价。</p>
+      </div>
+      <div class="card tight reveal">
+        <h3>如果不想运维</h3>
+        <p>Ling 走 OpenRouter/Ant API；Xing4.1 走硅基流动；前沿闭源走官方 API。把“权重”当备份，不把“自托管”当默认。</p>
+      </div>
+    </div>
+
+    <div class="callout good reveal" style="margin-top:18px">
+      <strong>一句话选型：</strong>要长上下文多模态、且能接受 33 分中游 → Ling API；要本机跑 → Cascade-8B；要研究扩散 → Sigma-3B；要视频 → HappyWan；要编码 agent 性价比 → Copilot Fusion Max；要国产开放权重 → Xing4.1-Preview。不要为了“开源”两个字，把 575GB 下载到 15GB 磁盘上。
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="section" id="sources">
+    <div class="section-head reveal">
+      <div class="section-num">12 / SOURCES</div>
+      <div>
+        <div class="eyebrow">Primary sources, secondary coverage, and caveats</div>
+        <h2>来源、口径与事实核查</h2>
+        <p class="sub">采集截止：2026-12-09 03:30 Asia/Shanghai（2026-12-08 19:30 UTC）。发布日以 HF repo 创建时间、官方 blog/论文、API 可用日为准；媒体日只作注意力参考。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>一手来源</h3>
+        <ul class="source-list">
+          <li><a href="https://huggingface.co/inclusionAI/Ling-3.2-flash">HF · inclusionAI/Ling-3.2-flash（模型卡 / config）</a></li>
+          <li><a href="https://developer.ant-ling.com/en/docs/models/price/">Ant Ling · 官方价格（¥2/¥6/¥0.4）</a></li>
+          <li><a href="https://openrouter.ai/inclusionai/ling-3.2-flash:free">OpenRouter · Ling-3.2-flash free</a></li>
+          <li><a href="https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4">HF · Xing4.1-Preview-NVFP4</a></li>
+          <li><a href="https://www.teleai.com.cn/product/Xing4-1-Preview">天翼 AI · Xing4.1-Preview</a></li>
+          <li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">HF · Qwen4-35B-A3B</a></li>
+          <li><a href="https://huggingface.co/Bill09219/Qwen4-35B-A3B-QAT-5.2bit-MLX">HF · Qwen4 QAT 5.2-bit MLX（社区）</a></li>
+          <li><a href="https://research.nvidia.com/labs/genair/sigma/">NVIDIA · Nemotron-Labs-Sigma 项目页</a></li>
+          <li><a href="https://arxiv.org/abs/2610.02665">arXiv 2610.02665 · Large Language Continuous Diffusion Models</a></li>
+          <li><a href="https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B">HF · nvidia/Nemotron-Labs-Sigma-8B</a></li>
+          <li><a href="https://arxiv.org/abs/2512.13607">arXiv 2512.13607 · Nemotron-Cascade</a></li>
+          <li><a href="https://huggingface.co/collections/nvidia/nemotron-cascade">HF · Nemotron-Cascade collection</a></li>
+          <li><a href="https://blogs.nvidia.com/blog/neurips-open-models-research/">NVIDIA blog · NeurIPS 2026 open models（12-07）</a></li>
+          <li><a href="https://arxiv.org/abs/2510.26692">arXiv 2510.26692 · Kimi Linear（KDA 来源）</a></li>
+          <li><a href="https://github.com/hwilner/kimi-delta-attention/blob/main/docs/ARCHITECTURE.md">KDA 架构文档（社区）</a></li>
+          <li><a href="https://www.alibabacloud.com/help/en/model-studio/happywan">阿里云 · HappyWan 文档</a></li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>评测、闭源入口与二次报道</h3>
+        <ul class="source-list">
+          <li><a href="https://artificialanalysis.ai/">Artificial Analysis · Intelligence Index</a></li>
+          <li><a href="https://llmtest.io/blog/ling-3-2-flash-review-2026">llmtest.io · Ling-3.2-flash hands-on（延迟）</a></li>
+          <li><a href="https://hypeorcode.com/models/ling-3-2-flash/">hypeorcode · Ling 6 个 one-shot 测试</a></li>
+          <li><a href="https://www.reddit.com/r/LLM/comments/1xrtf2b/ling32flash_released_560b_total_25b_active_native/">r/LLM · Ling-3.2-flash 发布讨论</a></li>
+          <li><a href="https://www.orcarouter.ai/zh-CN/blog/ling-3-2-flash-open-weights">OrcaRouter · Ling 575GB / 硬件要求</a></li>
+          <li><a href="https://www.marktechpost.com/2026/11/20/nvidia-nemotron-labs-sigma-continuous-diffusion-language-model/">MarkTechPost · Sigma（11-20）</a></li>
+          <li><a href="https://www.i-scoop.eu/nemotron-labs-sigma/">i-scoop · Sigma 的“速度不是答案”</a></li>
+          <li><a href="https://dev.to/shamuddin/nemotron-labs-sigma-open-diffusion-lms-you-can-run-now-6ei">dev.to · Sigma 本地运行与限制</a></li>
+          <li><a href="https://www.orcarouter.ai/zh-CN/blog/nemotron-labs-sigma-distill-vs-nemotron-labs-sigma">OrcaRouter · Sigma distill vs base</a></li>
+          <li><a href="https://alphasignal.ai/news/nvidia-s-nemotron-cascade-14b-beats-a-671b-model-on-coding-benchmarks">AlphaSignal · Cascade 14B vs 671B</a></li>
+          <li><a href="https://eu.36kr.com/en/p/4103331444328201">36Kr · NeurIPS best paper / Cascade</a></li>
+          <li><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">GitHub blog · Copilot Fusion #1</a></li>
+          <li><a href="https://dev.to/paullovelace/github-copilot-fusion-is-now-generally-available-the-multi-model-router-that-tops-the-coding-agent-opi">dev.to · Copilot Fusion GA</a></li>
+          <li><a href="https://www.ecns.cn/cns-wire/2026-12-08/detail-ihfnvnhe3779775.shtml">ECNS · HappyWan（12-08）</a></li>
+          <li><a href="https://www.tmtpost.com/8232553.html">钛媒体 · HappyWan 价格与算力账</a></li>
+          <li><a href="https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head">SCMP · MiniMax M4 限制</a></li>
+          <li><a href="https://www.afp.com/es/node/3856775">AFP · OpenAI/Anthropic 速度计（12-08）</a></li>
+          <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/">Google blog · Gemini 3.8 Flash（09-02，日期审计用）</a></li>
+          <li><a href="https://www.gatewebsite.com/zh/news/detail/gemini-38-flash-launches-with-software-engineering-and-agentic-task-gains-26144840">Gate · 12-08 的 Gemini 3.8 Flash 重发（日期错位样本）</a></li>
+          <li><a href="https://huggingface.co/GensPI/Vidu-S3">HF · GensPI/Vidu-S3（12-07）</a></li>
+          <li><a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0">HF · Cohere Transcribe 2.0（12-07）</a></li>
+          <li><a href="https://m.ithome.com/html/1037073.htm">IT之家 · 腾讯 Hy4/HyProver</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:18px">
+      <strong>事实核查声明：</strong>① Ling 的 560B/25B、575GB FP8、1M ctx、MIT、63 KDA + 9 Gated MLA + 4 dense 来自 HF 模型卡/config；厂商 benchmark 未独立复现；AA II 33 来自 Artificial Analysis。② Ling 的 repo 创建时间为 12-07 02:55 UTC，官方开放公告约 12-08 00:55 CST；API 11-05 已可用，报告按“官方公告”归入 12-08。③ Sigma 的权重 11-20 已发，12-07 NeurIPS 展示；所有 benchmark 为 NVIDIA 自测，AIME 23.33/17.00 是弱项；无第三方复现。④ Cascade 论文 2025-12-15，NeurIPS 2026 最佳论文；IOI 343.37 是模拟赛制（128K thinking + 50 次提交），不是官方奖牌。⑤ Xing4.1-Preview 为 12-04 发布、Apache 2.0 开放权重；此前时间线误标 closed，已修正。⑥ Gemini 3.8 Flash 官方发布为 2026-09-02，12-08 的“发布”是聚合站日期漂移。⑦ HappyWan 是闭源视频 API，Copilot Fusion 是产品/路由器，二者都不是 LLM 基座。⑧ 本机未完成 Cascade GGUF 下载（镜像 ~1.1MB/s），没有 tok/s 实测；所有本机判定为内存/运行时推算。
+    </div>
+
+    <div class="callout reveal" style="margin-top:10px">
+      <strong>方法与复现：</strong>本报告为单文件 HTML，无 CDN、无追踪；图表/动画由内联 SVG/CSS/JS 生成。构建命令：<code>python3 build.py</code>。本机审计记录在 <code>local-test/README.md</code>，未提交模型权重。
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>LLM 雷达 · 公开信息整理与技术分析，不构成采购/投资/安全建议。模型/价格/可用性可能随时变化，引用前请回到一手来源核对。</div>
+    <div class="mono">2026-12-08 · single-file HTML · no CDN · no tracking</div>
+  </footer>
+
+</main>
+
+<script>
+/* ==========================================================================
+   LLM Radar 2026-12-08 — interactions & self-contained animations
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SVGNS = 'http://www.w3.org/2000/svg';
+
+  function svgEl(tag, attrs, text) {
+    const n = document.createElementNS(SVGNS, tag);
+    if (attrs) Object.keys(attrs).forEach((k) => n.setAttribute(k, attrs[k]));
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  /* ---------- tooltip ---------- */
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  document.body.appendChild(tooltip);
+
+  function showTip(target, x, y) {
+    const text = target.getAttribute('data-tip');
+    if (!text) return;
+    tooltip.textContent = text;
+    tooltip.classList.add('show');
+    const pad = 14;
+    const rect = tooltip.getBoundingClientRect();
+    let left = x + pad;
+    let top = y + pad;
+    if (left + rect.width > window.innerWidth - 8) left = x - rect.width - pad;
+    if (top + rect.height > window.innerHeight - 8) top = y - rect.height - pad;
+    tooltip.style.left = Math.max(8, left) + 'px';
+    tooltip.style.top = Math.max(8, top) + 'px';
+  }
+
+  function hideTip() { tooltip.classList.remove('show'); }
+
+  document.addEventListener('mouseover', (e) => {
+    const t = e.target.closest('[data-tip]');
+    if (t) showTip(t, e.clientX, e.clientY);
+  });
+  document.addEventListener('mousemove', (e) => {
+    const t = e.target.closest('[data-tip]');
+    if (t) showTip(t, e.clientX, e.clientY);
+  });
+  document.addEventListener('mouseout', (e) => {
+    if (e.target.closest('[data-tip]')) hideTip();
+  });
+  document.addEventListener('focusin', (e) => {
+    const t = e.target.closest('[data-tip]');
+    if (t) {
+      const r = t.getBoundingClientRect();
+      showTip(t, r.left + r.width / 2, r.top);
+    }
+  });
+  document.addEventListener('focusout', hideTip);
+
+  /* ---------- reveal ---------- */
+  const revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('in'));
+  }
+
+  /* ---------- progress ---------- */
+  const progress = $('#progress');
+  function onScroll() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - window.innerHeight;
+    const p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    if (progress) progress.style.width = p.toFixed(2) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- nav active ---------- */
+  const navLinks = $$('.nav-links a');
+  const sections = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    const navIO = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+    sections.forEach((s) => navIO.observe(s));
+  }
+
+  /* ---------- animation registry ---------- */
+  const anims = {};
+
+  function makeAnim(id, opts) {
+    const root = document.getElementById(id);
+    if (!root) return null;
+    let timer = null;
+    let playing = false;
+    let userPaused = false;
+    let index = 0;
+
+    function setPlaying(v) {
+      playing = v;
+      const btn = root.querySelector('[data-act="play"]');
+      if (btn) {
+        btn.textContent = v ? '暂停' : '播放';
+        btn.setAttribute('aria-pressed', String(v));
+      }
+    }
+
+    function tick() {
+      try {
+        index = opts.tick(index);
+      } catch (err) {
+        /* keep page alive */
+      }
+    }
+
+    function play() {
+      if (playing) return;
+      if (reduceMotion) { tick(); setPlaying(false); return; }
+      setPlaying(true);
+      timer = window.setInterval(tick, opts.interval || 1400);
+    }
+
+    function pause() {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+      setPlaying(false);
+    }
+
+    function step() {
+      pause();
+      userPaused = true;
+      tick();
+    }
+
+    function reset() {
+      pause();
+      userPaused = false;
+      index = 0;
+      if (opts.reset) opts.reset();
+    }
+
+    root.querySelectorAll('[data-act="play"]').forEach((b) => b.addEventListener('click', () => {
+      if (playing) { userPaused = true; pause(); } else { userPaused = false; play(); }
+    }));
+    root.querySelectorAll('[data-act="step"]').forEach((b) => b.addEventListener('click', step));
+    root.querySelectorAll('[data-act="reset"]').forEach((b) => b.addEventListener('click', reset));
+
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !userPaused && !playing) play();
+          if (!entry.isIntersecting && playing) pause();
+        });
+      }, { threshold: 0.2 });
+      io.observe(root);
+    }
+
+    if (opts.reset) opts.reset();
+    anims[id] = { play, pause, step, reset, root };
+    return anims[id];
+  }
+
+  /* ======================================================================
+     1. Ling 3.2 flash — 4 dense + 9 × (7 KDA + 1 Gated MLA)
+     ====================================================================== */
+  (function ling() {
+    const root = $('#ling-anim');
+    if (!root) return;
+    const stack = $('#ling-stack');
+    const kvEl = $('#ling-kv');
+    const kvBar = $('#ling-kv-bar');
+    const readout = $('#ling-readout');
+    const status = $('#ling-status');
+    const modeBtn = $('#ling-mode');
+
+    const blocks = [];
+    // dense prelude
+    const dense = document.createElement('div');
+    dense.className = 'ling-dense';
+    dense.innerHTML = '<span>4 × dense</span><span>input / early features</span>';
+    stack.appendChild(dense);
+
+    for (let b = 1; b <= 9; b++) {
+      const row = document.createElement('div');
+      row.className = 'ling-block';
+      row.dataset.block = String(b);
+      const label = document.createElement('div');
+      label.className = 'lb';
+      label.textContent = 'B' + b;
+      const cells = document.createElement('div');
+      cells.className = 'ling-cells';
+      for (let i = 0; i < 8; i++) {
+        const c = document.createElement('div');
+        const kind = i === 7 ? 'mla' : 'kda';
+        c.className = 'ling-cell ' + kind;
+        c.dataset.kind = kind;
+        cells.appendChild(c);
+      }
+      row.appendChild(label);
+      row.appendChild(cells);
+      stack.appendChild(row);
+      blocks.push(row);
+    }
+
+    const texts = [
+      '<b>Step 0 · 4 层 dense。</b>输入 token 先过 4 层 dense；这里还没有 KDA/MLA 的分工，hidden size 4096，64 个 attention heads。',
+      '<b>Block 1 · 7 KDA + 1 Gated MLA。</b>7 层 KDA 更新固定大小的 recurrent state；第 8 层 Gated MLA 做全局 softmax attention，并开始积累 KV。',
+      '<b>Block 2 · KV-bearing = 2/9。</b>又一组 7 KDA 更新状态；MLA 层的 KV 继续随 context 增长。KDA 层不保存历史 token 的 K/V。',
+      '<b>Block 3 · KV-bearing = 3/9。</b>到第三组，仍然只有 3 层需要 context-linear 的 KV；63 层 KDA 的状态大小与 context 无关。',
+      '<b>Block 4 · KV-bearing = 4/9。</b>Gated MLA 的输出门控让每个 token 自己决定“读多少全局信息”；KDA 负责局部/中程。',
+      '<b>Block 5 · KV-bearing = 5/9。</b>一半的块已经走完；如果把 72 层全换成 MLA，KV-bearing 会是 72，而不是 9。',
+      '<b>Block 6 · KV-bearing = 6/9。</b>1M context 的显存曲线在这里开始明显分叉：9 层线性增长，63 层保持平坦。',
+      '<b>Block 7 · KV-bearing = 7/9。</b>KDA 的 channel-wise 遗忘门 α_t 让每个特征维度独立衰减；这是它比 GDN 的 scalar gate 更细的地方。',
+      '<b>Block 8 · KV-bearing = 8/9。</b>只剩最后一组；9 层 Gated MLA 提供全局检索，补偿线性注意力的有限记忆容量。',
+      '<b>Step 9 · 完成 76 层。</b>4 dense + 63 KDA + 9 Gated MLA。只有 9/72 的混合层承担随 context 增长的 KV；但 KDA state 仍占常驻内存，别把“9 层 KV”当成“零成本”。'
+    ];
+
+    let allMla = false;
+    const state = { stage: 0 };
+
+    function render() {
+      const s = state.stage;
+      blocks.forEach((row, i) => row.classList.toggle('active', s >= 1 && i === s - 1));
+      blocks.forEach((row) => {
+        row.querySelectorAll('.ling-cell').forEach((c) => {
+          c.className = 'ling-cell ' + (allMla ? 'mla' : c.dataset.kind);
+        });
+      });
+      const kv = allMla ? 72 : s;
+      const denom = allMla ? 72 : 9;
+      kvEl.textContent = kv + ' / ' + denom;
+      kvBar.style.width = (kv / denom * 100).toFixed(1) + '%';
+      kvBar.style.background = allMla ? 'var(--orange)' : 'var(--blue)';
+      readout.innerHTML = allMla
+        ? '<b>对照模式 · 假设 72 层全是 Gated MLA。</b>所有混合层都保存随 context 增长的 KV；1M context 下 KV 体量会大幅上升。真实 Ling 只让 9 层这样做，其余 63 层用 KDA 的固定 state。'
+        : texts[s];
+      status.textContent = 'step ' + s + ' / 9 · ' + (s === 0 ? 'dense' : 'block ' + s);
+    }
+
+    modeBtn.addEventListener('click', () => {
+      allMla = !allMla;
+      modeBtn.textContent = allMla ? '恢复 7:1 真实配比' : '对照：全 MLA（假设）';
+      render();
+    });
+
+    makeAnim('ling-anim', {
+      interval: 1700,
+      tick() {
+        state.stage = (state.stage + 1) % 10;
+        render();
+        return state.stage;
+      },
+      reset() {
+        state.stage = 0;
+        allMla = false;
+        modeBtn.textContent = '对照：全 MLA（假设）';
+        render();
+      }
+    });
+  })();
+
+  /* ======================================================================
+     2. Sigma — 32-token block denoising + 16-d latent strip
+     ====================================================================== */
+  (function sigma() {
+    const root = $('#sigma-anim');
+    if (!root) return;
+    const board = $('#sigma-board');
+    const stepEl = $('#sigma-step');
+    const nfeEl = $('#sigma-nfe');
+    const tpfEl = $('#sigma-tpf');
+    const speedEl = $('#sigma-speed');
+    const phaseEl = $('#sigma-phase');
+    const bar = $('#sigma-bar');
+    const readout = $('#sigma-readout');
+    const status = $('#sigma-status');
+    const latent = $('#sigma-latent');
+
+    const tokens = ['THE', 'QUICK', 'BROWN', 'FOX', 'JUMPS', 'OVER', 'THE', 'LAZY', 'DOG', 'AND', 'THEN', 'RUNS', 'INTO', 'THE', 'FOREST', '.', 'SIGMA', 'DENOISES', 'ALL', 'TOKENS', 'IN', 'PARALLEL', 'WITH', 'A', 'CONTINUOUS', '16-D', 'EMBEDDING', 'AND', 'COMMITS', 'THE', 'BLOCK', '.'];
+    const order = [4, 0, 8, 2, 12, 6, 16, 10, 20, 14, 24, 18, 28, 22, 1, 5, 9, 13, 17, 21, 25, 29, 3, 7, 11, 15, 19, 23, 27, 31, 26, 30];
+    const lockAt = [0, 4, 10, 17, 23, 28, 31, 32, 32];
+    const cells = tokens.map(() => {
+      const c = document.createElement('div');
+      c.className = 'flow-cell noise';
+      c.textContent = '░';
+      board.appendChild(c);
+      return c;
+    });
+
+    const bars = [];
+    for (let i = 0; i < 16; i++) {
+      const b = document.createElement('i');
+      latent.appendChild(b);
+      bars.push(b);
+    }
+    const target = [30, 55, 42, 70, 88, 60, 35, 75, 50, 65, 80, 45, 58, 72, 38, 62];
+    const noise = [70, 20, 85, 35, 55, 90, 25, 65, 40, 80, 30, 60, 75, 45, 95, 50];
+
+    const texts = [
+      '<b>Step 0 · 全噪。</b>32 个位置都是 16 维高斯噪声；模型还不知道要写什么。Sigma 的块大小是 32–64，这里画 32。',
+      '<b>Step 1 · 第一次前向。</b>denoiser 同时预测 32 个位置的干净 embedding；高置信位置开始锁定，低置信位置继续当噪声。',
+      '<b>Step 2 · 并行精修。</b>每个位置都能看到整块上下文（双向），不是从左到右；这是块生成与 AR 的根本区别。',
+      '<b>Step 3 · 结构浮现。</b>常见词、标点、数字先锁定；语义依赖的位置还在迭代。16 维连续表示逐渐收敛。',
+      '<b>Step 4 · 提交块。</b>块内位置基本锁定；整个块写入标准 KV cache，下一个块重新从噪声开始。',
+      '<b>Step 5 · 数学 16 token/forward。</b>蒸馏模型在数学任务上一次前向约 16 个 token；代码更难，约 4 个。',
+      '<b>Step 6 · 自推测解码。</b>块生成 + 自推测在 GB200 上平均 3.46× 于 AR 解码；注意这是 GB200 口径，不是消费卡。',
+      '<b>Step 7 · 接近完成。</b>剩余位置只做小幅修正；速度提升是真的，但 AIME 23/17 说明难推理仍是弱项。',
+      '<b>Step 8 · 完成。</b>块提交。风险：一个坏 token 会污染同块其他位置，错误“横向传播”；AR 早错早发现，块扩散晚错晚发现。'
+    ];
+
+    const state = { stage: 0 };
+
+    function render() {
+      const s = state.stage;
+      const locked = lockAt[s];
+      cells.forEach((c, i) => {
+        c.className = 'flow-cell';
+        const rank = order.indexOf(i);
+        if (rank < locked) {
+          c.classList.add('locked');
+          c.textContent = tokens[i];
+        } else {
+          c.classList.add('noise');
+          c.textContent = '░';
+        }
+        if (rank >= Math.max(0, locked - 3) && rank < locked) c.classList.add('active');
+      });
+      stepEl.textContent = s;
+      nfeEl.textContent = s + ' / 8';
+      const tpf = [0, 1, 4, 8, 8, 16, 16, 16, 16][s];
+      tpfEl.textContent = s === 0 ? '—' : String(tpf);
+      const speed = [1.0, 1.2, 1.6, 2.0, 2.4, 2.8, 3.2, 3.46, 3.46][s];
+      speedEl.textContent = speed.toFixed(2) + '×';
+      phaseEl.textContent = ['noise', 'first fwd', 'denoise', 'denoise', 'commit', 'math 16', 'self-spec', 'near done', 'done'][s];
+      bar.style.width = (s / 8 * 100) + '%';
+      const p = s / 8;
+      bars.forEach((b, i) => {
+        const h = target[i] * p + noise[i] * (1 - p);
+        b.style.height = Math.max(8, h).toFixed(1) + '%';
+        b.style.opacity = (0.45 + 0.55 * p).toFixed(2);
+      });
+      readout.innerHTML = texts[s];
+      status.textContent = 'step ' + s + ' / 8 · ' + phaseEl.textContent;
+    }
+
+    makeAnim('sigma-anim', {
+      interval: 1600,
+      tick() {
+        state.stage = (state.stage + 1) % 9;
+        render();
+        return state.stage;
+      },
+      reset() {
+        state.stage = 0;
+        render();
+      }
+    });
+  })();
+
+  /* ======================================================================
+     3. Cascade RL — five-stage pipeline + LCB meter
+     ====================================================================== */
+  (function cascade() {
+    const root = $('#cascade-anim');
+    if (!root) return;
+    const nodes = $$('#cascade-flow .flow-node');
+    const lcbEl = $('#cascade-lcb');
+    const bar = $('#cascade-bar');
+    const teacher = $('#cascade-teacher');
+    const readout = $('#cascade-readout');
+    const status = $('#cascade-status');
+
+    const values = [63.1, 72.3, 72.3, 72.3, 74.6, 74.6];
+    const texts = [
+      '<b>Step 0 · SFT baseline。</b>14B 学生从 Qwen3-14B-Base 出发，先做多阶段 SFT；LCB v6 63.1，距离教师 73.3 还很远。',
+      '<b>Step 1 · RLHF。</b>人类偏好对齐作为前置阶段；仅这一步就把 LCB v6 从 63.1 拉到 72.3。论文强调：RLHF 不只是“对齐”，它也能提升推理。',
+      '<b>Step 2 · IF-RL。</b>严格指令跟随，训练 /think 与 /no_think 双模式；这一阶段主要提升可控性，LCB 保持 72.3。',
+      '<b>Step 3 · Math RL。</b>数学领域 RL，长度课程 24K→32K→40K；LCB 保持 72.3，为后面的代码/SWE 阶段保留推理能力。',
+      '<b>Step 4 · Code RL。</b>竞赛编程 RL；Codeforces Elo 1932（约 97.2 百分位），LCB v6 升到 74.6，首次超过教师 73.3。',
+      '<b>Step 5 · SWE RL。</b>软件工程 RL 收尾；最终 14B-Thinking LCB v6 74.6、v5 77.5，IOI 2025 模拟赛 343.37 分。'
+    ];
+
+    const state = { stage: 0 };
+
+    function render() {
+      const s = state.stage;
+      nodes.forEach((n, i) => n.classList.toggle('active', s >= 1 && i === s - 1));
+      const v = values[s];
+      lcbEl.textContent = v.toFixed(1);
+      bar.style.width = v.toFixed(1) + '%';
+      teacher.style.left = '73.3%';
+      readout.innerHTML = texts[s];
+      status.textContent = 'step ' + s + ' / 5 · ' + ['SFT baseline', 'RLHF', 'IF-RL', 'Math RL', 'Code RL', 'SWE RL'][s];
+    }
+
+    makeAnim('cascade-anim', {
+      interval: 1900,
+      tick() {
+        state.stage = (state.stage + 1) % 6;
+        render();
+        return state.stage;
+      },
+      reset() {
+        state.stage = 0;
+        render();
+      }
+    });
+  })();
+
+  /* ======================================================================
+     4. Memory ladder chart
+     ====================================================================== */
+  (function memLadder() {
+    const svg = $('#mem-ladder');
+    if (!svg) return;
+    const data = [
+      ['Cascade-8B IQ3', 3.37, '#00a888', '3.4GB'],
+      ['Cascade-8B Q4', 5.03, '#00a888', '5.0GB'],
+      ['Sigma-8B BF16', 17, '#e76624', '17GB'],
+      ['Qwen4 Q4', 34.5, '#e76624', '34.5GB'],
+      ['Xing4.1 NVFP4', 143, '#dc3c3d', '~143GB'],
+      ['Ling-3.2 Q4*', 280, '#dc3c3d', '~280GB'],
+      ['Xing4.1 BF16', 570, '#dc3c3d', '~570GB'],
+      ['Ling-3.2 FP8', 575, '#dc3c3d', '575GB'],
+      ['Hy4 BF16', 1540, '#dc3c3d', '~1.54TB']
+    ];
+    const W = 860, H = 400, left = 210, right = 800, top = 44, rowH = 34;
+    const minL = -1, maxL = Math.log10(3000);
+    const x = (v) => left + ((Math.log10(v) - minL) / (maxL - minL)) * (right - left);
+
+    [0.1, 1, 10, 100, 1000].forEach((t) => {
+      const gx = x(t);
+      svg.appendChild(svgEl('line', { x1: gx, y1: top - 8, x2: gx, y2: H - 52, class: 'grid' }));
+      svg.appendChild(svgEl('text', { x: gx, y: H - 30, class: 'tick', 'text-anchor': 'middle' }, t >= 1000 ? '1TB' : t + 'GB'));
+    });
+
+    data.forEach((d, i) => {
+      const y = top + i * rowH;
+      const w = Math.max(3, x(d[1]) - left);
+      svg.appendChild(svgEl('text', { x: left - 10, y: y + 14, class: 'label', 'text-anchor': 'end' }, d[0]));
+      svg.appendChild(svgEl('rect', { x: left, y: y, width: w, height: 18, rx: 4, fill: d[2], opacity: 0.82 }));
+      svg.appendChild(svgEl('text', { x: left + w + 7, y: y + 14, class: 'value' }, d[3]));
+    });
+
+    const hx = x(7.4);
+    svg.appendChild(svgEl('line', { x1: hx, y1: top - 14, x2: hx, y2: H - 52, stroke: '#dc3c3d', 'stroke-width': 1.5, 'stroke-dasharray': '5 5' }));
+    svg.appendChild(svgEl('text', { x: hx + 6, y: top - 18, class: 'tick', fill: '#ff9b7a' }, 'host 7.4GB'));
+    svg.appendChild(svgEl('text', { x: 14, y: 22, class: 'muted-label' }, 'weight footprint · log scale · * Ling Q4 is estimated'));
+  })();
+
+  /* ======================================================================
+     5. AA bars
+     ====================================================================== */
+  (function aaBars() {
+    const svg = $('#aa-bars');
+    if (!svg) return;
+    const data = [
+      ['Claude Fable 5.2', 64.8, '#e76624'],
+      ['Gemini 4 Neon xhigh', 61.6, '#e76624'],
+      ['Gemini 4 Carbon high', 60.1, '#e76624'],
+      ['Claude Opus 5.5', 59.1, '#e76624'],
+      ['GPT-6.2 Sol', 57.3, '#e76624'],
+      ['MiniMax M4', 46.7, '#9887ef'],
+      ['Kimi K3.1 Pro', 46.6, '#8ea0b5'],
+      ['GLM-5.4', 42, '#e76624'],
+      ['Step 5', 40, '#e76624'],
+      ['Tencent Hy4', 35, '#338ced'],
+      ['Ling-3.2-flash', 33, '#338ced'],
+      ['DeepSeek V4.1 Flash', 32, '#338ced'],
+      ['Qwen4-35B-A3B', 24.7, '#00a888']
+    ];
+    const W = 860, H = 500, left = 238, right = 810, top = 32, rowH = 33;
+    const maxV = 70;
+    const x = (v) => left + (v / maxV) * (right - left);
+
+    [0, 20, 40, 60].forEach((t) => {
+      svg.appendChild(svgEl('line', { x1: x(t), y1: top - 8, x2: x(t), y2: H - 34, class: 'grid' }));
+      svg.appendChild(svgEl('text', { x: x(t), y: H - 12, class: 'tick', 'text-anchor': 'middle' }, String(t)));
+    });
+
+    data.forEach((d, i) => {
+      const y = top + i * rowH;
+      svg.appendChild(svgEl('text', { x: left - 12, y: y + 13, class: 'label', 'text-anchor': 'end' }, d[0]));
+      svg.appendChild(svgEl('rect', { x: left, y: y, width: Math.max(2, x(d[1]) - left), height: 17, rx: 4, fill: d[2], opacity: d[0].indexOf('Ling') === 0 ? 1 : 0.84 }));
+      svg.appendChild(svgEl('text', { x: x(d[1]) + 7, y: y + 13, class: 'value' }, d[1].toFixed(1)));
+    });
+
+    svg.appendChild(svgEl('text', { x: 14, y: 20, class: 'muted-label' }, 'AA Intelligence Index v5.0.2 · higher is better'));
+  })();
+
+  /* ======================================================================
+     6. Timeline filter
+     ====================================================================== */
+  (function timelineFilter() {
+    const buttons = $$('.timeline-controls .chip');
+    const items = $$('#timeline-list .tl-item');
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
+      buttons.forEach((b) => b.classList.toggle('active', b === btn));
+      const f = btn.dataset.filter;
+      items.forEach((it) => it.classList.toggle('filtered', f !== 'all' && it.dataset.kind !== f));
+    }));
+  })();
+
+  /* ======================================================================
+     7. Table toggles
+     ====================================================================== */
+  $$('.table-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      const show = target.hasAttribute('hidden');
+      if (show) target.removeAttribute('hidden'); else target.setAttribute('hidden', '');
+      btn.textContent = show ? '图表视图' : '表格视图';
+    });
+  });
+
+})();
+
+</script>
+</body>
+</html>
