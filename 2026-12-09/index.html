@@ -2805,6 +2805,7 @@ pip install flash-linear-attention causal-conv1d  # 可选 fused kernel
       <div class="chart-card reveal">
         <div class="chart-head"><h3>BerryLM vs 同量级：MERA v2</h3><div class="note">think mode · 越高越好 · 厂商跑官方 harness</div></div>
         <svg class="chart" id="berry-mera" viewBox="0 0 860 420" role="img" aria-label="BerryLM 与对照模型的 MERA v2 分数"></svg>
+        <div class="mini-note">量化验证（llama.cpp PR #30234）：Q6_K 对 BF16 的 KL 为 0.0062/0.0055（en/ru），Q4_K_M 为 0.0301/0.0238；top-1 一致率分别为 96.6%/97.4% 与 92.5%/94.7%。这是目前最接近“独立复现”的技术证据，但它验证的是数值一致性，不是能力。</div>
       </div>
       <div class="chart-card reveal">
         <div class="chart-head"><h3>同一组模型：RU Arena-Hard</h3><div class="note">win rate vs 固定基线 · 越高越好</div></div>
