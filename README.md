@@ -7,7 +7,7 @@
 ## 在线看
 
 - 首页：https://xingkai98.github.io/llm-radar/
-- 最新（2026-12-08）：https://xingkai98.github.io/llm-radar/2026-12-08/
+- 最新（2026-12-09）：https://xingkai98.github.io/llm-radar/2026-12-09/
 - 时间线：https://xingkai98.github.io/llm-radar/timeline.html
 - 2026-12-07：https://xingkai98.github.io/llm-radar/2026-12-07/
 - 2026-12-06：https://xingkai98.github.io/llm-radar/2026-12-06/
@@ -18,6 +18,7 @@
 
 | 日期 | 主题 | 核心内容 |
 |---|---|---|
+| [2026-12-09](2026-12-09/) | 没有旗舰，只有两把手术刀 | LingDT 7.9B/1.3B 非自回归决策/抽取、BerryLM OS 18.3B/3.2B KDA 混合 MoE、Block AttnRes、15 项胜负图、MERA/RU Arena、MiniMax M4 权重延迟、闭源体验渠道 |
 | [2026-12-08](2026-12-08/) | 560B 的 MIT，与收紧的开放 | Ling-3.2-flash 560B/25B MIT 开放权重、7:1 KDA/Gated MLA 动画、Sigma 16 维连续扩散、Cascade 五阶段 RL、HappyWan/Copilot Fusion、AA 评测与 7.4GB 本机审计 |
 | [2026-12-07](2026-12-07/) | 发布表清零，记忆表在膨胀 | 发布审计（当天 0 frontier 首发、P3GPT 旧权重新 PR）、0GM-2.0 CMSA 120M 记忆、FLUNG 8B 并行去噪、Sico-GUI、P3GPT 89M 本机实测、闭源入口与证据阶梯 |
 | [2026-12-06](2026-12-06/) | 静默日：没有新模型，只有注意力在追赶 | 发布审计（当天 0 frontier 首发）、Lyra-326M 二次爆红、Gemini 4 Neon 100T tokens、M4 Harness 将开源、OpenAI/Anthropic 密码学声明、Qwen4/M4 结构补课、浏览器 RAG |

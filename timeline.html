@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM 时间线 · 2026-12-01 → 2026-12-08</title>
-<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-08 的开源与闭源模型动态。">
+<title>LLM 时间线 · 2026-12-01 → 2026-12-09</title>
+<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-09 的开源与闭源模型动态。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -57,6 +57,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
     <div class="brand"><span class="mark"></span><span>LLM 雷达 · 时间线</span></div>
     <nav class="nav">
       <a href="./">日报索引</a>
+      <a href="2026-12-09/">12-09 日报</a>
       <a href="2026-12-08/">12-08 日报</a>
       <a href="2026-12-07/">12-07 日报</a>
       <a href="2026-12-06/">12-06 日报</a>
@@ -64,15 +65,15 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
   </header>
 
   <section class="hero">
-    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-08</div>
-    <h1>八天，<span class="grad">开放在分叉</span></h1>
-    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-08 只有 Ling-3.2-flash 一条真·新开放权重；Sigma/Cascade 是 NeurIPS 旧发布，Gemini 3.8 Flash 是 9 月旧闻。同一天，MiniMax 讨论 M4 收口，OpenAI/Anthropic 谈“速度计”。时间线按 Asia/Shanghai 日期归档，每天 03:00 后更新。</p>
+    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-09</div>
+    <h1>九天，<span class="grad">开放开始做减法</span></h1>
+    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-08 是 Ling-3.2-flash 的 560B 大开放；12-09 只有 LingDT 与 BerryLM OS 两条专用开放权重，闭源 0 个新 LLM 旗舰。MiniMax M4 权重继续延迟，Kimi K3.1 Pro 的 AISI 评测把开/闭源网络能力差距压到 4–7 个月。时间线按 Asia/Shanghai 日期归档，每天 03:00 后更新。</p>
     <div class="stats">
-      <span><b>8</b> 天</span>
-      <span><b>25+</b> 个模型/事件</span>
-      <span><b>10</b> 个开源/开放权重</span>
-      <span><b>7</b> 个闭源/API/产品</span>
-      <span><b>1</b> 个 12-08 真·新开放权重</span>
+      <span><b>9</b> 天</span>
+      <span><b>30+</b> 个模型/事件</span>
+      <span><b>15</b> 个开源/开放权重</span>
+      <span><b>8</b> 个闭源/API/产品</span>
+      <span><b>2</b> 个 12-09 真·新开放权重</span>
     </div>
   </section>
 
@@ -183,18 +184,39 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
       </div>
     </section>
 
-    <section class="day today" data-day="12-08">
+    <section class="day" data-day="12-08">
       <div class="date"><b>12-08</b>周二</div>
       <div>
         <div class="col-head">发布 / 可用</div>
         <article class="ev open"><div class="tags"><span class="tag g">MIT</span><span class="tag">560B/25B</span></div><h3>Ling-3.2-flash 开放权重</h3><p>总参 560B / 激活 25B，1M ctx，原生文本/图像/视频；575GB FP8，54 shards；HF repo 12-07 10:55 CST 可下载，官方公告 12-08 00:55 CST；API 11-05 已可用。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">Apache 2.0</span><span class="tag">4.17B</span><span class="tag y">12-10 补录</span></div><h3>Nanbeige4.3-3B</h3><p>南北阁 4.17B（3B 非 embedding），512K ctx，Looped Transformer；HF repo 12-08 创建，AA Intelligence Index 15；权重/GGUF 已上 HF、ModelScope、Ollama。</p></article>
         <article class="ev closed"><div class="tags"><span class="tag o">not LLM</span><span class="tag">video API</span></div><h3>阿里 HappyWan</h3><p>45 秒单次直出，70 个多模态参考，480P/720P/1080P；¥0.3/0.6/1.2 每秒；闭源，API only。</p></article>
       </div>
       <div>
         <div class="col-head">闭源 / 注意力</div>
         <article class="ev closed"><div class="tags"><span class="tag o">NVIDIA</span><span class="tag">NeurIPS</span></div><h3>Sigma / Cascade 展台</h3><p>Sigma 权重 11-20 已发（8B 连续扩散）；Cascade 论文 2025-12，NeurIPS 2026 最佳论文（14B 超 671B 教师）。12-08 是回声，不是首发。</p></article>
+        <article class="ev closed"><div class="tags"><span class="tag o">API</span><span class="tag">AA 41</span><span class="tag y">12-10 补录</span></div><h3>Meta Muse Ember 1.1</h3><p>12-08 美国发布，1M ctx / 512K output；AA Intelligence Index 41、Coding Agent 46、$0.08/task；12-15 前免费。严格算 12-08，不是 12-09 首发。</p></article>
         <article class="ev attn"><div class="tags"><span class="tag v">safety</span><span class="tag">open split</span></div><h3>开放在收紧</h3><p>MiniMax M4 高级密码分析只给受审机构、权重可能不放；DeepSeek 考虑收口；OpenAI/Anthropic 公开“速度计”，Google 未披露。</p></article>
         <article class="ev pending"><div class="tags"><span class="tag y">date drift</span></div><h3>Gemini 3.8 Flash 重发</h3><p>聚合站以 12-08 发布重发；官方日期是 09-02。不是 12-08 新模型。</p></article>
+      </div>
+    </section>
+
+    <section class="day today" data-day="12-09">
+      <div class="date"><b>12-09</b>周三</div>
+      <div>
+        <div class="col-head">发布 / 可用</div>
+        <article class="ev open"><div class="tags"><span class="tag g">open weights</span><span class="tag">7.9B/1.3B</span><span class="tag y">license 未声明</span></div><h3>LingDT-Decision-Fast-1.0</h3><p>蚂蚁数科决策/抽取模型；Ling-3.0-tiny 底座，24L（18 KDA + 6 Gated MLA），64K ctx；非自回归 pointer/span head，权重 15.8GB BF16；OpenRouter 免费端点。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">Apache 2.0</span><span class="tag">18.3B/3.2B</span><span class="tag">256K</span></div><h3>BerryLM OS</h3><p>RWB 俄语/英语 agentic MoE；40L（30 KDA + 10 GQA），128 experts top-8 + 1 shared；BF16 36.6GB / FP8 17.8GiB / Q4 11.27GB；MERA v2 40.7。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">open weights</span><span class="tag">9.3B</span><span class="tag y">非 LLM</span></div><h3>Ideogram 4.6 Dev</h3><p>9.3B 图像编辑模型；bf16 38GB / fp8 21GB / nf4 14GB；非商用许可，同日开源但不是 LLM。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">open</span><span class="tag">world-action</span><span class="tag y">非 LLM</span></div><h3>Kairos 3.2 / 开悟世界模型</h3><p>大晓机器人 World-Action Model；20 万小时 ego 视频 + 22.9 亿指令；LIBERO-Plus 96.5%；有 arXiv 与技术博客，不是语言模型。</p></article>
+      </div>
+      <div>
+        <div class="col-head">闭源 / 注意力</div>
+        <article class="ev closed"><div class="tags"><span class="tag o">product</span><span class="tag">Gemini 4 Neon</span></div><h3>Gemini Agent 全球企业扩张</h3><p>12-09 Google 官方；Workspace + Jira/M365/Salesforce/Slack 连接器；管理员可选开 Claude Opus 5.5 / Sonnet 5.5。是产品，不是新模型。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">weights delayed</span><span class="tag">2.74T/66B</span></div><h3>MiniMax M4 权重继续延迟</h3><p>API 12-03 已可用；开放权重因密码分析/网络能力安全评估推迟，可能只向受审机构提供“Cyber edition”。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">AISI</span><span class="tag">open vs closed</span></div><h3>Kimi K3.1 Pro 网络能力评测</h3><p>AISI 12-08 博客：Doing Life 3/10 vs Mythos 5 的 2/10；Zero Energy 双方 0/12；开放/闭源网络能力差距估计 4–7 个月。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">policy</span><span class="tag">crypto</span></div><h3>Anthropic 限制密码学破解用途</h3><p>12-08 起禁止 Claude 开发/改进破解广泛使用密码学的方法；影响 Opus 5.5 / Fable 5.2 / Mythos 5.2，估计 &lt;0.006% Opus 会话。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">rumor</span></div><h3>OpenAI GPT-6.3 Astra 泄漏</h3><p>12-09 来自 CLI 代码与路由流量的猜测；没有官方模型卡、API 或权重，不能算发布。</p></article>
       </div>
     </section>
   </main>
@@ -211,7 +233,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
 
   <footer class="footer">
     <div>LLM 雷达 · 公开信息整理，不构成采购/投资建议。</div>
-    <div class="mono">last updated 2026-12-09 03:30 UTC+8 · single-file HTML</div>
+    <div class="mono">last updated 2026-12-10 03:30 UTC+8 · single-file HTML</div>
   </footer>
 </div>
 <script>

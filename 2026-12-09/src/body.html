@@ -1,0 +1,879 @@
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#overview">概览</a>
+      <a href="#audit">审计</a>
+      <a href="#timeline">时间线</a>
+      <a href="#open">开源</a>
+      <a href="#local">本机</a>
+      <a href="#lingdt">LingDT</a>
+      <a href="#berry">BerryLM</a>
+      <a href="#evals">评测</a>
+      <a href="#closed">闭源</a>
+      <a href="#decision">选型</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <div class="nav-date">2026-12-09 · UTC+8</div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span class="dot"></span> LLM Radar · 2026-12-09 · 没有旗舰，只有两把手术刀</div>
+        <h1>没有旗舰，<br><span class="grad">只有两把手术刀</span></h1>
+        <p class="lede">
+          严格按 12-09 当天算：<strong>真正的新开放权重 LLM 只有两个，而且都不是“聊天模型”</strong>。
+          蚂蚁数科 <strong>LingDT-Decision-Fast-1.0</strong> 把 7.9B/1.3B 的 Ling 底座改成<strong>非自回归决策/抽取器</strong>；
+          Wildberries 的 <strong>BerryLM OS</strong> 用 18.3B/3.2B 的 <strong>KDA 混合 MoE</strong> 做俄语 agentic。
+          闭源侧 <strong>0 个新 LLM 旗舰</strong>：Google 把 Gemini Agent 推向企业，Meta 的 Muse Ember 1.1 是 12-08 的余波，
+          Anthropic 在收紧密码学用途，MiniMax M4 的权重继续延迟。
+          今天的主题不是“更大”，是<strong>更专用、更省激活、更难评测</strong>。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#overview">先读一分钟版本 →</a>
+          <a class="btn" href="#audit">看发布审计</a>
+          <a class="btn" href="#lingdt">跳到技术动画</a>
+        </div>
+        <div class="micro" style="margin-top:18px">2 个真·新开放权重 LLM · 0 个闭源 LLM 首发 · 3 个架构动画 · 2 个评测图 · 1 次本机可行性审计 · 1 条安全分叉线</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="radar">
+          <div class="sweep"></div>
+          <span class="radar-node n1" data-tip="LingDT-Decision-Fast-1.0：7.9B/1.3B，非自回归决策头；12-09 开源，OpenRouter 有免费端点"></span>
+          <span class="radar-node n2" data-tip="BerryLM OS：18.3B/3.2B，30 KDA + 10 全注意力，Apache 2.0；12-09 开源"></span>
+          <span class="radar-node n3" data-tip="Gemini Agent：12-09 全球企业扩张，跑在 Gemini 4 Neon 上；是产品，不是新模型"></span>
+          <span class="radar-node n4" data-tip="MiniMax M4：2.74T/66B，API 已可用；12-09 确认开放权重因密码学安全评估延迟"></span>
+          <span class="radar-node n5" data-tip="Kimi K3.1 Pro：AISI 12-08 评测显示其网络能力接近 Claude Mythos 5；开放权重与闭源差距 4–7 个月"></span>
+          <div class="radar-core">
+            <div>
+              <div class="big">12·09</div>
+              <div class="small">specialized drop<br>no flagship</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <div class="stat-strip">
+    <div class="stat qwen">
+      <div class="v">2</div>
+      <div class="l">12-09 真·新开放权重 LLM</div>
+      <div class="tag">LingDT · BerryLM OS；其余为邻接/回声</div>
+    </div>
+    <div class="stat m4">
+      <div class="v">1.3B / 3.2B</div>
+      <div class="l">每 token 激活参数</div>
+      <div class="tag">7.9B total / 18.3B total</div>
+    </div>
+    <div class="stat med">
+      <div class="v">0</div>
+      <div class="l">12-09 闭源 LLM 首发</div>
+      <div class="tag">只有产品扩张 / 政策 / 评测</div>
+    </div>
+    <div class="stat host">
+      <div class="v">4–7 月</div>
+      <div class="l">AISI 估计开/闭源网络能力差距</div>
+      <div class="tag">从 2025 年的 6–10 个月收窄</div>
+    </div>
+  </div>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section class="section" id="overview">
+    <div class="section-head reveal">
+      <div class="section-num">01 / OVERVIEW</div>
+      <div><h2>先给结论：开放权重开始做减法</h2><p class="section-sub">不是“又一个 GPT 杀手”，而是两个把任务边界切得很窄的专用模型。</p></div>
+    </div>
+
+    <div class="callout reveal">
+      <strong>一句话版本：</strong>12-09 没有产生一个更强的通用模型；它产生了两个更窄、更便宜、也更容易被宏观平均掩盖的模型。
+      同一天，闭源实验室没有发新 LLM，而是在把已有模型塞进企业入口、给高风险能力上锁、并把“开放权重”改成需要安全评估的分层许可。
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">01</span><h3>发布结构：2 个开放权重，0 个闭源旗舰</h3></div>
+        <p>LingDT 是蚂蚁数科的决策/抽取专用模型；BerryLM OS 是 RWB 的俄语/英语 agentic 模型。两者都是<strong>可下载权重</strong>，但都不是通用聊天模型。闭源侧只有 Gemini Agent 的企业扩张、Anthropic 的用途限制、以及 MiniMax M4 的权重延迟。</p>
+        <ul class="insight-list">
+          <li><strong>不是“开源大爆发”：</strong>两个模型的总参数量都不到 20B，和 12-08 的 560B Ling-3.2-flash 不是一个量级。</li>
+          <li><strong>是“开放权重垂直化”：</strong>一个卖决策延迟，一个卖俄语本地化 + 3.2B 激活成本。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">02</span><h3>架构同源：KDA 混合线性注意力下放</h3></div>
+        <p>两个模型都继承了 2026 年的同一条架构路线：<strong>少量全注意力 + 大量线性注意力 + 稀疏 MoE</strong>。LingDT 是 18 KDA + 6 Gated MLA；BerryLM 是 30 KDA + 10 GQA。全注意力只负责全局检索，线性注意力负责把 64K/256K 上下文的 KV 成本压住。</p>
+        <div class="mini-formula">LingDT: 24L = 18 × KDA + 6 × Gated MLA<br>BerryLM: 40L = 30 × KDA + 10 × GQA</div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">03</span><h3>任务形态分化：一个不生成，一个只生成</h3></div>
+        <p>LingDT 把输出从“自然语言 token”改成<strong>候选打分 + BIO span</strong>：一次 backbone 前向，1.57M 参数的头直接给出答案。BerryLM 仍然是自回归生成，但用 3.2B 激活 + 256K 上下文把“俄语 agentic”做成可本地部署的形态。</p>
+        <ul class="insight-list">
+          <li><strong>LingDT 省的是 decode：</strong>不逐 token 生成，延迟从“输出长度”里解放出来。</li>
+          <li><strong>BerryLM 省的是激活：</strong>18.3B 总参数，每 token 只算 3.2B；但权重仍需 36.6GB BF16。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">04</span><h3>评测幻觉：宏观平均在掩盖任务方差</h3></div>
+        <p>LingDT 的单选宏观平均 85.56%，对 SII-Decision-27B 的 84.58% 只赢 0.98 分；但在 15 个基准里<strong>输了 7 个</strong>，靠 JEVal（+19.09）和 BANKING77（+13.45）把平均拉回来。BerryLM 的 MERA v2 40.7 在 9 个对照里排第 2，但 RU Arena-Hard 49.2 比 Qwen3.6-35B-A3B 的 66.6 低 17.4 分。</p>
+        <div class="mini-formula">macro average ≠ 每个任务都更强<br>部署前必须看 task-level delta</div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">05</span><h3>开放进入“分层”：安全评估成了发布流程</h3></div>
+        <p>MiniMax M4 的 2.74T 权重因密码学能力延迟；Anthropic 从 12-08 起禁止 Claude 用于破解密码学；英国 AISI 同一天证明 Kimi K3.1 Pro 这类开放权重模型已经接近 Claude Mythos 5 的网络能力。开放不再是“放或不放”，而是<strong>放给谁、放哪一版、放哪些能力</strong>。</p>
+        <ul class="insight-list">
+          <li><strong>4–7 个月：</strong>AISI 对开/闭源网络能力差距的估计，比 2025 年的 6–10 个月进一步收窄。</li>
+          <li><strong>“Cyber edition”：</strong>MiniMax 计划只向受审机构提供高风险版本，这是新的发布模板。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout violet reveal" style="margin-top:18px">
+      <strong>今天最该记住的不是两个模型，而是两条曲线：</strong>一条是“专用模型的激活成本”继续下降（1.3B / 3.2B），另一条是“开放权重的安全门槛”继续上升（延迟、分级、用途限制）。两条曲线同时存在，才是 2026 年底的真实状态。
+    </div>
+  </section>
+
+  <!-- ================= AUDIT ================= -->
+  <section class="section" id="audit">
+    <div class="section-head reveal">
+      <div class="section-num">02 / RELEASE AUDIT</div>
+      <div><h2>发布审计：把“12-09 新模型”逐条拆掉</h2><p class="section-sub">判定标准：权重/API 首次可用日，而不是媒体集中报道日。</p></div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="audit-table">
+        <thead><tr><th>条目</th><th>首发 / 证据</th><th>判定</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>LingDT-Decision-Fast-1.0</strong></td>
+            <td>12-09 官方公告；HF / ModelScope / OpenRouter</td>
+            <td><span class="verdict ok">真·新开放权重</span></td>
+            <td>7.9B/1.3B，非自回归决策/抽取；底座 Ling-3.0-tiny；权重公开，许可证未在模型卡声明。</td>
+          </tr>
+          <tr>
+            <td><strong>BerryLM OS</strong></td>
+            <td>12-09 RWB 公告；HF Apache 2.0</td>
+            <td><span class="verdict ok">真·新开放权重</span></td>
+            <td>18.3B/3.2B，30 KDA + 10 GQA，256K ctx；俄语/英语；BF16/FP8/GGUF 三种格式。</td>
+          </tr>
+          <tr>
+            <td>Ideogram 4.6 Dev</td>
+            <td>12-09；9.3B 图像模型</td>
+            <td><span class="verdict warn">非 LLM</span></td>
+            <td>开放权重图像编辑模型，非商用许可；同日发布，但不属于 LLM。</td>
+          </tr>
+          <tr>
+            <td>Kairos 3.2 / 开悟世界模型</td>
+            <td>12-09；世界动作模型</td>
+            <td><span class="verdict warn">非 LLM</span></td>
+            <td>具身智能的 World-Action Model；有 arXiv 与技术博客，但不是语言模型。</td>
+          </tr>
+          <tr>
+            <td>Spirit v1.8 / SkyAudio</td>
+            <td>12-09；具身 / 音频</td>
+            <td><span class="verdict warn">邻接发布</span></td>
+            <td>千寻智能的具身基础模型、昆仑万维的音频模型；同日开源，但不是 LLM。</td>
+          </tr>
+          <tr>
+            <td>Gemini Agent 全球企业扩张</td>
+            <td>12-09 Google 官方博客</td>
+            <td><span class="verdict no">不是新模型</span></td>
+            <td>跑在 Gemini 4 Neon 上的企业 agent 产品；支持 Workspace、Jira、M365、Salesforce 等连接器。</td>
+          </tr>
+          <tr>
+            <td>Meta Muse Ember 1.1</td>
+            <td>12-08 美国发布；12-09 评测发酵</td>
+            <td><span class="verdict warn">前一日</span></td>
+            <td>闭源小模型，API 可用；AA Intelligence Index 41、Coding Agent 46、$0.08/task。严格算 12-08，不是 12-09 首发。</td>
+          </tr>
+          <tr>
+            <td>Nano Banana 3</td>
+            <td>12-08 宣布；12-09 全球 rollout</td>
+            <td><span class="verdict warn">非 LLM</span></td>
+            <td>Google 图像生成/编辑模型；Gemini app / Search / AI Studio / Adobe / Figma 等入口。</td>
+          </tr>
+          <tr>
+            <td>MiniMax M4 权重</td>
+            <td>API 12-03；权重延迟</td>
+            <td><span class="verdict no">延迟</span></td>
+            <td>2.74T/66B，1M ctx；因密码学/网络能力安全评估，开放权重推迟，可能只发给受审机构。</td>
+          </tr>
+          <tr>
+            <td>Kimi K3.1 Pro AISI 评测</td>
+            <td>AISI 12-08 博客；12-09 报道</td>
+            <td><span class="verdict no">评测</span></td>
+            <td>开放权重模型在网络靶场上接近 Claude Mythos 5；不是新发布，但改变了“开放权重能力上限”的判断。</td>
+          </tr>
+          <tr>
+            <td>Anthropic 密码学用途限制</td>
+            <td>12-08 生效；12-09 报道</td>
+            <td><span class="verdict no">政策</span></td>
+            <td>禁止 Claude 开发/改进破解广泛使用密码学的方法；影响 Opus 5.5 / Fable 5.2 / Mythos 5.2。</td>
+          </tr>
+          <tr>
+            <td>OpenAI GPT-6.3 Astra 泄漏</td>
+            <td>12-09 传闻</td>
+            <td><span class="verdict warn">未确认</span></td>
+            <td>来自 CLI 代码与路由流量的猜测；没有官方模型卡、API 或权重，不能算发布。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:14px">
+      <strong>审计结论：</strong>12-09 的“新模型”数量被媒体放大，是因为把图像、具身、音频、产品扩张和评测混在了一起。按“权重/API 首次可用”严格筛选，只剩 <strong>LingDT</strong> 和 <strong>BerryLM OS</strong> 两条。
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section class="section" id="timeline">
+    <div class="section-head reveal">
+      <div class="section-num">03 / CONTEXT</div>
+      <div><h2>这一周的位置：从 560B 回到 2B 级</h2><p class="section-sub">12-08 是“大开放”，12-09 是“小专用”；两条线并不矛盾，而是开放权重的两个方向。</p></div>
+    </div>
+
+    <div class="week-strip reveal">
+      <div class="week-day"><span class="wd">12-04</span><strong>M4 API + Qwen4</strong><small>2.74T 与 35B-A3B 同日</small></div>
+      <div class="week-day"><span class="wd">12-05</span><strong>M4 API 扩张</strong><small>权重继续延迟</small></div>
+      <div class="week-day quiet"><span class="wd">12-06</span><strong>静默日</strong><small>0 个 frontier 首发</small></div>
+      <div class="week-day"><span class="wd">12-07</span><strong>传闻合集</strong><small>Claude 5.6 / GPT-6.3 / Grok 4.8</small></div>
+      <div class="week-day big"><span class="wd">12-08</span><strong>Ling-3.2-flash</strong><small>560B/25B，MIT，575GB FP8</small></div>
+      <div class="week-day now"><span class="wd">12-09</span><strong>LingDT + BerryLM</strong><small>7.9B-A1.3B / 18.3B-A3.2B</small></div>
+      <div class="week-day"><span class="wd">12-10</span><strong>本报告</strong><small>发布审计 + 技术深潜</small></div>
+    </div>
+
+    <div class="callout reveal">
+      <strong>读法：</strong>12-08 的 Ling-3.2-flash 证明“开放权重可以做到 560B”；12-09 的 LingDT/BerryLM 证明“开放权重也可以做到 1.3B/3.2B 激活的专用任务”。前者拼规模，后者拼<strong>单位任务成本</strong>。对多数团队来说，后者的可部署性更高，但适用面更窄。
+    </div>
+  </section>
+
+  <!-- ================= OPEN ================= -->
+  <section class="section" id="open">
+    <div class="section-head reveal">
+      <div class="section-num">04 / OPEN WEIGHTS</div>
+      <div><h2>开源可玩性：先看“能不能下载”，再看“能不能跑”</h2><p class="section-sub">两个模型都开放权重，但“开放”不等于“能在你的机器上跑”。</p></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge qwen">A</span><h3>LingDT-Decision-Fast-1.0</h3><span class="tag">蚂蚁数科 · 12-09</span></div>
+        <p><strong>它不是聊天模型。</strong>输入是“状态 + 候选选项”或“原文 + 槽位查询”，输出是选项分数/标签或原文 span。底座是 Ling-3.0-tiny：7.9B total / 1.3B active，24 层，18 KDA + 6 Gated MLA，128 routed experts（top-8）+ 1 shared，64K 上下文。</p>
+        <table class="spec-table">
+          <tr><td>权重体积</td><td><strong>15.8GB BF16</strong>（4 shards）</td></tr>
+          <tr><td>运行时</td><td>transformers 4.56.2 + 自定义头；SGLang 插件；<strong>无 GGUF / llama.cpp</strong></td></tr>
+          <tr><td>许可证</td><td><strong>模型卡未声明</strong>；底座 Ling-3.0-tiny 是 MIT，但派生权重许可需向官方确认</td></tr>
+          <tr><td>体验入口</td><td>OpenRouter <code>antdigital/lingdt-decision-fast-1.0:free</code>；ModelScope；DTMaaS API</td></tr>
+          <tr><td>厂商声称</td><td>单选 85.56%（15 benchmarks）、抽取 66.65%（10 benchmarks）、吞吐最高 2.83× 于 4B dense 前代</td></tr>
+        </table>
+        <div class="mini-note">适合：意图分类、工具路由、工单分派、字段抽取。不适合：开放式生成、多轮对话、需要解释理由的任务。</div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge med">B</span><h3>BerryLM OS</h3><span class="tag">RWB · 12-09</span></div>
+        <p><strong>它是“俄语优先”的 agentic LLM。</strong>18.3B total / 3.2B active，40 层（30 KDA + 10 GQA 全注意力），128 routed experts（top-8）+ 1 shared，256K 上下文，180,224 BPE 词表。原生 thinking 模式，面向 RAG、多步任务、工具调用。</p>
+        <table class="spec-table">
+          <tr><td>权重体积</td><td><strong>36.6GB BF16</strong> / 17.8GiB FP8 / 11.27GB Q4_K_M / 15.12GB Q6_K</td></tr>
+          <tr><td>运行时</td><td>transformers 5.16.1 + 自定义代码；vLLM/SGLang/llama.cpp 的支持 PR <strong>尚未合并</strong></td></tr>
+          <tr><td>许可证</td><td><strong>Apache 2.0</strong>（商用友好）</td></tr>
+          <tr><td>体验入口</td><td>HF <code>rwb-ai/BerryLM-OS</code>；GGUF / FP8 变体；RWB 产品内已上线</td></tr>
+          <tr><td>厂商声称</td><td>MERA v2 40.7（think）、RU Arena-Hard 49.2、GPQA 79.0、AIME 2026 90.0、HumanEval 97.3</td></tr>
+        </table>
+        <div class="mini-note">适合：俄语客服/搜索/卖家工具、本地私有化 agent、RAG。注意：3.2B 激活不等于 3.2B 内存；BF16 仍要 36.6GB。</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card reveal">
+        <h3>LingDT 最小启动</h3>
+        <pre><code># 需要 16GB+ GPU（BF16）；没有 GGUF/INT4
+pip install "transformers==4.56.2" accelerate torch safetensors
+
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from hf_decision_head import DecisionHead, parse_packed_row
+# 下载 antdigital-ai/LingDT-Decision-Fast-1.0
+# 4 个 shard 共 15.8GB；按模型卡示例组 packed row</code></pre>
+        <div class="mini-note">最快路径不是本地：OpenRouter 免费端点（需免费 key）或蚂蚁 DTMaaS API。7.4GB 宿主连下载都放不下。</div>
+      </div>
+      <div class="card reveal">
+        <h3>BerryLM 最小启动</h3>
+        <pre><code># FP8 需 24GB GPU；Q4 需 16GB RAM
+pip install "transformers==5.16.1" accelerate torch
+pip install flash-linear-attention causal-conv1d  # 可选 fused kernel
+
+# vLLM / SGLang / llama.cpp 的 BerryLM 支持
+# 目前都在 PR 分支，未合并进主线</code></pre>
+        <div class="mini-note">Q4_K_M 11.27GB，7.4GiB 宿主放不进 RAM；强行走 mmap 会退化成磁盘随机读，不具备可用性。</div>
+      </div>
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:18px">
+      <div class="chart-head"><h3>权重内存阶梯：谁能进 7.4GB 的宿主？</h3><div class="note">log scale · GB · 虚线 = 本机 RAM 7.4GiB</div></div>
+      <svg class="chart" id="mem-ladder" viewBox="0 0 860 360" role="img" aria-label="模型权重内存阶梯"></svg>
+      <div class="chart-legend">
+        <span class="key"><i class="swatch" style="background:var(--aqua)"></i>LingDT</span>
+        <span class="key"><i class="swatch" style="background:var(--blue)"></i>BerryLM</span>
+        <span class="key"><i class="swatch" style="background:var(--crit)"></i>宿主 RAM 7.4GiB</span>
+        <span class="key"><i class="swatch" style="background:var(--dim)"></i>磁盘可用 13GB</span>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal" style="margin-top:18px">
+      <table class="bench-table">
+        <thead><tr><th>模型</th><th>BF16</th><th>FP8 / 8-bit</th><th>4-bit</th><th>最低可行硬件</th><th>本机 7.4GB</th></tr></thead>
+        <tbody>
+          <tr><td><strong>LingDT</strong></td><td class="bcell">15.8GB</td><td class="bcell">~8GB（计划 FP8）</td><td class="bcell">无官方 GGUF</td><td>16GB GPU（BF16）或 8GB GPU（FP8）</td><td class="bad-text">不能跑</td></tr>
+          <tr><td><strong>BerryLM OS</strong></td><td class="bcell">36.6GB</td><td class="bcell">17.8GiB</td><td class="bcell">11.27GB Q4</td><td>24GB GPU（FP8）或 16GB RAM（Q4，慢）</td><td class="bad-text">不能跑</td></tr>
+          <tr><td>Muse Ember 1.1</td><td class="bcell">闭源</td><td class="bcell">API</td><td class="bcell">API</td><td>任何能上网的机器</td><td class="good-text">可体验</td></tr>
+          <tr><td>Gemini Agent</td><td class="bcell">闭源</td><td class="bcell">产品</td><td class="bcell">产品</td><td>Workspace 商业版</td><td class="good-text">可体验</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= LOCAL ================= -->
+  <section class="section" id="local">
+    <div class="section-head reveal">
+      <div class="section-num">05 / LOCAL AUDIT</div>
+      <div><h2>本机可行性：7.4GB 的宿主，能干什么</h2><p class="section-sub">4 vCPU · 7.4GiB RAM · 无 CUDA GPU · 13GB 可用磁盘 · llama.cpp b375</p></div>
+    </div>
+
+    <div class="grid-4">
+      <div class="measure reveal"><div class="mv">4</div><div class="ml">vCPU</div><div class="mn">无 AVX-512 假设</div></div>
+      <div class="measure reveal"><div class="mv">7.4<span>GiB</span></div><div class="ml">RAM</div><div class="mn">可用约 4.4GiB</div></div>
+      <div class="measure reveal"><div class="mv">0</div><div class="ml">CUDA GPU</div><div class="mn">CPU-only</div></div>
+      <div class="measure reveal"><div class="mv">13<span>GB</span></div><div class="ml">磁盘可用</div><div class="mn">/ 79GB · 84% 已用</div></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge crit">✕</span><h3>LingDT：连下载都放不下</h3></div>
+        <p>BF16 权重 15.8GB，超过 13GB 可用磁盘，更超过 7.4GiB RAM；LingDT 没有官方 GGUF/INT4 包，且自定义决策头需要 transformers 4.56.2 + 自定义代码。宿主无法完成“下载 → 加载 → 前向”的任何一步。</p>
+        <ul class="insight-list">
+          <li><strong>磁盘缺口：</strong>15.8GB 权重 vs 13GB 可用，差 2.8GB。</li>
+          <li><strong>内存缺口：</strong>即使只加载，BF16 也要 15.8GB，约为 RAM 的 2.0 倍。</li>
+          <li><strong>运行时缺口：</strong>没有 GGUF，不能靠 llama.cpp 的 mmap 绕过。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge crit">✕</span><h3>BerryLM：Q4 也进不了 RAM</h3></div>
+        <p>Q4_K_M 11.27GB，比 7.4GiB RAM 高约 42%；下载后磁盘只剩 1.7GB。即使强行 mmap，权重放不进页缓存，4 核 CPU 会退化成磁盘随机读；而且 llama.cpp 的 BerryLM 支持 PR #30234 尚未合并，需要自己编译。</p>
+        <ul class="insight-list">
+          <li><strong>理论最低：</strong>Q4 + 16GB RAM；或 FP8 + 24GB GPU。</li>
+          <li><strong>本机预估：</strong>即使编译成功，也会因 mmap/swap 降到 &lt;0.2 tok/s，不具备可用性。</li>
+          <li><strong>结论：</strong>不要在 7.4GB 宿主上尝试 18B 模型；先升级内存或 GPU。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout good reveal" style="margin-top:16px">
+      <strong>当前环境仍然能做的事：</strong>通过 API 体验 LingDT（OpenRouter 免费端点，需要免费 key；无 key 请求返回 401）、Muse Ember 1.1（12-15 前免费）、Gemini Agent（Workspace 试用）、Kimi K3.1 Pro（Moonshot API）；以及离线阅读模型卡、配置、决策头代码，做选型与评测设计。不能做的是：本地跑完整权重、复现厂商 benchmark、测真实 tokens/s。
+    </div>
+
+    <div class="table-wrap reveal" style="margin-top:16px">
+      <table class="bench-table">
+        <thead><tr><th>想做的事</th><th>最低硬件</th><th>本机是否可行</th><th>替代方案</th></tr></thead>
+        <tbody>
+          <tr><td>LingDT 单选/抽取</td><td>16GB GPU（BF16）或 8GB GPU（FP8）</td><td class="bad-text">否</td><td>OpenRouter 免费端点 / DTMaaS API</td></tr>
+          <tr><td>BerryLM 俄语 agent</td><td>24GB GPU（FP8）或 16GB RAM（Q4）</td><td class="bad-text">否</td><td>租 24GB GPU；或等 GGUF 支持合并</td></tr>
+          <tr><td>Muse Ember 编码子 agent</td><td>API</td><td class="good-text">是</td><td>Meta Model API / OpenRouter free</td></tr>
+          <tr><td>Gemini 企业 agent</td><td>Workspace 商业版</td><td class="good-text">是</td><td>Google Cloud 试用</td></tr>
+          <tr><td>本地跑 4B 以下小模型</td><td>8GB RAM</td><td class="good-text">是</td><td>已有 llama.cpp b375 + MedGemma Q2/Q4</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= LINGDT ================= -->
+  <section class="section" id="lingdt">
+    <div class="section-head reveal">
+      <div class="section-num">06 / LINGDT DEEP DIVE</div>
+      <div><h2>技术深潜 ①：不生成答案，直接打分</h2><p class="section-sub">LingDT 把“决策”从生成任务改成判别任务；省掉的不是模型，而是 decode。</p></div>
+    </div>
+
+    <div class="grid-2-1">
+      <div>
+        <div class="card reveal">
+          <h3>标准 AR 决策 vs LingDT</h3>
+          <p>普通 LLM 做单选题，通常要把选项和指令喂进去，再逐 token 生成“答案是 C”，最后用规则解析。成本 = 1 次 prefill + N 次 decode；N 取决于模型啰嗦程度，而不是任务难度。</p>
+          <div class="mini-note">官方没有技术报告；模型卡的 Citation 仍写“待补”。下面的公式来自 <code>hf_decision_head.py</code> 与 <code>decision_head.json</code>，不是论文转述。</div>
+          <p>LingDT 在 prompt 末尾放一个 <code>&lt;single_decide&gt;</code> 控制 token，取它的 hidden state 做 query；每个选项的 <code>&lt;/jev_option&gt;</code> hidden state 做 key；两者点积得到分数，softmax 后直接 argmax。整个过程<strong>只做一次 backbone 前向</strong>，不生成任何自然语言 token。</p>
+          <div class="mini-formula">q = W<sub>q</sub> h[decide]<br>k<sub>i</sub> = W<sub>k</sub> h[option<sub>i</sub>]<br>s<sub>i</sub> = q · k<sub>i</sub> / √256<br>answer = argmax<sub>i</sub> softmax(s)<sub>i</sub></div>
+        </div>
+
+        <div class="card reveal" style="margin-top:14px">
+          <h3>抽取：query-conditioned BIO</h3>
+          <p>信息抽取不是“选一个选项”，而是“从原文里划出字段对应的 span”。LingDT 为每个槽位生成一个 query，对共享的 content hidden states 做逐 token 的 B/I/O 三分类：</p>
+          <div class="mini-formula">q<sub>j</sub> = W<sub>q</sub> h[slot_decide<sub>j</sub>]<br>u<sub>j,t</sub> = GELU(W<sub>h</sub> h[t] ⊙ q<sub>j</sub>)<br>logits<sub>j,t</sub> = W<sub>out</sub> u<sub>j,t</sub> ∈ ℝ<sup>3</sup></div>
+          <p>然后按 B→I→… 状态机解码出 span。槽位之间共享同一份 content 表示，只有 query 不同；这就是它能“一次前向抽多个字段”的原因。</p>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>数字账本</h3>
+        <table class="spec-table">
+          <tr><td>backbone</td><td>7.9B total / 1.3B active</td></tr>
+          <tr><td>决策头</td><td><strong>1.57M 参数</strong>（约 backbone 的 0.02%）</td></tr>
+          <tr><td>头精度</td><td>float32（权重存储与计算）</td></tr>
+          <tr><td>最大候选数</td><td>255</td></tr>
+          <tr><td>上下文</td><td>64K（生产限制）</td></tr>
+          <tr><td>厂商延迟</td><td>单次判断 100ms → 40ms；吞吐最高 2.83×</td></tr>
+        </table>
+        <div class="mini-note">关键洞察：决策头的参数几乎可以忽略，真正的成本在 backbone 的 prefill。LingDT 的“快”来自不做 decode，而不是头很小。</div>
+      </div>
+    </div>
+
+    <div class="anim reveal" id="lingdt-anim">
+      <div class="anim-head">
+        <div class="t">LingDT：一次前向，两种读法</div>
+        <div class="s" id="ld-status">step 0 / 5 · prompt</div>
+      </div>
+      <div class="anim-stage">
+        <div class="ld-toolbar">
+          <button class="ld-mode active" id="ld-mode-choice" type="button">单选 / 打分</button>
+          <button class="ld-mode" id="ld-mode-span" type="button">信息抽取</button>
+          <span class="ld-hint">点击模式切换；播放会循环当前模式的步骤</span>
+        </div>
+
+        <div class="ld-prompt" id="ld-prompt"></div>
+
+        <div class="ld-pipeline" id="ld-pipeline">
+          <div class="ld-stage" id="ld-backbone">
+            <span class="ld-k">backbone</span>
+            <strong>Ling-3.0-tiny</strong>
+            <small>24L · 18 KDA + 6 Gated MLA<br>7.9B total / 1.3B active</small>
+          </div>
+          <div class="ld-arrow">→</div>
+          <div class="ld-stage" id="ld-head">
+            <span class="ld-k">head</span>
+            <strong id="ld-head-title">pointer head</strong>
+            <small id="ld-head-sub">4 tensors · 1.57M params</small>
+          </div>
+          <div class="ld-arrow">→</div>
+          <div class="ld-stage out" id="ld-output">
+            <span class="ld-k">output</span>
+            <strong id="ld-out-title">argmax</strong>
+            <small id="ld-out-sub">不生成 token</small>
+          </div>
+        </div>
+
+        <div class="ld-options" id="ld-options"></div>
+        <div class="ld-span" id="ld-span"></div>
+        <div class="ld-cost" id="ld-cost"></div>
+
+        <div class="anim-readout" id="ld-readout"><div class="anim-readout-title">Step 0 · prompt</div><div class="anim-readout-body">先把任务装进一个 packed row：状态 + 指令 + 选项 + 控制 token。此时还没有前向。</div></div>
+      </div>
+      <div class="anim-controls">
+        <button data-act="play" aria-pressed="false">播放</button>
+        <button data-act="step">单步</button>
+        <button data-act="reset">重置</button>
+        <div class="anim-status" id="ld-status-2">choice mode · 5 steps</div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:16px">
+      <div class="card reveal"><h3>为什么能快 2.83×</h3><p>前代 LingDT-Decision-1.0-4B 是 dense 4B，仍要逐 token 生成；Fast-1.0 用 1.3B 激活 + 非自回归头，把“输出长度”从延迟公式里删掉。厂商口径是最高 183% 吞吐提升，不是所有任务都 2.83×。</p></div>
+      <div class="card reveal"><h3>为什么不能当聊天模型</h3><p>它只会做四件事：二元判断、单选、打分、span 抽取。没有开放式生成、没有多轮对话、没有解释理由。把它接进 agent 时，它是“router / extractor”，不是“planner”。</p></div>
+      <div class="card reveal"><h3>最大的风险：许可证</h3><p>模型卡没有声明 license；底座 Ling-3.0-tiny 是 MIT，但派生权重和决策头是否继承 MIT，需要官方书面确认。商用前不要自行假设。</p></div>
+    </div>
+  </section>
+
+  <!-- ================= BERRY ================= -->
+  <section class="section" id="berry">
+    <div class="section-head reveal">
+      <div class="section-num">07 / BERRYLM DEEP DIVE</div>
+      <div><h2>技术深潜 ②：18B 的模型，3B 的账单</h2><p class="section-sub">BerryLM 的组合创新不是单点，而是 KDA + MoE + Gated Block AttnRes 在 18B 规模上的工程配比。</p></div>
+    </div>
+
+    <div class="grid-2-1">
+      <div>
+        <div class="card reveal">
+          <h3>40 层 = 5 个块 × (3 KDA + 1 全注意力)</h3>
+          <p>每 4 层是一个固定节奏：3 层 KDA 线性注意力负责局部/中程记忆，第 4 层 GQA 全注意力负责全局检索。40 层下来是 <strong>30 KDA + 10 GQA</strong>。全注意力只有 10 层，所以随 context 线性增长的 KV 只在这 10 层发生；其余 30 层用固定大小的 recurrent state。</p>
+          <div class="mini-note">官方没有论文；公式来自 <code>modeling_berrylm.py</code> 的 KDA reference 与 AttnRes 实现。</div>
+          <div class="mini-formula">KDA state: 128 × 128 / head · ~60MiB / sequence<br>Full-attn KV: ~20KB / token · 5GB @ 256K</div>
+        </div>
+
+        <div class="card reveal" style="margin-top:14px">
+          <h3>KDA：每个通道都有自己的遗忘门</h3>
+          <p>KDA（Kimi Delta Attention）把 Gated DeltaNet 的“每头一个标量门”升级成“每个 key 通道一个 decay”：</p>
+          <div class="mini-formula">S<sub>t</sub> = S<sub>t−1</sub> · exp(g<sub>t</sub>) + k<sub>t</sub>(β<sub>t</sub>(v<sub>t</sub> − S<sub>t−1</sub><sup>⊤</sup>k<sub>t</sub>))<sup>⊤</sup><br>g<sub>t</sub> = −exp(A<sub>log</sub>) · softplus(f<sub>up</sub>(f<sub>down</sub>(x<sub>t</sub>)) + dt_bias)</div>
+          <p>第一项是“按通道遗忘”，第二项是 delta rule“只写入当前状态预测不了的那部分 value”。这比标量门更细，但代价是 gate 不能从 q·k 里因式分解，kernel 要实现 chunkwise 的衰减折叠。</p>
+        </div>
+
+        <div class="card reveal" style="margin-top:14px">
+          <h3>Gated Block AttnRes：让残差“按需回看”</h3>
+          <p>标准残差是固定单位权重的一条流。Block AttnRes 把每 8 层提交的 residual stream 存成 block summary；每一层用 learned pseudo-query 对“历史 block summaries + 当前 stream”做 softmax 混合，再用一个 gate 拉回 identity：</p>
+          <div class="mini-formula">logits = RMSNorm([B<sub>0</sub>…B<sub>k</sub>, stream]) · q<sub>pseudo</sub><br>mixed = softmax(logits) · [B<sub>0</sub>…B<sub>k</sub>, stream]<br>out = stream + tanh(g) · (mixed − stream)</div>
+          <p>gate 初始化为 0，所以训练开始时等价于标准残差；模型可以自己学“要不要跨块回看”。这是 token-local 操作，对 KV cache 透明。</p>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>数字账本</h3>
+        <table class="spec-table">
+          <tr><td>总参数 / 激活</td><td>18.3B / 3.2B</td></tr>
+          <tr><td>层数</td><td>40（30 KDA + 10 GQA）</td></tr>
+          <tr><td>MoE</td><td>128 routed experts，top-8 + 1 shared</td></tr>
+          <tr><td>上下文</td><td>256K</td></tr>
+          <tr><td>词表</td><td>180,224 BPE</td></tr>
+          <tr><td>权重</td><td>36.6GB BF16 / 17.8GiB FP8 / 11.27GB Q4</td></tr>
+          <tr><td>MERA v2</td><td>40.7（think）</td></tr>
+          <tr><td>RU Arena-Hard</td><td>49.2（Qwen3.6-35B-A3B 为 66.6）</td></tr>
+        </table>
+        <div class="mini-note">关键洞察：3.2B 激活只降低“每 token 算力”，不降低“权重内存”。18.3B 的 MoE 仍然要装下 128 个专家，Q4 也要 11.27GB。</div>
+      </div>
+    </div>
+
+    <div class="anim reveal" id="berry-anim">
+      <div class="anim-head">
+        <div class="t">BerryLM 的 40 层：3:1 混合节奏</div>
+        <div class="s" id="berry-status">step 0 / 6 · 40 layers</div>
+      </div>
+      <div class="anim-stage">
+        <div class="berry-board" id="berry-board"></div>
+        <div class="berry-meter">
+          <div class="bm"><span>KDA layers</span><b id="berry-kda">0 / 30</b><i><em id="berry-kda-bar"></em></i></div>
+          <div class="bm"><span>full-attn layers</span><b id="berry-full">0 / 10</b><i><em id="berry-full-bar"></em></i></div>
+          <div class="bm"><span>KV @ 256K</span><b id="berry-kv">0 GB</b><i><em id="berry-kv-bar"></em></i></div>
+        </div>
+        <div class="anim-readout" id="berry-readout"><div class="anim-readout-title">Step 0 · 40 层全灰</div><div class="anim-readout-body">尚未展开。每个块 8 层：3 层 KDA + 1 层全注意力，重复 10 次，共 5 个块。</div></div>
+      </div>
+      <div class="anim-controls">
+        <button data-act="play" aria-pressed="false">播放</button>
+        <button data-act="step">单步</button>
+        <button data-act="reset">重置</button>
+        <div class="anim-status" id="berry-status-2">5 blocks · 3:1</div>
+      </div>
+    </div>
+
+    <div class="anim reveal" id="kda-anim">
+      <div class="anim-head">
+        <div class="t">KDA 状态更新：一行一个通道</div>
+        <div class="s" id="kda-status">step 0 / 4 · S₀</div>
+      </div>
+      <div class="anim-stage">
+        <div class="kda-wrap">
+          <div class="kda-matrix" id="kda-matrix" aria-label="KDA 状态矩阵示意"></div>
+          <div class="kda-side">
+            <div class="kda-side-title">per-channel decay α</div>
+            <div class="kda-alpha" id="kda-alpha"></div>
+            <div class="kda-side-title" style="margin-top:12px">当前操作</div>
+            <div class="kda-op" id="kda-op">S₀ = 0</div>
+            <div class="kda-mode-row">
+              <button class="ld-mode active" id="kda-mode-channel" type="button">per-channel</button>
+              <button class="ld-mode" id="kda-mode-scalar" type="button">scalar gate</button>
+            </div>
+          </div>
+        </div>
+        <div class="anim-readout" id="kda-readout"><div class="anim-readout-title">Step 0 · 空状态</div><div class="anim-readout-body">KDA 的 recurrent state 是一个 d_k × d_v 矩阵；这里用 6×6 示意，实际每头 128×128。</div></div>
+      </div>
+      <div class="anim-controls">
+        <button data-act="play" aria-pressed="false">播放</button>
+        <button data-act="step">单步</button>
+        <button data-act="reset">重置</button>
+        <div class="anim-status" id="kda-status-2">decay → write → read</div>
+      </div>
+    </div>
+
+    <div class="anim reveal" id="attnres-anim">
+      <div class="anim-head">
+        <div class="t">Block AttnRes：5 个 block summary + 当前流</div>
+        <div class="s" id="ar-status">step 0 / 3 · current stream</div>
+      </div>
+      <div class="anim-stage">
+        <div class="ar-box" id="ar-box">
+          <div class="ar-lanes" id="ar-lanes"></div>
+          <div class="ar-weights" id="ar-weights"></div>
+        </div>
+        <div class="anim-readout" id="ar-readout"><div class="anim-readout-title">Step 0 · 只有当前流</div><div class="anim-readout-body">标准残差：每层只接收上一层的结果。AttnRes 把每个 8 层块的 residual 提交为 summary，后续层可以按需回看。</div></div>
+      </div>
+      <div class="anim-controls">
+        <button data-act="play" aria-pressed="false">播放</button>
+        <button data-act="step">单步</button>
+        <button data-act="reset">重置</button>
+        <div class="anim-status" id="ar-status-2">gate init = identity</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EVALS ================= -->
+  <section class="section" id="evals">
+    <div class="section-head reveal">
+      <div class="section-num">08 / EVALUATION</div>
+      <div><h2>评测：宏观平均在撒谎</h2><p class="section-sub">先看证据等级，再看 task-level delta；厂商自测和独立评测分开读。</p></div>
+    </div>
+
+    <div class="evidence-grid">
+      <div class="evidence reveal"><span class="ev-status a">A</span><div><strong>独立复现 / 第三方 harness</strong><p>Artificial Analysis、AISI、llama.cpp PR 的 logit parity。可交叉验证，但仍有 harness 差异。</p></div></div>
+      <div class="evidence reveal"><span class="ev-status b">B</span><div><strong>厂商跑官方 harness</strong><p>BerryLM 的 MERA v2 用官方代码；LingDT 的内部 15/10 基准。方向可信，分数需打折。</p></div></div>
+      <div class="evidence reveal"><span class="ev-status c">C</span><div><strong>媒体转述 / 二次报道</strong><p>大多数中文/俄文 launch coverage。数字通常来自新闻稿，缺少任务级表格。</p></div></div>
+      <div class="evidence reveal"><span class="ev-status d">D</span><div><strong>传闻 / 泄漏</strong><p>GPT-6.3 Astra、Grok 4.8 等。没有模型卡/API/权重，不进入结论。</p></div></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="chart-card reveal">
+        <div class="chart-head"><h3>LingDT 对 SII-Decision-27B：15 个基准的胜负</h3><div class="note">macro avg +0.98，但 8 胜 7 负</div></div>
+        <svg class="chart" id="lingdt-winloss" viewBox="0 0 860 470" role="img" aria-label="LingDT 与 SII-Decision-27B 的任务级差异"></svg>
+      </div>
+      <div class="card reveal">
+        <h3>抽取：宏观赢，单任务输得很惨</h3>
+        <p>LingDT 的抽取宏观 66.65% 高于 Qwen-27B 的 65.07%，但在 10 个基准里输了 3 个，而且输的幅度很大：SGD −35.84、RiSAWOZ −27.16、Duee −14.70。它的优势集中在 ATIS / Snips / Finslot / CATSLU 这类“槽位边界清晰”的任务。</p>
+        <div class="table-wrap" style="margin-top:10px">
+        <table class="bench-table">
+          <thead><tr><th>基准</th><th>LingDT</th><th>Qwen-27B</th><th>Δ</th></tr></thead>
+          <tbody>
+            <tr><td>SGD</td><td>58.69</td><td>94.53</td><td class="bad-text">−35.84</td></tr>
+            <tr><td>ATIS</td><td>77.10</td><td>65.28</td><td class="good-text">+11.82</td></tr>
+            <tr><td>Snips</td><td>74.49</td><td>31.15</td><td class="good-text">+43.34</td></tr>
+            <tr><td>Finslot</td><td>70.14</td><td>54.15</td><td class="good-text">+15.99</td></tr>
+            <tr><td>CATSLU</td><td>82.78</td><td>78.55</td><td class="good-text">+4.23</td></tr>
+            <tr><td>RiSAWOZ</td><td>48.04</td><td>75.20</td><td class="bad-text">−27.16</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="mini-note">这就是“专用模型”的真实形态：不是全面更强，而是在目标分布上更便宜。部署前必须用你自己的数据做 task-level 评测。</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="chart-card reveal">
+        <div class="chart-head"><h3>BerryLM vs 同量级：MERA v2</h3><div class="note">think mode · 越高越好 · 厂商跑官方 harness</div></div>
+        <svg class="chart" id="berry-mera" viewBox="0 0 860 420" role="img" aria-label="BerryLM 与对照模型的 MERA v2 分数"></svg>
+      </div>
+      <div class="chart-card reveal">
+        <div class="chart-head"><h3>同一组模型：RU Arena-Hard</h3><div class="note">win rate vs 固定基线 · 越高越好</div></div>
+        <svg class="chart" id="berry-ruarena" viewBox="0 0 860 420" role="img" aria-label="BerryLM 与对照模型的 RU Arena-Hard 分数"></svg>
+      </div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:18px">
+      <strong>评测洞察 ①：MERA 的“top-3”要看 cohort。</strong>BerryLM 的 40.7 在这 9 个对照里排第 2（Gemma 4 26B-A4B 45.2、BerryLM 40.7、Qwen3.6-35B-A3B 39.1），落后 Gemma 4.5 分。俄语媒体的“top-3”说法没有给出 cohort 定义，不能直接推导为全榜第 2/3；引用时必须带上对照集。
+    </div>
+
+    <div class="grid-3" style="margin-top:16px">
+      <div class="card reveal">
+        <h3>Kimi K3.1 Pro：开放权重的网络能力</h3>
+        <p>AISI 12-08 的 cyber ranges：Doing Life 3/10 vs Mythos 5 的 2/10；Doing Life Advanced 1/10 vs 0/10；Zero Energy 双方 0/12。Kimi 没有拒绝任务，成功 run 平均 API 成本约 $42。</p>
+        <div class="mini-note">意义：开放权重模型第一次在网络靶场上接近闭源前沿；AISI 估计差距 4–7 个月。</div>
+      </div>
+      <div class="card reveal">
+        <h3>MiniMax M4：能力越强，越不敢放</h3>
+        <p>2.74T/66B，API 已可用；技术报告声称在密码分析/漏洞发现上有强能力，因此开放权重被安全评估卡住。计划中的“Cyber edition”只给受审机构。</p>
+        <div class="mini-note">意义：开放权重的“默认发布”正在变成“分层发布”。</div>
+      </div>
+      <div class="card reveal">
+        <h3>Muse Ember 1.1：小模型的成本曲线</h3>
+        <p>AA Intelligence Index 41（+5），Coding Agent 46，$0.08/task；Meta 声称在编码 agent 上超过自家旗舰 Muse Wonder（44），成本约为其 1%。但幻觉率从 17.4% 升到 24.2%。</p>
+        <div class="mini-note">意义：便宜的子 agent 模型可以比旗舰更适合高并发任务，但必须做事实性护栏。</div>
+      </div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:16px">
+      <strong>社区温度：发布两天，复现生态还没形成。</strong>截至 12-10 03:00 UTC+8，LingDT 的 HF 页面约 111 次下载 / 21 likes / 0 条讨论；BerryLM 约 588 次下载 / 33 likes / 1 条讨论（还是在问 XL 版本的访问），GGUF 约 866 次下载。这个量级说明：目前所有能力结论都还是厂商口径，独立复现和 task-level 社区反馈几乎为零。引用分数时必须带上“厂商自测”标签。
+    </div>
+
+    <div class="callout reveal" style="margin-top:16px">
+      <strong>评测洞察 ②：成本/任务比 token 单价更诚实。</strong>Muse Ember 1.1 的 $0.08/task 之所以有意义，是因为它把“完成一个 agent 任务”作为单位；LingDT 的 40ms/次之所以有意义，是因为它把“做出一个决策”作为单位。买模型时先定义任务单位，再比价格。
+    </div>
+  </section>
+
+  <!-- ================= CLOSED ================= -->
+  <section class="section" id="closed">
+    <div class="section-head reveal">
+      <div class="section-num">09 / CLOSED SOURCE</div>
+      <div><h2>闭源侧：没有新 LLM，只有入口和刹车</h2><p class="section-sub">12-09 没有新旗舰，但有四个可体验/可观察的闭源动作。</p></div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="bench-table">
+        <thead><tr><th>产品 / 模型</th><th>类型</th><th>哪里体验</th><th>价格 / 门槛</th><th>12-09 状态</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Gemini Agent</strong></td>
+            <td>企业 agent 产品（Gemini 4 Neon）</td>
+            <td>Google Workspace 商业版；Google Cloud；管理员控制台</td>
+            <td>Business/Team 试用；Team Standard 30 天试用（≤5 人）</td>
+            <td>全球企业 GA（12-09）</td>
+          </tr>
+          <tr>
+            <td><strong>Meta Muse Ember 1.1</strong></td>
+            <td>闭源小模型 API</td>
+            <td>Meta Model API（<code>muse-ember-1.1</code>）、Muse Code、OpenRouter <code>meta/muse-ember-1.1:free</code></td>
+            <td>12-15 前免费；之后 $0.07/M input、$0.35/M output</td>
+            <td>12-08 发布；12-09 评测发酵</td>
+          </tr>
+          <tr>
+            <td><strong>Nano Banana 3</strong></td>
+            <td>图像生成/编辑模型</td>
+            <td>Gemini app、Google Search、AI Studio、Google Pics、Docs/Slides/Drive；Adobe、Figma Weave、Unreal、Comfy</td>
+            <td>免费/订阅分层</td>
+            <td>12-08 宣布；12-09 全球 rollout</td>
+          </tr>
+          <tr>
+            <td><strong>Claude Opus 5.5 / Fable 5.2 / Mythos 5.2</strong></td>
+            <td>闭源 LLM</td>
+            <td>claude.ai、Anthropic API、云市场</td>
+            <td>订阅 / API</td>
+            <td>无新模型；12-08 起限制密码学破解用途</td>
+          </tr>
+          <tr>
+            <td><strong>MiniMax M4</strong></td>
+            <td>闭源 API（权重延迟）</td>
+            <td>MiniMax API</td>
+            <td>API 计价；权重未放</td>
+            <td>开放权重延迟（12-09 确认）</td>
+          </tr>
+          <tr>
+            <td><strong>Kimi K3.1 Pro</strong></td>
+            <td>开放权重 + API</td>
+            <td>Moonshot API；HF 权重</td>
+            <td>API 计价</td>
+            <td>10 月发布；12-09 AISI 评测</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge o">G</span><h3>Gemini Agent：产品扩张，不是模型发布</h3></div>
+        <p>Pichai 12-09 宣布 Gemini Agent 向全球企业开放：Workspace 原生集成（Gmail AI Inbox、Docs/Sheets/Slides、Drive），连接 Jira、Microsoft 365、Salesforce、ServiceNow、Slack；底层跑 Gemini 4 Neon，按任务路由到 Argon/Hydrogen/Flash。管理员可选开 Anthropic Claude Opus 5.5 / Sonnet 5.5，OpenAI 模型下周预览。</p>
+        <div class="mini-note">对“想体验新模型”的人：这不是新模型；对“想在企业里用 agent”的人：这是 12-09 最实际的入口。</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-head"><span class="badge o">M</span><h3>Muse Ember 1.1：12-08 的余波，12-09 的评测</h3></div>
+        <p>1M context、512K output、文本/图像/音频/视频输入；取消了长上下文附加费。AA：Intelligence Index 41，Coding Agent 46，$0.08/task；Meta 声称编码 agent 超过自家旗舰 Muse Wonder（44），成本约 1%。弱点：幻觉率 24.2%。</p>
+        <div class="mini-note">体验窗口：12-15 前免费。适合高并发子 agent、批量文档处理；不适合无护栏的事实性任务。</div>
+      </div>
+    </div>
+
+    <div class="callout crit reveal" style="margin-top:16px">
+      <strong>安全分叉：</strong>同一天，Anthropic 禁止 Claude 用于开发/改进破解广泛使用密码学的方法（影响 Opus 5.5 / Fable 5.2 / Mythos 5.2，估计 &lt;0.006% 的 Opus 会话）；MiniMax 因密码分析能力延迟 M4 权重；AISI 又证明开放权重 Kimi K3.1 Pro 已接近 Mythos 5。三件事指向同一个结论：<strong>前沿能力正在从“模型发布”转移到“访问控制”</strong>。
+    </div>
+  </section>
+
+  <!-- ================= DECISION ================= -->
+  <section class="section" id="decision">
+    <div class="section-head reveal">
+      <div class="section-num">10 / DECISION</div>
+      <div><h2>怎么选：按任务单位，不按参数规模</h2><p class="section-sub">12-09 的两个模型都不适合“通用聊天”；它们适合被放进流水线。</p></div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge qwen">1</span><h3>高 QPS 分类 / 路由 / 抽取</h3></div>
+        <p><strong>选 LingDT。</strong>先走 OpenRouter 免费端点做小样本验证；用你自己的 200–500 条标注对比 SII-Decision-27B / Qwen-27B。重点看任务级 delta，不要只看宏观平均。</p>
+        <div class="mini-note">前提：确认许可证；候选数 ≤255；任务能被表达为选项或 span。</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-head"><span class="badge med">2</span><h3>俄语 / 本地化 agent</h3></div>
+        <p><strong>选 BerryLM OS。</strong>Apache 2.0 商用友好；24GB GPU 跑 FP8，或 16GB RAM 跑 Q4。先在 MERA v2 + 你的俄语任务上复测；注意 RU Arena-Hard 49.2 的偏好分数明显低于 Qwen3.6。</p>
+        <div class="mini-note">前提：能接受 36.6GB BF16 / 17.8GiB FP8 的权重体积；llama.cpp 支持需等 PR 合并。</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-head"><span class="badge o">3</span><h3>高并发编码子 agent</h3></div>
+        <p><strong>选 Muse Ember 1.1。</strong>12-15 前免费，Coding Agent 46 / $0.08/task；适合“规划器 + 便宜执行器”的组合。上线前加事实性校验，幻觉率 24.2% 不是小数。</p>
+        <div class="mini-note">前提：闭源 API 可接受；数据不出企业边界的要求可能排除它。</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-head"><span class="badge o">4</span><h3>企业 Workspace agent</h3></div>
+        <p><strong>选 Gemini Agent。</strong>它的价值在连接器、权限、审计，而不是模型分数。先用 Team Standard 30 天试用验证 Workspace/Jira/Salesforce 流程；模型层可按管理员策略切 Claude。</p>
+        <div class="mini-note">前提：你是 Google Workspace 企业客户；否则迁移成本可能大于收益。</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-head"><span class="badge crit">5</span><h3>只有 7.4GB 宿主</h3></div>
+        <p><strong>不要本地跑这两个模型。</strong>用 API 做原型；真要本地化，先升级到 24GB GPU（BerryLM FP8）或 32GB RAM（BerryLM Q4，慢）。LingDT 没有 GGUF，7.4GB 宿主无解。</p>
+        <div class="mini-note">现有 llama.cpp 可继续跑 4B 级小模型；不要为了“开源”硬上 18B。</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">6</span><h3>下一步观察清单</h3></div>
+        <ul class="insight-list">
+          <li><strong>MiniMax M4 权重：</strong>是否真的只发“Cyber edition”，还是分阶段开放。</li>
+          <li><strong>BerryLM 运行时：</strong>llama.cpp #30234、vLLM #57384、SGLang #55435 何时合并。</li>
+          <li><strong>LingDT 许可证：</strong>官方是否补 MIT/Apache 声明。</li>
+          <li><strong>AISI 差距：</strong>4–7 个月会不会继续收窄到 3 个月以内。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="section" id="sources">
+    <div class="section-head reveal">
+      <div class="section-num">11 / SOURCES</div>
+      <div><h2>来源与口径</h2><p class="section-sub">优先模型卡、官方博客、代码/配置；媒体只用于发布时间与二手反馈。</p></div>
+    </div>
+
+    <div class="sources-grid">
+      <div class="card reveal">
+        <h3>模型卡 / 代码</h3>
+        <ul class="source-list">
+          <li><a href="https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.0">LingDT-Decision-Fast-1.0 · HF model card</a></li>
+          <li><a href="https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.0/blob/main/hf_decision_head.py">LingDT · hf_decision_head.py</a></li>
+          <li><a href="https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.0/blob/main/decision_head.json">LingDT · decision_head.json</a></li>
+          <li><a href="https://huggingface.co/rwb-ai/BerryLM-OS">BerryLM-OS · HF model card</a></li>
+          <li><a href="https://huggingface.co/rwb-ai/BerryLM-OS/blob/main/modeling_berrylm.py">BerryLM · modeling_berrylm.py</a></li>
+          <li><a href="https://huggingface.co/rwb-ai/BerryLM-OS-GGUF">BerryLM-OS-GGUF · Q4/Q6</a></li>
+          <li><a href="https://github.com/ggml-org/llama.cpp/pull/30234">llama.cpp PR #30234 · BerryLM support</a></li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>官方 / 发布</h3>
+        <ul class="source-list">
+          <li><a href="https://openrouter.ai/antdigital/lingdt-decision-fast-1.0:free">OpenRouter · LingDT free endpoint</a></li>
+          <li><a href="https://www.c114.net.cn/industry/157520.html">C114 · LingDT 发布（12-09）</a></li>
+          <li><a href="https://ai.cnews.ru/news/line/2026-12-09_rwb_opublikovala_v_otkrytom">CNews · BerryLM OS 发布（12-09）</a></li>
+          <li><a href="https://www.computerra.ru/379608/wildberries-otkryla-dostup-k-yazykovoi-modeli-berrylm-os-dlya-sozdaniya-ii-agentov/">Computerra · BerryLM OS</a></li>
+          <li><a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/">Google · Gemini Agent 企业扩张（12-09）</a></li>
+          <li><a href="https://research.meta.ai/blog/muse-ember-1-1">Meta · Muse Ember 1.1（12-08）</a></li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>评测 / 安全</h3>
+        <ul class="source-list">
+          <li><a href="https://artificialanalysis.ai/articles/muse-ember-1-1">Artificial Analysis · Muse Ember 1.1</a></li>
+          <li><a href="https://mera.a-ai.ru/en/text/leaderboard">MERA · Russian LLM leaderboard</a></li>
+          <li><a href="https://therecord.media/china-anthropic-mythos-kimi">The Record · Kimi K3.1 Pro vs Mythos 5</a></li>
+          <li><a href="https://www.theguardian.com/technology/2026/dec/09/open-source-china-ai-cyber-attacks-ai-security-institute">The Guardian · AISI cyber ranges（12-09）</a></li>
+          <li><a href="https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head">SCMP · MiniMax 安全负责人谈收口</a></li>
+          <li><a href="https://global.chinadaily.com.cn/a/202612/09/WS6b197879e4b03ebf851a141b.html">China Daily · AI companies reassess open-source releases</a></li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>邻接发布 / 背景</h3>
+        <ul class="source-list">
+          <li><a href="https://ideogram.ai/models/4.6-dev">Ideogram 4.6 Dev · 9.3B image model</a></li>
+          <li><a href="https://arxiv.org/abs/2612.00978">Kairos 3.2 · arXiv</a></li>
+          <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google · Gemini 4 Live（12-02）</a></li>
+          <li><a href="https://www.thehindu.com/sci-tech/technology/google-launches-nano-banana-3-touting-best-and-most-precise-image-model-yet/article71794406.ece">The Hindu · Nano Banana 3</a></li>
+          <li><a href="https://arxiv.org/abs/2510.26692">Kimi Linear · KDA 论文</a></li>
+          <li><a href="https://arxiv.org/abs/2603.15031">Attention Residuals · AttnRes 论文</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:16px">
+      <strong>口径说明：</strong>12-09 指 Asia/Shanghai 日历日。模型“发布日”以权重/API 首次可用为准；媒体集中报道日只作为“注意力日期”。厂商自测分数均标注来源；没有独立复现的分数不当作事实。LingDT 的许可证、抽取指标定义、BerryLM 的 MERA 全榜排名均存在未确认项，已在正文标注。
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>LLM 雷达 · 公开信息整理与技术分析，不构成采购/投资/安全建议。</div>
+      <div class="footer-meta">2026-12-09 窗口 · 发布审计 + 2 个技术深潜 + 3 个动画 · single-file HTML · <a href="../timeline.html">时间线</a> · <a href="../">日报索引</a></div>
+    </div>
+  </footer>
+
+</main>
