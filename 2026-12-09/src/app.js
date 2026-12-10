@@ -650,14 +650,6 @@
       svg.appendChild(svgEl('text', { x: left + w + 7, y: y + 14, class: 'value' }, d[3]));
     });
 
-    const hx = x(7.4);
-    svg.appendChild(svgEl('line', { x1: hx, y1: top - 18, x2: hx, y2: H - 64, stroke: '#dc3c3d', 'stroke-width': 1.5, 'stroke-dasharray': '5 5' }));
-    svg.appendChild(svgEl('text', { x: hx + 6, y: top - 24, class: 'tick', fill: '#ff9b7a' }, 'host RAM 7.4GiB'));
-
-    const dx = x(13);
-    svg.appendChild(svgEl('line', { x1: dx, y1: top - 18, x2: dx, y2: H - 64, stroke: '#8ea0b5', 'stroke-width': 1, 'stroke-dasharray': '3 5' }));
-    svg.appendChild(svgEl('text', { x: dx + 6, y: H - 70, class: 'tick', fill: '#8ea0b5' }, 'disk free 13GB'));
-
     svg.appendChild(svgEl('text', { x: 14, y: 20, class: 'muted-label' }, 'weight footprint · log scale · GB'));
   })();
 

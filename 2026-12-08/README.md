@@ -9,8 +9,8 @@
 ## 本报告回答什么
 
 1. **发布审计**：逐条拆掉“12-08 新模型”——真发布、旧权重/新舞台、日期错位、邻接发布、产品/治理事件。
-2. **开源可玩性**：Ling/Xing4.1/Qwen4/Hy4/Sigma/Cascade 的权重体积、许可、最小硬件、运行时、本机判定。
-3. **本机可行性审计**：4 vCPU / 7.4GB RAM / 无 GPU / 15GB 磁盘；4B Q2 基线实测 0.2 tok/s、3.47GB RSS，Cascade-8B 是唯一“理论边缘”。
+2. **开源可玩性**：Ling/Xing4.1/Qwen4/Hy4/Sigma/Cascade 的权重体积、许可、最小硬件、运行时与部署判定。
+3. **部署门槛**：按权重体积与量化档位给出最小硬件；Cascade-8B Q4 约 5GB，是唯一能进入 8GB 级设备的模型。
 4. **技术深潜**：
    - **Ling**：76 层 = 4 dense + 63 KDA + 9 Gated MLA；7:1 混合线性注意力，只有 9 层 KV 随 context 增长。
    - **Sigma**：16 维连续扩散、32–64 token 块、NFE 2/4/8/16 蒸馏、16 token/forward（数学）、3.46× 自推测加速。
@@ -28,7 +28,7 @@
 | **16** | Sigma 数学任务每次前向生成的 token 数 |
 | **3.46×** | Sigma 8B 在 GB200 上的自推测加速 |
 | **74.6 vs 73.3** | Cascade-14B vs 671B 教师的 LCB v6 |
-| **0.2 tok/s** | 本机 4B Q2 基线（3.47GB RSS） |
+| **~6.8GB** | Cascade-8B Q4 运行内存估算（8GB 级设备边缘） |
 
 ## 文件
 
@@ -36,7 +36,7 @@
 - `src/body.html`、`src/style.css`、`src/app.js`：源文件。
 - `build.py`：拼装单文件 HTML。
 - `research-notes.md`：研究笔记与来源。
-- `local-test/README.md`：本机可行性审计记录（模型权重不提交）。
+
 
 ## 构建
 

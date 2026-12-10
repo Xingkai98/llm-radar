@@ -1,0 +1,891 @@
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#overview">概览</a>
+      <a href="#audit">审计</a>
+      <a href="#o11y">O11y-1</a>
+      <a href="#gavel">Gavel-1</a>
+      <a href="#closed">闭源</a>
+      <a href="#mimimo">MiMiMo</a>
+      <a href="#evals">评测</a>
+      <a href="#insights">洞察</a>
+      <a href="#deploy">环境</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <div class="nav-date">2026-12-10 · UTC+8</div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span class="dot"></span> LLM Radar · 2026-12-10 · 没有新旗舰，模型开始长在场景里</div>
+        <h1>没有新旗舰，<br><span class="grad">模型开始长在场景里</span></h1>
+        <p class="lede">
+          严格按 12-10 当天算：<strong>通用旗舰 LLM 首发为 0</strong>。开放权重侧真正的“新 LLM”是 Grafana 的
+          <strong>O11y-1 Flash</strong>——27B 的 Qwen3.8 底座，用 11,976 条可观测性 agent 轨迹做 LoRA，专治仪表盘、查询和故障排查；
+          外加两个<strong>不带语言模型头</strong>的决策小模型 <strong>Gavel-1 Flash / Nano</strong>。
+          闭源侧只有 Google 的语音模型 <strong>Gemini Transcribe 1 / Live 1</strong>，不是聊天模型，而是 agent 的“耳朵”。
+          真正值得读的是小米 <strong>MiMiMo</strong> 的 700B 循环 MoE 报告：只加 <strong>0.74%</strong> 参数，把 22 层块跑两遍，
+          DeepSWE 从 <strong>23.0% 提到 44.0%</strong>，还少用 11–36% token。
+          今天的主题不是“更大”，是<strong>场景闭环 + 深度复用</strong>。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#audit">先看发布审计 →</a>
+          <a class="btn" href="#o11y">跳到开源模型</a>
+          <a class="btn" href="#mimimo">看 MiMiMo 动画</a>
+        </div>
+        <div class="micro" style="margin-top:18px">1 个新开放权重 LLM · 2 个开放决策头 · 1 个闭源语音模型 · 1 份 700B 循环架构报告 · 0 个通用旗舰</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="radar">
+          <div class="sweep"></div>
+          <span class="radar-node n1" data-tip="O11y-1 Flash：27B VLM，Qwen3.8-27B + LoRA，Apache 2.0；o11y-bench Pass^3 81.3%"></span>
+          <span class="radar-node n2" data-tip="Gavel-1 Flash / Nano：4.67B / 2.21B 决策模型，无 LM head，只输出 fail/partial/pass 概率"></span>
+          <span class="radar-node n3" data-tip="Gemini Transcribe 1 / Live 1：12-10 发布的闭源 ASR，93/88 语言，$0.19/$0.38 每小时"></span>
+          <span class="radar-node n4" data-tip="MiMiMo：700B / 24B active，47 层 HySparse2，把 2–23 层跑两遍；+0.74% 参数，DeepSWE 23→44"></span>
+          <span class="radar-node n5" data-tip="MiniMax M4：2.74T/66B，API 12-03 已可用；开放权重仍因密码学安全评估延迟"></span>
+          <div class="radar-core">
+            <div>
+              <div class="big">12·10</div>
+              <div class="small">vertical models<br>no flagship</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <div class="stat-strip">
+    <div class="stat qwen">
+      <div class="v">27B</div>
+      <div class="l">O11y-1 Flash 参数</div>
+      <div class="tag">Qwen3.8-27B + LoRA；Apache 2.0；BF16 / FP8 / GGUF Q8</div>
+    </div>
+    <div class="stat m4">
+      <div class="v">+0.74%</div>
+      <div class="l">MiMiMo 循环增加的参数</div>
+      <div class="tag">对比 depth upcycling 的 +38%；等 FLOPs</div>
+    </div>
+    <div class="stat med">
+      <div class="v">2.2% / 2.6%</div>
+      <div class="l">Gemini Transcribe WER</div>
+      <div class="tag">batch / streaming；Artificial Analysis #3</div>
+    </div>
+    <div class="stat host">
+      <div class="v">0</div>
+      <div class="l">12-10 通用旗舰 LLM 首发</div>
+      <div class="tag">只有垂直模型、语音模型与技术报告</div>
+    </div>
+  </div>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section class="section" id="overview">
+    <div class="section-head reveal">
+      <div class="section-num">01 / OVERVIEW</div>
+      <div><h2>先给结论：发布位让给了“场景模型”</h2><p class="section-sub">12-10 没有新的 GPT / Gemini / Claude 旗舰；新模型都在回答一个具体问题。</p></div>
+    </div>
+
+    <div class="callout reveal">
+      <strong>一句话版本：</strong>12-10 的发布表不是空的，但它被三种“非通用”模型填满：一个可观测性垂直模型（O11y-1 Flash）、两个 agent 评审决策头（Gavel-1）、一个语音转写模型（Gemini Transcribe）。
+      同一天，小米用一篇 700B 循环 MoE 报告告诉行业：<strong>不增加参数，也能增加有效深度</strong>。这三件事的共同关键词是 <strong>agent</strong>——工具、会话、语音、token 成本。
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">01</span><h3>开放权重：从“通用基座”转向“场景微调”</h3></div>
+        <p>O11y-1 Flash 不是从零训练的新基座，而是把 Qwen3.8-27B 用 11,976 条 Grafana Assistant 轨迹做 LoRA。它不追求通用榜单，而是在 64 个可观测性任务上把 Pass^3 从 64.1% 拉到 81.3%。这说明<strong>场景数据 + 工具协议</strong>本身就能形成差异化。</p>
+        <ul class="insight-list">
+          <li><strong>参数不是护城河：</strong>27B 的垂直微调在自家 benchmark 上追平 Kimi K3、GLM-5.3、DeepSeek V4.1 Flash 等更大模型。</li>
+          <li><strong>但评测也是自家的：</strong>o11y-bench 由 Grafana 维护，且 base 与 fine-tune 走不同 provider，官方模型卡自己承认“不能完全隔离权重效应”。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">02</span><h3>闭源：Google 在补 agent 的输入层</h3></div>
+        <p>Gemini Transcribe 1 / Live 1 不是聊天模型，而是把会议、电话、YouTube 音频变成结构化文本的 ASR。它支持 93 种语言、8 小时长音频、8 人分离、1,000 个自定义术语，以及 8kHz 电话音频的实时流式转写。定价按小时算：批量约 <strong>$0.19/h</strong>，实时约 <strong>$0.38/h</strong>。</p>
+        <ul class="insight-list">
+          <li><strong>卖点是覆盖与稳定性：</strong>WER 不是全场第一（ElevenLabs Scribe v3 更低），但 Voice Arena 流式实体准确率第一，且语言覆盖远超开源。</li>
+          <li><strong>开源替代在逼近：</strong>Cohere Transcribe 2（2B/450M，Apache 2.0）英文平均 WER 4.39%，可自托管；选型要在“语言/说话人/术语”与“成本/数据主权”之间取舍。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">03</span><h3>技术报告：深度复用成为新的 scaling 轴</h3></div>
+        <p>MiMiMo 把 HySparse2 的 self-decoder 第 2–23 层作为一个块执行两遍，第二遍只共享 routed experts，注意力、router、norm 各自独立。结果是 <strong>+0.74% 参数</strong>，却匹配 <strong>+38% 参数</strong>的 depth upcycling，并在 agentic 任务上更省 token。</p>
+        <ul class="insight-list">
+          <li><strong>“循环”不是省参数那么简单：</strong>作者把权重共享当作正则项——训练损失更高，验证损失反而低 11%。</li>
+          <li><strong>代价是串行深度：</strong>69 层执行意味着更多顺序计算，参数效率不等于延迟效率；论文没有给出端到端 latency。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">04</span><h3>开放进入“有条件开放”</h3></div>
+        <p>MiniMax M4 的 2.74T 权重仍未发布，官方理由是密码学/网络安全能力需要安全评估；Kimi K3.1 Pro 的开放权重则在 AISI 的网络靶场上接近 Claude Mythos 5。开放权重不再只是“发不发”的问题，而是<strong>发哪一版、给谁、带什么限制</strong>。</p>
+        <ul class="insight-list">
+          <li><strong>AISI：</strong>Doing Life 3/10 vs Mythos 5 的 2/10；Advanced 1/10 vs 0/10；Zero Energy 双方 0/12；开放/闭源差距估计仍是 4–7 个月。</li>
+          <li><strong>但靶场没有人类防守：</strong>AISI 明确提醒，结果不代表能攻破真实加固网络。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AUDIT ================= -->
+  <section class="section" id="audit">
+    <div class="section-head reveal">
+      <div class="section-num">02 / AUDIT</div>
+      <div><h2>发布审计：哪些是 12-10 首发，哪些只是“今天被报道”</h2><p class="section-sub">发布日以官方 blog / 模型卡 / 权重首次公开可用为准；HF 仓库创建时间只作预置证据。</p></div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="audit-table">
+        <thead>
+          <tr><th>名称</th><th>类型</th><th>12-10 状态</th><th>首发 / 可用</th><th>证据与备注</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Grafana O11y-1 Flash</strong></td>
+            <td>27B 视觉语言模型</td>
+            <td><span class="badge open">官方发布</span></td>
+            <td>12-10 公开；HF 仓库 12-06 预置</td>
+            <td>Business Wire 12-10 12:00 EST；Apache 2.0；BF16 / FP8 / GGUF Q8</td>
+          </tr>
+          <tr>
+            <td><strong>Grafana Gavel-1 Flash / Nano</strong></td>
+            <td>4.67B / 2.21B 决策头</td>
+            <td><span class="badge open">官方发布</span></td>
+            <td>12-10 公开；HF 仓库 11-25 预置</td>
+            <td>Apache 2.0；无 LM head，只输出 fail/partial/pass 概率</td>
+          </tr>
+          <tr>
+            <td><strong>Gemini Transcribe 1 / Live 1</strong></td>
+            <td>闭源语音转写</td>
+            <td><span class="badge closed">官方发布</span></td>
+            <td>12-10</td>
+            <td>Google blog + DeepMind 模型卡（Published 10 December 2026）</td>
+          </tr>
+          <tr>
+            <td><strong>MiMiMo</strong></td>
+            <td>700B 循环 MoE（论文）</td>
+            <td><span class="badge blue">技术报告</span></td>
+            <td>arXiv 12-08；媒体 12-10</td>
+            <td>arXiv:2612.13385；无权重；将用于 MiMo-V3</td>
+          </tr>
+          <tr>
+            <td><strong>Kimi Flash</strong></td>
+            <td>闭源 Flash 模型</td>
+            <td><span class="badge pending">未发布</span></td>
+            <td>仅“近期发布 / 已有体验版”</td>
+            <td>晚点 LatePost 12-10 独家；国产芯片推理</td>
+          </tr>
+          <tr>
+            <td><strong>MiniMax M4 权重</strong></td>
+            <td>2.74T / 66B MoE</td>
+            <td><span class="badge gated">安全门控</span></td>
+            <td>API 12-03；权重 TBD</td>
+            <td>密码学/网络安全能力评估；可能只向受审机构提供</td>
+          </tr>
+          <tr>
+            <td>Amazon Ergo</td>
+            <td>1.1T / 55B open MoE</td>
+            <td><span class="badge">报道回声</span></td>
+            <td>12-01</td>
+            <td>AWS / HF；12-10 的新闻是 NVIDIA Vera Rubin 适配</td>
+          </tr>
+          <tr>
+            <td>ETA0-27B</td>
+            <td>27B 具身 agent VLM</td>
+            <td><span class="badge">报道回声</span></td>
+            <td>11-30 官方开源</td>
+            <td>OpenMOSS / 上海创智学院；12-10 媒体复盘</td>
+          </tr>
+          <tr>
+            <td>Basil-1B</td>
+            <td>1B 扩散语言模型</td>
+            <td><span class="badge">报道回声</span></td>
+            <td>12-08 权重 / 12-10 校方新闻</td>
+            <td>Rhine AI Lab；无需预训练，89B tokens 训练</td>
+          </tr>
+          <tr>
+            <td>Baidu Unlimited-SVG</td>
+            <td>3.34B 图生 SVG 模型</td>
+            <td><span class="badge">报道回声</span></td>
+            <td>12-01（HF 11-25）</td>
+            <td>0.5B 激活；MIT；不是 12-10 首发</td>
+          </tr>
+          <tr>
+            <td>Ideogram 4.6 Dev</td>
+            <td>9B 图像编辑</td>
+            <td><span class="badge">报道回声</span></td>
+            <td>12-09</td>
+            <td>非 LLM；12-10 早报继续覆盖</td>
+          </tr>
+          <tr>
+            <td>A.X K2 轻量版</td>
+            <td>MoE 专家剪枝</td>
+            <td><span class="badge">公告 / 权重更早</span></td>
+            <td>权重 12-02；12-10 发布会</td>
+            <td>Nota + SKT；15% / 20% expert pruning；TTFT -17.2%</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="table-note">“报道回声”不代表不重要，只表示它不是在 12-10 首次可用。审计的目的是把“媒体日”和“发布日”分开，避免把旧模型写成新发布。</div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:16px">
+      <strong>审计结论：</strong>12-10 真正新增的“可下载、可推理”的通用架构 LLM 只有 <strong>O11y-1 Flash</strong> 一个；Gavel-1 是决策头，Gemini Transcribe 是闭源 ASR，MiMiMo 没有权重。把它们放在同一天，是因为它们共同指向一个趋势：<strong>模型正在被拆成 agent 系统里的专用零件</strong>。
+    </div>
+  </section>
+
+  <!-- ================= OPEN / O11Y ================= -->
+  <section class="section" id="open">
+    <div class="section-head reveal">
+      <div class="section-num">03 / OPEN</div>
+      <div><h2>开源模型①：Grafana O11y-1 Flash</h2><p class="section-sub">27B 可观测性 agent，把“会看仪表盘”做成权重。</p></div>
+    </div>
+
+    <section id="o11y">
+      <div class="grid-2-1">
+        <div>
+          <div class="card reveal">
+            <div class="badges">
+              <span class="badge open">Apache 2.0</span>
+              <span class="badge blue">27B</span>
+              <span class="badge">VLM</span>
+              <span class="badge">LoRA</span>
+              <span class="badge">262K ctx</span>
+            </div>
+            <h3 style="margin-top:12px">它是什么</h3>
+            <p>O11y-1 Flash 是 Grafana Labs 用 <strong>Qwen3.8-27B</strong> 微调出的可观测性专用模型。输入是 Grafana 的仪表盘、Prometheus 指标、Loki 日志、Tempo trace 以及工具调用结果；输出是查询、面板配置、故障排查步骤和结论。它通过 <strong>Grafana MCP server</strong> 调用工具，而不是直接猜 API。</p>
+            <p>训练数据来自 Grafana Assistant 的真实 agent 会话：<strong>11,976 条训练样本</strong>（其中 408 条含图像输入）、790 条验证样本；按完整场景切分，避免同一条会话泄漏到验证集。训练用 LoRA rank 16，冻结视觉塔和绝大部分基座权重，1 epoch、499 次 optimizer update、6×B200。</p>
+            <div class="mini-formula">loss = completion CE + 0.05 × KL_prefix(base‖ft) + 0.10 × KL_response(base‖ft)</div>
+            <div class="mini-note">两个 KL 项的作用是“别把基座的通用能力训丢”：O11y-1 Flash 的 IFBench 79（base 79.5）、HLE 30.2（base 30.8），差异都在评测噪声内。</div>
+          </div>
+
+          <div class="anim reveal" id="lora-anim">
+            <div class="anim-head"><div class="t">LoRA 微调：只动 1% 的参数，把基座拉进可观测性</div><div class="s">click play</div></div>
+            <div class="anim-stage">
+              <div class="lora-flow">
+                <div class="lora-node frozen">
+                  <div class="ln-k">Qwen3.8-27B</div>
+                  <div class="ln-v">视觉塔 + 基座权重 · 冻结</div>
+                  <div class="ln-d">27B · BF16</div>
+                </div>
+                <div class="lora-arrow"><span>forward</span></div>
+                <div class="lora-node adapter">
+                  <div class="ln-k">LoRA r=16</div>
+                  <div class="ln-v">q/k/v/o + Gated DeltaNet 投影</div>
+                  <div class="ln-d">只训练 adapter</div>
+                </div>
+                <div class="lora-arrow"><span>KL anchor</span></div>
+                <div class="lora-node data">
+                  <div class="ln-k">11,976 条轨迹</div>
+                  <div class="ln-v">仪表盘 · 查询 · 故障排查 · 工具错误恢复</div>
+                  <div class="ln-d">408 条含图像</div>
+                </div>
+              </div>
+              <div class="lora-bars">
+                <div class="lora-bar"><span>冻结参数</span><i style="--w:99%"></i><b>≈99%</b></div>
+                <div class="lora-bar hot"><span>可训练参数</span><i style="--w:1%"></i><b>≈1%</b></div>
+              </div>
+              <div class="anim-readout" id="lora-status"><div class="anim-readout-title">为什么不是全量微调</div><div class="anim-readout-body">全量微调 27B 会破坏基座的通用推理；LoRA + 双 KL 让模型学会“看 Grafana”，同时保留 IFBench / HLE 的通用能力。代价是：它仍然只会做可观测性，不该被当作通用聊天模型。</div></div>
+            </div>
+            <div class="anim-controls"><button id="lora-play" class="btn sm">播放数据流</button><span class="anim-status">adapter 更新 · base 不动</span></div>
+          </div>
+
+          <div class="chart-card reveal" style="margin-top:16px">
+            <div class="chart-head"><h3>o11y-bench 1.1 · Pass^3</h3><div class="note">64 tasks · 3 attempts each · higher is better</div></div>
+            <svg class="chart" id="o11y-chart" viewBox="0 0 860 360" role="img" aria-label="O11y-1 Flash 与基线在 o11y-bench 1.1 上的 Pass^3 对比"></svg>
+            <div class="chart-legend">
+              <span class="key"><i class="swatch" style="background:var(--blue)"></i>Qwen3.8-27B base</span>
+              <span class="key"><i class="swatch" style="background:var(--aqua)"></i>O11y-1 Flash</span>
+              <span class="key"><i class="swatch" style="background:var(--violet)"></i>其他参考</span>
+            </div>
+            <div class="mini-note">数据来自 Grafana 模型卡。O11y-1 Flash high 52/64 = 81.3%，base 最佳公开配置 41/64 = 64.1%。Claude Opus 5.5 为 60/64（93.8%），Muse Spark Open high 为 85.9%。这些是 Grafana 维护的 benchmark，不是独立复现。</div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card reveal">
+            <div class="card-head"><span class="badge qwen">环境</span><h3>要什么机器才能跑</h3></div>
+            <dl class="kv">
+              <dt>BF16</dt><dd>约 54 GB 权重；建议 1×80 GB（H100/A100）或 2×48 GB；262K 上下文需要额外 KV 显存。</dd>
+              <dt>FP8</dt><dd>30.9 GB checkpoint；1×48 GB（L40S / A6000 / H100 80GB 更稳）可跑；官方用 vLLM 0.33.0 验证。</dd>
+              <dt>GGUF Q8_0</dt><dd>29.05 GB + 0.93 GB mmproj；llama.cpp；建议 48 GB 显存，40 GB 卡在长上下文下偏紧。</dd>
+              <dt>运行时</dt><dd>vLLM（推荐，支持 MTP 投机解码）或 Transformers；GGUF 走 llama.cpp。</dd>
+              <dt>工具链</dt><dd>Grafana MCP server（<code>uvx mcp-grafana</code>）+ 一个 MCP-capable agent runtime。</dd>
+              <dt>许可</dt><dd>Apache 2.0；权重、微调、商用均可，需保留许可与归属。</dd>
+            </dl>
+            <div class="mini-note">27B 不适合 CPU 推理；没有官方 Q4 量化。若只有 24 GB 显存，需要等待社区 Q4 或改用 API。</div>
+          </div>
+
+          <div class="card reveal" style="margin-top:14px">
+            <div class="card-head"><span class="badge">命令</span><h3>最小可跑路径</h3></div>
+            <pre><code>vllm serve grafanalabs/o11y-1-flash \
+  --reasoning-parser qwen3 \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen3_xml \
+  --speculative-config \
+    '{"method":"qwen3_next_mtp",
+      "num_speculative_tokens":3}' \
+  --max-model-len 262144 \
+  --enable-prefix-caching</code></pre>
+            <div class="mini-note">然后启动 Grafana MCP server，把 <code>GRAFANA_URL</code> 和 service account token 配给 agent runtime。写入类工具（改 dashboard、改告警）要单独授权和审计。</div>
+          </div>
+
+          <div class="callout crit reveal" style="margin-top:14px">
+            <strong>评测的三个坑：</strong>① o11y-bench 是 Grafana 自家 benchmark；② base 与 fine-tune 走不同 provider，官方模型卡承认“不能完全隔离权重效应”；③ FP8 没有跑完整 o11y-bench，分数只属于 BF16。
+          </div>
+        </aside>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px">
+        <div class="card reveal">
+          <div class="card-head"><span class="badge">强项</span><h3>故障排查与日志</h3></div>
+          <p>high effort 下 Investigation 10/11、Loki 9/10、Tempo 10/13，均高于 base 最佳配置。仪表盘任务从 1/7 提到 3/7（medium 5/7），但 high effort 反而只有 3/7——<strong>推理强度不是越大越好</strong>。</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-head"><span class="badge">弱项</span><h3>并非全面超越</h3></div>
+          <p>相对 base/low，high effort 让 15 个任务变得稳定，同时有 4 个原本稳定的任务掉到 2/3；<code>incident-triage</code> 从 1/3 掉到 0/3。场景 benchmark 的“平均分”会掩盖这种回退。</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-head"><span class="badge">启示</span><h3>垂直模型卖的是“闭环”</h3></div>
+          <p>O11y-1 Flash 的价值不在 27B，而在它把 Grafana 的工具 schema、错误恢复、只读/写入权限都编进了训练分布。换一套 observability 栈，这份权重不一定迁移。</p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================= GAVEL ================= -->
+  <section class="section" id="gavel">
+    <div class="section-head reveal">
+      <div class="section-num">04 / OPEN</div>
+      <div><h2>开源模型②：Gavel-1 Flash / Nano</h2><p class="section-sub">不是聊天模型，是给 agent 会话打分的“决策头”。</p></div>
+    </div>
+
+    <div class="grid-2-1">
+      <div>
+        <div class="card reveal">
+          <div class="badges">
+            <span class="badge open">Apache 2.0</span>
+            <span class="badge blue">4.67B / 2.21B</span>
+            <span class="badge">decision head</span>
+            <span class="badge">32K ctx</span>
+          </div>
+          <h3 style="margin-top:12px">它解决什么问题</h3>
+          <p>Agent 运行一次会话，可能调用几十次工具、花几美元。Gavel-1 读取完整会话（用户请求、assistant 消息、工具调用与结果），只回答一个问题：<strong>agent 有没有完成用户要求？</strong> 输出是 fail / partial / pass 三个概率，不生成任何文本。</p>
+          <p>因此它可以用很小的模型、很低的成本，对海量会话做批量分诊。Grafana 的测试里，Gavel-1 Flash 每次判定约 <strong>1.1 秒</strong>，Claude Haiku 5.5 约 <strong>4.5 秒</strong>；成本约为后者的 <strong>1/4</strong>。</p>
+        </div>
+
+        <div class="anim reveal" id="gavel-anim">
+          <div class="anim-head"><div class="t">决策头怎么工作：非因果注意力 + 255 行 readout</div><div class="s">click play</div></div>
+          <div class="anim-stage">
+            <svg class="diagram" id="gavel-svg" viewBox="0 0 860 360" role="img" aria-label="Gavel-1 决策模型架构动画">
+              <defs>
+                <linearGradient id="gavelGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#338ced" stop-opacity=".5"/>
+                  <stop offset="1" stop-color="#00a888" stop-opacity=".5"/>
+                </linearGradient>
+              </defs>
+              <text x="20" y="26" fill="#8ea0b5" font-size="12">会话 token（用户 / assistant / tool call / result）</text>
+              <g id="gavel-tokens"></g>
+              <rect x="20" y="92" width="500" height="78" rx="12" fill="url(#gavelGrad)" stroke="#338ced" stroke-opacity=".5"/>
+              <text x="270" y="122" text-anchor="middle" fill="#e8eef5" font-size="14" font-weight="600">非因果 full attention backbone</text>
+              <text x="270" y="145" text-anchor="middle" fill="#8ea0b5" font-size="11">整段会话双向可见 · 32K context · 无 LM head</text>
+              <rect x="20" y="206" width="500" height="72" rx="12" fill="rgba(152,135,239,.12)" stroke="#9887ef" stroke-opacity=".5"/>
+              <text x="270" y="234" text-anchor="middle" fill="#e8eef5" font-size="14" font-weight="600">255-row readout head</text>
+              <text x="270" y="256" text-anchor="middle" fill="#8ea0b5" font-size="11">每个问题 3 个选项：fail / partial / pass</text>
+              <g id="gavel-probs"></g>
+              <text x="548" y="86" fill="#5f7288" font-size="11">输出概率</text>
+              <g id="gavel-bars"></g>
+            </svg>
+            <div class="anim-readout" id="gavel-status"><div class="anim-readout-title">这不是 LLM-as-a-judge 的“写理由”</div><div class="anim-readout-body">Gavel-1 不生成解释，只给校准概率。好处是快、便宜、可批量；坏处是你无法从输出里知道“为什么判失败”。它适合分诊，不适合最终仲裁。</div></div>
+          </div>
+          <div class="anim-controls"><button id="gavel-play" class="btn sm">播放判定</button><span class="anim-status">fail 0.18 · partial 0.22 · pass 0.60</span></div>
+        </div>
+
+        <div class="table-wrap reveal" style="margin-top:16px">
+          <table>
+            <thead><tr><th>模型</th><th>参数</th><th>基座</th><th>JudgeBench</th><th>开放权重</th><th>用途</th></tr></thead>
+            <tbody>
+              <tr><td>Gavel-1（full）</td><td>27B</td><td>Perplexity Decider 1.3</td><td><strong>88.2</strong></td><td><span class="badge closed">否，Cloud only</span></td><td>最强判定，私有预览</td></tr>
+              <tr><td>Gavel-1 Flash</td><td>4.67B</td><td>pplx-decider-flash-v1.3（Qwen3.5-4B）</td><td>64.2</td><td><span class="badge open">是</span></td><td>批量分诊；与 Haiku 5.5 的 66.0 差异在噪声内</td></tr>
+              <tr><td>Gavel-1 Nano</td><td>2.21B</td><td>vllm-sr/d3-nano（Qwen3.5-2B）</td><td>37.7</td><td><span class="badge open">是</span></td><td>只适合速度优先；官方明说“不是可靠的 pass/fail judge”</td></tr>
+            </tbody>
+          </table>
+          <div class="table-note">JudgeBench 是 Grafana 内部 538 个合成会话、94 个任务的 held-out 测试集；分数是厂商自测。Gavel-1 Flash 在 S1MB 上 63.6（base 63.0），说明微调没有明显破坏通用判定能力。</div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card reveal">
+          <div class="card-head"><span class="badge qwen">环境</span><h3>要什么机器才能跑</h3></div>
+          <dl class="kv">
+            <dt>Gavel-1 Flash</dt><dd>4.67B，BF16 约 9.1 GB；1×24 GB 显存即可；32K 上下文。</dd>
+            <dt>Gavel-1 Nano</dt><dd>2.21B，BF16 约 4.4 GB；1×12–16 GB 显存。</dd>
+            <dt>运行时</dt><dd>PyTorch + PEFT / 自定义 <code>trust_remote_code</code>；不是标准生成式模型，不能用常规 chat template 直接对话。</dd>
+            <dt>输入</dt><dd>完整 agent 会话；输出 3 个概率。需要自己写会话序列化与阈值策略。</dd>
+            <dt>许可</dt><dd>Apache 2.0。</dd>
+          </dl>
+          <div class="mini-note">它没有 LM head，不能“聊天”；把它接进 agent 评测流水线时，必须自己定义 fail/partial/pass 的阈值和校准。</div>
+        </div>
+
+        <div class="callout good reveal" style="margin-top:14px">
+          <strong>洞察：</strong>“评审模型”正在成为一个独立品类。Grafana 把最好的 27B judge 留在 Cloud，只开放 4.67B / 2.21B 的小 judge——这既是产品分层，也是安全/商业边界。开源社区拿到的是“够用但非最强”的评审能力。
+        </div>
+
+        <div class="card reveal" style="margin-top:14px">
+          <div class="card-head"><span class="badge">对比</span><h3>三个 judge 的真实差距</h3></div>
+          <p>Gavel-1 full 88.2 → Flash 64.2 → Nano 37.7。Flash 与 Claude Haiku 5.5 的 66.0 只差 1.8 分，配对置信区间 [−8.8, +4.9]，统计上不可区分；Nano 则会把 45% 的坏会话判成 pass。选型时不要被“开放权重”四个字骗了：<strong>开放的是小模型，不是最强模型</strong>。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= CLOSED ================= -->
+  <section class="section" id="closed">
+    <div class="section-head reveal">
+      <div class="section-num">05 / CLOSED</div>
+      <div><h2>闭源模型：Gemini Transcribe 1 / Live 1</h2><p class="section-sub">12-10 唯一的新闭源模型发布，但不是聊天模型，而是 agent 的耳朵。</p></div>
+    </div>
+
+    <div class="grid-2-1">
+      <div>
+        <div class="card reveal">
+          <div class="badges">
+            <span class="badge closed">闭源 API</span>
+            <span class="badge blue">ASR</span>
+            <span class="badge">93 / 88 语言</span>
+            <span class="badge">8h batch</span>
+            <span class="badge">8kHz live</span>
+          </div>
+          <h3 style="margin-top:12px">两个模型，两种工作流</h3>
+          <p><strong>Gemini Transcribe 1</strong> 做批量转写：最长 8 小时音频、词级时间戳、最多 8 个说话人（15 分钟以内录音）、93 种语言、1,000 个自定义术语。适合会议、财报电话会、播客、客服质检。</p>
+          <p><strong>Gemini Transcribe Live 1</strong> 做实时流式：8kHz 电话音频、背景人声、快速轮次打断、字母数字账号；88 种语言；面向语音 agent、呼叫中心、实时字幕。官方称在 12 个 locale 的 SVQ 流式基准上领先，并比上一代 Gemini 3.5 Transcribe Live 更抗噪。</p>
+          <p>两个模型都会自动返回语言标签，方便路由、区域格式和合规流程；都能加最多 1,000 个自定义术语，解决药品名、账号、专有名词的拼写问题。</p>
+        </div>
+
+        <div class="anim reveal" id="asr-anim">
+          <div class="anim-head"><div class="t">Batch vs Live：同一条音频，两条流水线</div><div class="s">toggle mode</div></div>
+          <div class="anim-stage">
+            <svg class="diagram" id="asr-svg" viewBox="0 0 860 360" role="img" aria-label="Gemini Transcribe 批量与流式转写对比动画">
+              <text x="20" y="24" fill="#8ea0b5" font-size="12" id="asr-mode-label">BATCH · 最长 8 小时 · 词级时间戳 · 8 说话人</text>
+              <g id="asr-wave"></g>
+              <g id="asr-chunks"></g>
+              <rect x="20" y="196" width="820" height="52" rx="10" fill="rgba(51,140,237,.08)" stroke="#338ced" stroke-opacity=".4"/>
+              <text x="40" y="228" fill="#8cc4ff" font-size="12" id="asr-stage">上传整段音频 → 编码 → 解码 → 结构化文本</text>
+              <g id="asr-out"></g>
+              <text x="20" y="302" fill="#5f7288" font-size="11">价格（AI Studio 估算，25 audio tok/s + 175 text tok/min）</text>
+              <text x="20" y="326" fill="#e8eef5" font-size="14" id="asr-price">$0.19 / 小时 · batch</text>
+              <text x="430" y="326" fill="#8ea0b5" font-size="12" id="asr-note">8 小时音频一次请求；适合离线</text>
+            </svg>
+            <div class="anim-readout" id="asr-status"><div class="anim-readout-title">批量模式</div><div class="anim-readout-body">一次上传整段音频，吞吐高、单价低；代价是等待时间和 8 小时上限。适合会议纪要、播客、合规归档。</div></div>
+          </div>
+          <div class="anim-controls">
+            <button id="asr-batch" class="btn sm" aria-pressed="true">Batch</button>
+            <button id="asr-live" class="btn sm" aria-pressed="false">Live</button>
+            <span class="anim-status" id="asr-clock">0.00s</span>
+          </div>
+        </div>
+
+        <div class="chart-card reveal" style="margin-top:16px">
+          <div class="chart-head"><h3>WER 对比：Gemini 不是第一，但它是“覆盖最广的之一”</h3><div class="note">lower is better · 不同来源口径不同，仅作量级参考</div></div>
+          <svg class="chart" id="wer-chart" viewBox="0 0 860 340" role="img" aria-label="语音转写模型 WER 对比"></svg>
+          <div class="chart-legend">
+            <span class="key"><i class="swatch" style="background:var(--blue)"></i>Gemini</span>
+            <span class="key"><i class="swatch" style="background:var(--violet)"></i>ElevenLabs / Deepgram</span>
+            <span class="key"><i class="swatch" style="background:var(--aqua)"></i>Cohere open-weight</span>
+          </div>
+          <div class="mini-note">Gemini Transcribe 1 的 2.2% 是 Artificial Analysis 非流式 WER；Live 1 的 2.6% 是流式 WER（#3 overall）。ElevenLabs Scribe v3 约 1.95%，Cohere Transcribe 2 英文平均 4.39%（不同数据集，不可直接横比）。</div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card reveal">
+          <div class="card-head"><span class="badge closed">体验渠道</span><h3>哪里可以用</h3></div>
+          <ul class="insight-list">
+            <li><strong>开发者：</strong>Gemini API（<code>gemini-transcribe-1</code> / <code>gemini-transcribe-live-1</code>）与 Google AI Studio。</li>
+            <li><strong>企业：</strong>Gemini for business 的 API 与 console；Google Cloud 客户走现有结算。</li>
+            <li><strong>消费者：</strong>Gemini app；YouTube 全量自动字幕（含 Shorts）；Chrome 与 Google Antigravity 逐步 rollout。</li>
+            <li><strong>语音 agent 伙伴：</strong>Pipecat、Agora、LiveKit、Stream 已集成。</li>
+          </ul>
+          <div class="mini-note">没有本地部署；没有开放权重。数据会进入 Google 的付费/免费层策略，企业要先确认数据驻留与合规。</div>
+        </div>
+
+        <div class="card reveal" style="margin-top:14px">
+          <div class="card-head"><span class="badge">价格</span><h3>按小时还是按 token</h3></div>
+          <dl class="kv">
+            <dt>Transcribe 1</dt><dd>$1.25 / M audio tokens + $7.50 / M text tokens ≈ <strong>$0.19/小时</strong></dd>
+            <dt>Live 1</dt><dd>$2.50 / M audio tokens + $15.00 / M text tokens ≈ <strong>$0.38/小时</strong></dd>
+            <dt>免费层</dt><dd>AI Studio 有免费额度，但免费层数据会被用于改进产品；付费层不用于训练。</dd>
+            <dt>对比</dt><dd>自托管 Parakeet / Whisper / Cohere Transcribe 2 的边际成本更低，但语言覆盖、说话人分离、自定义术语和流式能力要自己补。</dd>
+          </dl>
+        </div>
+
+        <div class="callout violet reveal" style="margin-top:14px">
+          <strong>社区反馈（HN，77 条评论）：</strong>“$0.38/小时对实时语音 agent 不贵，因为替代的是 $20/小时的人；但对播客转写，自托管仍然便宜一个数量级。” 另一条高赞评论指出：<strong>6% 的 WER 仍意味着每三句话就有一两个错词</strong>，选型要看实体准确率、术语和下游任务容错。
+        </div>
+      </aside>
+    </div>
+
+    <div class="grid-3" style="margin-top:16px">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">评测</span><h3>官方数字</h3></div>
+        <p>Artificial Analysis：Live 1 流式 WER 2.6%（#3），Transcribe 1 非流式 2.2%；Voice Arena 流式 WER 与实体准确率第一（7 种口音）；FLEURS 25 种语言中 19 种低于 5% WER/CER；SVQ 12 locale 领先。</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">独立</span><h3>第三方与社区</h3></div>
+        <p>HN 对延迟和价格讨论最多：韩国商务通话场景比手机自带转写快 5.7×；但 API 文档难找、命名从 Gemini 3.5 Transcribe 跳到 Gemini Transcribe 1，引发困惑。WER 不是全场最低，ElevenLabs Scribe v3 仍领先。</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">开源替代</span><h3>Cohere Transcribe 2</h3></div>
+        <p>2B / 450M，Apache 2.0，14 种语言，英文平均 WER 4.39%，词级时间戳、自动语言检测，可自托管。它没有 Gemini 的 88/93 语言、8 人分离和 1,000 术语，但数据主权和边际成本更好。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MIMIMO ================= -->
+  <section class="section" id="mimimo">
+    <div class="section-head reveal">
+      <div class="section-num">06 / DEEP DIVE</div>
+      <div><h2>技术深潜：MiMiMo 的 700B 循环 MoE</h2><p class="section-sub">不增加参数，增加“有效深度”；不增加 token，增加通过率。</p></div>
+    </div>
+
+    <div class="callout violet reveal">
+      <strong>先定位：</strong>MiMiMo 不是一次模型发布，而是一篇技术报告（arXiv:2612.13385，2026-12-08），来自小米 LLM-Core 与上海交大 LUMIA，罗福莉为通讯作者。它没有开放权重，团队表示会用于后续的 <strong>MiMo-V3</strong>。所以今天能“玩”的不是模型，而是它的结构思想。
+    </div>
+
+    <div class="grid-2-1" style="margin-top:16px">
+      <div>
+        <div class="card reveal">
+          <div class="card-head"><span class="badge blue">基座</span><h3>HySparse2：47 层，两段式</h3></div>
+          <p>基座是约 <strong>700B 总参数 / 24B 激活</strong>的 MoE，47 层（0–46），分两段：</p>
+          <ul class="insight-list">
+            <li><strong>Self-decoder（0–23）：</strong>YOCO 风格，滑动窗口注意力为主，只有第 11、23 层是 global attention。它负责把上下文压成 KV。</li>
+            <li><strong>Cross-decoder（24–46）：</strong>自己不计算 K/V；global 层从第 11、23 层的输入建 KV（<strong>KV bridging</strong>），sparse 层复用下方 global 层的 KV（<strong>KV reuse</strong>）。</li>
+            <li><strong>MoE：</strong>每层 384 个 routed experts，每 token 选 8 个；在循环的 22 层里，experts 占 98% 的参数。</li>
+          </ul>
+          <div class="mini-formula">47 layers = self-decoder 0–23 + cross-decoder 24–46<br>loop block = layers 2–23 (22 layers) → executed twice = 69 layer executions</div>
+        </div>
+
+        <div class="anim reveal" id="mimimo-stack-anim">
+          <div class="anim-head"><div class="t">47 → 69：一个 token 在 MiMiMo 里的真实路径</div><div class="s">click play</div></div>
+          <div class="anim-stage">
+            <svg class="diagram" id="mimimo-stack" viewBox="0 0 860 640" role="img" aria-label="MiMiMo 47 层堆栈与循环执行动画">
+              <text x="20" y="22" fill="#8ea0b5" font-size="12">layer 0 → 46 · 点击播放，观察 token 的两次 self-decoder pass</text>
+              <g id="stack-rows"></g>
+              <g id="stack-labels"></g>
+              <g id="stack-kv"></g>
+              <g id="stack-token"></g>
+            </svg>
+            <div class="anim-readout" id="mimimo-stack-status"><div class="anim-readout-title">等待播放</div><div class="anim-readout-body">第一次 pass 走 0→23，然后回到 2，再走 2→23；之后进入 cross-decoder 24→46。总执行层数 47 + 22 = 69。</div></div>
+          </div>
+          <div class="anim-controls"><button id="mimimo-play" class="btn sm">播放 token 路径</button><span class="anim-status" id="mimimo-status">idle · 47 layers</span></div>
+        </div>
+
+        <div class="anim reveal" id="mimimo-variants-anim">
+          <div class="anim-head"><div class="t">四种“加深度”的方式：谁共享了什么</div><div class="s">click a variant</div></div>
+          <div class="anim-stage">
+            <div class="loop-controls" id="loop-controls">
+              <button class="loop-variant" data-variant="vanilla" aria-pressed="true">Vanilla · 47</button>
+              <button class="loop-variant" data-variant="layer" aria-pressed="false">Layer loop · 69</button>
+              <button class="loop-variant" data-variant="model" aria-pressed="false">Model loop · 69</button>
+              <button class="loop-variant" data-variant="expert" aria-pressed="false">Expert-tied · 69</button>
+              <button class="loop-variant" data-variant="upcycle" aria-pressed="false">Upcycling · 69</button>
+            </div>
+            <div class="loop-grid" id="loop-grid" aria-label="层执行顺序"></div>
+            <div class="anim-readout" id="loop-status"><div class="anim-readout-title">Vanilla</div><div class="anim-readout-body">47 层执行，没有循环，没有额外参数。这是基线。</div></div>
+            <div class="legend-row">
+              <span class="k"><i class="d" style="background:var(--blue)"></i>pass 1</span>
+              <span class="k"><i class="d" style="background:var(--orange)"></i>pass 2</span>
+              <span class="k"><i class="d" style="background:var(--aqua)"></i>shared experts</span>
+              <span class="k"><i class="d" style="background:var(--violet)"></i>copied weights</span>
+            </div>
+          </div>
+          <div class="anim-controls"><button id="loop-play" class="btn sm">播放执行顺序</button><span class="anim-status" id="loop-added">+0% params</span></div>
+        </div>
+
+        <div class="chart-card reveal" style="margin-top:16px">
+          <div class="chart-head"><h3>结果：参数效率、token 效率、正则化</h3><div class="note">MiMiMo expert-tied loop vs vanilla / upcycling</div></div>
+          <svg class="chart" id="mimimo-chart" viewBox="0 0 860 400" role="img" aria-label="MiMiMo 与基线在参数、DeepSWE、token 和验证损失上的对比"></svg>
+          <div class="chart-legend">
+            <span class="key"><i class="swatch" style="background:var(--dim)"></i>Vanilla</span>
+            <span class="key"><i class="swatch" style="background:var(--aqua)"></i>MiMiMo</span>
+            <span class="key"><i class="swatch" style="background:var(--violet)"></i>Upcycling</span>
+          </div>
+          <div class="mini-note">DeepSWE 23.0% → 44.0%；三项 agentic 基准通过率 +8.5–20.9 分；每次 rollout 少 11–36% token（图中取中位 ≈76%）；验证损失低 0.072（11%）。参数增加 0.74%（约 5.3B），upcycling 增加 38%（约 271B）。Upcycling 的 DeepSWE 45.1% 由“MiMiMo 低 1.1 分”推算，非论文直接表格值。</div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card reveal">
+          <div class="card-head"><span class="badge qwen">怎么读</span><h3>三个核心结论</h3></div>
+          <ul class="insight-list">
+            <li><strong>参数效率：</strong>只共享 experts，第二遍的 attention / router / norm 各自独立。这样既保留“第二次思考”的不同路由，又不用复制 98% 的参数。</li>
+            <li><strong>自正则化：</strong>数据重复最多 8 次时，循环模型的<strong>训练损失更高</strong>，但验证损失低 11%；重复越多，优势越大。作者认为正则来自权重共享，而不是深度本身。</li>
+            <li><strong>token 效率：</strong>模型不只是“更准”，而是“更少绕路”：DeepSWE 通过率翻倍，同时每次 rollout 少 11–36% token、模型调用从 185 降到 123。</li>
+          </ul>
+        </div>
+
+        <div class="card reveal" style="margin-top:14px">
+          <div class="card-head"><span class="badge">结构</span><h3>为什么是“整块循环”，不是“逐层循环”</h3></div>
+          <p>逐层循环（layer loop）把每层原地跑两遍，破坏了层的顺序语义；整块循环（model loop）保留 2→23 的顺序，第二遍能看到第一遍的完整输出。MiMiMo 选择后者，再只共享 experts，等于在“顺序深度”和“参数容量”之间取了一个中间点。</p>
+          <div class="mini-formula">layer loop: L2,L2,L3,L3,…,L23,L23<br>model loop: L2…L23, L2…L23<br>expert-tied: 同 model loop，但只共享 experts</div>
+        </div>
+
+        <div class="callout warn reveal" style="margin-top:14px">
+          <strong>三个 caveat：</strong>① 只有一个 700B 规模、一个架构，未探索更多循环次数；② 全部是团队自测，没有独立复现；③ 在 DeepSWE / AutomationBench 上其实比 upcycling 低 1.1 / 0.5 分，只在小米内部 benchmark 上领先，“matches”略有营销成分。
+        </div>
+
+        <div class="card reveal" style="margin-top:14px">
+          <div class="card-head"><span class="badge">趋势</span><h3>循环 Transformer 不是孤例</h3></div>
+          <p>智谱 GLM-5.4 也采用 Loop Transformer：把约 750B 模型的 28 层共享权重跑两遍，用继续训练而不是从零训练。MiMiMo 把这条路线推到 700B MoE，并给出“只共享 experts”的细分方案。2027 年的开放旗舰，很可能把“循环深度”当作默认选项。</p>
+        </div>
+
+        <div class="card reveal" style="margin-top:14px">
+          <div class="card-head"><span class="badge pending">能不能玩</span><h3>现在不能</h3></div>
+          <p>没有权重、没有 API、没有推理脚本。论文只给结构与训练配方。想复现，至少需要 700B 级 MoE 的训练/推理设施；想“体验思想”，可以读论文的 Figure 2 与第 3–5 节，或用下面的动画理解执行顺序。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= EVALS ================= -->
+  <section class="section" id="evals">
+    <div class="section-head reveal">
+      <div class="section-num">07 / EVALS</div>
+      <div><h2>全网评测：把“厂商自测”和“独立证据”分开</h2><p class="section-sub">同一天的新模型，评测口径差异比分数差异更大。</p></div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="audit-table">
+        <thead><tr><th>模型 / 事件</th><th>评测</th><th>结果</th><th>口径</th><th>我们的解读</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>O11y-1 Flash</strong></td>
+            <td>o11y-bench 1.1（64 tasks，Pass^3）</td>
+            <td>81.3% vs base 64.1%；#24 overall / #2 open-weight（12-04 快照）</td>
+            <td><span class="badge pending">厂商自测</span> 公开 leaderboard</td>
+            <td>垂直场景提升真实，但 base/fine-tune 不同 provider，存在 serving confound；64 任务不足以覆盖真实环境。</td>
+          </tr>
+          <tr>
+            <td><strong>Gavel-1 family</strong></td>
+            <td>Grafana JudgeBench（538 sessions / 94 tasks）</td>
+            <td>full 88.2 · Flash 64.2 · Nano 37.7；Haiku 5.5 66.0</td>
+            <td><span class="badge pending">厂商自测</span></td>
+            <td>开放的是小 judge；最强 27B 留在 Cloud。Flash 与 Haiku 统计不可区分，Nano 不可靠。</td>
+          </tr>
+          <tr>
+            <td><strong>Gemini Transcribe 1 / Live 1</strong></td>
+            <td>Artificial Analysis WER、Voice Arena、FLEURS、SVQ</td>
+            <td>2.2% batch / 2.6% streaming；流式 #3；Voice Arena 流式第一</td>
+            <td><span class="badge open">独立 + 官方</span></td>
+            <td>WER 不是第一，但语言覆盖、说话人分离、自定义术语和流式稳定性是卖点；价格按小时可算。</td>
+          </tr>
+          <tr>
+            <td><strong>MiMiMo</strong></td>
+            <td>DeepSWE、AutomationBench、内部 agentic benchmark</td>
+            <td>DeepSWE 44.0 vs 23.0；通过率 +8.5–20.9；token −11–36%</td>
+            <td><span class="badge pending">论文自测</span></td>
+            <td>结构创新有说服力，但无独立复现、无权重；DeepSWE/AutomationBench 实际略低于 upcycling。</td>
+          </tr>
+          <tr>
+            <td><strong>Kimi K3.1 Pro</strong></td>
+            <td>UK AISI cyber ranges（Doing Life / Advanced / Zero Energy）</td>
+            <td>3/10 vs Mythos 5 的 2/10；1/10 vs 0/10；0/12 vs 0/12</td>
+            <td><span class="badge open">政府独立</span></td>
+            <td>开放权重网络能力接近闭源旗舰；但靶场无人类防守，不能外推到真实网络。</td>
+          </tr>
+          <tr>
+            <td><strong>OpenRouter 2026</strong></td>
+            <td>平台全年 3.13 千万亿 token / 209 亿请求</td>
+            <td>Agent 79% token；开放权重 78% token；均价 $0.14/M（−84%）</td>
+            <td><span class="badge open">平台数据</span></td>
+            <td>Agent 是 token 主消费者；开放权重赢 token 量，闭源仍赢收入。成本/任务比 token 单价更诚实。</td>
+          </tr>
+          <tr>
+            <td><strong>Cohere Transcribe 2</strong></td>
+            <td>HF Open ASR Leaderboard / FLEURS</td>
+            <td>英文平均 4.39%；14 语言；Apache 2.0</td>
+            <td><span class="badge pending">厂商自测</span></td>
+            <td>开源 ASR 的最强替代之一；语言覆盖与说话人分离不如 Gemini，但可自托管、边际成本低。</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="table-note">“独立”指评测方不隶属于模型厂商；“平台数据”指 OpenRouter 的真实路由统计；“厂商自测”包含厂商维护的公开 leaderboard，仍不是第三方复现。</div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge crit">评测陷阱</span><h3>平均值会掩盖回退</h3></div>
+        <p>O11y-1 Flash 的 81.3% 是 64 个任务的平均；其中 4 个原本稳定的任务掉到 2/3，<code>incident-triage</code> 从 1/3 掉到 0/3。Grafana 自己在模型卡里写了这些回退，但新闻稿只强调 81.3%。读垂直模型评测，必须看<strong>分类别</strong>和<strong>失败案例</strong>。</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-head"><span class="badge crit">评测陷阱</span><h3>“等 FLOPs”不等于“等延迟”</h3></div>
+        <p>MiMiMo 的所有对比都在等 FLOPs 下进行，但 69 层执行是串行的；参数效率不等于吞吐/延迟。论文没有给端到端 latency、显存占用或 serving 成本。对 agent 产品，<strong>tokens/s 和首 token 延迟</strong>可能比验证损失更重要。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INSIGHTS ================= -->
+  <section class="section" id="insights">
+    <div class="section-head reveal">
+      <div class="section-num">08 / INSIGHTS</div>
+      <div><h2>六个洞察：模型正在变成 agent 的零件</h2><p class="section-sub">12-10 的发布表，比任何单模型都更能说明 2027 年的方向。</p></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">01</span><h3>场景模型 > 通用模型（在场景内）</h3></div>
+        <p>Grafana 用 27B + 12k 轨迹，在 64 个可观测性任务上追平 Kimi K3、GLM-5.3、DeepSeek V4.1 Flash 等更大模型。它的护城河不是权重，而是<strong>工具 schema、失败恢复、权限模型和真实会话分布</strong>。这类模型会越来越多：不是“又一个基座”，而是“某个 SaaS 的 AI 员工”。</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">02</span><h3>Agent 吃掉 token，开放权重吃掉量</h3></div>
+        <p>OpenRouter 2026：agent 占 79% token、54% 花费，但只有 21% 请求；开放权重占 78% token，闭源仍占约 75% 花费；均价一年降 84% 到 $0.14/M。含义很直接：<strong>agent 的竞争力 = 每任务成本</strong>，而每任务成本由 token 效率、缓存、模型路由共同决定。</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">03</span><h3>深度复用是新的 scaling 轴</h3></div>
+        <p>MiMiMo 用 +0.74% 参数匹配 +38% 的 depth upcycling；GLM-5.4 已经把 28 层循环跑两遍。参数量的边际收益在下降，<strong>“同一批权重多算几遍”</strong>成为更便宜的深度来源。但它是串行深度，适合“质量优先、延迟不敏感”的 agent 任务，不适合实时聊天。</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">04</span><h3>闭源在抢“输入层”</h3></div>
+        <p>Gemini Transcribe 不是聊天模型，而是 voice agent 的耳朵。Google 同时把 Gemini Agent 推进 Workspace、把 Transcribe 推进 YouTube 和 Gemini app——<strong>谁掌握输入，谁就掌握 agent 的上下文</strong>。开放侧的 Cohere Transcribe 2 在追，但语言覆盖和流式生态仍有差距。</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">05</span><h3>开放权重进入“有条件开放”</h3></div>
+        <p>MiniMax M4 的 2.74T 权重因密码学能力延迟；Kimi K3.1 Pro 在 AISI 靶场上接近 Mythos 5。开放社区能拿到的最强权重，和闭源前沿的差距仍在 4–7 个月，但<strong>“发不发”越来越取决于安全评估</strong>。未来的开放许可可能按能力分层，而不是统一 Apache 2.0。</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">06</span><h3>评测正在从“榜单”转向“任务闭环”</h3></div>
+        <p>o11y-bench、JudgeBench、AISI cyber ranges、OpenRouter 真实路由数据——这些都不是传统 MMLU 式榜单，而是<strong>任务 + 工具 + 成本 + 安全</strong>的组合评测。对模型厂商，这意味着 benchmark 越来越难“刷”；对用户，这意味着选型要看自己的任务分布。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DEPLOY ================= -->
+  <section class="section" id="deploy">
+    <div class="section-head reveal">
+      <div class="section-num">09 / DEPLOY</div>
+      <div><h2>环境清单：想玩起来，最低需要什么</h2><p class="section-sub">只给通用硬件/运行时要求，不涉及任何特定机器。</p></div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>模型</th><th>形态</th><th>权重体积</th><th>最低 GPU</th><th>运行时</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3"><strong>O11y-1 Flash</strong></td><td>BF16</td><td>≈54 GB</td><td>1×80 GB 或 2×48 GB</td><td>Transformers / vLLM</td><td>262K 上下文需额外 KV；训练用 6×B200</td></tr>
+          <tr><td>FP8</td><td>30.9 GB</td><td>1×48 GB</td><td>vLLM 0.33.0</td><td>官方验证配置；保留视觉塔与 MTP</td></tr>
+          <tr><td>GGUF Q8_0</td><td>29.05 GB + 0.93 GB mmproj</td><td>1×48 GB（40 GB 偏紧）</td><td>llama.cpp</td><td>无官方 Q4；24 GB 不够</td></tr>
+          <tr><td><strong>Gavel-1 Flash</strong></td><td>BF16</td><td>≈9.1 GB</td><td>1×24 GB</td><td>PyTorch + PEFT</td><td>决策头，不是 chat 模型</td></tr>
+          <tr><td><strong>Gavel-1 Nano</strong></td><td>BF16</td><td>≈4.4 GB</td><td>1×12–16 GB</td><td>PyTorch + PEFT</td><td>官方：不是可靠 pass/fail judge</td></tr>
+          <tr><td><strong>MiMiMo</strong></td><td>未发布</td><td>—</td><td>—</td><td>—</td><td>论文；官方称将用于 MiMo-V3</td></tr>
+          <tr><td><strong>Gemini Transcribe</strong></td><td>闭源 API</td><td>—</td><td>—</td><td>Gemini API / AI Studio</td><td>无本地部署；按小时计费</td></tr>
+        </tbody>
+      </table>
+      <div class="table-note">“最低 GPU”按权重 + 基本 KV 估算；长上下文、并发和视觉输入会显著增加显存。生产部署要按峰值并发压测，而不是只看权重体积。</div>
+    </div>
+
+    <div class="grid-3" style="margin-top:16px">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge open">想本地跑 O11y</span><h3>推荐路径</h3></div>
+        <p>48 GB 显存起步：FP8 + vLLM 0.33.0，或 GGUF Q8 + llama.cpp。接 Grafana MCP server，先用只读工具跑通“查 dashboard → 查 Prometheus → 给结论”，再逐步开放写权限。</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-head"><span class="badge blue">想评估 agent</span><h3>Gavel 路径</h3></div>
+        <p>24 GB 显存跑 Gavel-1 Flash，先在自己的 100–500 条会话上校准阈值；把 Nano 当“快速分诊”，不要当最终判定。需要解释理由时，仍要接一个生成式 judge。</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-head"><span class="badge closed">想用语音</span><h3>Gemini 路径</h3></div>
+        <p>从 AI Studio 拿 <code>gemini-transcribe-1</code> 做批量；实时语音 agent 用 <code>gemini-transcribe-live-1</code> + Pipecat/LiveKit。先算清 $0.19/$0.38 每小时与自托管 Cohere Transcribe 2 的交叉点。</p>
+      </div>
+    </div>
+
+    <div class="callout good reveal" style="margin-top:16px">
+      <strong>接下来看什么：</strong>① MiMo-V3 是否真的把 MiMiMo 循环结构带进开放权重；② MiniMax M4 的 2.74T 权重是否/何时解禁；③ Kimi Flash 是否用国产芯片把推理成本打下来；④ 智谱下一版 ~3T 循环模型；⑤ Google 是否把 Transcribe 能力并入 Gemini 主模型，而不是独立 ASR。
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="section" id="sources">
+    <div class="section-head reveal">
+      <div class="section-num">10 / SOURCES</div>
+      <div><h2>来源与事实核查</h2><p class="section-sub">官方 / 独立 / 社区分开标注；日期与数字以官方页面为准。</p></div>
+    </div>
+
+    <div class="sources-grid">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge open">官方</span><h3>模型与发布</h3></div>
+        <ul class="source-list">
+          <li><a href="https://www.businesswire.com/news/home/20261210647243/en/" target="_blank" rel="noopener">Grafana Labs 新闻稿（2026-12-10）</a></li>
+          <li><a href="https://huggingface.co/grafanalabs/o11y-1-flash" target="_blank" rel="noopener">O11y-1 Flash 模型卡</a> · <a href="https://huggingface.co/grafanalabs/o11y-1-flash-fp8" target="_blank" rel="noopener">FP8</a> · <a href="https://huggingface.co/grafanalabs/o11y-1-flash-gguf" target="_blank" rel="noopener">GGUF</a></li>
+          <li><a href="https://huggingface.co/grafanalabs/gavel-1-flash" target="_blank" rel="noopener">Gavel-1 Flash</a> · <a href="https://huggingface.co/grafanalabs/gavel-1-nano" target="_blank" rel="noopener">Gavel-1 Nano</a></li>
+          <li><a href="https://o11ybench.ai/leaderboard/" target="_blank" rel="noopener">o11y-bench 1.1 leaderboard</a></li>
+          <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" target="_blank" rel="noopener">Google Gemini Transcribe 发布博客（2026-12-10）</a></li>
+          <li><a href="https://deepmind.google/models/model-cards/gemini-transcribe-1/" target="_blank" rel="noopener">Gemini Transcribe 模型卡（Published 10 Dec 2026）</a></li>
+          <li><a href="https://aistudio.google.com/docs/models/gemini-transcribe-1" target="_blank" rel="noopener">AI Studio: Gemini Transcribe 1 价格/限制</a></li>
+          <li><a href="https://arxiv.org/abs/2612.13385" target="_blank" rel="noopener">MiMiMo 论文 arXiv:2612.13385</a></li>
+          <li><a href="https://huggingface.co/papers/2612.13385" target="_blank" rel="noopener">HF Papers: Scaling Looped Language Models</a></li>
+          <li><a href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener">Cohere Transcribe 2（Apache 2.0）</a></li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge blue">独立</span><h3>评测与行业数据</h3></div>
+        <ul class="source-list">
+          <li><a href="https://artificialanalysis.ai/speech-to-text/models/gemini" target="_blank" rel="noopener">Artificial Analysis: Gemini speech-to-text</a></li>
+          <li><a href="https://openrouter.ai/state-of-ai/2026" target="_blank" rel="noopener">OpenRouter State of AI 2026</a></li>
+          <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-open-weight-cyber-parity-kimi-k31-20261210/" target="_blank" rel="noopener">CSA: Kimi K3.1 Pro 与开放权重网络能力</a></li>
+          <li><a href="https://therecord.media/china-anthropic-mythos-kimi" target="_blank" rel="noopener">The Record: UK AISI cyber ranges</a></li>
+          <li><a href="https://thenewstack.io/grafana-observability-ai-models/" target="_blank" rel="noopener">The New Stack: Grafana observability models</a></li>
+          <li><a href="https://www.unite.ai/grafana-open-weight-observability-agent-evaluation-models/" target="_blank" rel="noopener">Unite.AI: Grafana open-weight models</a></li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">社区</span><h3>反馈与讨论</h3></div>
+        <ul class="source-list">
+          <li><a href="https://news.ycombinator.com/item?id=50841026" target="_blank" rel="noopener">HN: Gemini Transcribe 1（188 points · 77 comments）</a></li>
+          <li><a href="https://www.zhihu.com/question/2114476538343207485" target="_blank" rel="noopener">知乎：ETA0-27B 讨论（12-10）</a></li>
+          <li><a href="https://pandaily.com/xiaomi-mimimo-looped-language-model-700b-moe" target="_blank" rel="noopener">Pandaily: Xiaomi MiMiMo</a></li>
+          <li><a href="https://36kr.com/newsflashes/4106237883794947" target="_blank" rel="noopener">36Kr: Kimi Flash 将发（12-10）</a></li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">复核</span><h3>被误传为 12-10 的发布</h3></div>
+        <ul class="source-list">
+          <li><a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener">Amazon Ergo（12-01）</a></li>
+          <li><a href="https://openmoss.ai/OpenETA/" target="_blank" rel="noopener">ETA0-27B（11-30）</a></li>
+          <li><a href="https://huggingface.co/Rhine-AI/basil-1b" target="_blank" rel="noopener">Basil-1B（12-08 权重）</a></li>
+          <li><a href="https://huggingface.co/baidu/Unlimited-SVG" target="_blank" rel="noopener">Baidu Unlimited-SVG（12-01）</a></li>
+          <li><a href="https://huggingface.co/nota-ai/A.X-K2-NVFP4-Global-Pruned-20" target="_blank" rel="noopener">A.X K2 pruned（12-02 权重）</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout crit reveal" style="margin-top:16px">
+      <strong>事实核查备注：</strong>本报告把“HF 仓库创建时间”和“公开发布时间”分开记录：Grafana 的 HF 仓库在 12-06 / 11-25 预置，但官方新闻稿是 12-10；MiMiMo 的 arXiv 是 12-08，媒体覆盖是 12-10，且没有权重。所有厂商自测数字都未做独立复现；价格、可用性和许可可能随地区/时间变化。
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+        <p>公开信息整理与技术分析，不构成采购、投资或安全建议。单文件 HTML，无 CDN、无追踪。</p>
+      </div>
+      <div class="footer-meta">
+        <span>2026-12-10 · UTC+8</span>
+        <span>single-file HTML · self-contained SVG/CSS/JS</span>
+        <span><a href="../timeline.html">时间线</a> · <a href="../">日报索引</a></span>
+      </div>
+    </div>
+  </footer>
+</main>

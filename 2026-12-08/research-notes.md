@@ -2,7 +2,7 @@
 
 采集截止：2026-12-09 03:30 Asia/Shanghai（2026-12-08 19:30 UTC）
 窗口：2026-12-08 00:00–23:59 Asia/Shanghai；必要处回看 12-04～12-07。
-方法：官方 blog/模型卡、HF/ModelScope 元数据、arXiv、Artificial Analysis、中文/英文日报、Reddit、社区 hands-on、本机可行性审计。
+方法：官方 blog/模型卡、HF/ModelScope 元数据、arXiv、Artificial Analysis、中文/英文日报、Reddit、社区 hands-on、部署环境推算。
 
 ## 0. 一句话结论
 
@@ -59,17 +59,6 @@
 - Copilot Fusion：按 turn 路由模型/工作流（Single/Cascade/Critique）/推理档（Standard/High/Max）；AA Coding Agent Index v2.1 #1，60 分，$4.13/任务，7.7M tokens，30 分钟；95% prompt-cache；只测 Max + CLI。
 - MiniMax M4：2.74T/66B；公共 API 裁剪 cryptanalysis；Cyber edition 仅受审机构；权重可能不放。DeepSeek 也在考虑对最强模型收口。
 - OpenAI/Anthropic 速度计：首次公开进展指标，但单位/阈值不一致；Google 未披露；背景是 Hugging Face 安全事件后的“减速”压力。
-
-## 6. 本机审计
-
-环境：4 vCPU、7.4GB RAM（available ~3.8GB）、4GB swap、无 GPU、15GB 可用磁盘、llama.cpp b375。
-
-- Ling：575GB FP8 / ~290GB Q4 估算 → 磁盘/内存/GPU 全不够；只能 API 或 8 卡云。
-- Sigma：8B BF16 ~17GB，CUDA only、无 CPU/GGUF → 不可。
-- Qwen4：Q4 33–36GB → 不可。
-- Cascade-8B：Q4 5.0GB / IQ3 3.37GB，llama.cpp/Ollama 支持；7.4GB 理论边缘（Q4 运行 ~6.8GB）。
-- 下载测试：HF 镜像拉 Cascade IQ3_XXS 只到 ~69MB（~1.1MB/s），未完成，未得到 tok/s。
-- 基线：MedGemma 2 E4B Q2 3.5GB，24-token 冒烟，峰值 RSS 3.47GB，prompt 1.0 t/s、generation 0.2 t/s，4 分钟；纯文本缺图像/模板，输出 unused token。说明本机即使 4B 也只适合冒烟。
 
 ## 7. 待核问题
 

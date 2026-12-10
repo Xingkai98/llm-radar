@@ -22,7 +22,7 @@ python3 -m http.server 8000 -d /root/code/llm-radar-2026-12-06
 4. **开源竞争从“能跑”转向“能改”。** Qwen4 的 abliterated GGUF 几天 18.9 万下载、登顶 HF 趋势；Heretic、Unsloth、ROCm 版本接力。
 5. **M4 的“开放”仍是期货。** API 可用，权重因安全评估未放；12-06 闫俊杰说 Harness 很快开源、成本还会降、将发最大安全模型。
 6. **安全闸门改变了发布节奏。** Anthropic 11-30 暂停前沿模型 general release、100+ 人转安全；12-05 OpenAI/Anthropic 联合披露未发布模型发现密码学数学弱点；EU 正准备对 agent 逃逸开正式调查。
-7. **本机（4 vCPU / 7.4GB / 无 GPU）只能跑 Lyra 和 EmbeddingGemma。** Lyra-326M 峰值 RSS 2.1GB、0.5–1.1 tok/s；Qwen4 最小 3-bit resident 17–19GB；M4 FP4 ~1.37TB；MiniCPM5 Q4 9.12GB。
+7. **部署门槛分层明显。** Lyra-326M 峰值 RSS 约 2.1GB、0.5–1.1 tok/s，适合轻量设备冒烟；Qwen4 最小 3-bit resident 17–19GB；M4 FP4 ~1.37TB；MiniCPM5 Q4 9.12GB。
 8. **评测的 harness 税比模型差距还大。** 同一 Gemini 4 Neon，SWE-sweep 在厂商 harness 是 39.0%，在 Mini-SWE 是 12.8%——3 倍差距；Terminal-Bench 官方榜 61.2%，Google 卡 65.2%。
 
 ## 页面里有什么
@@ -31,7 +31,7 @@ python3 -m http.server 8000 -d /root/code/llm-radar-2026-12-06
 2. **发布审计**：把“12-06 新模型”逐条拆成确认、误传、传闻
 3. **时间线**：12-01～12-06，开放/闭源/安全/生态四色筛选
 4. **模型矩阵**：Lyra、Qwen4、M4、MiniCPM5、Neon、Claude、GPT、EmbeddingGemma
-5. **开源可玩性**：内存阶梯、本机审计、Lyra CPU 实测、Qwen4 本地路线
+5. **开源可玩性**：内存阶梯、部署环境、Lyra CPU 参考、Qwen4 本地路线
 6. **闭源体验**：Gemini 4 Neon 六个入口、价格、中国大陆限制、Claude/GPT/M4/Kimi/GLM
 7. **评测全景**：AA 智能/成本散点、厂商 vs 独立 dumbbell、社区反馈、8 条 Insight
 8. **技术补课**：Qwen4 40 层 GDN/QSA 动画、M4 MSA2/MFlashKV 分层动画
@@ -55,7 +55,7 @@ python3 -m http.server 8000 -d /root/code/llm-radar-2026-12-06
 | Qwen4-35B-A3B | 35B main / 56.8B stored / 3.8B active / 1M ctx / Apache 2.0 |
 | M4 | 2.74T total / 66B active / 1M ctx / API $0.80/$3.10；权重待放 |
 | Lyra-326M | 326M / 24L / 1024d / 1,024 ctx / 6.4B tokens / 178h / 57kWh |
-| Lyra 本机 | 652MB 权重；峰值 RSS 2.1GB；0.97–1.12 tok/s（32 tokens） |
+| Lyra CPU 参考 | 652MB 权重；峰值 RSS 2.1GB；0.97–1.12 tok/s（32 tokens） |
 | Gemini 4 Neon | 1M ctx；65,536 同步输出；$3/$15；AA 61.6 xhigh / 59.8 high |
 | EmbeddingGemma ONNX | 300M / 2,048 ctx / 768d / q4 ~175–200MB |
 | MiniCPM5 | 15B total / 2.77B active / 524K ctx / Q4 9.12GB |
@@ -76,7 +76,7 @@ python3 -m http.server 8000 -d /root/code/llm-radar-2026-12-06
 - 厂商自测、第三方评测、社区实测在报告中分开标注。
 - AA II 为 Artificial Analysis Intelligence Index v5.0.2；不同 effort 档位不可直接横比。
 - 成本/任务为 AA 固定任务套件总成本，受 verbosity/thinking 影响，不等于 token 单价。
-- 本机实测为 4 vCPU / 7.4GiB / 无 GPU / PyTorch 2.15 CPU；数字只代表该环境。
+- CPU 参考数字只代表对应运行时与量化档位，不代表其他硬件。
 - 18.9 万下载为第三方观察口径，HF 实时数字会变。
 - M4 权重截至 2026-12-06 尚未发布；M4 的 benchmark 多为厂商自测。
 
@@ -87,7 +87,6 @@ llm-radar-2026-12-06/
 ├── index.html          # 单文件报告（最终交付物）
 ├── README.md           # 本文件
 ├── research-notes.md   # 研究笔记与原始数字
-├── local-test.md       # Lyra-326M 本机实测日志
 ├── build.py            # 从 src/ 组装 index.html
 └── src/
     ├── body.html       # 页面结构

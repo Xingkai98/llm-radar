@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM 雷达 · 每日模型追踪</title>
-<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-09 LingDT 7.9B/1.3B 非自回归决策头与 BerryLM OS 18.3B/3.2B KDA 混合 MoE。">
+<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-10 Grafana O11y-1 Flash 27B 可观测性模型、Gavel-1 决策头、Gemini Transcribe 1/Live 1 与 MiMiMo 700B 循环 MoE。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -96,10 +96,10 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
     <h1>每天跟进模型，<br><span class="grad">但不止于模型发布</span></h1>
     <p class="lede">跟踪最新开源与闭源 LLM：需要什么环境、哪里能体验、全网评测怎么说、技术报告里的结构创新到底是什么。每份日报都是单文件 HTML，图表、SVG 动画和交互全部自包含。</p>
     <div class="hero-stats">
-      <span><b>6</b> 份日报</span>
-      <span><b>30+</b> 个模型</span>
-      <span><b>35+</b> 个动画</span>
-      <span><b>4</b> 次本机/API 审计</span>
+      <span><b>7</b> 份日报</span>
+      <span><b>35+</b> 个模型</span>
+      <span><b>40+</b> 个动画</span>
+      <span><b>10</b> 天发布审计</span>
       <span><a href="timeline.html">维护中的时间线 →</a></span>
     </div>
   </section>
@@ -110,7 +110,16 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
       <div class="note">latest first · 点击卡片进入</div>
     </div>
     <div class="cards">
-      <a class="day latest" href="2026-12-09/">
+      <a class="day latest" href="2026-12-10/">
+        <div class="date"><b>2026-12-10</b>窗口 24h</div>
+        <div>
+          <h3>没有新旗舰，模型开始长在场景里</h3>
+          <p>Grafana O11y-1 Flash 27B 可观测性模型、Gavel-1 决策头、Gemini Transcribe 1/Live 1 闭源语音模型；含 LoRA/KL 数据流动画、255 行 readout 判定头、Batch vs Live 转写动画、MiMiMo 47→69 层循环 MoE、o11y-bench/JudgeBench/AISI 评测与部署环境清单。</p>
+          <div class="tags"><span class="tag g">O11y-1 Flash</span><span class="tag b">Gavel-1</span><span class="tag o">Gemini Transcribe</span><span class="tag">MiMiMo</span><span class="tag">looped MoE</span></div>
+        </div>
+        <span class="open-link">打开日报 →</span>
+      </a>
+      <a class="day" href="2026-12-09/">
         <div class="date"><b>2026-12-09</b>窗口 24h</div>
         <div>
           <h3>没有旗舰，只有两把手术刀</h3>
@@ -123,7 +132,7 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
         <div class="date"><b>2026-12-08</b>窗口 24h</div>
         <div>
           <h3>560B 的 MIT，与收紧的开放</h3>
-          <p>Ling-3.2-flash 560B/25B、MIT、575GB FP8、1M ctx 开放权重；含 7:1 KDA/Gated MLA 混合注意力动画、Sigma 16 维连续扩散、Cascade 五阶段 RL、HappyWan/Copilot Fusion 闭源入口、AA 评测与 7.4GB 本机可行性审计。</p>
+          <p>Ling-3.2-flash 560B/25B、MIT、575GB FP8、1M ctx 开放权重；含 7:1 KDA/Gated MLA 混合注意力动画、Sigma 16 维连续扩散、Cascade 五阶段 RL、HappyWan/Copilot Fusion 闭源入口与 AA 评测。</p>
           <div class="tags"><span class="tag g">Ling-3.2-flash</span><span class="tag b">KDA/MLA</span><span class="tag o">Sigma</span><span class="tag">Cascade</span><span class="tag">HappyWan</span></div>
         </div>
         <span class="open-link">打开日报 →</span>
@@ -132,7 +141,7 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
         <div class="date"><b>2026-12-07</b>窗口 72h</div>
         <div>
           <h3>发布表清零，记忆表在膨胀</h3>
-          <p>严格审计：当天 0 个 frontier 首发，Precious3GPT 是 2024 年权重的企业发布稿。含 0GM-2.0 CMSA 120M 记忆动画、FLUNG 8B 128-token 并行去噪、89M P3GPT 本机实测、Sico-GUI 与闭源入口/证据阶梯。</p>
+          <p>严格审计：当天 0 个 frontier 首发，Precious3GPT 是 2024 年权重的企业发布稿。含 0GM-2.0 CMSA 120M 记忆动画、FLUNG 8B 128-token 并行去噪、P3GPT 部署档位、Sico-GUI 与闭源入口/证据阶梯。</p>
           <div class="tags"><span class="tag b">发布审计</span><span class="tag g">0GM-2.0</span><span class="tag o">FLUNG 8B</span><span class="tag">P3GPT</span></div>
         </div>
         <span class="open-link">打开日报 →</span>
@@ -150,7 +159,7 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
         <div class="date"><b>2026-12-05</b>窗口 72h</div>
         <div>
           <h3>开源落地日，闭源静默时</h3>
-          <p>Qwen4-35B-A3B 权重落地、MiniMax M4 API 发布、MedGemma 2 医疗 agent、Decagon Arcus。含 Qwen4 GDN/QSA/PLE 动画、M4 MSA2/MFlashKV 动画、本机 Q2/Q4 实测。</p>
+          <p>Qwen4-35B-A3B 权重落地、MiniMax M4 API 发布、MedGemma 2 医疗 agent、Decagon Arcus。含 Qwen4 GDN/QSA/PLE 动画、M4 MSA2/MFlashKV 动画与量化档位。</p>
           <div class="tags"><span class="tag g">Qwen4</span><span class="tag o">MiniMax M4</span><span class="tag">MedGemma 2</span><span class="tag">Arcus</span></div>
         </div>
         <span class="open-link">打开日报 →</span>
@@ -176,7 +185,7 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
       </div>
       <div class="card">
         <h3>再看能不能跑</h3>
-        <p>开源模型不只看参数：权重体积、量化档位、KV/PLE 内存、运行时支持、许可限制。报告会给本机实测和内存阶梯。</p>
+        <p>开源模型不只看参数：权重体积、量化档位、KV/PLE 内存、运行时支持、许可限制。报告会给硬件档位、显存阶梯和最小可跑命令。</p>
       </div>
       <div class="card">
         <h3>最后看评测口径</h3>

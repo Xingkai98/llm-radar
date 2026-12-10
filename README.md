@@ -7,8 +7,9 @@
 ## 在线看
 
 - 首页：https://xingkai98.github.io/llm-radar/
-- 最新（2026-12-09）：https://xingkai98.github.io/llm-radar/2026-12-09/
+- 最新（2026-12-10）：https://xingkai98.github.io/llm-radar/2026-12-10/
 - 时间线：https://xingkai98.github.io/llm-radar/timeline.html
+- 2026-12-09：https://xingkai98.github.io/llm-radar/2026-12-09/
 - 2026-12-07：https://xingkai98.github.io/llm-radar/2026-12-07/
 - 2026-12-06：https://xingkai98.github.io/llm-radar/2026-12-06/
 - 2026-12-05：https://xingkai98.github.io/llm-radar/2026-12-05/
@@ -18,9 +19,10 @@
 
 | 日期 | 主题 | 核心内容 |
 |---|---|---|
+| [2026-12-10](2026-12-10/) | 没有新旗舰，模型开始长在场景里 | Grafana O11y-1 Flash 27B 可观测性模型、Gavel-1 决策头、Gemini Transcribe 1/Live 1 闭源语音模型、MiMiMo 700B 循环 MoE、LoRA/KL 与 47→69 层动画、o11y-bench/JudgeBench/AISI 评测、部署环境清单 |
 | [2026-12-09](2026-12-09/) | 没有旗舰，只有两把手术刀 | LingDT 7.9B/1.3B 非自回归决策/抽取、BerryLM OS 18.3B/3.2B KDA 混合 MoE、Block AttnRes、15 项胜负图、MERA/RU Arena、MiniMax M4 权重延迟、闭源体验渠道 |
-| [2026-12-08](2026-12-08/) | 560B 的 MIT，与收紧的开放 | Ling-3.2-flash 560B/25B MIT 开放权重、7:1 KDA/Gated MLA 动画、Sigma 16 维连续扩散、Cascade 五阶段 RL、HappyWan/Copilot Fusion、AA 评测与 7.4GB 本机审计 |
-| [2026-12-07](2026-12-07/) | 发布表清零，记忆表在膨胀 | 发布审计（当天 0 frontier 首发、P3GPT 旧权重新 PR）、0GM-2.0 CMSA 120M 记忆、FLUNG 8B 并行去噪、Sico-GUI、P3GPT 89M 本机实测、闭源入口与证据阶梯 |
+| [2026-12-08](2026-12-08/) | 560B 的 MIT，与收紧的开放 | Ling-3.2-flash 560B/25B MIT 开放权重、7:1 KDA/Gated MLA 动画、Sigma 16 维连续扩散、Cascade 五阶段 RL、HappyWan/Copilot Fusion 与 AA 评测 |
+| [2026-12-07](2026-12-07/) | 发布表清零，记忆表在膨胀 | 发布审计（当天 0 frontier 首发、P3GPT 旧权重新 PR）、0GM-2.0 CMSA 120M 记忆、FLUNG 8B 并行去噪、Sico-GUI、P3GPT 部署档位、闭源入口与证据阶梯 |
 | [2026-12-06](2026-12-06/) | 静默日：没有新模型，只有注意力在追赶 | 发布审计（当天 0 frontier 首发）、Lyra-326M 二次爆红、Gemini 4 Neon 100T tokens、M4 Harness 将开源、OpenAI/Anthropic 密码学声明、Qwen4/M4 结构补课、浏览器 RAG |
 | [2026-12-05](2026-12-05/) | 开源落地日，闭源静默时 | Qwen4-35B-A3B 权重落地、MiniMax M4 API、MedGemma 2、Decagon Arcus、Qwen4 GDN/QSA/PLE 动画、M4 MSA2/MFlashKV 动画 |
 | [2026-12-04](2026-12-04/) | 2.74T 与 35B 同日：两种“开放” | MiniMax M4、Qwen4-35B-A3B、星辰 Xing4.1-Preview、MiniCPM5、M4 系统级 co-design、Qwen4 混合架构 |
@@ -28,7 +30,7 @@
 ## 每份日报包含
 
 1. **发布审计**：当天真正首发的模型、被误传的“新模型”、未确认传闻。
-2. **开源可玩性**：权重体积、量化档位、内存阶梯、运行时支持、本机实测。
+2. **开源可玩性**：权重体积、量化档位、显存阶梯、运行时支持、最小可跑命令。
 3. **闭源体验**：官方入口、价格、免费层、地区限制、第三方路由风险。
 4. **评测全景**：厂商自测 vs 独立评测、成本/任务、harness 差异、社区反馈。
 5. **技术深潜**：结构图、可播放/单步 SVG 动画、训练/推理流程、失败账本。
@@ -39,8 +41,8 @@
 
 - 优先使用官方博客、模型卡、技术报告、GitHub 和独立评测（Artificial Analysis、LMArena、Terminal-Bench、BenchLeader、llm-stats、Vals）。
 - 厂商自测数字与第三方复现分开标注；不把厂商 benchmark 当作独立事实。
-- 发布日以权重/API 首次公开可用为准，不以媒体报道日为准。
-- 本机实测环境：4 vCPU / 7.4GiB RAM / 无 GPU；数字只代表该环境。
+- 发布日以官方 blog/模型卡、权重/API 首次公开可用为准；HF 仓库创建时间只作预置证据，媒体报道日只作“注意力日期”。
+- 开源模型给通用硬件/运行时要求，不写任何特定机器的可行性判断。
 - 传闻保留在正文并标注“未确认”，不用传闻填空。
 
 ## 本地打开

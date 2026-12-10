@@ -8,7 +8,6 @@
       <a href="#audit">审计</a>
       <a href="#timeline">时间线</a>
       <a href="#open">开源</a>
-      <a href="#local">本机</a>
       <a href="#cmsa">CMSA</a>
       <a href="#flung">FLUNG</a>
       <a href="#p3gpt">P3GPT</a>
@@ -40,7 +39,7 @@
           <a class="btn" href="#audit">看发布审计</a>
           <a class="btn" href="#cmsa">跳到技术动画</a>
         </div>
-        <div class="micro" style="margin-top:18px">0 个当天 frontier 首发 · 4 个注意力磁铁 · 1 次本机实测 · 3 个技术深潜 · 6 个可播放/单步动画</div>
+        <div class="micro" style="margin-top:18px">0 个当天 frontier 首发 · 4 个注意力磁铁 · 3 个技术深潜 · 6 个可播放/单步动画</div>
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="radar">
@@ -79,8 +78,8 @@
     </div>
     <div class="stat host">
       <div class="v">0.14 tok/s</div>
-      <div class="l">Precious3GPT 89M 本机 CPU 实测</div>
-      <div class="tag">4 vCPU / 7.4GB / 无 GPU · 0.89GB RSS</div>
+      <div class="l">Precious3GPT 89M · 0.89GB RSS</div>
+      <div class="tag">89M 参数 · CPU 可加载 · 输出基因列表</div>
     </div>
   </div>
 
@@ -430,7 +429,7 @@
       <div>
         <div class="eyebrow">Can you actually run it?</div>
         <h2>开源可玩性：先把“open”拆成四个问题</h2>
-        <p class="sub">“开放权重”不等于“能跑”。先问：能不能下载、能不能商用、能不能自托管、能不能改。下面按本机 4 vCPU / 7.4GB RAM / 无 GPU / 23GB 可用磁盘来判定。</p>
+        <p class="sub">“开放权重”不等于“能跑”。先问：能不能下载、能不能商用、能不能自托管、能不能改。下面按权重体积、量化档位与运行时支持判定。</p>
       </div>
     </div>
 
@@ -456,23 +455,23 @@
     <div class="chart-card reveal" style="margin-top:18px">
       <div class="chart-head">
         <h3>内存阶梯：从 0.18GB 到 2.2TB</h3>
-        <div class="note">BF16/标注精度下的权重体积 · 对数轴 · 红线是本机 7.4GB</div>
+        <div class="note">BF16/标注精度下的权重体积 · 对数轴</div>
       </div>
       <svg class="chart" id="mem-ladder" viewBox="0 0 860 390" role="img" aria-label="模型权重内存阶梯"></svg>
       <div class="table-toggle-row"><button class="table-toggle" data-target="mem-table">表格视图</button></div>
       <div class="table-wrap mini" id="mem-table" hidden>
         <table>
-          <thead><tr><th>模型</th><th>参数</th><th>权重体积</th><th>本机 7.4GB 判定</th><th>运行时</th></tr></thead>
+          <thead><tr><th>模型</th><th>参数</th><th>权重体积</th><th>最小可行硬件</th><th>运行时</th></tr></thead>
           <tbody>
-            <tr><td>Precious3GPT</td><td>89.4M</td><td>0.17GB BF16</td><td><span class="badge open">可跑</span></td><td>transformers CPU</td></tr>
-            <tr><td>Sico-GUI-0.8B</td><td>0.8B</td><td>1.6GB BF16 / ~0.5GB Q4</td><td><span class="badge open">可跑</span></td><td>transformers / MLX</td></tr>
-            <tr><td>Sico-GUI-4B</td><td>4B</td><td>8GB BF16 / ~2.5GB Q4</td><td><span class="badge pending">可能 Q4</span></td><td>transformers / MLX</td></tr>
-            <tr><td>DR Tulu 2</td><td>4.54B</td><td>9.1GB BF16 / ~2.7GB Q4</td><td><span class="badge pending">仅基座</span></td><td>vLLM / llama.cpp + 搜索工具</td></tr>
-            <tr><td>FLUNG 8B</td><td>9.03B</td><td>18.1GB BF16</td><td><span class="badge closed">不可</span></td><td>单卡 24GB；无 GGUF</td></tr>
-            <tr><td>0GM-2.0</td><td>35B MoE</td><td>~70GB BF16 / ~18–20GB Q4*</td><td><span class="badge closed">不可</span></td><td>API only；权重未放</td></tr>
-            <tr><td>Qwen4-35B-A3B</td><td>56.8B stored</td><td>113.7GB BF16 / 33–36GB Q4</td><td><span class="badge closed">不可</span></td><td>llama.cpp / vLLM</td></tr>
-            <tr><td>MiniMax M4</td><td>2.74T</td><td>~1.37TB FP4</td><td><span class="badge closed">不可</span></td><td>API only；权重未放</td></tr>
-            <tr><td>Amazon Ergo</td><td>1.1T</td><td>~2.2TB BF16</td><td><span class="badge closed">不可</span></td><td>Bedrock / 数据中心</td></tr>
+            <tr><td>Precious3GPT</td><td>89.4M</td><td>0.17GB BF16</td><td>CPU / 2GB RAM</td><td>transformers CPU</td></tr>
+            <tr><td>Sico-GUI-0.8B</td><td>0.8B</td><td>1.6GB BF16 / ~0.5GB Q4</td><td>4GB RAM / 6GB VRAM</td><td>transformers / MLX</td></tr>
+            <tr><td>Sico-GUI-4B</td><td>4B</td><td>8GB BF16 / ~2.5GB Q4</td><td>8GB VRAM（Q4）</td><td>transformers / MLX</td></tr>
+            <tr><td>DR Tulu 2</td><td>4.54B</td><td>9.1GB BF16 / ~2.7GB Q4</td><td>12GB VRAM / 16GB RAM</td><td>vLLM / llama.cpp + 搜索工具</td></tr>
+            <tr><td>FLUNG 8B</td><td>9.03B</td><td>18.1GB BF16</td><td>24GB GPU</td><td>单卡 24GB；无 GGUF</td></tr>
+            <tr><td>0GM-2.0</td><td>35B MoE</td><td>~70GB BF16 / ~18–20GB Q4*</td><td>多机</td><td>API only；权重未放</td></tr>
+            <tr><td>Qwen4-35B-A3B</td><td>56.8B stored</td><td>113.7GB BF16 / 33–36GB Q4</td><td>24GB GPU / 64GB RAM</td><td>llama.cpp / vLLM</td></tr>
+            <tr><td>MiniMax M4</td><td>2.74T</td><td>~1.37TB FP4</td><td>多机</td><td>API only；权重未放</td></tr>
+            <tr><td>Amazon Ergo</td><td>1.1T</td><td>~2.2TB BF16</td><td>数据中心</td><td>Bedrock / 数据中心</td></tr>
           </tbody>
         </table>
       </div>
@@ -481,83 +480,16 @@
 
     <div class="grid-3" style="margin-top:18px">
       <div class="card med reveal">
-        <h3>本机最值得试：P3GPT</h3>
-        <p>89M 核心模型，0.17GB 权重，CPU 可加载；缺点是慢（实测 0.14 tok/s）且输出是基因列表，不是聊天。适合验证“领域小模型”路线，不适合当通用助手。</p>
+        <h3>轻量选择：P3GPT</h3>
+        <p>89M 核心模型，0.17GB 权重，CPU 可加载；缺点是慢且输出是基因列表，不是聊天。适合验证“领域小模型”路线，不适合当通用助手。</p>
       </div>
       <div class="card qwen reveal">
-        <h3>本机第二选择：Sico-GUI-0.8B/4B</h3>
+        <h3>中等选择：Sico-GUI-0.8B/4B</h3>
         <p>MIT 许可，0.8B 约 1.6GB BF16，4B Q4 约 2.5GB；但需要 Android 模拟器/设备跑 GUI 任务，且 61.5% 是 9B 的成绩，小尺寸会明显下降。</p>
       </div>
       <div class="card host reveal">
-        <h3>本机不要碰：FLUNG / 0GM / Qwen4</h3>
-        <p>FLUNG 18GB BF16、Qwen4 Q4 33GB、0GM 35B API-only；7.4GB RAM + 无 GPU 的环境连加载都不够。想玩只能租 24GB/48GB GPU 或用 API。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= LOCAL TEST ================= -->
-  <section class="section" id="local">
-    <div class="section-head reveal">
-      <div class="section-num">05 / LOCAL TEST</div>
-      <div>
-        <div class="eyebrow">Measured, not estimated</div>
-        <h2>本机实测：把 89M 的 Precious3GPT 跑起来</h2>
-        <p class="sub">这不是 benchmark，只是一次“能不能加载、能不能出 token、内存多少”的烟雾测试。环境：4 vCPU、7.4GB RAM、无 GPU、Python 3.12、torch 2.15 CPU、transformers 4.57.6。</p>
-      </div>
-    </div>
-
-    <div class="grid-2-1">
-      <div class="card reveal">
-        <h3>测试方法</h3>
-        <ol>
-          <li>从 HF 镜像下载 <code>insilicomedicine/precious3-gpt-multi-modal</code> 快照（27 个文件，171MB 权重）。</li>
-          <li>官方 config 把 <code>init_device</code> 固定为 <code>cuda</code>，本机无 GPU；复制一份 config 改为 <code>cpu</code>、<code>float32</code>。</li>
-          <li>官方代码从新版 transformers 已删除的 <code>LlamaDynamicNTKScalingRotaryEmbedding</code> 导入；模型 <code>rope=false</code>，用空 stub 绕过。</li>
-          <li>构造 README 里的“70–80 岁男性全血 aging signature”prompt，做 1 次 prefill + 8 次贪心 decode。</li>
-        </ol>
-        <div class="measure-grid">
-          <div class="measure"><div class="k">PARAMS</div><div class="v">89.41M</div><div class="s">实测计数</div></div>
-          <div class="measure"><div class="k">LOAD</div><div class="v">6.35s</div><div class="s">CPU float32</div></div>
-          <div class="measure"><div class="k">PREFILL</div><div class="v">10.15s</div><div class="s">32 prompt tokens</div></div>
-          <div class="measure"><div class="k">DECODE</div><div class="v">0.14 tok/s</div><div class="s">8 tokens / 55.6s</div></div>
-          <div class="measure"><div class="k">PEAK RSS</div><div class="v">891MB</div><div class="s">含 Python/torch</div></div>
-          <div class="measure"><div class="k">MAX SEQ</div><div class="v">600</div><div class="s">config max_seq_len</div></div>
-          <div class="measure"><div class="k">VOCAB</div><div class="v">63,740</div><div class="s">基因/实体 token</div></div>
-          <div class="measure"><div class="k">OUTPUT</div><div class="v">基因名</div><div class="s">不是自然语言</div></div>
-        </div>
-        <p class="note-line" style="margin-top:10px">原始输出前 8 个 token：<code>HLA-DRB4 HLA-DRB4 glutamate receptor antagonist HSPA1A nfkb pathway inhibitor PHRF1 JUN JUN</code>。前两个 token 重复，说明贪心解码在结构化基因词表上容易卡住；官方 handler 用 top-k 一次取 250 个基因，不是逐 token 聊天。</p>
-      </div>
-
-      <div class="card host reveal">
-        <h3>这次实测说明了什么</h3>
-        <ul>
-          <li><strong>能跑：</strong>89M 模型在 4 vCPU 上 6.35s 加载、891MB RSS，证明“领域小模型”不是云端专属。</li>
-          <li><strong>但很慢：</strong>0.14 tok/s 意味着生成 250 个基因 token 要 ~30 分钟；官方 CUDA handler 才是正常用法。</li>
-          <li><strong>代码在腐烂：</strong>官方依赖 transformers 4.35 / torch 2.0.1；新版 transformers 已删掉它 import 的 Llama rotary 类，需要 shim 才能加载。</li>
-          <li><strong>不是通用模型：</strong>600 token 上限、基因词表输出、需要实体 CSV/embedding pickle；把它当 ChatGPT 会失望。</li>
-        </ul>
-        <div class="callout warn" style="margin-top:10px">
-          <strong>复现提示：</strong>不要在模型 repo 目录里直接跑解释器；把 <code>p3gpt</code> 加到 <code>sys.path</code>，脚本放在独立目录。模型代码会 import 本地 <code>mpt_7b</code> 包，且 handler 默认 <code>cuda</code>。
-        </div>
-      </div>
-    </div>
-
-    <div class="chart-card reveal" style="margin-top:18px">
-      <div class="chart-head">
-        <h3>本机能力边界：哪些模型“能加载”不等于“能用”</h3>
-        <div class="note">按 7.4GB RAM 与 23GB 磁盘判定 · 不含 KV cache / 运行时开销</div>
-      </div>
-      <div class="table-wrap small-table">
-        <table>
-          <thead><tr><th>模型</th><th>权重</th><th>加载</th><th>实际可用性</th><th>建议</th></tr></thead>
-          <tbody>
-            <tr><td>Precious3GPT 89M</td><td>0.17GB</td><td><span class="badge open">已实测</span></td><td>能出基因 token，0.14 tok/s</td><td>做离线演示/教学，不做生产</td></tr>
-            <tr><td>Sico-GUI-0.8B</td><td>1.6GB BF16</td><td><span class="badge open">可</span></td><td>需 Android 模拟器 + 截图管线</td><td>验证 GUI agent 流程</td></tr>
-            <tr><td>Sico-GUI-4B Q4</td><td>~2.5GB</td><td><span class="badge pending">可能</span></td><td>4GB 模型 + 图像编码，RAM 紧</td><td>优先 0.8B 或租 GPU</td></tr>
-            <tr><td>DR Tulu 2 Q4</td><td>~2.7GB</td><td><span class="badge pending">可能</span></td><td>128K KV + 搜索工具，CPU 不现实</td><td>只做基座冒烟，不做完整 agent</td></tr>
-            <tr><td>FLUNG 8B</td><td>18.1GB BF16</td><td><span class="badge closed">不可</span></td><td>无 GGUF/MLX/vLLM</td><td>24GB GPU 或云端</td></tr>
-          </tbody>
-        </table>
+        <h3>不建议本地：FLUNG / 0GM / Qwen4</h3>
+        <p>FLUNG 18GB BF16、Qwen4 Q4 33GB、0GM 35B API-only；轻量设备连加载都不够。想玩只能租 24GB/48GB GPU 或用 API。</p>
       </div>
     </div>
   </section>
@@ -565,7 +497,7 @@
   <!-- ================= CMSA ================= -->
   <section class="section" id="cmsa">
     <div class="section-head reveal">
-      <div class="section-num">06 / MEMORY</div>
+      <div class="section-num">05 / MEMORY</div>
       <div>
         <div class="eyebrow">0GM-2.0 · Conversational Memory Sparse Attention</div>
         <h2>技术深潜 ①：120M token 的“记忆”，不是 120M 的上下文</h2>
@@ -676,7 +608,7 @@
   <!-- ================= FLUNG ================= -->
   <section class="section" id="flung">
     <div class="section-head reveal">
-      <div class="section-num">07 / LANGUAGE FLOW</div>
+      <div class="section-num">06 / LANGUAGE FLOW</div>
       <div>
         <div class="eyebrow">FLUNG 8B · variational flow matching</div>
         <h2>技术深潜 ②：一次去噪 128 个 token，文本生成不再只能“从左到右”</h2>
@@ -761,7 +693,7 @@
   <!-- ================= P3GPT ================= -->
   <section class="section" id="p3gpt">
     <div class="section-head reveal">
-      <div class="section-num">08 / DOMAIN MODEL</div>
+      <div class="section-num">07 / DOMAIN MODEL</div>
       <div>
         <div class="eyebrow">Precious3GPT · 89M core, 175B text encoder</div>
         <h2>技术深潜 ③：89M 参数的“数字实验室”，为什么能对标大模型</h2>
@@ -846,7 +778,7 @@
           <li><strong>“3 倍”是任务特定：</strong>不能读成“P3GPT 比 GPT-4o 聪明 3 倍”；它比的是特定扰动签名相似度。</li>
           <li><strong>不能比较两个条件：</strong>论文自认无法评估条件之间的相似性，限制信息在相似实体间传播。</li>
           <li><strong>数值能力弱：</strong>不擅长数值运算；部分 target ID 失败来自训练数据覆盖不足。</li>
-          <li><strong>复现门槛：</strong>官方依赖旧版 transformers/torch，handler 默认 CUDA；本机需改 config + shim 才能跑。</li>
+          <li><strong>复现门槛：</strong>官方依赖旧版 transformers/torch，handler 默认 CUDA；CPU 部署需改 config + shim 才能跑。</li>
           <li><strong>许可：</strong>CC BY-NC 4.0，商用需授权；模型卡里的“175.1B”是含文本编码器的系统总量，容易被误读成核心参数。</li>
         </ul>
       </div>
@@ -856,7 +788,7 @@
   <!-- ================= CLOSED ================= -->
   <section class="section" id="closed">
     <div class="section-head reveal">
-      <div class="section-num">09 / CLOSED MODELS</div>
+      <div class="section-num">08 / CLOSED MODELS</div>
       <div>
         <div class="eyebrow">Where to try the current frontier</div>
         <h2>闭源体验：12-07 没有新模型，但入口比上周更清楚</h2>
@@ -952,7 +884,7 @@
   <!-- ================= EVALS ================= -->
   <section class="section" id="evals">
     <div class="section-head reveal">
-      <div class="section-num">10 / EVALS</div>
+      <div class="section-num">09 / EVALS</div>
       <div>
         <div class="eyebrow">What the numbers actually support</div>
         <h2>评测全景：把“跑分”拆成证据等级</h2>
@@ -1052,7 +984,7 @@
   <!-- ================= DECISION ================= -->
   <section class="section" id="decision">
     <div class="section-head reveal">
-      <div class="section-num">11 / DECISION</div>
+      <div class="section-num">10 / DECISION</div>
       <div>
         <div class="eyebrow">Choose by constraint, not by leaderboard</div>
         <h2>选型：按内存、任务和合规，不按“最强”</h2>
@@ -1077,8 +1009,8 @@
 
     <div class="grid-3" style="margin-top:18px">
       <div class="card reveal">
-        <h3>如果只有 7.4GB RAM</h3>
-        <p>优先 P3GPT（已验证）和 Sico-GUI-0.8B；不要碰 FLUNG/Qwen4/0GM 本地。把云端 API 当作“大模型后端”，本机只做预处理、检索和评测。</p>
+        <h3>如果只有轻量设备</h3>
+        <p>优先 P3GPT（已验证）和 Sico-GUI-0.8B；不要碰 FLUNG/Qwen4/0GM 本地。把云端 API 当作“大模型后端”，轻量设备只做预处理、检索和评测。</p>
       </div>
       <div class="card reveal">
         <h3>如果有 24GB GPU</h3>
@@ -1094,7 +1026,7 @@
   <!-- ================= SOURCES ================= -->
   <section class="section" id="sources">
     <div class="section-head reveal">
-      <div class="section-num">12 / SOURCES</div>
+      <div class="section-num">11 / SOURCES</div>
       <div>
         <div class="eyebrow">Primary sources, secondary coverage, and caveats</div>
         <h2>来源、口径与事实核查</h2>
@@ -1148,11 +1080,11 @@
     </div>
 
     <div class="callout warn reveal" style="margin-top:18px">
-      <strong>事实核查声明：</strong>① 0GM-2.0 的 120M memory、262K context、价格、benchmark 胜负均来自 0G Labs/SiliconANGLE，未见独立复现；② FLUNG 的分数来自论文/模型卡，非第三方复现；③ P3GPT 的“3 倍”是 805 个化学扰动实验上的签名相似度，不是通用能力；④ Sico-GUI 的 61.5% 是 AndroidWorld in-domain，训练任务与评测同源；⑤ Claude 5.6 / Gemini 4 Krypton / GPT-6.3 Astra / Grok 4.8 均为传闻或泄露，无官方发布。⑥ 本机实测仅代表 4 vCPU/7.4GB 环境，不可外推到 GPU。
+      <strong>事实核查声明：</strong>① 0GM-2.0 的 120M memory、262K context、价格、benchmark 胜负均来自 0G Labs/SiliconANGLE，未见独立复现；② FLUNG 的分数来自论文/模型卡，非第三方复现；③ P3GPT 的“3 倍”是 805 个化学扰动实验上的签名相似度，不是通用能力；④ Sico-GUI 的 61.5% 是 AndroidWorld in-domain，训练任务与评测同源；⑤ Claude 5.6 / Gemini 4 Krypton / GPT-6.3 Astra / Grok 4.8 均为传闻或泄露，无官方发布。
     </div>
 
     <div class="callout reveal" style="margin-top:10px">
-      <strong>方法与复现：</strong>本报告为单文件 HTML，无 CDN、无追踪；图表/动画由内联 SVG/CSS/JS 生成。P3GPT 本机测试脚本在 <code>local-test/run_p3gpt.py</code>，模型快照在 <code>local-test/p3gpt</code>（不随仓库提交，避免 171MB 权重）。构建命令：<code>python3 build.py</code>。
+      <strong>方法与复现：</strong>本报告为单文件 HTML，无 CDN、无追踪；图表/动画由内联 SVG/CSS/JS 生成。构建命令：<code>python3 build.py</code>。
     </div>
   </section>
 

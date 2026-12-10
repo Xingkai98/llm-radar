@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM 雷达 · 2026-12-08 窗口 | 560B 的 MIT，与收紧的开放</title>
-<meta name="description" content="2026-12-08 LLM 雷达：Ling-3.2-flash 560B/25B MIT 开放权重、KDA/Gated MLA 混合注意力、Nemotron Sigma 连续扩散、Cascade 级联 RL、HappyWan 与 Copilot Fusion 闭源入口、评测证据等级与本机可行性审计。">
+<meta name="description" content="2026-12-08 LLM 雷达：Ling-3.2-flash 560B/25B MIT 开放权重、KDA/Gated MLA 混合注意力、Nemotron Sigma 连续扩散、Cascade 级联 RL、HappyWan 与 Copilot Fusion 闭源入口、评测证据等级与部署环境要求。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -1870,7 +1870,6 @@ details.table-view[open] summary { margin-bottom: 8px; }
       <a href="#audit">审计</a>
       <a href="#timeline">时间线</a>
       <a href="#open">开源</a>
-      <a href="#local">本机</a>
       <a href="#ling">Ling 架构</a>
       <a href="#sigma">Sigma 扩散</a>
       <a href="#cascade">Cascade RL</a>
@@ -1901,7 +1900,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
           <a class="btn" href="#audit">看发布审计</a>
           <a class="btn" href="#ling">跳到技术动画</a>
         </div>
-        <div class="micro" style="margin-top:18px">1 个真·新开放权重 LLM · 0 个闭源 LLM 首发 · 3 个技术深潜 · 3 个可播放动画 · 2 个图表 · 1 次本机可行性审计</div>
+        <div class="micro" style="margin-top:18px">1 个真·新开放权重 LLM · 0 个闭源 LLM 首发 · 3 个技术深潜 · 3 个可播放动画 · 2 个图表</div>
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="radar">
@@ -2008,10 +2007,10 @@ details.table-view[open] summary { margin-bottom: 8px; }
       </div>
       <div class="card host reveal">
         <div class="card-head">
-          <h3>⑧ 本机 7.4GB：今天的大模型一个都跑不了</h3>
+          <h3>⑧ 部署门槛：今天的大模型大多不是单机能跑</h3>
           <div class="badges"><span class="badge closed">no GPU</span><span class="badge pending">API only</span></div>
         </div>
-        <p>Ling FP8 575GB、Q4 估算 ~290GB；Sigma 8B BF16 ~17GB 且只支持 CUDA 自定义代码；Qwen4 Q4 33–36GB；Cascade 8B Q4 ~5GB、运行约 6.8GB，是唯一“理论边缘”。本机最现实的是 API 和云端 GPU，不是本地权重。</p>
+        <p>Ling FP8 575GB、Q4 估算 ~290GB；Sigma 8B BF16 ~17GB 且只支持 CUDA 自定义代码；Qwen4 Q4 33–36GB；Cascade 8B Q4 ~5GB、运行约 6.8GB，是唯一能进入 8GB 级设备的。大多数场景仍应走 API 或云端 GPU。</p>
       </div>
     </div>
 
@@ -2258,7 +2257,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
       <div>
         <div class="eyebrow">Can you actually run it?</div>
         <h2>开源可玩性：先看“能不能下载”，再看“能不能跑”</h2>
-        <p class="sub">“开放权重”不等于“能跑”。先问：能不能下载、能不能商用、能不能自托管、能不能改。下面按本机 4 vCPU / 7.4GB RAM / 无 GPU / 15GB 可用磁盘来判定。</p>
+        <p class="sub">“开放权重”不等于“能跑”。先问：能不能下载、能不能商用、能不能自托管、能不能改。下面按权重体积、量化档位与运行时支持判定。</p>
       </div>
     </div>
 
@@ -2273,7 +2272,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
       </div>
       <div class="card tight">
         <h4>③ 能自托管吗？</h4>
-        <p>Ling 需要 8×141GB 或 4×B300；Xing4.1 285B 需要多卡；Qwen4 Q4 33–36GB；Sigma 8B 需要 24GB GPU + 自定义 CUDA 代码；Cascade 8B Q4 ~5GB，是唯一接近本机的。</p>
+        <p>Ling 需要 8×141GB 或 4×B300；Xing4.1 285B 需要多卡；Qwen4 Q4 33–36GB；Sigma 8B 需要 24GB GPU + 自定义 CUDA 代码；Cascade 8B Q4 ~5GB，是唯一能进入 8GB 级设备的。</p>
       </div>
       <div class="card tight">
         <h4>④ 能改吗？</h4>
@@ -2284,20 +2283,20 @@ details.table-view[open] summary { margin-bottom: 8px; }
     <div class="chart-card reveal" style="margin-top:18px">
       <div class="chart-head">
         <h3>内存阶梯：从 5GB 到 1.5TB</h3>
-        <div class="note">标注精度下的权重体积 · 对数轴 · 红线是本机 7.4GB</div>
+        <div class="note">标注精度下的权重体积 · 对数轴</div>
       </div>
       <svg class="chart" id="mem-ladder" viewBox="0 0 860 400" role="img" aria-label="模型权重内存阶梯"></svg>
       <div class="table-toggle-row"><button class="table-toggle" data-target="mem-table">表格视图</button></div>
       <div class="table-wrap mini" id="mem-table" hidden>
         <table>
-          <thead><tr><th>模型</th><th>参数</th><th>权重体积</th><th>本机 7.4GB 判定</th><th>运行时</th></tr></thead>
+          <thead><tr><th>模型</th><th>参数</th><th>权重体积</th><th>最小可行硬件</th><th>运行时</th></tr></thead>
           <tbody>
-            <tr><td>Nemotron-Cascade-8B</td><td>8.19B dense</td><td>5.0GB Q4 / 3.4GB IQ3</td><td><span class="badge pending">理论边缘</span></td><td>llama.cpp / Ollama</td></tr>
-            <tr><td>Nemotron-Labs-Sigma-8B</td><td>8.5B</td><td>~17GB BF16</td><td><span class="badge closed">不可</span></td><td>transformers + CUDA only</td></tr>
-            <tr><td>Qwen4-35B-A3B</td><td>56.8B stored / 3.8B active</td><td>33–36GB Q4</td><td><span class="badge closed">不可</span></td><td>llama.cpp / MLX / vLLM</td></tr>
-            <tr><td>Ling-3.2-flash</td><td>560B / 25B active</td><td>575GB FP8；~290GB Q4 估算</td><td><span class="badge closed">不可</span></td><td>vLLM / SGLang</td></tr>
-            <tr><td>Xing4.1-Preview</td><td>285B / 17B active</td><td>~570GB BF16；~143GB NVFP4</td><td><span class="badge closed">不可</span></td><td>vLLM plugin / API</td></tr>
-            <tr><td>Tencent Hy4</td><td>770B / 49B active</td><td>~1.54TB BF16</td><td><span class="badge closed">不可</span></td><td>vLLM / API</td></tr>
+            <tr><td>Nemotron-Cascade-8B</td><td>8.19B dense</td><td>5.0GB Q4 / 3.4GB IQ3</td><td>8–12GB GPU / 8GB RAM</td><td>llama.cpp / Ollama</td></tr>
+            <tr><td>Nemotron-Labs-Sigma-8B</td><td>8.5B</td><td>~17GB BF16</td><td>24GB GPU</td><td>transformers + CUDA only</td></tr>
+            <tr><td>Qwen4-35B-A3B</td><td>56.8B stored / 3.8B active</td><td>33–36GB Q4</td><td>24GB GPU / 48GB Mac</td><td>llama.cpp / MLX / vLLM</td></tr>
+            <tr><td>Ling-3.2-flash</td><td>560B / 25B active</td><td>575GB FP8；~290GB Q4 估算</td><td>8×141GB</td><td>vLLM / SGLang</td></tr>
+            <tr><td>Xing4.1-Preview</td><td>285B / 17B active</td><td>~570GB BF16；~143GB NVFP4</td><td>多卡 / API</td><td>vLLM plugin / API</td></tr>
+            <tr><td>Tencent Hy4</td><td>770B / 49B active</td><td>~1.54TB BF16</td><td>数据中心</td><td>vLLM / API</td></tr>
           </tbody>
         </table>
       </div>
@@ -2306,7 +2305,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
 
     <div class="table-wrap reveal" style="margin-top:18px">
       <table>
-        <thead><tr><th>模型</th><th>参数 / 激活</th><th>许可</th><th>最小自托管</th><th>官方运行时</th><th>本机结论</th><th>获取方式</th></tr></thead>
+        <thead><tr><th>模型</th><th>参数 / 激活</th><th>许可</th><th>最小自托管</th><th>官方运行时</th><th>部署结论</th><th>获取方式</th></tr></thead>
         <tbody>
           <tr>
             <td><strong>Ling-3.2-flash</strong></td>
@@ -2314,7 +2313,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
             <td><span class="badge open">MIT</span></td>
             <td>8×141GB H20-3e/H200 或 4×B300/GB300</td>
             <td>vLLM / SGLang</td>
-            <td><span class="badge closed">不可</span></td>
+            <td>多卡 / 服务器</td>
             <td>HF；Ant Ling API；OpenRouter</td>
           </tr>
           <tr>
@@ -2323,7 +2322,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
             <td><span class="badge open">Apache 2.0</span></td>
             <td>多卡 H20/H200 级（NVFP4 约 143GB）</td>
             <td>vLLM plugin</td>
-            <td><span class="badge closed">不可</span></td>
+            <td>多卡 / 服务器</td>
             <td>HF/ModelScope；天翼 AI；硅基流动</td>
           </tr>
           <tr>
@@ -2332,7 +2331,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
             <td><span class="badge open">Apache 2.0</span></td>
             <td>48GB Mac（QAT MLX）或 48GB GPU（Q4）</td>
             <td>llama.cpp / MLX / vLLM</td>
-            <td><span class="badge closed">不可</span></td>
+            <td>多卡 / 服务器</td>
             <td>HF；Ollama/Unsloth；API</td>
           </tr>
           <tr>
@@ -2341,7 +2340,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
             <td><span class="badge open">Apache 2.0*</span></td>
             <td>数据中心多卡</td>
             <td>vLLM</td>
-            <td><span class="badge closed">不可</span></td>
+            <td>多卡 / 服务器</td>
             <td>HF/ModelScope；腾讯云 API</td>
           </tr>
           <tr>
@@ -2350,7 +2349,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
             <td><span class="badge gated">NVIDIA Open</span></td>
             <td>24GB GPU（BF16）</td>
             <td>自定义 transformers（CUDA）</td>
-            <td><span class="badge closed">不可</span></td>
+            <td>多卡 / 服务器</td>
             <td>HF；NVIDIA NIM/云</td>
           </tr>
           <tr>
@@ -2359,12 +2358,12 @@ details.table-view[open] summary { margin-bottom: 8px; }
             <td><span class="badge gated">NVIDIA Open</span></td>
             <td>8–12GB GPU 或 ~8GB RAM CPU</td>
             <td>llama.cpp / Ollama / vLLM</td>
-            <td><span class="badge pending">理论边缘</span></td>
+            <td>8GB 级设备</td>
             <td>HF；Ollama</td>
           </tr>
         </tbody>
       </table>
-      <p class="table-note">* Hy4 的许可证在部分来源写作 Apache 2.0，部分写作“Tencent Hy license（基于 Apache 2.0 加大规模 MaaS 条款）”；商用前以 HF 模型卡为准。Ling 的 575GB FP8 是官方数字；Q4 估算只用于判断“本机是否可能”，不代表官方量化已发布。</p>
+      <p class="table-note">* Hy4 的许可证在部分来源写作 Apache 2.0，部分写作“Tencent Hy license（基于 Apache 2.0 加大规模 MaaS 条款）”；商用前以 HF 模型卡为准。Ling 的 575GB FP8 是官方数字；Q4 估算只用于判断“轻量设备是否可能”，不代表官方量化已发布。</p>
     </div>
 
     <div class="grid-3" style="margin-top:18px">
@@ -2377,79 +2376,16 @@ details.table-view[open] summary { margin-bottom: 8px; }
         <p>14 个 checkpoint、3B/8B、连续扩散 + 块生成；3B 在 12GB 卡上可跑，8B 需要 24GB。它不是产品，是研究平台；先读 arXiv 2610.02665 和 config，再决定是否投入。</p>
       </div>
       <div class="card host reveal">
-        <h3>最值得“本机试”的开源模型：Cascade 8B</h3>
-        <p>Q4_K_M 约 5.0GB、运行约 6.8GB；llama.cpp/Ollama 直接支持。7.4GB 机器会非常紧（要关掉其他进程、用 2K ctx），但它是今天唯一有可能在无 GPU 环境跑起来的“今天相关”模型。</p>
+        <h3>最值得“轻量试”的开源模型：Cascade 8B</h3>
+        <p>Q4_K_M 约 5.0GB、运行约 6.8GB；llama.cpp/Ollama 直接支持。8GB 级设备会非常紧（要关掉其他进程、用 2K ctx），但它是今天唯一有可能在无 GPU 环境跑起来的“今天相关”模型。</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ================= LOCAL ================= -->
-  <section class="section" id="local">
-    <div class="section-head reveal">
-      <div class="section-num">05 / LOCAL AUDIT</div>
-      <div>
-        <div class="eyebrow">Measured, not assumed</div>
-        <h2>本机可行性审计：7.4GB 到底能干什么</h2>
-        <p class="sub">这不是 benchmark，而是“能不能加载、需要多少内存、运行时是否支持”的可行性审计。环境：4 vCPU、7.4GB RAM（约 3.8GB available）、4GB swap、无 GPU、15GB 可用磁盘、llama.cpp build 375。</p>
-      </div>
-    </div>
-
-    <div class="grid-2-1">
-      <div class="card reveal">
-        <h3>审计方法</h3>
-        <ol>
-          <li><strong>权重体积：</strong>BF16 = 2 bytes/param；FP8 = 1；Q4 ≈ 0.5；IQ3 ≈ 0.42。MoE 按总参数算存储，不按 active 算。</li>
-          <li><strong>运行时开销：</strong>llama.cpp 需要权重 + KV cache + 计算 buffer；7B 级 Q4 通常要 6–8GB，14B Q4 要 10–12GB。</li>
-          <li><strong>架构支持：</strong>Ling 的 KDA/Gated MLA 需要 vLLM/SGLang（llama.cpp 上游未支持 Ling-3.2）；Sigma 的 <code>nemotron_labs_sigma</code> 需要 <code>trust_remote_code=True</code> 和 CUDA bf16，CPU 路径不可用。</li>
-          <li><strong>实际下载测试：</strong>尝试从 HF 镜像拉取 Cascade-8B IQ3_XXS（3.37GB），在采集窗口内只到 ~69MB（约 1.1MB/s），未完成；因此 Cascade 不给“实测 tok/s”，只给内存/运行时判定。</li>
-          <li><strong>本机基线：</strong>作为对照，用 llama.cpp 跑已有的 MedGemma 2 E4B Q2（3.5GB）做 24-token 冒烟：峰值 RSS 3.47GB，prompt 1.0 t/s、generation 0.2 t/s，耗时 4 分钟；纯文本输入缺少图像/模板，输出为 unused token。这说明即使 4B 级模型，本机也只适合冒烟，不适合交互。</li>
-        </ol>
-        <div class="measure-grid">
-          <div class="measure"><div class="k">HOST RAM</div><div class="v">7.4GB</div><div class="s">available ~3.8GB</div></div>
-          <div class="measure"><div class="k">SWAP</div><div class="v">4.0GB</div><div class="s">已用 1.5GB</div></div>
-          <div class="measure"><div class="k">DISK</div><div class="v">15GB</div><div class="s">可用</div></div>
-          <div class="measure"><div class="k">GPU</div><div class="v">0</div><div class="s">纯 CPU</div></div>
-          <div class="measure"><div class="k">LLAMA.CPP</div><div class="v">b375</div><div class="s">CPU build</div></div>
-          <div class="measure"><div class="k">NETWORK</div><div class="v">~1.1MB/s</div><div class="s">HF 镜像实测</div></div>
-          <div class="measure"><div class="k">LING FP8</div><div class="v">575GB</div><div class="s">磁盘都不够</div></div>
-          <div class="measure"><div class="k">4B Q2 BASELINE</div><div class="v">0.2 tok/s</div><div class="s">3.47GB RSS · 4 分钟/24 tok</div></div>
-        </div>
-      </div>
-
-      <div class="card host reveal">
-        <h3>结论：能跑什么，不能跑什么</h3>
-        <ul>
-          <li><strong>不能跑 Ling：</strong>575GB FP8 已经超过 15GB 磁盘 38 倍；Q4 估算 ~290GB，仍然差一个数量级。只能 API 或 8 卡云实例。</li>
-          <li><strong>不能跑 Sigma：</strong>8B BF16 ~17GB，且官方实现是 CUDA bf16、自定义 <code>trust_remote_code</code>；没有 CPU/GGUF/量化路径。3B 也要 12GB 级显卡。</li>
-          <li><strong>不能跑 Qwen4-35B：</strong>Q4 33–36GB；社区 QAT MLX 也要 22.7GB 常驻 + 48GB Mac。7.4GB 连 KV cache 都不够。</li>
-          <li><strong>理论边缘 Cascade-8B：</strong>Q4_K_M 5.0GB + 运行时约 6.8GB；7.4GB 机器要关掉桌面/浏览器、用 2K ctx、接受 swap。IQ3_XXS 3.37GB 更稳，但质量下降。</li>
-          <li><strong>实际可用路径：</strong>Ling 走 OpenRouter/Ant API；Sigma 租 24GB GPU；Cascade 8B 本机 Q4；Xing4.1 走硅基流动免费档（12-15 前）。</li>
-        </ul>
-        <div class="callout warn" style="margin-top:10px">
-          <strong>诚实标注：</strong>本次没有完成 Cascade 下载，Cascade 的“能/不能”是按权重体积、运行时支持和官方硬件要求推算的；作为对照，4B Q2 基线实测只有 0.2 tok/s（3.47GB RSS），说明本机即使跑小模型也只适合冒烟。下一天如果网络允许，会补上 Cascade-8B 的本机实测。
-        </div>
-      </div>
-    </div>
-
-    <div class="table-wrap reveal" style="margin-top:18px">
-      <table>
-        <thead><tr><th>模型</th><th>权重</th><th>运行内存（估）</th><th>本机判定</th><th>原因</th></tr></thead>
-        <tbody>
-          <tr><td>Nemotron-Cascade-8B Q4</td><td>5.0GB</td><td>~6.8GB</td><td><span class="badge pending">理论边缘</span></td><td>llama.cpp 支持；7.4GB 需极限腾内存</td></tr>
-          <tr><td>Nemotron-Cascade-8B IQ3</td><td>3.37GB</td><td>~5.0GB</td><td><span class="badge open">可尝试</span></td><td>质量下降，但能加载</td></tr>
-          <tr><td>Nemotron-Labs-Sigma-3B</td><td>~7.6GB BF16</td><td>~9GB + CUDA</td><td><span class="badge closed">不可</span></td><td>无 CPU 路径；bf16 CUDA only</td></tr>
-          <tr><td>Qwen4-35B-A3B Q4</td><td>33–36GB</td><td>~40GB</td><td><span class="badge closed">不可</span></td><td>权重就超过 RAM 5 倍</td></tr>
-          <tr><td>Ling-3.2-flash FP8</td><td>575GB</td><td>600GB+</td><td><span class="badge closed">不可</span></td><td>磁盘/内存/GPU 全不够</td></tr>
-        </tbody>
-      </table>
-      <p class="table-note">运行内存是权重 + KV + 计算 buffer 的粗估，不含操作系统；MoE 的 active 参数只降低算力，不降低权重存储。Cascade 的 8.19B 是 dense（基于 Qwen3-8B-Base），不是 MoE。</p>
     </div>
   </section>
 
   <!-- ================= LING ================= -->
   <section class="section" id="ling">
     <div class="section-head reveal">
-      <div class="section-num">06 / TECHNICAL DEEP DIVE · LING</div>
+      <div class="section-num">05 / TECHNICAL DEEP DIVE · LING</div>
       <div>
         <div class="eyebrow">7 KDA + 1 Gated MLA, repeated 9 times</div>
         <h2>技术深潜 ①：Ling 如何把 1M context 塞进 9 层 KV</h2>
@@ -2553,7 +2489,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
   <!-- ================= SIGMA ================= -->
   <section class="section" id="sigma">
     <div class="section-head reveal">
-      <div class="section-num">07 / TECHNICAL DEEP DIVE · SIGMA</div>
+      <div class="section-num">06 / TECHNICAL DEEP DIVE · SIGMA</div>
       <div>
         <div class="eyebrow">Text diffusion, but in 16 continuous dimensions</div>
         <h2>技术深潜 ②：Sigma 把文本当成图像来“去噪”</h2>
@@ -2652,7 +2588,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
   <!-- ================= CASCADE ================= -->
   <section class="section" id="cascade">
     <div class="section-head reveal">
-      <div class="section-num">08 / TECHNICAL DEEP DIVE · CASCADE</div>
+      <div class="section-num">07 / TECHNICAL DEEP DIVE · CASCADE</div>
       <div>
         <div class="eyebrow">A 14B student beating a 671B teacher</div>
         <h2>技术深潜 ③：Cascade RL 的“配方 > 参数”</h2>
@@ -2724,7 +2660,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
   <!-- ================= CLOSED ================= -->
   <section class="section" id="closed">
     <div class="section-head reveal">
-      <div class="section-num">09 / CLOSED MODELS</div>
+      <div class="section-num">08 / CLOSED MODELS</div>
       <div>
         <div class="eyebrow">No new closed LLM, but two real products</div>
         <h2>闭源体验：没有新旗舰，只有新入口和新刹车</h2>
@@ -2841,7 +2777,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
   <!-- ================= EVALS ================= -->
   <section class="section" id="evals">
     <div class="section-head reveal">
-      <div class="section-num">10 / EVALS</div>
+      <div class="section-num">09 / EVALS</div>
       <div>
         <div class="eyebrow">What the numbers actually support</div>
         <h2>评测全景：把“跑分”拆成证据等级</h2>
@@ -2935,7 +2871,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
           <li><strong>Ling API：</strong>官方 ¥2/¥6/¥0.4 cached；OpenRouter $0.30/$0.90/$0.06；免费档 20 req/min、50 次/天（&lt;10 credits）。</li>
           <li><strong>Ling 自托管：</strong>8×141GB 或 4×B300；按云价，单小时成本远高于 API，除非你有稳定高吞吐。</li>
           <li><strong>Sigma：</strong>3B/8B 单卡可跑，但只有 CUDA bf16；研究成本是 GPU 小时，不是 token。</li>
-          <li><strong>Cascade：</strong>8B Q4 本机可尝试；14B 需要 24GB 级 GPU；训练配方开源，复现成本主要是 RL 算力。</li>
+          <li><strong>Cascade：</strong>8B Q4 轻量设备可尝试；14B 需要 24GB 级 GPU；训练配方开源，复现成本主要是 RL 算力。</li>
           <li><strong>Copilot Fusion：</strong>$4.13/任务（Max），比 Claude Code + Opus 5.5 的 $12.61 低 67%；但只测了 Max + CLI。</li>
         </ul>
       </div>
@@ -2959,7 +2895,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
   <!-- ================= DECISION ================= -->
   <section class="section" id="decision">
     <div class="section-head reveal">
-      <div class="section-num">11 / DECISION</div>
+      <div class="section-num">10 / DECISION</div>
       <div>
         <div class="eyebrow">Choose by constraint, not by leaderboard</div>
         <h2>选型：按内存、任务和合规，不按“最强”</h2>
@@ -2971,9 +2907,9 @@ details.table-view[open] summary { margin-bottom: 8px; }
       <table>
         <thead><tr><th>场景</th><th>首选</th><th>备选</th><th>不要用</th><th>理由</th></tr></thead>
         <tbody>
-          <tr><td>长文档 / 跨模态批处理</td><td>Ling-3.2-flash API</td><td>Xing4.1-Preview（硅基流动免费档）</td><td>本机自托管 Ling</td><td>1M ctx + 图像/视频输入；575GB 不是单机能碰的</td></tr>
+          <tr><td>长文档 / 跨模态批处理</td><td>Ling-3.2-flash API</td><td>Xing4.1-Preview（硅基流动免费档）</td><td>自托管 Ling</td><td>1M ctx + 图像/视频输入；575GB 不是单机能碰的</td></tr>
           <tr><td>成本敏感的 coding / agent</td><td>DeepSeek V4.1 Flash / Qwen4 API</td><td>GLM-5.4 / Step 5</td><td>为 Ling 的 33 分付 frontier 价</td><td>Ling 的 AA 33 是中游，延迟 121–151s</td></tr>
-          <tr><td>本机 CPU 实验</td><td>Cascade-8B IQ3/Q4</td><td>更小的 4B Q2 基线</td><td>Ling / Sigma / Qwen4</td><td>只有 Cascade 8B 在 7.4GB 边缘；其余差一个数量级</td></tr>
+          <tr><td>轻量 CPU 实验</td><td>Cascade-8B IQ3/Q4</td><td>更小的 4B Q2 基线</td><td>Ling / Sigma / Qwen4</td><td>只有 Cascade 8B 在 8GB 边缘；其余差一个数量级</td></tr>
           <tr><td>48GB Mac 本地</td><td>Qwen4-35B-A3B QAT MLX</td><td>Qwen4 Q4 + llama.cpp</td><td>Ling Q4（~290GB）</td><td>22.7GB 常驻 + PLE SSD offload；生态成熟</td></tr>
           <tr><td>扩散 LM 研究</td><td>Sigma-3B（12GB GPU）</td><td>Sigma-8B（24GB GPU）</td><td>生产 serving</td><td>连续扩散 + 块生成；质量、ctx、工具链都未成熟</td></tr>
           <tr><td>数学 / 代码推理研究</td><td>Cascade-14B-Thinking（24GB GPU）</td><td>Cascade-8B（12GB GPU）</td><td>把 IOI 模拟分当官方奖牌</td><td>五阶段 RL 配方 + 训练数据全开；14B 超 671B 教师</td></tr>
@@ -2985,7 +2921,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
 
     <div class="grid-4" style="margin-top:18px">
       <div class="card tight reveal">
-        <h3>如果只有 7.4GB RAM</h3>
+        <h3>如果只有轻量设备</h3>
         <p>首选 Cascade-8B IQ3（3.37GB）做冒烟；Q4 要关掉其他进程。Ling/Sigma/Qwen4 不要碰本地，直接用 API。</p>
       </div>
       <div class="card tight reveal">
@@ -3003,14 +2939,14 @@ details.table-view[open] summary { margin-bottom: 8px; }
     </div>
 
     <div class="callout good reveal" style="margin-top:18px">
-      <strong>一句话选型：</strong>要长上下文多模态、且能接受 33 分中游 → Ling API；要本机跑 → Cascade-8B；要研究扩散 → Sigma-3B；要视频 → HappyWan；要编码 agent 性价比 → Copilot Fusion Max；要国产开放权重 → Xing4.1-Preview。不要为了“开源”两个字，把 575GB 下载到 15GB 磁盘上。
+      <strong>一句话选型：</strong>要长上下文多模态、且能接受 33 分中游 → Ling API；要轻量跑 → Cascade-8B；要研究扩散 → Sigma-3B；要视频 → HappyWan；要编码 agent 性价比 → Copilot Fusion Max；要国产开放权重 → Xing4.1-Preview。不要为了“开源”两个字，把 575GB 下载到 15GB 磁盘上。
     </div>
   </section>
 
   <!-- ================= SOURCES ================= -->
   <section class="section" id="sources">
     <div class="section-head reveal">
-      <div class="section-num">12 / SOURCES</div>
+      <div class="section-num">11 / SOURCES</div>
       <div>
         <div class="eyebrow">Primary sources, secondary coverage, and caveats</div>
         <h2>来源、口径与事实核查</h2>
@@ -3070,11 +3006,11 @@ details.table-view[open] summary { margin-bottom: 8px; }
     </div>
 
     <div class="callout warn reveal" style="margin-top:18px">
-      <strong>事实核查声明：</strong>① Ling 的 560B/25B、575GB FP8、1M ctx、MIT、63 KDA + 9 Gated MLA + 4 dense 来自 HF 模型卡/config；厂商 benchmark 未独立复现；AA II 33 来自 Artificial Analysis。② Ling 的 repo 创建时间为 12-07 02:55 UTC，官方开放公告约 12-08 00:55 CST；API 11-05 已可用，报告按“官方公告”归入 12-08。③ Sigma 的权重 11-20 已发，12-07 NeurIPS 展示；所有 benchmark 为 NVIDIA 自测，AIME 23.33/17.00 是弱项；无第三方复现。④ Cascade 论文 2025-12-15，NeurIPS 2026 最佳论文；IOI 343.37 是模拟赛制（128K thinking + 50 次提交），不是官方奖牌。⑤ Xing4.1-Preview 为 12-04 发布、Apache 2.0 开放权重；此前时间线误标 closed，已修正。⑥ Gemini 3.8 Flash 官方发布为 2026-09-02，12-08 的“发布”是聚合站日期漂移。⑦ HappyWan 是闭源视频 API，Copilot Fusion 是产品/路由器，二者都不是 LLM 基座。⑧ 本机未完成 Cascade GGUF 下载（镜像 ~1.1MB/s），没有 tok/s 实测；所有本机判定为内存/运行时推算。
+      <strong>事实核查声明：</strong>① Ling 的 560B/25B、575GB FP8、1M ctx、MIT、63 KDA + 9 Gated MLA + 4 dense 来自 HF 模型卡/config；厂商 benchmark 未独立复现；AA II 33 来自 Artificial Analysis。② Ling 的 repo 创建时间为 12-07 02:55 UTC，官方开放公告约 12-08 00:55 CST；API 11-05 已可用，报告按“官方公告”归入 12-08。③ Sigma 的权重 11-20 已发，12-07 NeurIPS 展示；所有 benchmark 为 NVIDIA 自测，AIME 23.33/17.00 是弱项；无第三方复现。④ Cascade 论文 2025-12-15，NeurIPS 2026 最佳论文；IOI 343.37 是模拟赛制（128K thinking + 50 次提交），不是官方奖牌。⑤ Xing4.1-Preview 为 12-04 发布、Apache 2.0 开放权重；此前时间线误标 closed，已修正。⑥ Gemini 3.8 Flash 官方发布为 2026-09-02，12-08 的“发布”是聚合站日期漂移。⑦ HappyWan 是闭源视频 API，Copilot Fusion 是产品/路由器，二者都不是 LLM 基座。⑧ 未完成 Cascade GGUF 下载，没有 tok/s 实测；部署判定为内存/运行时推算。
     </div>
 
     <div class="callout reveal" style="margin-top:10px">
-      <strong>方法与复现：</strong>本报告为单文件 HTML，无 CDN、无追踪；图表/动画由内联 SVG/CSS/JS 生成。构建命令：<code>python3 build.py</code>。本机审计记录在 <code>local-test/README.md</code>，未提交模型权重。
+      <strong>方法与复现：</strong>本报告为单文件 HTML，无 CDN、无追踪；图表/动画由内联 SVG/CSS/JS 生成。构建命令：<code>python3 build.py</code>。
     </div>
   </section>
 
@@ -3543,9 +3479,6 @@ details.table-view[open] summary { margin-bottom: 8px; }
       svg.appendChild(svgEl('text', { x: left + w + 7, y: y + 14, class: 'value' }, d[3]));
     });
 
-    const hx = x(7.4);
-    svg.appendChild(svgEl('line', { x1: hx, y1: top - 14, x2: hx, y2: H - 52, stroke: '#dc3c3d', 'stroke-width': 1.5, 'stroke-dasharray': '5 5' }));
-    svg.appendChild(svgEl('text', { x: hx + 6, y: top - 18, class: 'tick', fill: '#ff9b7a' }, 'host 7.4GB'));
     svg.appendChild(svgEl('text', { x: 14, y: 22, class: 'muted-label' }, 'weight footprint · log scale · * Ling Q4 is estimated'));
   })();
 

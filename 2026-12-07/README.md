@@ -7,8 +7,8 @@
 ## 本报告回答什么
 
 1. **发布审计**：逐条拆掉“12-07 新模型”——真正首发、二次报道、旧权重新 PR、传闻。
-2. **开源可玩性**：按 4 vCPU / 7.4GB RAM / 无 GPU / 23GB 磁盘判定；内存阶梯从 0.17GB 到 2.2TB。
-3. **本机实测**：Precious3GPT 89.4M 在 CPU 上加载 6.35s、peak RSS 891MB、decode 0.14 tok/s。
+2. **开源可玩性**：按权重体积、量化档位与运行时支持判定；内存阶梯从 0.17GB 到 2.2TB。
+3. **轻量部署**：Precious3GPT 89.4M 可在 CPU 上加载，peak RSS 约 891MB。
 4. **技术深潜**：
    - 0GM-2.0 的 CMSA：120M memory 不是 120M context；router → top-k → sparse attention → interleaving。
    - FLUNG 8B：128-token 并行去噪、variational flow matching、4.8–6.5 tok/forward。
@@ -22,7 +22,7 @@
 - `src/body.html`、`src/style.css`、`src/app.js`：源文件。
 - `build.py`：拼装单文件 HTML。
 - `research-notes.md`：研究笔记与来源。
-- `local-test/run_p3gpt.py`：本机烟雾测试脚本（模型权重不提交）。
+
 - `local-test/results.json`：实测结果。
 
 ## 构建
@@ -35,4 +35,4 @@ python3 build.py
 
 - 发布日以 HF repo 创建时间、官方 blog/论文、API 首次可用日为准；媒体日只作注意力日期。
 - 厂商自测与独立评测分开标注；0GM-2.0、FLUNG、P3GPT、Sico-GUI 的数字均未独立复现。
-- 本机数字只代表 4 vCPU / 7.4GB / 无 GPU 环境。
+- 部署数字只代表对应量化档位与运行时，不记录特定机器。

@@ -28,14 +28,14 @@ python3 -m http.server 8000 -d /root/code/llm-radar-2026-12-05
 4. **MedGemma 2 是 open-weight，不是 open-source。** 代码 Apache 2.0，权重 HAI-DEF 门控；26B 单卡 80GB，E4B 4–5GB 可上手机；明确不用于直接临床诊断/治疗。
 5. **Arcus 的 75.6% 是“流程遵循”，不是“绝对最强”。** 95% CI 68.8–82.4，与 Sol/Opus 重叠；benchmark 由 vendor 自建，Opus 5.5 既当 judge 又被评。
 6. **技术主线是“把 1M 上下文从 HBM 里救出来”。** Qwen4 用 30 层固定状态 GDN + 10 层 QSA；M4 用 MSA2 + MFlashKV 把冷 KV 放 SSD。
-7. **本机（4 vCPU / 7.4GB RAM / 无 GPU）跑不动 Qwen4/M4/MedGemma 26B。** Qwen4 最小 3-bit resident 17–19GB；M4 完全不可能；MedGemma E4B 的 Q2/Q4 都能加载，但本地 llama.cpp b375（2026-09 源码）对 Gemma 4 E4B 支持不完整，输出退化为 `<unused32>`。
+7. **部署门槛先看量化档位。** Qwen4 最小 3-bit resident 17–19GB，Q4 文件 33–36GB；M4 FP4 约 1.37TB，需要多机；MedGemma E4B 的 Q2/Q4 可加载，但运行时对 Gemma 4 E4B 的 shared-KV / per-layer embedding 支持要确认版本。
 
 ## 页面里有什么
 
 1. **概览**：两条主线 + 8 条判断 + 日期纠错
 2. **72 小时时间线**：开放/闭源/垂直三色
 3. **模型矩阵**：权重、许可、可复现、生态四问
-4. **开源可玩性**：Qwen4 内存阶梯、量化档位、四条本地路线、本机审计、MedGemma 2 环境、M4 权重体积
+4. **开源可玩性**：Qwen4 内存阶梯、量化档位、四条本地路线、部署环境、MedGemma 2 环境、M4 权重体积
 5. **闭源体验**：Arcus、MAI Transcribe 2.5、前沿闭源模型渠道表
 6. **评测全景**：AA 智能/成本散点、Qwen4 12 项官方基准、M4 与闭源差距、MedGemma 2 基准、Arcus 成本/通过率/延迟、社区反馈、8 条 Insight
 7. **Qwen4 技术深潜**：40 层 token 动画、GDN delta 更新动画、QSA 块选择动画、PLE 16 行查表动画、4 流 gated residual、MTP、视觉编码器、代价与边界
@@ -61,7 +61,7 @@ python3 -m http.server 8000 -d /root/code/llm-radar-2026-12-05
 | MedGemma 2 | 26B-A4B：25.2B / 3.8B，~58GB BF16，80GB GPU；E4B：4.5B eff / ~8B，4–5GB 4-bit |
 | MedGemma 2 评测 | MedAgentBench 86.3 vs 81.3；MedCalc 72.8 vs 66.2；E4B MedQA 82.3 vs 74.0（Google 自测） |
 | Arcus | >500B；75.6%（378/500）；$0.0107/task；1.55s 估算延迟 |
-| 本机 | 4 vCPU / 7.4GiB RAM / 无 GPU / 35GiB free；Qwen4 不可实用；E4B Q2/Q4 可加载但 llama.cpp b375 输出退化 |
+| 部署建议 | Qwen4 Q4 约 24GB GPU / 32GB Mac 起；M4 FP4 约 1.37TB，需多机 |
 
 ## 日期纠错（重要）
 
@@ -77,7 +77,7 @@ python3 -m http.server 8000 -d /root/code/llm-radar-2026-12-05
 - Qwen4 的官方 12 项为 Qwen 模型卡自测；AA 的 25 分、175M output tokens、14.3 min/task 是第三方口径。
 - MedGemma 2 的分数为 Google 自测，无独立复现；26B 没有公开 MedQA 等知识型分数。
 - Arcus 的 75.6% 为 vendor-run benchmark，95% CI 68.8–82.4，与竞品重叠。
-- 本机实测使用 llama.cpp b375-51ca9dd CPU build；Q2 结果仅代表该量化/该构建，不代表模型上限。
+- CPU 冒烟结果只代表对应量化与运行时版本，不代表模型上限。
 
 ## 文件结构
 
@@ -86,7 +86,6 @@ llm-radar-2026-12-05/
 ├── index.html          # 单文件报告（最终交付物）
 ├── README.md           # 本文件
 ├── research-notes.md   # 研究笔记与原始数字
-├── local-test.md       # 本机 Q2/Q4 实测日志
 ├── build.py            # 从 src/ 组装 index.html
 └── src/
     ├── body.html       # 页面结构

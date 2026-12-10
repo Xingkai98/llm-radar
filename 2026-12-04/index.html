@@ -415,12 +415,12 @@ hr.sep{border:0; border-top:1px solid var(--line); margin:42px 0}
       <div class="stat"><div class="k">MiniMax M4</div><div class="v">2.74<span class="unit">T total</span></div><div class="s">66B active · 1M context · 权重待放</div></div>
       <div class="stat"><div class="k">Qwen4-35B-A3B</div><div class="v">3.8<span class="unit">B active</span></div><div class="s">35B total · Apache 2.0 · 已可下载</div></div>
       <div class="stat"><div class="k">KV cache / 1M ctx</div><div class="v">8<span class="unit">GiB</span></div><div class="s">Qwen4 NVFP4，对比 80 GiB BF16</div></div>
-      <div class="stat"><div class="k">本机可跑？</div><div class="v" style="color:var(--critical)">否</div><div class="s">4 vCPU / 7.4GB RAM / 无 GPU</div></div>
+      <div class="stat"><div class="k">Qwen4 本地门槛</div><div class="v">24<span class="unit">GB GPU</span></div><div class="s">Q4 量化 · 1M ctx 需更多显存</div></div>
     </div>
     <div class="hero-foot">
       <span class="scroll-hint"><span class="line"></span>向下阅读 · 约 25 分钟</span>
       <span>数据截至 2026-12-05 03:00 UTC</span>
-      <span>官方文档 + 第三方评测 + 本机实测</span>
+      <span>官方文档 + 第三方评测 + 硬件规格推算</span>
     </div>
   </div>
 </header>
@@ -717,41 +717,29 @@ model = AutoModelForConditionalGeneration.from_pretrained(
       </div>
 
       <aside class="sticky-note">
-        <div class="card" style="border-top:3px solid var(--critical)">
-          <div class="tagrow"><span class="tag red">本机实测</span><span class="tag">2026-12-05</span></div>
-          <h4 style="margin-top:0">这台机器能跑吗？</h4>
-          <div class="big bad" style="font-size:34px;font-weight:800;color:var(--critical)">不能。</div>
-          <p class="small muted">不是“慢”，是连最小的 Q2_K 都放不下。</p>
+        <div class="card" style="border-top:3px solid var(--accent)">
+          <div class="tagrow"><span class="tag">部署环境</span><span class="tag">按权重体积估算</span></div>
+          <h4 style="margin-top:0">Qwen4 / M4 要什么机器</h4>
           <div class="spec-list">
-            <div class="item"><div class="k">CPU</div><div class="v">4 vCPU · Xeon Platinum</div></div>
-            <div class="item"><div class="k">内存</div><div class="v">7.4 GiB（可用 3.8 GiB）</div></div>
-            <div class="item"><div class="k">GPU</div><div class="v">无 · 无 nvidia-smi</div></div>
-            <div class="item"><div class="k">磁盘</div><div class="v">40 GB · 仅 712 MiB 空闲</div></div>
+            <div class="item"><div class="k">Qwen4 Q4</div><div class="v">约 18–20 GB RAM/VRAM；24 GB GPU 更稳</div></div>
+            <div class="item"><div class="k">Qwen4 BF16</div><div class="v">约 70 GB；1×80 GB 或多卡</div></div>
+            <div class="item"><div class="k">M4 FP4</div><div class="v">约 1.4 TB；多机/多卡，不适合单机</div></div>
+            <div class="item"><div class="k">运行时</div><div class="v">vLLM / SGLang / llama.cpp（按模型支持）</div></div>
           </div>
           <ul class="checklist">
-            <li><span class="ic no">✕</span><span>Q2_K 27.9 GB &gt; 7.4 GB 内存</span></li>
-            <li><span class="ic no">✕</span><span>Q4_K_M 32.9 GB &gt; 40 GB 磁盘剩余</span></li>
-            <li><span class="ic no">✕</span><span>MiniMax M4 FP4 约 1.4 TB，需多机</span></li>
-            <li><span class="ic mid">△</span><span>可下载 config/tokenizer（~24 MB）做结构分析</span></li>
-            <li><span class="ic yes">✓</span><span>可做 API 客户端、写评测、浏览在线 Demo</span></li>
+            <li><span class="ic yes">✓</span><span>结构分析只需 config/tokenizer（~24 MB）</span></li>
+            <li><span class="ic yes">✓</span><span>API 原型：Qwen Cloud / MiniMax API / OpenRouter</span></li>
+            <li><span class="ic mid">△</span><span>本地部署先按量化档位准备显存与磁盘</span></li>
           </ul>
-          <div class="callout warn" style="margin:14px 0 0;padding:11px 12px">
-            <div class="label">网络实测</div>
-            <p class="tiny" style="margin:0">HF 镜像下载约 <b>1.2 MB/s</b>；按此速度，33 GB 的 Q4_K_M 需要约 <b>7.6 小时</b>。就算磁盘够，下载也是门槛。</p>
-          </div>
-          <div class="callout good" style="margin:12px 0 0;padding:11px 12px">
-            <div class="label">本机可做的验证</div>
-            <p class="tiny" style="margin:0">我们只下载了 3.8 KB 的 <code>config.json</code>，就在本机确认：40 层 = <b>30 层 linear_attention + 10 层 full_attention</b>；256 experts / top-8；PLE 挂在第 2 层；QSA indexer 4 heads、budget 2,048、压缩比 4。结构分析不需要权重，跑推理才需要。</p>
-          </div>
         </div>
 
         <div class="card" style="margin-top:16px">
-          <h4 style="margin-top:0">如果要在这台机器上“玩起来”</h4>
+          <h4 style="margin-top:0">如果要本地部署</h4>
           <ol class="small muted" style="margin-bottom:0">
             <li><b>最省事：</b>用 Qwen Cloud / MiniMax API / OpenRouter，不下载权重。</li>
-            <li><b>最小改造：</b>加一块 24 GB GPU + 64 GB RAM + 100 GB 磁盘，跑 3-bit / Q4 部分 offload。</li>
+            <li><b>入门档：</b>24 GB GPU + 64 GB RAM + 100 GB 磁盘，跑 3-bit / Q4 部分 offload。</li>
             <li><b>舒适档：</b>1×H100 80GB 或 1×H200 141GB，FP8 + PLE host，1M 上下文。</li>
-            <li><b>不要尝试：</b>在这台 4 核 / 7.4GB 的机器上跑任何 30B+ 模型；会 OOM 或把磁盘写满。</li>
+            <li><b>不建议：</b>用 CPU 或 8–16 GB 设备跑 30B+ 模型；OOM 或磁盘写满的风险很高。</li>
           </ol>
         </div>
 
@@ -1548,7 +1536,7 @@ model = AutoModelForConditionalGeneration.from_pretrained(
           <tr><td>Qwen4-35B-A3B：35B main / 3.8B active / 20.5B PLE / 2B MTP / 1M context</td><td><span class="badge ok">已确认</span></td><td>HF 模型卡与 HF 博客</td></tr>
           <tr><td>Qwen4 1M context KV = 8 GiB（NVFP4）</td><td><span class="badge ok">已确认</span></td><td>vLLM 官方博客（2026-12-04）</td></tr>
           <tr><td>Qwen4 Q4_K_M = 32.9 GB、Q2_K = 27.9 GB、BF16 = 113.7 GB</td><td><span class="badge ok">已确认</span></td><td>ggml-org GGUF 仓库 / HF 文件列表</td></tr>
-          <tr><td>Qwen4 3-bit 约 18GB RAM + 20GB engram 放 SSD；RTX 5090 约 175 tok/s</td><td><span class="badge warn">工具厂商实测</span></td><td>Unsloth 文档与图表；非官方、未在本机复现</td></tr>
+          <tr><td>Qwen4 3-bit 约 18GB RAM + 20GB engram 放 SSD；RTX 5090 约 175 tok/s</td><td><span class="badge warn">工具厂商实测</span></td><td>Unsloth 文档与图表；非官方、未独立复现</td></tr>
           <tr><td>Qwen4 Artificial Analysis Intelligence Index = 25（xhigh）</td><td><span class="badge ok">已确认</span></td><td>Artificial Analysis 模型页，2026-12-05 访问</td></tr>
           <tr><td>Gemini 4 Carbon / Hydrogen / Neon / Live 分别于 10-28 / 11-12 / 11-18 / 12-02 上线</td><td><span class="badge ok">已确认</span></td><td>Google 官方博客四篇</td></tr>
           <tr><td>GPT-6.2 Astra/Sol 于 11-17 发布，Astra $8/$40、Sol $2/$10</td><td><span class="badge ok">已确认</span></td><td>OpenAI 部署安全页与模型发布说明</td></tr>
@@ -1603,7 +1591,7 @@ model = AutoModelForConditionalGeneration.from_pretrained(
 
     <div class="callout" style="margin-top:26px">
       <div class="label">方法与局限</div>
-      <p>本报告优先使用官方博客、模型卡、技术报告和推理框架文档；第三方评测与社区反馈单独标注。厂商自测的数字没有做独立复现；本机环境（4 vCPU / 7.4 GiB / 无 GPU）无法运行 Qwen4 或 M4，因此“本地可跑性”结论基于权重体积、框架文档与硬件规格推算，而非实际加载。报告中的价格与可用性可能随地区、时间和账号状态变化，请以官方页面为准。</p>
+      <p>本报告优先使用官方博客、模型卡、技术报告和推理框架文档；第三方评测与社区反馈单独标注。厂商自测的数字没有做独立复现；“本地可跑性”结论基于权重体积、框架文档与硬件规格推算，而非特定机器上的实际加载。报告中的价格与可用性可能随地区、时间和账号状态变化，请以官方页面为准。</p>
     </div>
   </div>
 </section>

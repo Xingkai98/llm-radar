@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM 雷达 · 2026-12-09 窗口 | 没有旗舰，只有两把手术刀</title>
-<meta name="description" content="2026-12-09 LLM 雷达：LingDT-Decision-Fast-1.0 7.9B/1.3B 非自回归决策头、BerryLM OS 18.3B/3.2B KDA 混合 MoE、Block AttnRes 动画、MERA/RU Arena 评测、MiniMax M4 权重延迟、Gemini Agent 与 Muse Ember 体验渠道、7.4GB 本机可行性审计。">
+<meta name="description" content="2026-12-09 LLM 雷达：LingDT-Decision-Fast-1.0 7.9B/1.3B 非自回归决策头、BerryLM OS 18.3B/3.2B KDA 混合 MoE、Block AttnRes 动画、MERA/RU Arena 评测、MiniMax M4 权重延迟、Gemini Agent 与 Muse Ember 体验渠道、权重内存阶梯与部署硬件要求。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -2162,7 +2162,6 @@ details.table-view[open] summary { margin-bottom: 8px; }
       <a href="#audit">审计</a>
       <a href="#timeline">时间线</a>
       <a href="#open">开源</a>
-      <a href="#local">本机</a>
       <a href="#lingdt">LingDT</a>
       <a href="#berry">BerryLM</a>
       <a href="#evals">评测</a>
@@ -2195,7 +2194,7 @@ details.table-view[open] summary { margin-bottom: 8px; }
           <a class="btn" href="#audit">看发布审计</a>
           <a class="btn" href="#lingdt">跳到技术动画</a>
         </div>
-        <div class="micro" style="margin-top:18px">2 个真·新开放权重 LLM · 0 个闭源 LLM 首发 · 3 个架构动画 · 2 个评测图 · 1 次本机可行性审计 · 1 条安全分叉线</div>
+        <div class="micro" style="margin-top:18px">2 个真·新开放权重 LLM · 0 个闭源 LLM 首发 · 3 个架构动画 · 2 个评测图 · 1 条安全分叉线</div>
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="radar">
@@ -2457,7 +2456,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from hf_decision_head import DecisionHead, parse_packed_row
 # 下载 antdigital-ai/LingDT-Decision-Fast-1.0
 # 4 个 shard 共 15.8GB；按模型卡示例组 packed row</code></pre>
-        <div class="mini-note">最快路径不是本地：OpenRouter 免费端点（需免费 key）或蚂蚁 DTMaaS API。7.4GB 宿主连下载都放不下。</div>
+        <div class="mini-note">部署路径：OpenRouter 免费端点（需免费 key）或蚂蚁 DTMaaS API；本地部署需要 16GB GPU（BF16）或 8GB GPU（FP8）。</div>
       </div>
       <div class="card reveal">
         <h3>BerryLM 最小启动</h3>
@@ -2467,83 +2466,27 @@ pip install flash-linear-attention causal-conv1d  # 可选 fused kernel
 
 # vLLM / SGLang / llama.cpp 的 BerryLM 支持
 # 目前都在 PR 分支，未合并进主线</code></pre>
-        <div class="mini-note">Q4_K_M 11.27GB，7.4GiB 宿主放不进 RAM；强行走 mmap 会退化成磁盘随机读，不具备可用性。</div>
+        <div class="mini-note">Q4_K_M 11.27GB：16GB RAM 可加载，24GB GPU 更适合 FP8。llama.cpp 的 BerryLM 支持 PR #30234 尚未合并，需要自己编译。</div>
       </div>
     </div>
 
     <div class="chart-card reveal" style="margin-top:18px">
-      <div class="chart-head"><h3>权重内存阶梯：谁能进 7.4GB 的宿主？</h3><div class="note">log scale · GB · 虚线 = 本机 RAM 7.4GiB</div></div>
+      <div class="chart-head"><h3>权重内存阶梯：不同量化档位需要多大显存/内存？</h3><div class="note">log scale · GB · 按权重体积估算</div></div>
       <svg class="chart" id="mem-ladder" viewBox="0 0 860 360" role="img" aria-label="模型权重内存阶梯"></svg>
       <div class="chart-legend">
         <span class="key"><i class="swatch" style="background:var(--aqua)"></i>LingDT</span>
         <span class="key"><i class="swatch" style="background:var(--blue)"></i>BerryLM</span>
-        <span class="key"><i class="swatch" style="background:var(--crit)"></i>宿主 RAM 7.4GiB</span>
-        <span class="key"><i class="swatch" style="background:var(--dim)"></i>磁盘可用 13GB</span>
       </div>
     </div>
 
     <div class="table-wrap reveal" style="margin-top:18px">
       <table class="bench-table">
-        <thead><tr><th>模型</th><th>BF16</th><th>FP8 / 8-bit</th><th>4-bit</th><th>最低可行硬件</th><th>本机 7.4GB</th></tr></thead>
+        <thead><tr><th>模型</th><th>BF16</th><th>FP8 / 8-bit</th><th>4-bit</th><th>最低可行硬件</th></tr></thead>
         <tbody>
-          <tr><td><strong>LingDT</strong></td><td class="bcell">15.8GB</td><td class="bcell">~8GB（计划 FP8）</td><td class="bcell">无官方 GGUF</td><td>16GB GPU（BF16）或 8GB GPU（FP8）</td><td class="bad-text">不能跑</td></tr>
-          <tr><td><strong>BerryLM OS</strong></td><td class="bcell">36.6GB</td><td class="bcell">17.8GiB</td><td class="bcell">11.27GB Q4</td><td>24GB GPU（FP8）或 16GB RAM（Q4，慢）</td><td class="bad-text">不能跑</td></tr>
-          <tr><td>Muse Ember 1.1</td><td class="bcell">闭源</td><td class="bcell">API</td><td class="bcell">API</td><td>任何能上网的机器</td><td class="good-text">可体验</td></tr>
-          <tr><td>Gemini Agent</td><td class="bcell">闭源</td><td class="bcell">产品</td><td class="bcell">产品</td><td>Workspace 商业版</td><td class="good-text">可体验</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ================= LOCAL ================= -->
-  <section class="section" id="local">
-    <div class="section-head reveal">
-      <div class="section-num">05 / LOCAL AUDIT</div>
-      <div><h2>本机可行性：7.4GB 的宿主，能干什么</h2><p class="section-sub">4 vCPU · 7.4GiB RAM · 无 CUDA GPU · 13GB 可用磁盘 · llama.cpp b375</p></div>
-    </div>
-
-    <div class="grid-4">
-      <div class="measure reveal"><div class="mv">4</div><div class="ml">vCPU</div><div class="mn">无 AVX-512 假设</div></div>
-      <div class="measure reveal"><div class="mv">7.4<span>GiB</span></div><div class="ml">RAM</div><div class="mn">可用约 4.4GiB</div></div>
-      <div class="measure reveal"><div class="mv">0</div><div class="ml">CUDA GPU</div><div class="mn">CPU-only</div></div>
-      <div class="measure reveal"><div class="mv">13<span>GB</span></div><div class="ml">磁盘可用</div><div class="mn">/ 79GB · 84% 已用</div></div>
-    </div>
-
-    <div class="grid-2" style="margin-top:16px">
-      <div class="card reveal">
-        <div class="card-head"><span class="badge crit">✕</span><h3>LingDT：连下载都放不下</h3></div>
-        <p>BF16 权重 15.8GB，超过 13GB 可用磁盘，更超过 7.4GiB RAM；LingDT 没有官方 GGUF/INT4 包，且自定义决策头需要 transformers 4.56.2 + 自定义代码。宿主无法完成“下载 → 加载 → 前向”的任何一步。</p>
-        <ul class="insight-list">
-          <li><strong>磁盘缺口：</strong>15.8GB 权重 vs 13GB 可用，差 2.8GB。</li>
-          <li><strong>内存缺口：</strong>即使只加载，BF16 也要 15.8GB，约为 RAM 的 2.0 倍。</li>
-          <li><strong>运行时缺口：</strong>没有 GGUF，不能靠 llama.cpp 的 mmap 绕过。</li>
-        </ul>
-      </div>
-
-      <div class="card reveal">
-        <div class="card-head"><span class="badge crit">✕</span><h3>BerryLM：Q4 也进不了 RAM</h3></div>
-        <p>Q4_K_M 11.27GB，比 7.4GiB RAM 高约 42%；下载后磁盘只剩 1.7GB。即使强行 mmap，权重放不进页缓存，4 核 CPU 会退化成磁盘随机读；而且 llama.cpp 的 BerryLM 支持 PR #30234 尚未合并，需要自己编译。</p>
-        <ul class="insight-list">
-          <li><strong>理论最低：</strong>Q4 + 16GB RAM；或 FP8 + 24GB GPU。</li>
-          <li><strong>本机预估：</strong>即使编译成功，也会因 mmap/swap 降到 &lt;0.2 tok/s，不具备可用性。</li>
-          <li><strong>结论：</strong>不要在 7.4GB 宿主上尝试 18B 模型；先升级内存或 GPU。</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="callout good reveal" style="margin-top:16px">
-      <strong>当前环境仍然能做的事：</strong>通过 API 体验 LingDT（OpenRouter 免费端点，需要免费 key；无 key 请求返回 401）、Muse Ember 1.1（12-15 前免费）、Gemini Agent（Workspace 试用）、Kimi K3.1 Pro（Moonshot API）；以及离线阅读模型卡、配置、决策头代码，做选型与评测设计。不能做的是：本地跑完整权重、复现厂商 benchmark、测真实 tokens/s。
-    </div>
-
-    <div class="table-wrap reveal" style="margin-top:16px">
-      <table class="bench-table">
-        <thead><tr><th>想做的事</th><th>最低硬件</th><th>本机是否可行</th><th>替代方案</th></tr></thead>
-        <tbody>
-          <tr><td>LingDT 单选/抽取</td><td>16GB GPU（BF16）或 8GB GPU（FP8）</td><td class="bad-text">否</td><td>OpenRouter 免费端点 / DTMaaS API</td></tr>
-          <tr><td>BerryLM 俄语 agent</td><td>24GB GPU（FP8）或 16GB RAM（Q4）</td><td class="bad-text">否</td><td>租 24GB GPU；或等 GGUF 支持合并</td></tr>
-          <tr><td>Muse Ember 编码子 agent</td><td>API</td><td class="good-text">是</td><td>Meta Model API / OpenRouter free</td></tr>
-          <tr><td>Gemini 企业 agent</td><td>Workspace 商业版</td><td class="good-text">是</td><td>Google Cloud 试用</td></tr>
-          <tr><td>本地跑 4B 以下小模型</td><td>8GB RAM</td><td class="good-text">是</td><td>已有 llama.cpp b375 + MedGemma Q2/Q4</td></tr>
+          <tr><td><strong>LingDT</strong></td><td class="bcell">15.8GB</td><td class="bcell">~8GB（计划 FP8）</td><td class="bcell">无官方 GGUF</td><td>16GB GPU（BF16）或 8GB GPU（FP8）</td></tr>
+          <tr><td><strong>BerryLM OS</strong></td><td class="bcell">36.6GB</td><td class="bcell">17.8GiB</td><td class="bcell">11.27GB Q4</td><td>24GB GPU（FP8）或 16GB RAM（Q4，慢）</td></tr>
+          <tr><td>Muse Ember 1.1</td><td class="bcell">闭源</td><td class="bcell">API</td><td class="bcell">API</td><td>任何能上网的机器</td></tr>
+          <tr><td>Gemini Agent</td><td class="bcell">闭源</td><td class="bcell">产品</td><td class="bcell">产品</td><td>Workspace 商业版</td></tr>
         </tbody>
       </table>
     </div>
@@ -2552,7 +2495,7 @@ pip install flash-linear-attention causal-conv1d  # 可选 fused kernel
   <!-- ================= LINGDT ================= -->
   <section class="section" id="lingdt">
     <div class="section-head reveal">
-      <div class="section-num">06 / LINGDT DEEP DIVE</div>
+      <div class="section-num">05 / LINGDT DEEP DIVE</div>
       <div><h2>技术深潜 ①：不生成答案，直接打分</h2><p class="section-sub">LingDT 把“决策”从生成任务改成判别任务；省掉的不是模型，而是 decode。</p></div>
     </div>
 
@@ -2646,7 +2589,7 @@ pip install flash-linear-attention causal-conv1d  # 可选 fused kernel
   <!-- ================= BERRY ================= -->
   <section class="section" id="berry">
     <div class="section-head reveal">
-      <div class="section-num">07 / BERRYLM DEEP DIVE</div>
+      <div class="section-num">06 / BERRYLM DEEP DIVE</div>
       <div><h2>技术深潜 ②：18B 的模型，3B 的账单</h2><p class="section-sub">BerryLM 的组合创新不是单点，而是 KDA + MoE + Gated Block AttnRes 在 18B 规模上的工程配比。</p></div>
     </div>
 
@@ -2765,7 +2708,7 @@ pip install flash-linear-attention causal-conv1d  # 可选 fused kernel
   <!-- ================= EVALS ================= -->
   <section class="section" id="evals">
     <div class="section-head reveal">
-      <div class="section-num">08 / EVALUATION</div>
+      <div class="section-num">07 / EVALUATION</div>
       <div><h2>评测：宏观平均在撒谎</h2><p class="section-sub">先看证据等级，再看 task-level delta；厂商自测和独立评测分开读。</p></div>
     </div>
 
@@ -2847,7 +2790,7 @@ pip install flash-linear-attention causal-conv1d  # 可选 fused kernel
   <!-- ================= CLOSED ================= -->
   <section class="section" id="closed">
     <div class="section-head reveal">
-      <div class="section-num">09 / CLOSED SOURCE</div>
+      <div class="section-num">08 / CLOSED SOURCE</div>
       <div><h2>闭源侧：没有新 LLM，只有入口和刹车</h2><p class="section-sub">12-09 没有新旗舰，但有四个可体验/可观察的闭源动作。</p></div>
     </div>
 
@@ -2922,7 +2865,7 @@ pip install flash-linear-attention causal-conv1d  # 可选 fused kernel
   <!-- ================= DECISION ================= -->
   <section class="section" id="decision">
     <div class="section-head reveal">
-      <div class="section-num">10 / DECISION</div>
+      <div class="section-num">09 / DECISION</div>
       <div><h2>怎么选：按任务单位，不按参数规模</h2><p class="section-sub">12-09 的两个模型都不适合“通用聊天”；它们适合被放进流水线。</p></div>
     </div>
 
@@ -2948,8 +2891,8 @@ pip install flash-linear-attention causal-conv1d  # 可选 fused kernel
         <div class="mini-note">前提：你是 Google Workspace 企业客户；否则迁移成本可能大于收益。</div>
       </div>
       <div class="card reveal">
-        <div class="card-head"><span class="badge crit">5</span><h3>只有 7.4GB 宿主</h3></div>
-        <p><strong>不要本地跑这两个模型。</strong>用 API 做原型；真要本地化，先升级到 24GB GPU（BerryLM FP8）或 32GB RAM（BerryLM Q4，慢）。LingDT 没有 GGUF，7.4GB 宿主无解。</p>
+        <div class="card-head"><span class="badge crit">5</span><h3>先确认部署边界</h3></div>
+        <p><strong>两个模型都不适合轻量设备。</strong>LingDT 需要 16GB GPU（BF16）或 8GB GPU（FP8），且没有 GGUF；BerryLM 需要 24GB GPU（FP8）或 16GB RAM（Q4，慢）。如果目标是端侧，先考虑更小的模型或用 API。</p>
         <div class="mini-note">现有 llama.cpp 可继续跑 4B 级小模型；不要为了“开源”硬上 18B。</div>
       </div>
       <div class="card reveal">
@@ -2967,7 +2910,7 @@ pip install flash-linear-attention causal-conv1d  # 可选 fused kernel
   <!-- ================= SOURCES ================= -->
   <section class="section" id="sources">
     <div class="section-head reveal">
-      <div class="section-num">11 / SOURCES</div>
+      <div class="section-num">10 / SOURCES</div>
       <div><h2>来源与口径</h2><p class="section-sub">优先模型卡、官方博客、代码/配置；媒体只用于发布时间与二手反馈。</p></div>
     </div>
 
@@ -3685,14 +3628,6 @@ pip install flash-linear-attention causal-conv1d  # 可选 fused kernel
       svg.appendChild(svgEl('rect', { x: left, y: y, width: w, height: 20, rx: 4, fill: d[2], opacity: 0.85, 'data-tip': d[0] + ' · ' + d[3] }));
       svg.appendChild(svgEl('text', { x: left + w + 7, y: y + 14, class: 'value' }, d[3]));
     });
-
-    const hx = x(7.4);
-    svg.appendChild(svgEl('line', { x1: hx, y1: top - 18, x2: hx, y2: H - 64, stroke: '#dc3c3d', 'stroke-width': 1.5, 'stroke-dasharray': '5 5' }));
-    svg.appendChild(svgEl('text', { x: hx + 6, y: top - 24, class: 'tick', fill: '#ff9b7a' }, 'host RAM 7.4GiB'));
-
-    const dx = x(13);
-    svg.appendChild(svgEl('line', { x1: dx, y1: top - 18, x2: dx, y2: H - 64, stroke: '#8ea0b5', 'stroke-width': 1, 'stroke-dasharray': '3 5' }));
-    svg.appendChild(svgEl('text', { x: dx + 6, y: H - 70, class: 'tick', fill: '#8ea0b5' }, 'disk free 13GB'));
 
     svg.appendChild(svgEl('text', { x: 14, y: 20, class: 'muted-label' }, 'weight footprint · log scale · GB'));
   })();

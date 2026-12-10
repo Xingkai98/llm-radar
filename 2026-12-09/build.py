@@ -25,7 +25,7 @@ html = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM 雷达 · 2026-12-09 窗口 | 没有旗舰，只有两把手术刀</title>
-<meta name="description" content="2026-12-09 LLM 雷达：LingDT-Decision-Fast-1.0 7.9B/1.3B 非自回归决策头、BerryLM OS 18.3B/3.2B KDA 混合 MoE、Block AttnRes 动画、MERA/RU Arena 评测、MiniMax M4 权重延迟、Gemini Agent 与 Muse Ember 体验渠道、7.4GB 本机可行性审计。">
+<meta name="description" content="2026-12-09 LLM 雷达：LingDT-Decision-Fast-1.0 7.9B/1.3B 非自回归决策头、BerryLM OS 18.3B/3.2B KDA 混合 MoE、Block AttnRes 动画、MERA/RU Arena 评测、MiniMax M4 权重延迟、Gemini Agent 与 Muse Ember 体验渠道、权重内存阶梯与部署硬件要求。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="{favicon}">
 <noscript><style>.reveal{{opacity:1;transform:none}}</style></noscript>

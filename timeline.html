@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM 时间线 · 2026-12-01 → 2026-12-09</title>
-<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-09 的开源与闭源模型动态。">
+<title>LLM 时间线 · 2026-12-01 → 2026-12-10</title>
+<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-10 的开源与闭源模型动态。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -57,6 +57,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
     <div class="brand"><span class="mark"></span><span>LLM 雷达 · 时间线</span></div>
     <nav class="nav">
       <a href="./">日报索引</a>
+      <a href="2026-12-10/">12-10 日报</a>
       <a href="2026-12-09/">12-09 日报</a>
       <a href="2026-12-08/">12-08 日报</a>
       <a href="2026-12-07/">12-07 日报</a>
@@ -65,15 +66,15 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
   </header>
 
   <section class="hero">
-    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-09</div>
-    <h1>九天，<span class="grad">开放开始做减法</span></h1>
-    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-08 是 Ling-3.2-flash 的 560B 大开放；12-09 只有 LingDT 与 BerryLM OS 两条专用开放权重，闭源 0 个新 LLM 旗舰。MiniMax M4 权重继续延迟，Kimi K3.1 Pro 的 AISI 评测把开/闭源网络能力差距压到 4–7 个月。时间线按 Asia/Shanghai 日期归档，每天 03:00 后更新。</p>
+    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-10</div>
+    <h1>十天，<span class="grad">模型开始长在场景里</span></h1>
+    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-08 是 Ling-3.2-flash 的 560B 大开放；12-09 是 LingDT 与 BerryLM OS 两条专用开放权重；12-10 没有通用旗舰，只有 Grafana O11y-1 Flash（27B 可观测性模型）与 Gavel-1 决策头，以及 Google 的闭源语音模型 Gemini Transcribe。真正值得读的是小米 MiMiMo 的 700B 循环 MoE 报告：+0.74% 参数，DeepSWE 23.0→44.0。时间线按 Asia/Shanghai 日期归档，每天 03:00 后更新。</p>
     <div class="stats">
-      <span><b>9</b> 天</span>
-      <span><b>30+</b> 个模型/事件</span>
-      <span><b>15</b> 个开源/开放权重</span>
-      <span><b>8</b> 个闭源/API/产品</span>
-      <span><b>2</b> 个 12-09 真·新开放权重</span>
+      <span><b>10</b> 天</span>
+      <span><b>35+</b> 个模型/事件</span>
+      <span><b>17</b> 个开源/开放权重</span>
+      <span><b>9</b> 个闭源/API/产品</span>
+      <span><b>1</b> 个 12-10 真·新开放权重 LLM</span>
     </div>
   </section>
 
@@ -201,7 +202,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
       </div>
     </section>
 
-    <section class="day today" data-day="12-09">
+    <section class="day" data-day="12-09">
       <div class="date"><b>12-09</b>周三</div>
       <div>
         <div class="col-head">发布 / 可用</div>
@@ -219,12 +220,30 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
         <article class="ev pending"><div class="tags"><span class="tag y">rumor</span></div><h3>OpenAI GPT-6.3 Astra 泄漏</h3><p>12-09 来自 CLI 代码与路由流量的猜测；没有官方模型卡、API 或权重，不能算发布。</p></article>
       </div>
     </section>
+
+    <section class="day today" data-day="12-10">
+      <div class="date"><b>12-10</b>周四</div>
+      <div>
+        <div class="col-head">发布 / 可用</div>
+        <article class="ev open"><div class="tags"><span class="tag g">Apache 2.0</span><span class="tag">27B</span><span class="tag">vertical</span></div><h3>Grafana O11y-1 Flash</h3><p>Qwen3.8-27B + LoRA 的可观测性 VLM；11,976 条 agent 轨迹；o11y-bench 1.1 Pass^3 81.3%（base 64.1%）；BF16 54GB / FP8 30.9GB / GGUF Q8 29GB；官方 12-10 发布，HF 12-06 预置。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">Apache 2.0</span><span class="tag">4.67B / 2.21B</span><span class="tag y">决策头</span></div><h3>Gavel-1 Flash / Nano</h3><p>Grafana agent 评审模型；无 LM head，只输出 fail/partial/pass 概率；JudgeBench 64.2 / 37.7；full 27B 版 88.2 但仅 Cloud。官方 12-10，HF 11-25 预置。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">研究</span><span class="tag">700B/24B</span><span class="tag y">无权重</span></div><h3>MiMiMo 循环 MoE 技术报告</h3><p>arXiv 12-08，媒体 12-10；HySparse2 47L，2–23 层跑两遍，只共享 experts；+0.74% 参数匹配 +38% upcycling；DeepSWE 23.0→44.0；将用于 MiMo-V3。</p></article>
+      </div>
+      <div>
+        <div class="col-head">闭源 / 注意力</div>
+        <article class="ev closed"><div class="tags"><span class="tag o">闭源 API</span><span class="tag">ASR</span><span class="tag">93 / 88 语言</span></div><h3>Gemini Transcribe 1 / Live 1</h3><p>Google 12-10 发布；批量 8h、8 人分离、词级时间戳；实时 8kHz 电话音频；WER 2.2% / 2.6%；约 $0.19 / $0.38 每小时；Gemini API / AI Studio / Gemini app / YouTube。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">未发布</span><span class="tag">Flash</span></div><h3>Kimi Flash 仅“将发”</h3><p>晚点 12-10 独家：已有体验版，主打更小参数、更快推理、可用国产芯片；没有官方模型卡、API 或权重。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">weights delayed</span><span class="tag">2.74T/66B</span></div><h3>MiniMax M4 权重仍未发布</h3><p>API 12-03 已可用；开放权重因密码学/网络安全能力评估推迟，可能只向受审机构提供受限版本。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">AISI</span><span class="tag">open vs closed</span></div><h3>Kimi K3.1 Pro 网络能力</h3><p>AISI：Doing Life 3/10 vs Mythos 5 的 2/10；Advanced 1/10 vs 0/10；Zero Energy 双方 0/12；开放/闭源差距估计 4–7 个月。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">agent economy</span><span class="tag">OpenRouter</span></div><h3>Agent 占 79% token</h3><p>OpenRouter 2026：agent 占 79% token、54% 花费、21% 请求；开放权重占 78% token；均价 $0.14/M（−84%）。</p></article>
+      </div>
+    </section>
   </main>
 
   <div class="note">
     <h2>维护规则</h2>
     <ul>
-      <li><strong>发布日：</strong>以 HF repo 创建时间、官方 blog/论文、API 首次可用日为准；媒体日只作“注意力日期”。</li>
+      <li><strong>发布日：</strong>以官方 blog/模型卡、权重首次公开可用、API 首次可用日为准；HF 仓库创建时间只作“预置证据”，媒体日只作“注意力日期”。</li>
       <li><strong>三条轨道：</strong>发布（权重/API 可用）→ 可用（配额/地区/价格落地）→ 注意力（媒体/社区集中报道）。本页合并后两条为“注意力”。</li>
       <li><strong>每日更新：</strong>Asia/Shanghai 03:00 后追加前一天条目；若当天 0 首发，保留空轨并记录“注意力事件”，不硬凑模型。</li>
       <li><strong>证据标注：</strong>open / closed / pending 只描述发布状态，不代表质量；评测口径见对应日报的“证据阶梯”。</li>
@@ -233,7 +252,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
 
   <footer class="footer">
     <div>LLM 雷达 · 公开信息整理，不构成采购/投资建议。</div>
-    <div class="mono">last updated 2026-12-10 03:30 UTC+8 · single-file HTML</div>
+    <div class="mono">last updated 2026-12-11 03:20 UTC+8 · single-file HTML</div>
   </footer>
 </div>
 <script>

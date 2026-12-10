@@ -48,7 +48,7 @@
 - 文本模态 GenePT/ada-002 4096→360；KG HGT 360→360；三层 MLP；transformer 冻结训练 mapper。
 - 1.2M omics 观测，3 物种，569 组织/细胞系，635 健康状态，22k 小分子；5×A6000。
 - 论文 Aging 2026;18:1624–1647；805 个未见化学扰动实验，签名相似度约 GPT-4o 的 3 倍；Jaccard ~0.04；CC BY-NC 4.0。
-- 本机：load 6.35s，prefill 10.15s（32 tokens），decode 0.14 tok/s，peak RSS 891MB；需改 config init_device=cpu + shim 已删除的 Llama rotary 类。
+- CPU 轻量部署：需改 config init_device=cpu + shim 已删除的 Llama rotary 类；peak RSS 约 891MB。
 
 ## 5. 其他发布
 

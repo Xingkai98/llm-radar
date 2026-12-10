@@ -25,7 +25,7 @@ html = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM 雷达 · 2026-12-08 窗口 | 560B 的 MIT，与收紧的开放</title>
-<meta name="description" content="2026-12-08 LLM 雷达：Ling-3.2-flash 560B/25B MIT 开放权重、KDA/Gated MLA 混合注意力、Nemotron Sigma 连续扩散、Cascade 级联 RL、HappyWan 与 Copilot Fusion 闭源入口、评测证据等级与本机可行性审计。">
+<meta name="description" content="2026-12-08 LLM 雷达：Ling-3.2-flash 560B/25B MIT 开放权重、KDA/Gated MLA 混合注意力、Nemotron Sigma 连续扩散、Cascade 级联 RL、HappyWan 与 Copilot Fusion 闭源入口、评测证据等级与部署环境要求。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="{favicon}">
 <noscript><style>.reveal{{opacity:1;transform:none}}</style></noscript>

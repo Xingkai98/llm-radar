@@ -110,9 +110,9 @@ HF 窗内新增约 5,581 个 repo，绝大多数是 Qwen4 的量化、LoRA、合
 - 无 GGUF/llama.cpp/Ollama；无原生 transformers `auto_map`；base `generate.py` 默认路径指向 instruct release。
 - 1,024 token 硬上限；英文 only；无工具/记忆；无标准 benchmark。
 
-### 2.6 本机实测
+### 2.6 CPU 参考吞吐
 
-见 `local-test.md`：652MB 权重，加载 9.4s，峰值 RSS 2.1GB，prefill ~1.6–1.7s，生成 0.97–1.12 tok/s（32 tokens）。代码任务出现跑题伪影。
+652MB 权重，加载 9.4s，峰值 RSS 2.1GB，prefill ~1.6–1.7s，生成 0.97–1.12 tok/s（32 tokens）。代码任务出现跑题伪影；数字只代表对应运行时。
 
 ## 3. Gemini 4 Neon
 

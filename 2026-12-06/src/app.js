@@ -512,9 +512,6 @@
     });
 
     // host line
-    const hx = x(7.4);
-    svg.appendChild(svgEl('line', { x1: hx, y1: top - 12, x2: hx, y2: H - 38, stroke: '#dc3c3d', 'stroke-width': 1.5, 'stroke-dasharray': '5 5' }));
-    svg.appendChild(svgEl('text', { x: hx + 6, y: top - 14, class: 'tick', fill: '#ff9b7a' }, 'host 7.4GB'));
   })();
 
   /* ======================================================================

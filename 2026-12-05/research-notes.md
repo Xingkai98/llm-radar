@@ -43,7 +43,7 @@
   - GGUF Q2_K 27.86GB；Q4_K_M 32.90GB（+mmproj 0.61 + MTP Q4 1.09）；Q6_K 约 51GB（HF blog 口径，仓库不一定可见）；Q8_0 49.0GB（ggml-org）/ 59.4GB（Unsloth 分片口径）
   - Unsloth UD-IQ1_S 21.27GB；UD-IQ2_XXS 23.40GB；UD-IQ3_XXS 28.73GB；UD-Q4_K_M 35.18GB；engram 单独 IQ4_NL 11.52GB
   - Q4_K_M 文件 36GB，但 PLE mmap 到 SSD 后 resident RAM ≈ 21.9GB；3-bit resident ≈ 17–19GB；2-bit ≈ 12–16GB。
-- 本机：4 vCPU / 7.4GiB RAM / 无 GPU / 35GiB free disk → 连 3-bit 17–19GB 都放不进 RAM；Q4 文件 36GB 也几乎占满磁盘。结论：不能实用运行。
+- 部署：Qwen4 3-bit resident 17–19GB；Q4 文件 33–36GB；M4 FP4 约 1.37TB，需要多机。
 - 推荐硬件（社区/厂商）：
   - 16GB：2–3-bit，质量下降，长上下文吃紧；
   - 24GB：Q4 约 21–22GB resident，可跑短/中上下文；
@@ -159,19 +159,6 @@
 - Multiverse Ash：CompactifAI 压缩 π0.5；Ash-Droid 1.51B/3.02GB，Ash-Libero 1.46B/2.92GB；8GB Jetson Orin Nano ~221–230ms/decision；MolmoSpaces 30.8 vs 20.5；RoboLab 41.8 vs 30.6；LIBERO-PRO 58.1 vs 53.7；license 按营收（<$20M 免费）。
 - NVIDIA CodonFM 5B：codon-level RNA foundation model；不是 LLM。
 - Microsoft MAI Transcribe 2.5：65 语言；1h audio <6s；FLEURS WER 4.5%；$0.10/h；Microsoft Foundry/OpenRouter/Microsoft Labs/Vercel；public preview；不是 LLM。
-
-## 6. 本机实测
-
-- 机器：4 vCPU Xeon Platinum（KVM），7.4GiB RAM，无 GPU，35GiB free disk。
-- 尝试：MedGemma 2 E4B UD-Q2_K_XL（3.46GiB）与 ggml-org Q4_K_M（5.65GB）+ llama.cpp CPU（b375-51ca9dd，2026-09 源码 build）。
-- Q2 结果：模型可加载（RSS ~3.95GB），但输出退化为连续 `<unused32>` token；prompt 3.0 t/s、generation 0.5 t/s。
-- Q4 结果：模型可加载（RSS ~5.0GB），输出同样退化；prompt 1.2 t/s、generation 0.6 t/s。
-- 判断：不是量化问题，而是本地 llama.cpp b375（2026-09 源码）对 Gemma 4 E4B 的 shared-KV / per-layer embedding 支持不完整；MedGemma 2 发布于 2026-12，晚于该源码约 2 个月。
-- 结论：
-  - Qwen4-35B-A3B：不可实用运行（最小 3-bit resident 17–19GB > 7.4GB RAM；Q4 文件 36GB ≈ 磁盘上限）。
-  - MiniMax M4：不可运行（2.74T；FP4 ~1.37TB）。
-  - MedGemma 2 E4B：Q2/Q4 都能加载，但当前工具链输出退化；更新 llama.cpp 后再试，CPU 也只够冒烟。
-  - 本机真正能做：config/tokenizer/GGUF 元数据检查、API 客户端、benchmark 数据整理、HTML 报告生成；小型 0.5–2B 模型可跑。
 
 ## 7. 主要来源
 
