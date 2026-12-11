@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM 时间线 · 2026-12-01 → 2026-12-10</title>
-<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-10 的开源与闭源模型动态。">
+<title>LLM 时间线 · 2026-12-01 → 2026-12-11</title>
+<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-11 的开源与闭源模型动态。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -57,6 +57,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
     <div class="brand"><span class="mark"></span><span>LLM 雷达 · 时间线</span></div>
     <nav class="nav">
       <a href="./">日报索引</a>
+      <a href="2026-12-11/">12-11 日报</a>
       <a href="2026-12-10/">12-10 日报</a>
       <a href="2026-12-09/">12-09 日报</a>
       <a href="2026-12-08/">12-08 日报</a>
@@ -66,15 +67,15 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
   </header>
 
   <section class="hero">
-    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-10</div>
-    <h1>十天，<span class="grad">模型开始长在场景里</span></h1>
-    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-08 是 Ling-3.2-flash 的 560B 大开放；12-09 是 LingDT 与 BerryLM OS 两条专用开放权重；12-10 没有通用旗舰，只有 Grafana O11y-1 Flash（27B 可观测性模型）与 Gavel-1 决策头，以及 Google 的闭源语音模型 Gemini Transcribe。真正值得读的是小米 MiMiMo 的 700B 循环 MoE 报告：+0.74% 参数，DeepSWE 23.0→44.0。时间线按 Asia/Shanghai 日期归档，每天 03:00 后更新。</p>
+    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-11</div>
+    <h1>十一天，<span class="grad">开放开始分层</span></h1>
+    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-09 是 LingDT 与 BerryLM OS 两条专用开放权重；12-10 没有通用旗舰，只有 Grafana O11y-1 Flash 与 Gavel-1 决策头；12-11 出现两条真正的新路线：FM-Pochi-32B 把“开放”推进到训练数据/checkpoint/推理轨迹全给，并在 IMO 2026 拿 21/42；ZAYA1.5-8B-Diffusion 用单次 forward 完成起草+验证，解码 2.1×。同一天，MiniMax 把 M4 的前沿能力分级，内部版 MIM 只给受审机构。时间线按 Asia/Shanghai 日期归档，每天 03:00 后更新。</p>
     <div class="stats">
-      <span><b>10</b> 天</span>
-      <span><b>35+</b> 个模型/事件</span>
-      <span><b>17</b> 个开源/开放权重</span>
+      <span><b>11</b> 天</span>
+      <span><b>42+</b> 个模型/事件</span>
+      <span><b>21</b> 个开源/开放权重</span>
       <span><b>9</b> 个闭源/API/产品</span>
-      <span><b>1</b> 个 12-10 真·新开放权重 LLM</span>
+      <span><b>2</b> 个 12-11 真·新开放权重 LLM</span>
     </div>
   </section>
 
@@ -221,7 +222,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
       </div>
     </section>
 
-    <section class="day today" data-day="12-10">
+    <section class="day" data-day="12-10">
       <div class="date"><b>12-10</b>周四</div>
       <div>
         <div class="col-head">发布 / 可用</div>
@@ -238,6 +239,24 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
         <article class="ev attn"><div class="tags"><span class="tag v">agent economy</span><span class="tag">OpenRouter</span></div><h3>Agent 占 79% token</h3><p>OpenRouter 2026：agent 占 79% token、54% 花费、21% 请求；开放权重占 78% token；均价 $0.14/M（−84%）。</p></article>
       </div>
     </section>
+
+    <section class="day today" data-day="12-11">
+      <div class="date"><b>12-11</b>周五</div>
+      <div>
+        <div class="col-head">发布 / 可用</div>
+        <article class="ev open"><div class="tags"><span class="tag g">Apache 2.0</span><span class="tag">32B</span><span class="tag">全栈开放</span></div><h3>FM-Pochi-32B</h3><p>Olmo-3.1-32B-Think + DeepSeek tokenizer + attention sink；全词表蒸馏 + OPD + generate–verify–refine；IMO 2026 21/42（铜牌线 16），IMO 2025 28/42；权重/数据/代码/checkpoint/轨迹/评分全开放；8×H200 约 18h24m、523M output token。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">Apache 2.0</span><span class="tag">8.8B / 1.3B</span><span class="tag">diffusion</span></div><h3>ZAYA1.5-8B-Diffusion</h3><p>40L CCA + top-1 MoE；单 forward 自投机扩散（8 验证位 + 16 mask 画布 + rank-256 Markov head）；2.1× 解码，SWE-bench Verified 61.1%，16 项平均 49.5%；vLLM day-0，BF16 19.1GB。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">主权模型</span><span class="tag">1B / 9B / 27B</span></div><h3>BİLGE（TÜBİTAK）</h3><p>土耳其语模型族，12-11 12:00 开放下载；1B/9B 从零训练，27B 基于 Gemma 3 继续预训练；另有 EN↔TR 翻译版与 1B embedding；Bilge Community License。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">端侧</span><span class="tag">1.53B</span><span class="tag">omni</span></div><h3>Kanana-2-o-1.3B</h3><p>Kakao 端侧全模态（文本+图像+音频）；W4A16 1.16GB；韩语图像 74.1、音频 65.6；Kanana Open License；官方推理路径仅 vLLM + NVIDIA GPU。</p></article>
+      </div>
+      <div>
+        <div class="col-head">闭源 / 注意力</div>
+        <article class="ev closed"><div class="tags"><span class="tag o">分级发布</span><span class="tag">MIM</span></div><h3>MiniMax MIM 小范围内测</h3><p>公开 M4 限制密码学/网安能力；内部 MIM 保留最强能力，12-11 起向受信任机构、企业和研究人员开放申请；M4 权重仍未发布。</p></article>
+        <article class="ev closed"><div class="tags"><span class="tag o">产品</span><span class="tag">Opus 5.5</span></div><h3>Claude Duet 全球上线</h3><p>150+ 国家，Pro/Max/Ultra/Team；默认 Opus 5.5；云电脑 + 远程浏览器 + 主动巡检；EEA/UK/CH 除外。不是新基座。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">未发布</span><span class="tag">传闻</span></div><h3>GPT-6.3 "Astra"</h3><p>Codex 页面源码闪现 persistent 推理档位与 Orbit 代号，当天被移除；OpenAI 否认发布。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">行业</span><span class="tag">退役</span></div><h3>o3 / o3-pro API 关停</h3><p>12-11 正式退役，推荐迁移 gpt-5.6-sol；同日 DeepSeek 被报道考虑高风险权重内部审查、筹备科创板 IPO。</p></article>
+      </div>
+    </section>
   </main>
 
   <div class="note">
@@ -252,7 +271,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
 
   <footer class="footer">
     <div>LLM 雷达 · 公开信息整理，不构成采购/投资建议。</div>
-    <div class="mono">last updated 2026-12-11 03:20 UTC+8 · single-file HTML</div>
+    <div class="mono">last updated 2026-12-12 03:30 UTC+8 · single-file HTML</div>
   </footer>
 </div>
 <script>

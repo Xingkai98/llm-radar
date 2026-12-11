@@ -1,0 +1,867 @@
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#overview">概览</a>
+      <a href="#audit">审计</a>
+      <a href="#open">开放权重</a>
+      <a href="#pochi">FM-Pochi</a>
+      <a href="#zaya">ZAYA1.5</a>
+      <a href="#closed">闭源 / 分级</a>
+      <a href="#evals">评测</a>
+      <a href="#insights">洞察</a>
+      <a href="#deploy">环境</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <div class="nav-date">2026-12-11 · UTC+8</div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span class="dot"></span> LLM Radar · 2026-12-11 · 开放的是全栈，不是权重</div>
+        <h1>第一个“全开放”的<br><span class="grad">IMO 奖牌模型</span></h1>
+        <p class="lede">
+          12-11 的发布表被两件事占满。第一件是 <strong>FM-Pochi-32B</strong>：32B 的 Olmo 底座，换 DeepSeek tokenizer、加 attention sink，
+          用全词表 on-policy 蒸馏 + generate–verify–refine 证明搜索，在 IMO 2026 拿 <strong>21/42</strong>（铜牌线 16，银牌线 23），
+          并把<strong>权重、训练数据、代码、中间 checkpoint、推理轨迹、评分记录</strong>一起放出——这是第一个可以“从数据到分数”完整复现的奖牌级模型。
+          第二件是 <strong>Zyphra ZAYA1.5-8B-Diffusion</strong>：8.8B 总参 / 1.3B 激活，同一套权重在一次 forward 里既起草又验证，
+          解码最高 <strong>2.1×</strong>，SWE-bench Verified <strong>61.1%</strong>。
+          同一天还有土耳其 <strong>BİLGE</strong>、Kakao <strong>Kanana-2-o</strong> 两个主权/端侧模型，以及 MiniMax 的<strong>分级发布</strong>：
+          公开 M4 收着发，内部 MIM 小范围内测。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#audit">先看发布审计 →</a>
+          <a class="btn" href="#pochi">看 FM-Pochi 证明搜索</a>
+          <a class="btn" href="#zaya">看扩散解码动画</a>
+        </div>
+        <div class="micro" style="margin-top:18px">2 个新开放权重 LLM（通用/数学 + 编码 agent） · 2 个主权/端侧模型 · 1 个分级发布 · 0 个通用闭源旗舰</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="radar">
+          <div class="sweep"></div>
+          <span class="radar-node n1" data-tip="FM-Pochi-32B：Olmo-3.1-32B-Think + DeepSeek tokenizer + attention sink；IMO 2026 21/42 Bronze；全栈开放"></span>
+          <span class="radar-node n2" data-tip="ZAYA1.5-8B-Diffusion：8.8B 总参 / 1.3B 激活；单 forward 自投机扩散；2.1× 解码；SWE-bench Verified 61.1%"></span>
+          <span class="radar-node n3" data-tip="BİLGE：TÜBİTAK 土耳其语模型族，1B/9B 从零训练，27B 基于 Gemma 3 继续预训练；bilge.gov.tr 免费下载"></span>
+          <span class="radar-node n4" data-tip="Kanana-2-o-1.3B：Kakao 端侧全模态，1.53B 总参，W4A16 量化 1.16GB；Kanana Open License"></span>
+          <span class="radar-node n5" data-tip="MiniMax MIM：12-11 起向受信任机构小范围内测；公开 M4 限制部分前沿能力，M4 权重仍延迟"></span>
+          <div class="radar-core">
+            <div>
+              <div class="big">12·11</div>
+              <div class="small">fully open<br>vs tiered release</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <div class="stat-strip">
+    <div class="stat qwen">
+      <div class="v">21 / 42</div>
+      <div class="l">FM-Pochi-32B · IMO 2026</div>
+      <div class="tag">人类专家逐题评分；铜牌线 16，银牌线 23；P1/P4/P5 满分</div>
+    </div>
+    <div class="stat m4">
+      <div class="v">2.1×</div>
+      <div class="l">ZAYA1.5 单请求解码加速</div>
+      <div class="tag">1,215 tok/s on B200；128 并发 25,468 tok/s；1.4×</div>
+    </div>
+    <div class="stat med">
+      <div class="v">523M</div>
+      <div class="l">IMO 2026 评测输出 token</div>
+      <div class="tag">6 道题；76.2% 花在验证；8×H200 约 18h24m</div>
+    </div>
+    <div class="stat host">
+      <div class="v">0</div>
+      <div class="l">12-11 通用闭源旗舰首发</div>
+      <div class="tag">只有产品扩张（Claude Duet）与分级发布（MiniMax MIM）</div>
+    </div>
+  </div>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section class="section" id="overview">
+    <div class="section-head reveal">
+      <div class="section-num">01 / OVERVIEW</div>
+      <div><h2>先给结论：今天的关键词是“开放到什么程度”</h2><p class="section-sub">同一天，两个团队给出了相反的答案：一个把整条流水线打开，一个把最强能力收进内测。</p></div>
+    </div>
+
+    <div class="callout reveal">
+      <strong>一句话版本：</strong>12-11 没有新的闭源旗舰。开放权重侧，<strong>FM-Pochi-32B</strong> 把“开放”从权重推进到<strong>可复现的研究对象</strong>：
+      数据、代码、checkpoint、推理轨迹、评分记录全给；它的 21/42 不是靠单次采样，而是靠一个会花钱的 generate–verify–refine 搜索。
+      工程侧，<strong>ZAYA1.5</strong> 把扩散模型从“并行但掉点”变成“并行且无损”：一套权重、一次 forward、起草+验证同时做。
+      发布策略侧，<strong>MiniMax</strong> 把 M4 的前沿能力分级：公开版削弱，内部版 MIM 只给受审机构。开放与安全，开始在同一张发布表上博弈。
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">01</span><h3>“全开放”第一次有了可验证的含义</h3></div>
+        <p>FM-Pochi-32B 的贡献不只是一个分数。它把训练 cutoff 钉在 <strong>2026-07-15 09:00（上海时间）</strong>——IMO 2026 开赛前，权重已经上传到 HF；这排除了“考后训练”的污染路径。随后它公开了每个阶段的 checkpoint、完整推理轨迹和评分记录，让“数学能力是怎么长出来的”第一次可以被逐层检查。</p>
+        <ul class="insight-list">
+          <li><strong>分数不是免费的：</strong>IMO 2026 六道题生成了 5.23 亿 output token，其中 76.2% 用于验证；8×H200 跑了约 18 小时 24 分。</li>
+          <li><strong>但训练归因并不干净：</strong>论文自己承认，一个只做 SFT、约 30B token 的对照也能拿 21/42；蒸馏/OPD 的独立贡献没有被干净地隔离。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">02</span><h3>扩散解码的“无损加速”路线成型</h3></div>
+        <p>ZAYA1.5 沿用 ZAYA1-8B 的 40 层 CCA + top-1 MoE 底座，只改后训练：继续预训练时加入 TiDAR 式“全掩码块交叉熵”，再做 agentic 中间训练与 RL。推理时，16 个 mask 位置与 8 个因果验证位置共享一次 forward，rank-256 Markov head 修正草稿，平均每次提交 <strong>3.2 个 token</strong>。</p>
+        <ul class="insight-list">
+          <li><strong>无损是卖点：</strong>官方称输出分布与自回归解码一致；温度、top-p 的行为不变。</li>
+          <li><strong>代价是部署细节：</strong>必须用 Zyphra 标记的 vLLM 镜像才走 diffusion 快路径；HF Transformers 会静默退化成自回归。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">03</span><h3>主权模型进入“可下载”阶段</h3></div>
+        <p>土耳其 TÜBİTAK 的 <strong>BİLGE</strong> 家族在 12-11 12:00 开放下载：1B/9B 从零训练，27B 基于 Gemma 3 继续预训练，另有翻译专用版和 embedding。Kakao 的 <strong>Kanana-2-o-1.3B</strong> 则把文本、图像、音频塞进 1.53B 总参，配 W4A16 量化到 1.16GB。</p>
+        <ul class="insight-list">
+          <li><strong>BİLGE 的“国产”要打折：</strong>9B 的 config 是 Qwen3 架构，27B 是 Gemma 3 继续预训练；真正从零训练的只有 1B/9B。</li>
+          <li><strong>Kanana 的“端侧”也要打折：</strong>官方推理路径是 vLLM + NVIDIA GPU，没有手机 runtime；社区 GGUF 只能跑文本。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">04</span><h3>分级发布：开放权重的“安全闸门”</h3></div>
+        <p>MiniMax 在 12-11 把 MIM 开放小范围内测：公开 M4 限制部分密码学/网络安全能力，内部 MIM 保留最强能力，只给受信任的机构、企业和研究人员。M4 的 2.74T 权重仍未上 HF，官方理由是安全评估。</p>
+        <ul class="insight-list">
+          <li><strong>这不是孤例：</strong>DeepSeek 也被报道在考虑对高风险权重加内部安全审查；开放权重从“发不发”变成“发哪一版、给谁”。</li>
+          <li><strong>对使用者的影响：</strong>“open-weight”标签不再等于“可下载”；采购前必须确认 license、checkpoint 与地区可用性。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AUDIT ================= -->
+  <section class="section" id="audit">
+    <div class="section-head reveal">
+      <div class="section-num">02 / AUDIT</div>
+      <div><h2>发布审计：哪些是 12-11 首发，哪些只是“今天被报道”</h2><p class="section-sub">发布日以官方 blog / 论文 / 模型卡 / 权重首次公开可用为准；HF 仓库创建时间只作预置证据。</p></div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="audit-table">
+        <thead>
+          <tr><th>名称</th><th>类型</th><th>12-11 状态</th><th>首发 / 可用</th><th>证据与备注</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>FM-Pochi-32B</strong></td>
+            <td>32B 数学证明模型</td>
+            <td><span class="badge open">官方发布</span></td>
+            <td>arXiv 12-10 提交，12-11 公告；权重 7 月已上传</td>
+            <td>Apache 2.0；权重/数据/代码/checkpoint/轨迹/评分全开放；IMO 2026 21/42</td>
+          </tr>
+          <tr>
+            <td><strong>ZAYA1.5-8B-Diffusion</strong></td>
+            <td>8.8B / 1.3B 激活扩散 MoE</td>
+            <td><span class="badge open">官方发布</span></td>
+            <td>官方 blog 12-10（旧金山）；HF 仓库 12-09；12-11 媒体扩散</td>
+            <td>Apache 2.0；vLLM day-0；SWE-bench Verified 61.1%；2.1× 解码</td>
+          </tr>
+          <tr>
+            <td><strong>BİLGE</strong> 家族</td>
+            <td>1B / 9B / 27B 土耳其语</td>
+            <td><span class="badge open">官方发布</span></td>
+            <td>12-11 12:00（土耳其时间）</td>
+            <td>bilge.gov.tr + HF；Bilge Community License；27B 基于 Gemma 3</td>
+          </tr>
+          <tr>
+            <td><strong>Kanana-2-o-1.3B</strong></td>
+            <td>1.53B 端侧全模态</td>
+            <td><span class="badge open">官方发布</span></td>
+            <td>12-11 公告；HF 仓库 12-10</td>
+            <td>Kanana Open License；W4A16 1.16GB；DFlash2 草稿模型 259M</td>
+          </tr>
+          <tr>
+            <td><strong>MiniMax MIM</strong></td>
+            <td>内部前沿模型</td>
+            <td><span class="badge gated">小范围内测</span></td>
+            <td>12-11 起申请</td>
+            <td>受信任机构/企业/研究人员；国内企业、个人两个申请入口</td>
+          </tr>
+          <tr>
+            <td><strong>MiniMax M4 权重</strong></td>
+            <td>2.74T / 66B MoE</td>
+            <td><span class="badge gated">安全门控</span></td>
+            <td>API 12-03；权重 TBD</td>
+            <td>公开版限制密码学/网安能力；权重因安全评估延迟</td>
+          </tr>
+          <tr>
+            <td><strong>Claude Duet</strong></td>
+            <td>产品（默认 Opus 5.5）</td>
+            <td><span class="badge closed">全球上线</span></td>
+            <td>12-10 美西 / 12-11 亚洲</td>
+            <td>150+ 国家；Pro/Max/Ultra/Team；EEA/UK/CH 除外；不是新基座</td>
+          </tr>
+          <tr>
+            <td>GPT-6.3 "Astra"</td>
+            <td>闭源旗舰（传闻）</td>
+            <td><span class="badge pending">未发布</span></td>
+            <td>无官方日期</td>
+            <td>Codex 页面源码 “persistent” 档位闪现；OpenAI 否认发布</td>
+          </tr>
+          <tr>
+            <td>WeMM-Embedding-Omni</td>
+            <td>0.9B–35B-A3B 全模态 embedding</td>
+            <td><span class="badge">报道回声</span></td>
+            <td>arXiv 12-09；权重 12-10</td>
+            <td>腾讯微信视觉；Apache 2.0；12-11 中文媒体集中报道</td>
+          </tr>
+          <tr>
+            <td>LongCat-AudioDiT2</td>
+            <td>2.5B / 3.5B 扩散 TTS</td>
+            <td><span class="badge">报道回声</span></td>
+            <td>12-09 / 12-10 权重</td>
+            <td>美团 LongCat；MIT；非 LLM；12-11 媒体复盘</td>
+          </tr>
+          <tr>
+            <td>Mistral Clipstral</td>
+            <td>1.24B 多模态 embedding</td>
+            <td><span class="badge">报道回声</span></td>
+            <td>11 月底–12 月初</td>
+            <td>Apache 2.0；非生成式 LLM；12-11 中文报道</td>
+          </tr>
+          <tr>
+            <td>Mistral Large 4</td>
+            <td>1T / 49B 激活开放权重</td>
+            <td><span class="badge">旧闻重发</span></td>
+            <td>2026-10-29</td>
+            <td>部分 12-11 聚合稿称“今日上 HF”，实际权重 10 月底已发布</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:14px">
+      <strong>两个日期陷阱：</strong>① ZAYA1.5 的 HF 仓库创建于 12-09、官方 blog 发布于 12-10 旧金山时间，按 UTC+8 落在 12-11；本报告把它归入 12-11 窗口，但不称其为“12-11 零点首发”。
+      ② FM-Pochi 的权重 7 月就已上传，12-11 是论文与发布公告日；这恰恰是它用来证明“无 IMO 2026 污染”的设计。
+    </div>
+  </section>
+
+  <!-- ================= OPEN WEIGHTS ================= -->
+  <section class="section" id="open">
+    <div class="section-head reveal">
+      <div class="section-num">03 / OPEN WEIGHTS</div>
+      <div><h2>四个模型，三种“开放”</h2><p class="section-sub">全栈开放、无损加速、主权可下载、端侧全模态——每种开放的边界都不一样。</p></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge open">全栈开放</span><h3>FM-Pochi-32B</h3></div>
+        <div class="badges" style="margin-bottom:8px">
+          <span class="badge">32B dense</span><span class="badge">BF16</span><span class="badge">262K ctx</span><span class="badge">Apache 2.0</span><span class="badge">Olmo-3.1 底座</span>
+        </div>
+        <p>不是从零训练：底座是 AllenAI 的 Olmo-3.1-32B-Think，换上 DeepSeek tokenizer 并加入 per-head 可学习 attention sink，再用 DeepSeek-V4-Flash 做全词表蒸馏与 on-policy 蒸馏。它的定位是“研究对象”：每个阶段都有 checkpoint，最终模型只是 step-225。</p>
+        <dl class="kv">
+          <dt>IMO 2026</dt><dd>21/42（人类专家；P1/P4/P5 满分）</dd>
+          <dt>IMO 2025</dt><dd>28/42（论文口径）/ 30/42（模型卡 GPT 评分）</dd>
+          <dt>IMO-ProofBench-V2</dt><dd>66.4%（4.65/7）；Advanced 40.6%</dd>
+          <dt>最终 checkpoint</dt><dd><code>opd-32b-bf16-step-225</code></dd>
+        </dl>
+        <p class="micro" style="margin-top:10px">HF 仓库约 650GB，含多个 checkpoint；单份 BF16 约 64GB。必须用自带 harness（patched SGLang）加载，否则 attention sink 不生效、数值错误。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge open">无损加速</span><h3>ZAYA1.5-8B-Diffusion</h3></div>
+        <div class="badges" style="margin-bottom:8px">
+          <span class="badge">8.8B 总参</span><span class="badge">1.3B 激活</span><span class="badge">40L CCA</span><span class="badge">131K ctx</span><span class="badge">Apache 2.0</span>
+        </div>
+        <p>与 ZAYA1-8B 同架构、同预训练底座，只改后训练：TiDAR 式继续预训练、agentic 中间训练、RL（先共享基线，再分推理/agent 专家，最后蒸馏回一个模型）。推理时用“共享草稿画布”把起草和验证压进一次 forward。</p>
+        <dl class="kv">
+          <dt>SWE-bench Verified</dt><dd>61.1%</dd>
+          <dt>16 项平均</dt><dd>49.5%（与 32B 的 Nemotron 3.5 Lightning 持平）</dd>
+          <dt>单请求吞吐</dt><dd>1,215 tok/s（B200，2.1×）</dd>
+          <dt>128 并发</dt><dd>25,468 tok/s（1.4×）</dd>
+        </dl>
+        <p class="micro" style="margin-top:10px">BF16 checkpoint 19.1GB；KV cache 40KiB/token；vLLM 专用镜像 <code>vllm/vllm-openai:zaya</code>；上游 PR 尚未合入。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge open">主权可下载</span><h3>BİLGE（TÜBİTAK）</h3></div>
+        <div class="badges" style="margin-bottom:8px">
+          <span class="badge">1B / 9B / 27B</span><span class="badge">土耳其语</span><span class="badge">本地下载</span><span class="badge">Bilge Community License</span>
+        </div>
+        <p>土耳其首个国家级开放权重模型族——没有 API、没有订阅，权重直接从 bilge.gov.tr 或 HF 下载。1B/9B 从零训练，27B 基于 Gemma 3 继续预训练；另有 EN↔TR 翻译专用版和 1B embedding。</p>
+        <dl class="kv">
+          <dt>9B 架构</dt><dd>Qwen3 架构，9.03B 参数，自定义土耳其 tokenizer</dd>
+          <dt>27B 架构</dt><dd>Gemma 3 继续预训练 + 指令/翻译后训练</dd>
+          <dt>训练数据</dt><dd>约 250B tokens，选自约 1T 词土耳其语料</dd>
+        </dl>
+        <p class="micro" style="margin-top:10px">发布当天只有 9B-base、27B-translate、embedding-1B 可下载；1B-base 与 27B-it 标“敬请期待”。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge open">端侧全模态</span><h3>Kanana-2-o-1.3B</h3></div>
+        <div class="badges" style="margin-bottom:8px">
+          <span class="badge">1.53B 总参</span><span class="badge">文本+图像+音频</span><span class="badge">W4A16</span><span class="badge">Kanana Open License</span>
+        </div>
+        <p>Kakao 的端侧 omni 模型：1.29B 语言模型 + 98.7M 视觉编码器 + 122M 音频编码器。支持拍照+语音问答、实时听写、韩英互译、最多 7 人说话人分离的会议纪要；配 259M DFlash2 草稿模型做投机解码。</p>
+        <dl class="kv">
+          <dt>量化体积</dt><dd>W4A16 QAT 1.16GB（约 1/3），精度损失约 1 分</dd>
+          <dt>韩语图像理解</dt><dd>74.1（厂商自测，+13.1 vs HyperCLOVAX-SEED-Omni-8B）</dd>
+          <dt>韩语音频</dt><dd>65.6（+0.3 vs Raon-Speech-9B）</dd>
+        </dl>
+        <p class="micro" style="margin-top:10px">“端侧”目前是纸面：官方只给 vLLM + NVIDIA GPU 路径；社区 GGUF 只能跑文本，且无手机端延迟/RAM 数据。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FM-POCHI DEEP DIVE ================= -->
+  <section class="section" id="pochi">
+    <div class="section-head reveal">
+      <div class="section-num">04 / FM-POCHI</div>
+      <div><h2>一个 32B 模型，怎么把 IMO 铜牌“跑”出来</h2><p class="section-sub">训练只决定“会不会写证明”；分数是搜索harness 用 token 买出来的。下面按数据流拆开。</p></div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-head"><span class="badge">结构</span><h3>底座改动：只动了两个地方</h3></div>
+      <div class="grid-2">
+        <div>
+          <p>FM-Pochi 没有重新设计 Transformer。它从 <strong>Olmo-3.1-32B-Think</strong> 出发，只做两处结构改动，目的是让 OLMo 的身体能在 DeepSeek 的 token 空间里稳定跑长上下文：</p>
+          <ul class="insight-list">
+            <li><strong>Attention sink：</strong>每个 head 增加可学习的 sink logit（<code>Olmo3Sink</code> 变体）。它给注意力一个“什么都不看”的出口，长序列里避免注意力被强制分配到某些 token 上。代价是推理栈必须打补丁——未打补丁的 SGLang 会静默算错。</li>
+            <li><strong>DeepSeek tokenizer 移植：</strong>替换原 OLMo tokenizer，并重新拟合 embedding / LM head。这样学生与 DeepSeek-V4-Flash 教师在同一个词表上，蒸馏才能做“全词表分布对齐”。</li>
+          </ul>
+        </div>
+        <div>
+          <svg class="diagram" viewBox="0 0 520 280" role="img" aria-label="FM-Pochi 底座结构改动示意">
+            <defs>
+              <linearGradient id="pochiBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#338ced" stop-opacity=".22"/><stop offset="1" stop-color="#00a888" stop-opacity=".10"/>
+              </linearGradient>
+            </defs>
+            <rect x="16" y="16" width="488" height="248" rx="14" fill="url(#pochiBody)" stroke="#243140"/>
+            <text x="36" y="44" fill="#8ea0b5" font-size="11" font-family="monospace">OLMo-3.1-32B-Think · dense decoder</text>
+            <g>
+              <rect x="36" y="64" width="120" height="52" rx="8" fill="#0d141b" stroke="#338ced"/>
+              <text x="96" y="86" fill="#e8eef5" font-size="11" text-anchor="middle">32 × Transformer</text>
+              <text x="96" y="102" fill="#8ea0b5" font-size="10" text-anchor="middle">blocks</text>
+            </g>
+            <g>
+              <rect x="196" y="64" width="128" height="52" rx="8" fill="#0d141b" stroke="#e76624"/>
+              <text x="260" y="86" fill="#ffc09c" font-size="11" text-anchor="middle">+ attention sink</text>
+              <text x="260" y="102" fill="#8ea0b5" font-size="10" text-anchor="middle">per-head learned logit</text>
+            </g>
+            <g>
+              <rect x="364" y="64" width="120" height="52" rx="8" fill="#0d141b" stroke="#00a888"/>
+              <text x="424" y="86" fill="#9fe3c4" font-size="11" text-anchor="middle">DeepSeek tokenizer</text>
+              <text x="424" y="102" fill="#8ea0b5" font-size="10" text-anchor="middle">emb / lm-head re-fit</text>
+            </g>
+            <path d="M156 90 H196" stroke="#338ced" stroke-width="1.5" marker-end="url(#arrowP)"/>
+            <path d="M324 90 H364" stroke="#e76624" stroke-width="1.5" marker-end="url(#arrowP)"/>
+            <defs><marker id="arrowP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#8ea0b5"/></marker></defs>
+            <rect x="36" y="140" width="448" height="44" rx="8" fill="#0d141b" stroke="#243140"/>
+            <text x="52" y="160" fill="#8ea0b5" font-size="10" font-family="monospace">special tokens</text>
+            <text x="52" y="174" fill="#e8eef5" font-size="11">&#60;think&#62; … &#60;/think&#62; → full written proof</text>
+            <rect x="36" y="198" width="448" height="44" rx="8" fill="#0d141b" stroke="#243140"/>
+            <text x="52" y="218" fill="#8ea0b5" font-size="10" font-family="monospace">context</text>
+            <text x="52" y="232" fill="#e8eef5" font-size="11">262,144 tokens · BF16 · 64GB checkpoint</text>
+            <text x="252" y="260" fill="#5f7288" font-size="9" text-anchor="middle" font-family="monospace">only 2 structural edits vs stock OLMo</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:16px">
+      <div class="card-head"><span class="badge">训练</span><h3>五个阶段：从“会写证明”到“会扮演四个角色”</h3></div>
+      <svg class="diagram" id="pochi-pipe" viewBox="0 0 920 240" role="img" aria-label="FM-Pochi 训练流水线">
+        <defs>
+          <marker id="arrowStage" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7" fill="none" stroke="#5f7288"/></marker>
+        </defs>
+        <g id="pochi-stages">
+          <g class="stage" data-stage="0" tabindex="0" role="button" aria-label="阶段 1 基础适配">
+            <rect x="14" y="46" width="164" height="112" rx="10" fill="#0d141b" stroke="#338ced"/>
+            <circle cx="38" cy="70" r="10" fill="#338ced" fill-opacity=".18" stroke="#338ced"/><text x="38" y="74" text-anchor="middle" fill="#9ecbff" font-size="10">1</text>
+            <text x="56" y="74" fill="#e8eef5" font-size="12" font-weight="600">基础适配</text>
+            <text x="28" y="100" fill="#8ea0b5" font-size="10">tokenizer + sink</text>
+            <text x="28" y="118" fill="#8ea0b5" font-size="10">重拟合 embedding</text>
+            <text x="28" y="136" fill="#5f7288" font-size="9">OLMo → DeepSeek 词表</text>
+          </g>
+          <g class="stage" data-stage="1" tabindex="0" role="button" aria-label="阶段 2 SFT">
+            <rect x="196" y="46" width="164" height="112" rx="10" fill="#0d141b" stroke="#338ced"/>
+            <circle cx="220" cy="70" r="10" fill="#338ced" fill-opacity=".18" stroke="#338ced"/><text x="220" y="74" text-anchor="middle" fill="#9ecbff" font-size="10">2</text>
+            <text x="238" y="74" fill="#e8eef5" font-size="12" font-weight="600">Stage-1 SFT</text>
+            <text x="210" y="100" fill="#8ea0b5" font-size="10">约 20B tokens</text>
+            <text x="210" y="118" fill="#8ea0b5" font-size="10">max len 12,288</text>
+            <text x="210" y="136" fill="#5f7288" font-size="9">格式 / 风格 / 长 think</text>
+          </g>
+          <g class="stage" data-stage="2" tabindex="0" role="button" aria-label="阶段 3 全词表软蒸馏">
+            <rect x="378" y="46" width="164" height="112" rx="10" fill="#0d141b" stroke="#e76624"/>
+            <circle cx="402" cy="70" r="10" fill="#e76624" fill-opacity=".18" stroke="#e76624"/><text x="402" y="74" text-anchor="middle" fill="#ffc09c" font-size="10">3</text>
+            <text x="420" y="74" fill="#e8eef5" font-size="12" font-weight="600">全词表软蒸馏</text>
+            <text x="392" y="100" fill="#8ea0b5" font-size="10">KL / JSD 对齐</text>
+            <text x="392" y="118" fill="#8ea0b5" font-size="10">context 提到 128K</text>
+            <text x="392" y="136" fill="#5f7288" font-size="9">教师：DeepSeek-V4-Flash</text>
+          </g>
+          <g class="stage" data-stage="3" tabindex="0" role="button" aria-label="阶段 4 全词表 OPD">
+            <rect x="560" y="46" width="164" height="112" rx="10" fill="#0d141b" stroke="#e76624"/>
+            <circle cx="584" cy="70" r="10" fill="#e76624" fill-opacity=".18" stroke="#e76624"/><text x="584" y="74" text-anchor="middle" fill="#ffc09c" font-size="10">4</text>
+            <text x="602" y="74" fill="#e8eef5" font-size="12" font-weight="600">Full-vocab OPD</text>
+            <text x="574" y="100" fill="#8ea0b5" font-size="10">on-policy 反向 KL</text>
+            <text x="574" y="118" fill="#8ea0b5" font-size="10">四角色轮换</text>
+            <text x="574" y="136" fill="#5f7288" font-size="9">prover/verifier/refiner/selector</text>
+          </g>
+          <g class="stage" data-stage="4" tabindex="0" role="button" aria-label="阶段 5 搜索 harness">
+            <rect x="742" y="46" width="164" height="112" rx="10" fill="#0d141b" stroke="#00a888"/>
+            <circle cx="766" cy="70" r="10" fill="#00a888" fill-opacity=".18" stroke="#00a888"/><text x="766" y="74" text-anchor="middle" fill="#9fe3c4" font-size="10">5</text>
+            <text x="784" y="74" fill="#e8eef5" font-size="12" font-weight="600">搜索 harness</text>
+            <text x="756" y="100" fill="#8ea0b5" font-size="10">generate → verify</text>
+            <text x="756" y="118" fill="#8ea0b5" font-size="10">→ refine → select</text>
+            <text x="756" y="136" fill="#5f7288" font-size="9">分数在这里被“买”出来</text>
+          </g>
+        </g>
+        <g stroke="#5f7288" stroke-width="1.2" marker-end="url(#arrowStage)">
+          <line x1="178" y1="102" x2="194" y2="102"/><line x1="360" y1="102" x2="376" y2="102"/>
+          <line x1="542" y1="102" x2="558" y2="102"/><line x1="724" y1="102" x2="740" y2="102"/>
+        </g>
+        <text x="460" y="196" text-anchor="middle" fill="#5f7288" font-size="10" font-family="monospace">点击任一阶段查看细节 · 64×B200 跑 OPD continuation · step-225 为最后稳定 checkpoint</text>
+        <g id="pochi-stage-detail">
+          <rect x="14" y="206" width="892" height="26" rx="7" fill="rgba(51,140,237,.08)" stroke="#243140"/>
+          <text x="26" y="223" fill="#8ea0b5" font-size="10" id="pochi-stage-text">阶段 1：把 OLMo 的身体放进 DeepSeek 的词表，并给注意力一个可学习的 sink。</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="grid-2-1" style="margin-top:16px">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">推理</span><h3>证明搜索：分数是 token 买出来的</h3></div>
+        <p>harness 把每道题当成一个小型锦标赛：先并行生成一批证明，再让模型自己验证，按验证结果挑出父代做 refine，最后用 selector 选一份提交。预算越高，搜索越宽、轮次越多。下面的数字直接来自论文的 compute 报告。</p>
+        <div class="budget-controls" role="group" aria-label="搜索预算">
+          <button class="pill b budget-btn" data-budget="medium">medium</button>
+          <button class="pill b budget-btn active" data-budget="high">high</button>
+          <button class="pill b budget-btn" data-budget="xhigh">xhigh</button>
+        </div>
+        <div class="meter-grid" id="pochi-meters">
+          <div class="meter"><div class="meter-k">每轮证明</div><div class="meter-v" id="m-proofs">64</div></div>
+          <div class="meter"><div class="meter-k">每份验证</div><div class="meter-v" id="m-verifs">32</div></div>
+          <div class="meter"><div class="meter-k">保留 top</div><div class="meter-v" id="m-top">16</div></div>
+          <div class="meter"><div class="meter-k">refine 父代 × 评审</div><div class="meter-v" id="m-refine">4 × 3</div></div>
+          <div class="meter"><div class="meter-k">轮次</div><div class="meter-v" id="m-rounds">8</div></div>
+          <div class="meter"><div class="meter-k">单题最坏输出</div><div class="meter-v" id="m-tokens">158M</div></div>
+        </div>
+        <div class="anim-readout" id="pochi-budget-note" aria-live="polite">
+          <div class="anim-readout-title">high · 实际 IMO 2026 口径</div>
+          <div class="anim-readout-body">6 题共 523.48M output / 158.41M prompt；验证占 76.2%。P1/P4/P5 一到两轮就停，P2/P3/P6 用满 8 轮。</div>
+        </div>
+        <p class="micro" style="margin-top:12px">medium / xhigh 的数字来自模型卡的预设表；token 数只有 high 有完整公开记录，其余为配置预算，不是实测。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">记分卡</span><h3>IMO 2026 逐题</h3></div>
+        <div class="score-grid" id="imo-score" aria-label="IMO 2026 逐题得分">
+          <div class="score-cell hit"><span class="p">P1</span><span class="s">7</span></div>
+          <div class="score-cell miss"><span class="p">P2</span><span class="s">0</span></div>
+          <div class="score-cell miss"><span class="p">P3</span><span class="s">0</span></div>
+          <div class="score-cell hit"><span class="p">P4</span><span class="s">7</span></div>
+          <div class="score-cell hit"><span class="p">P5</span><span class="s">7</span></div>
+          <div class="score-cell miss"><span class="p">P6</span><span class="s">0</span></div>
+        </div>
+        <div class="score-total"><b>21</b><span>/ 42</span></div>
+        <div class="score-scale" aria-hidden="true">
+          <div class="score-scale-track">
+            <span class="tick bronze" style="left:38.1%">铜 16</span>
+            <span class="tick silver" style="left:54.8%">银 23</span>
+            <span class="tick gold" style="left:69.0%">金 29</span>
+            <span class="marker" style="left:50%"></span>
+          </div>
+        </div>
+        <p class="micro">P2 几何、P3 组合、P6 数论是失分点；P6 最终答案写成 4048（正确 2112）。模型卡同时给出 IMO 2025 的 30/42（GPT-5.6-sol 评分），论文正文采用人类核验的 28/42。两者都是银牌区间。</p>
+      </div>
+    </div>
+
+    <div class="callout crit reveal" style="margin-top:16px">
+      <strong>怎么读这个 21/42：</strong>它是<strong>一次完整六题评测</strong>，不是从多次重跑里挑最好成绩拼出来的；但评分没有官方 markscheme，用的是“宽口径 IMO 标准”，且搜索是随机的——换一次运行，边界题可能变。
+      论文还给了两个诚实的对照：① 不做搜索、直接采样时，FM-Pochi 在 50 道新题上的 pass@50 是 40/50，底座 Olmo 是 23/50；② 只做约 30B token SFT 的对照也能拿 21/42。结论是：<strong>训练确实带来了提升，但“蒸馏/OPD 到底贡献多少”没有被干净隔离。</strong>
+    </div>
+  </section>
+
+  <!-- ================= ZAYA DEEP DIVE ================= -->
+  <section class="section" id="zaya">
+    <div class="section-head reveal">
+      <div class="section-num">05 / ZAYA1.5</div>
+      <div><h2>一次 forward，既验证上一批 token，又起草下一批</h2><p class="section-sub">扩散模型的速度来自“一次填很多 token”；质量来自“验证后才提交”。ZAYA1.5 把这两件事塞进同一遍计算。</p></div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-head"><span class="badge">动画</span><h3>自投机扩散解码：7 个草稿 + 16 个 mask 的画布</h3></div>
+      <p>每个 pass 携带两组位置：<strong>8 个因果验证位</strong>（1 个已提交 anchor + 7 个草稿）和 <strong>16 个 mask 画布位</strong>。验证位按自回归方式读取，逐个比对模型自己的 next-token 分布，遇到第一个拒绝就停；画布位彼此双向可见、但看不到未验证草稿，一次扩散出 16 个候选。接受 <code>A</code> 个草稿后，提交 <code>A+1</code> 个 token，画布从第 <code>A+1</code> 位之后取下一批 7 个草稿。</p>
+      <div class="diffusion-wrap">
+        <div class="diffusion-top">
+          <button class="btn primary" id="diff-play" type="button">播放一轮</button>
+          <button class="btn" id="diff-auto" type="button" aria-pressed="false">自动循环</button>
+          <span class="pill" id="diff-status">idle · 等待播放</span>
+        </div>
+        <div class="svg-scroll"><svg class="diagram" id="diff-svg" viewBox="0 0 920 250" role="img" aria-label="ZAYA1.5 单次 forward 的验证与起草画布动画"></svg></div>
+        <div class="diff-legend">
+          <span><i class="sw verified"></i>已验证 / 已提交</span>
+          <span><i class="sw draft"></i>草稿</span>
+          <span><i class="sw reject"></i>拒绝点</span>
+          <span><i class="sw canvas"></i>mask 画布</span>
+          <span><i class="sw predicted"></i>扩散预测</span>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:12px">
+        <div class="anim-readout" id="diff-readout" aria-live="polite">
+          <div class="anim-readout-title">一轮 = 1 次 forward</div>
+          <div class="anim-readout-body">草稿逐位验证；第一个拒绝之后全部丢弃；画布已经同时算好下一批候选。平均 2.2/7 个草稿被接受，提交 3.2 个 token。</div>
+        </div>
+        <div>
+          <dl class="kv">
+            <dt>验证位</dt><dd>8 个（1 anchor + 7 drafts），因果注意力</dd>
+            <dt>画布位</dt><dd>16 个 mask，block 内双向注意力</dd>
+            <dt>Markov head</dt><dd>rank-256，修正画布 logits，提高接受率</dd>
+            <dt>接受率</dt><dd>新文本约 2.6 token/pass；重复文本约 5；长重复约 7</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">结构</span><h3>底座没变，变的是“怎么训练它填 mask”</h3></div>
+        <p>ZAYA1.5 与 ZAYA1-8B 共用 40 层 <strong>compressed convolutional attention（CCA）</strong> + 每层 16 专家 top-1 MoE，hidden 2,048，词表 262,272。CCA 把局部卷积和压缩注意力结合，目的是在 131K 上下文下把 KV cache 压到 <strong>40 KiB/token</strong>（满上下文约 5GiB）。</p>
+        <ul class="insight-list">
+          <li><strong>训练三阶段：</strong>TiDAR 式继续预训练（next-token + 全掩码块交叉熵，块内双向）→ agentic 中间训练（repo 级代码、长会话）→ RL（先共享基线，再分推理/agent 专家，最后合并蒸馏）。</li>
+          <li><strong>草稿头是额外的：</strong>0.67B（输出层 + rank-256 Markov head），所以 checkpoint 是 9.5B，不是 8.8B。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">对比</span><h3>三种解码模式，输出分布相同</h3></div>
+        <div class="table-wrap mini">
+          <table>
+            <thead><tr><th>模式</th><th>每 pass 草稿</th><th>适用</th></tr></thead>
+            <tbody>
+              <tr><td><strong>single_forward</strong></td><td>7</td><td>低并发首选；画布搭验证的车</td></tr>
+              <tr><td><strong>double_forward</strong></td><td>15</td><td>高并发；多一次 mask pass</td></tr>
+              <tr><td><strong>autoregressive</strong></td><td>0</td><td>兼容路径；无加速</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="micro" style="margin-top:8px">三种模式都声明与自回归输出同分布；<code>draft_temperature_scale</code> 只影响接受率和速度，不影响分布。官方推荐 single_forward：低并发更快，高并发与 double 基本持平。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSED / TIERED ================= -->
+  <section class="section" id="closed">
+    <div class="section-head reveal">
+      <div class="section-num">06 / CLOSED &amp; TIERED</div>
+      <div><h2>闭源侧没有新旗舰，但“怎么发”变了</h2><p class="section-sub">一个产品全球上线，一个模型分级内测；真正的新闻是发布策略，不是参数。</p></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge gated">分级发布</span><h3>MiniMax MIM：把最强能力关进内测</h3></div>
+        <p>MiniMax 在 12-11 上线 <strong>MIM（MiniMax Internal Model）</strong>小范围内测。官方说法很直接：研发 M4 时发现模型在密码学等前沿研究上出现了超出预期的能力；公开版 M4 限制这些能力，内部版 MIM 保留，只给受信任的机构、企业和研究人员。</p>
+        <ul class="insight-list">
+          <li><strong>申请入口：</strong>国内企业 <code>platform.minimax.cn/activity/MIM_Companies_Institutions</code>；国内个人 <code>platform.minimax.cn/activity/MIM_Individual</code>。</li>
+          <li><strong>M4 本体：</strong>2.74T 总参 / 66B 激活，1M ctx，API 12-03 已可用；权重仍因安全评估延迟，没有 HF repo。</li>
+          <li><strong>定价：</strong>国内 ¥5 / ¥20 / ¥0.3（输入 / 输出 / 缓存读，每 M token）；海外 $0.80 / $3.10 / $0.05。</li>
+        </ul>
+        <p class="micro">“open-weight”在这里是承诺，不是已交付的 artifact；采购/评测时应以 HF 上是否存在可下载 checkpoint 为准。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge closed">产品</span><h3>Claude Duet：不是新模型，是 Opus 5.5 的“常驻打工人”</h3></div>
+        <p>Anthropic 的主动式工作 agent 结束研究预览，在 150+ 国家上线（EEA、英国、瑞士除外），Pro/Max/Ultra/Team 订阅免费使用，默认模型是 <strong>Claude Opus 5.5</strong>。它有自己的云电脑和浏览器，能在用户设备关机时继续跑邮件、日历、Slack 任务，早上给一份优先级简报。</p>
+        <ul class="insight-list">
+          <li><strong>产品指标：</strong>Marketplace 连接器约 15,000 个（预览期约 6,000）；需要审批的动作比预览期少约三分之一；支付和删除仍强制人工确认。</li>
+          <li><strong>为什么算进雷达：</strong>它是 agent 产品形态的风向标——模型能力不变，入口从“聊天框”变成“常驻后台”。</li>
+        </ul>
+        <p class="micro">体验渠道：Claude iOS / Android / Mac / Web；企业版仍需申请 private beta。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge pending">未发布</span><h3>GPT-6.3 “Astra”：源码闪现，官方否认</h3></div>
+        <p>12-11 白天，OpenAI Codex 企业页源码里短暂出现 <code>GPT-6.3 Astra</code> 与一个 <code>reasoning.persistent</code> 档位（排在 ultra 之后，号称可把无人值守任务时限自动延长到 12/24 小时），以及代号 <code>Orbit</code> 的远程/锁屏操作。内容当天下午被移除，OpenAI 否认发布，称只是扩大合作。</p>
+        <ul class="insight-list">
+          <li><strong>判断：</strong>没有模型卡、API 或权重，不算发布；但“persistent reasoning”这个产品方向值得关注。</li>
+          <li><strong>同日噪音：</strong>Brockman 演示 GPT-6.2 “Cyber” 找固件 0-day；属于能力演示，不是新模型。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">行业</span><h3>同一天的其他信号</h3></div>
+        <ul class="insight-list">
+          <li><strong>OpenAI o3 / o3-pro API 退役：</strong>12-11 正式关停，推荐迁移到 <code>gpt-5.6-sol</code>。老模型的生命周期开始以“季度”计。</li>
+          <li><strong>DeepSeek：</strong>V4.1 Flash 在 OpenRouter 周 token 份额约 30.6%；据报道在考虑对高风险权重加内部安全审查，并筹备科创板 IPO。</li>
+          <li><strong>Google：</strong>Gemini 4 模型进入 7 个第三方 coding 工具（OpenCode、Amp 等）的 30 天试点；Gemini Notebook 升级到 Gemini 4。</li>
+          <li><strong>Qwen-SVG：</strong>阿里把图像/视频/文本/音频统一表示成可编辑 SVG 代码，代码与技术报告已开源，但权重未放。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EVALS ================= -->
+  <section class="section" id="evals">
+    <div class="section-head reveal">
+      <div class="section-num">07 / EVALS</div>
+      <div><h2>评测反馈：数字、争议与可复现性</h2><p class="section-sub">厂商自测、独立复现、社区吐槽分开列；没有独立复现的数字一律标注。</p></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="chart-card reveal">
+        <div class="chart-head"><h3>FM-Pochi-32B vs 底座 / 教师</h3><span class="note">final-answer avg@8 · 厂商报告</span></div>
+        <svg class="chart" id="pochi-chart" viewBox="0 0 860 330" role="img" aria-label="FM-Pochi 与底座、教师在 AIME/HMMT 上的对比"></svg>
+        <div class="chart-legend">
+          <span class="key"><i class="swatch" style="background:#338ced"></i>FM-Pochi-32B</span>
+          <span class="key"><i class="swatch" style="background:#5f7288"></i>Olmo-3.1-32B-Think</span>
+          <span class="key"><i class="swatch" style="background:#e76624"></i>DeepSeek-V4-Flash (0423)</span>
+        </div>
+        <p class="micro" style="margin-top:8px">FM-Pochi 明显强于底座，但在纯最终答案上仍落后教师 DeepSeek-V4-Flash；它的差异化在证明题与搜索 harness，而不是 final-answer 刷分。</p>
+      </div>
+
+      <div class="chart-card reveal">
+        <div class="chart-head"><h3>ZAYA1.5-8B vs 3–4× 大的模型</h3><span class="note">16 项平均 · 厂商报告</span></div>
+        <svg class="chart" id="zaya-chart" viewBox="0 0 860 330" role="img" aria-label="ZAYA1.5 与同级/更大模型的 16 项平均对比"></svg>
+        <div class="chart-legend">
+          <span class="key"><i class="swatch" style="background:#00a888"></i>ZAYA1.5-8B-Diffusion</span>
+          <span class="key"><i class="swatch" style="background:#5f7288"></i>同级 / 更大基线</span>
+        </div>
+        <p class="micro" style="margin-top:8px">49.5 的平均分与 32B/3.6B 激活的 Nemotron 3.5 Lightning 持平；但长上下文 AA-LCR 57.7% 落后于更小的 Ling-3.0-Tiny（60.5%）和 Qwen3.5-4B（64.0%）。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal" style="margin-top:16px">
+      <table class="audit-table">
+        <thead><tr><th>模型</th><th>关键数字</th><th>谁测的</th><th>独立复现</th><th>主要争议 / 反馈</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>FM-Pochi-32B</strong></td>
+            <td>IMO 2026 21/42；ProofBench 66.4%；AIME 2025 85.42%</td>
+            <td>厂商 + 前 IMO 选手人工评分</td>
+            <td><span class="badge pending">部分</span> 评分记录与轨迹公开，但无第三方重跑</td>
+            <td>“人类专家”未公开身份细节；无官方 markscheme；搜索随机导致边界题不稳定；2025 分数 28 vs 30 两个口径</td>
+          </tr>
+          <tr>
+            <td><strong>ZAYA1.5-8B</strong></td>
+            <td>SWE-bench Verified 61.1%；16 项平均 49.5%；2.1×</td>
+            <td>Zyphra 自测 + vLLM 联合优化</td>
+            <td><span class="badge pending">未复现</span> 无第三方端到端复测</td>
+            <td>速度依赖专用 vLLM 镜像与 Blackwell/H200；HF Transformers 静默退化；GGUF 无加速；消费级 GPU 不在支持列表</td>
+          </tr>
+          <tr>
+            <td><strong>BİLGE-9B</strong></td>
+            <td>土耳其四测平均 59.29；GSM8K-TR 51.48</td>
+            <td>TÜBİTAK 自测</td>
+            <td><span class="badge open">有社区测试</span></td>
+            <td>社区测出 1.53 tokens/词（官方 1.4）；TurBLiMP 95.3% 但 2B 的 Kumru 也有 94.0%；base 模型被当 chat 用导致“失望”评价；官方 prompt 未公开</td>
+          </tr>
+          <tr>
+            <td><strong>Kanana-2-o</strong></td>
+            <td>韩语图像 74.1；韩语音频 65.6；KoOCRBench 93.36</td>
+            <td>Kakao 自测（52 项 / 6 类）</td>
+            <td><span class="badge pending">未复现</span></td>
+            <td>音频仅领先 0.3 分；MMLU 57.81 落后 LFM3-Omni-2B 的 61.43；非韩/英语言未评；无手机 runtime 与端侧延迟数据</td>
+          </tr>
+          <tr>
+            <td><strong>MiniMax M4</strong></td>
+            <td>Vals AI Index 61.65%；30 项中 27 项开放权重第一</td>
+            <td>厂商 + Vals AI</td>
+            <td><span class="badge pending">部分</span></td>
+            <td>输出 token 极多、TTFT 约 56.5s（always-on reasoning）；权重未发布；公开版能力被削弱</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= INSIGHTS ================= -->
+  <section class="section" id="insights">
+    <div class="section-head reveal">
+      <div class="section-num">08 / INSIGHTS</div>
+      <div><h2>五条 insight：开放、搜索、加速、主权、闸门</h2><p class="section-sub">把今天的发布放回趋势里看，真正变化的不是榜单，而是“能力如何被交付”。</p></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge blue">01</span><h3>“全开放”正在成为新的可信度货币</h3></div>
+        <p>FM-Pochi 的说服力不来自 21/42 这个数字，而来自<strong>可验证的时间线</strong>：权重在 IMO 2026 开赛前上传，论文公开每个阶段的 checkpoint、轨迹和评分。相比之下，“open-weight”只给权重，无法排除污染、无法定位能力来源。</p>
+        <p class="micro">趋势判断：数学/科研类模型会先走这条路；通用模型仍会保留数据与中间 checkpoint，因为它们是竞争壁垒。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge blue">02</span><h3>推理时搜索是“第二套 scaling law”，但有账单</h3></div>
+        <p>FM-Pochi 的 21/42 由 5.23 亿 output token 堆出来，76.2% 花在验证；单题最坏 1.58 亿 token。它证明了小模型 + 好 harness 可以越级，但也说明<strong>分数与成本必须一起报</strong>。</p>
+        <p class="micro">对应用的启示：把 verifier 当成一等公民；先问“验证一次多少钱”，再问“模型多大”。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge blue">03</span><h3>扩散解码从“研究 demo”进入“可部署”</h3></div>
+        <p>ZAYA1.5 的关键不是 2.1×，而是<strong>无损 + day-0 vLLM + 与自回归同一套采样参数</strong>。它把扩散模型的最大短板（质量/分布偏移）用“验证后提交”绕过，把最大优势（一次多 token）用“共享画布”压进单次 forward。</p>
+        <p class="micro">接下来要看：上游 vLLM 合入时间、消费级 GPU 支持、以及第三方在真实 agent 负载上的复测。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge blue">04</span><h3>主权模型的可信度取决于“说清楚哪些是自己的”</h3></div>
+        <p>BİLGE 的 9B 用 Qwen3 架构、27B 基于 Gemma 3 继续预训练，却被部分媒体包装成“完全国产”。Kanana 的“端侧”也缺少手机 runtime。两者的工程都扎实，但<strong>叙事跑在了事实前面</strong>。</p>
+        <p class="micro">评估主权模型时，先看 tokenizer/架构/config 的来源，再看“从零训练”的 token 数与算力披露。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge blue">05</span><h3>开放权重进入“分级 + 闸门”时代</h3></div>
+        <p>MiniMax 的 M4/MIM 双轨、DeepSeek 的安全审查传闻、此前的权重延迟，都指向同一件事：<strong>前沿能力越强，发布越像“许可审批”而不是“上传文件”</strong>。对下游来说，模型选型要加一条“可获得性风险”。</p>
+        <p class="micro">建议：关键业务同时保留一个“已落地的开放权重”和一个“API 备选”，不要把路线图押在未发布的 checkpoint 上。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge blue">06</span><h3>产品层：agent 从“被调用”变成“常驻”</h3></div>
+        <p>Claude Duet 的全球上线说明 agent 的形态在变：不是用户打开聊天框，而是后台常驻、主动巡检邮件/日历/Slack、必要时才请求审批。模型没变（Opus 5.5），变的是<strong>权限、连接器和审批边界</strong>。</p>
+        <p class="micro">这也是安全设计的重点：支付/删除强制人工确认，其余动作逐步降低审批率——自动化程度是被“信任”一点点买出来的。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DEPLOY ================= -->
+  <section class="section" id="deploy">
+    <div class="section-head reveal">
+      <div class="section-num">09 / DEPLOY</div>
+      <div><h2>想把它们跑起来，需要什么环境</h2><p class="section-sub">只写通用硬件/软件要求，不涉及任何特定机器的可行性判断。</p></div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="audit-table">
+        <thead><tr><th>模型</th><th>权重体积</th><th>最低可用配置</th><th>推荐配置</th><th>软件栈 / 注意事项</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>FM-Pochi-32B</strong></td>
+            <td>单份 BF16 约 64GB；完整仓库约 650GB（多 checkpoint）</td>
+            <td>1× 80GB（BF16，短上下文）</td>
+            <td>8× H200（论文口径，完整搜索约 18h24m）</td>
+            <td>必须用自带 harness 的 patched SGLang + Docker；未打 attention-sink 补丁会静默算错；可选 DFlash 草稿加速</td>
+          </tr>
+          <tr>
+            <td><strong>ZAYA1.5-8B</strong></td>
+            <td>19.1GB BF16（含 0.67B 草稿头）</td>
+            <td>1× 24GB（BF16 放得下，但快路径未验证消费卡）</td>
+            <td>1× B200 / H200 / GB200；AMD MI355X</td>
+            <td><code>vllm/vllm-openai:zaya</code> 镜像 + <code>--speculative-config '{"method":"single_forward"}'</code>；vLLM ≥0.36/nightly；KV 40KiB/token</td>
+          </tr>
+          <tr>
+            <td><strong>BİLGE-9B</strong></td>
+            <td>约 18GB BF16</td>
+            <td>24GB VRAM（官方最低）</td>
+            <td>48GB VRAM</td>
+            <td>Transformers / vLLM；base 模型需自己加 chat template，不要当 instruct 用</td>
+          </tr>
+          <tr>
+            <td><strong>BİLGE-27B</strong></td>
+            <td>约 55GB BF16</td>
+            <td>80GB VRAM（官方最低）</td>
+            <td>96GB+ VRAM</td>
+            <td>Gemma 3 架构；需接受 Gemma Terms + Bilge 附加条款</td>
+          </tr>
+          <tr>
+            <td><strong>Kanana-2-o-1.3B</strong></td>
+            <td>W4A16 1.16GB；BF16 约 3GB</td>
+            <td>1× 8GB GPU（BF16）</td>
+            <td>vLLM 0.34.0 + NVIDIA GPU（官方路径）</td>
+            <td>多模态输入需 <code>trust_remote_code</code>；社区 GGUF 仅文本；无手机 runtime</td>
+          </tr>
+          <tr>
+            <td><strong>MiniMax M4</strong></td>
+            <td>无公开权重</td>
+            <td>—</td>
+            <td>—</td>
+            <td>仅 API：MiniMax 开放平台 / OpenRouter / 百度模型市场；OpenAI、Anthropic 兼容接口</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout reveal" style="margin-top:14px">
+      <strong>环境侧的两个坑：</strong>① FM-Pochi 的 attention sink 不是“可选优化”，是权重数值的一部分；用 stock vLLM/SGLang 加载会得到错误输出，且不会报错。
+      ② ZAYA1.5 的加速只在专用 vLLM 镜像里生效；用 Transformers 加载会得到正确的文本，但没有 diffusion 快路径——测速度前先确认走了哪条路径。
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="section" id="sources">
+    <div class="section-head reveal">
+      <div class="section-num">10 / SOURCES</div>
+      <div><h2>来源与证据边界</h2><p class="section-sub">官方模型卡/论文优先；媒体只用于时间线与社区反馈。</p></div>
+    </div>
+
+    <div class="sources-grid">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge open">官方</span><h3>模型卡 / 论文 / 博客</h3></div>
+        <ul class="source-list">
+          <li><a href="https://huggingface.co/fieldsmodelorg/FM-Pochi-32B-IMO26" target="_blank" rel="noopener">HF: fieldsmodelorg/FM-Pochi-32B-IMO26</a></li>
+          <li><a href="https://arxiv.org/abs/2612.17241" target="_blank" rel="noopener">arXiv:2612.17241 · FM-Pochi-32B 技术报告</a></li>
+          <li><a href="https://github.com/fieldsmodelorg/AIMO-Proof-Pilot" target="_blank" rel="noopener">GitHub: AIMO-Proof-Pilot（harness / 评分记录）</a></li>
+          <li><a href="https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion" target="_blank" rel="noopener">HF: Zyphra/ZAYA1.5-8B-Diffusion</a></li>
+          <li><a href="https://www.zyphra.com/our-work/zaya1.5-8b-diffusion" target="_blank" rel="noopener">Zyphra: ZAYA1.5-8B-Diffusion blog</a></li>
+          <li><a href="https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion" target="_blank" rel="noopener">vLLM: ZAYA1.5 on vLLM</a></li>
+          <li><a href="https://www.minimax.cn/news/mim" target="_blank" rel="noopener">MiniMax: MIM 小范围内测公告</a></li>
+          <li><a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted" target="_blank" rel="noopener">Anthropic: Claude Duet 全球上线</a></li>
+          <li><a href="https://bilge.gov.tr" target="_blank" rel="noopener">BİLGE 官方下载站</a></li>
+          <li><a href="https://huggingface.co/kakaocorp/kanana-2-o-1.3b" target="_blank" rel="noopener">HF: kakaocorp/kanana-2-o-1.3b</a></li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">独立</span><h3>评测与社区反馈</h3></div>
+        <ul class="source-list">
+          <li><a href="https://emergent.sh/news/fm-pochi-32b-first-fully-open-model-earn-imo" target="_blank" rel="noopener">Emergent: FM-Pochi-32B 报道</a></li>
+          <li><a href="https://aiweekly.co/alerts/fm-pochi-32b-earns-imo-bronze-ships-full-training-stack" target="_blank" rel="noopener">AI Weekly: FM-Pochi bronze</a></li>
+          <li><a href="https://www.orcarouter.ai/zh-CN/blog/zaya1-5-8b-diffusion-vllm-recipe" target="_blank" rel="noopener">OrcaRouter: ZAYA1.5 vLLM 部署陷阱</a></li>
+          <li><a href="https://dev.to/paullovelace/kakaos-13b-kanana-2-o-sees-hears-and-runs-on-your-phone-it-beat-8b-and-9b-rivals-on-korean-i1p" target="_blank" rel="noopener">dev.to: Kanana-2-o 韩语评测</a></li>
+          <li><a href="https://tokenstrom.com/posts/bilge-checked-what-turkey-is-really-releasing-as-an-open-ai-model-toda/" target="_blank" rel="noopener">Tokenstrom: BİLGE 核查</a></li>
+          <li><a href="https://dev.to/kushoevskiv/i-tested-turkeys-new-open-weight-llm-on-launch-day-a-model-a-quarter-its-size-almost-matched-it-573h" target="_blank" rel="noopener">dev.to: BİLGE 发布日实测</a></li>
+          <li><a href="https://hwbusters.com/news/minimax-m4-weights-go-on-hold-as-the-lab-fences-off-its-codebreaking-skills-and-deepseek-weighs-the-same-move/" target="_blank" rel="noopener">Hardware Busters: M4 权重延迟</a></li>
+          <li><a href="https://www.lucienengelen.com/Blog-open-source-ai-daily-2026-12-11.dc.html" target="_blank" rel="noopener">Open Source AI Daily · 2026-12-11</a></li>
+          <li><a href="https://mmlong818.github.io/ai-pulse/zh/day/2026-12-11.html" target="_blank" rel="noopener">Uncle Cat AI Radar · 12-11</a></li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">复核</span><h3>被误传为 12-11 的发布</h3></div>
+        <ul class="source-list">
+          <li><a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B" target="_blank" rel="noopener">Mistral Large 4（2026-10-29 已开放权重）</a></li>
+          <li><a href="https://huggingface.co/tencent/WeMM-Embedding-Omni-9B" target="_blank" rel="noopener">WeMM-Embedding-Omni（12-09/10）</a></li>
+          <li><a href="https://github.com/meituan-longcat/LongCat-AudioDiT2" target="_blank" rel="noopener">LongCat-AudioDiT2（12-09/10，非 LLM）</a></li>
+          <li><a href="https://huggingface.co/mistralai" target="_blank" rel="noopener">Mistral Clipstral（11 月底–12 月初）</a></li>
+          <li><a href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">Gemini Transcribe（12-10）</a></li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">口径</span><h3>本报告的判断规则</h3></div>
+        <ul class="source-list">
+          <li><strong>发布：</strong>官方 blog / 论文 / 模型卡 / 权重首次公开可用；HF 创建时间只作预置证据。</li>
+          <li><strong>首发：</strong>不把“媒体集中报道日”当首发；旧模型重发会标“回声/旧闻”。</li>
+          <li><strong>评测：</strong>厂商自测与独立复现分开；没有独立复现的数字明确标注。</li>
+          <li><strong>环境：</strong>只写通用硬件/软件要求，不做特定机器的可行性判断。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout crit reveal" style="margin-top:16px">
+      <strong>事实核查备注：</strong>FM-Pochi 的 21/42 是厂商组织的人类专家评分，不是 IMO 官方成绩；论文明确说明没有官方 markscheme、搜索是随机的。ZAYA1.5、BİLGE、Kanana 的数字均为厂商自测，尚无第三方端到端复现。
+      价格、可用性、license 可能随地区与时间变化；MiniMax M4 权重在本文写作时仍不可下载。
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+        <p>公开信息整理与技术分析，不构成采购、投资或安全建议。单文件 HTML，无 CDN、无追踪。</p>
+      </div>
+      <div class="footer-meta">
+        <span>2026-12-11 · UTC+8</span>
+        <span>single-file HTML · self-contained SVG/CSS/JS</span>
+        <span><a href="../timeline.html">时间线</a> · <a href="../">日报索引</a></span>
+      </div>
+    </div>
+  </footer>
+</main>
