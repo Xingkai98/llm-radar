@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM 时间线 · 2026-12-01 → 2026-12-11</title>
-<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-11 的开源与闭源模型动态。">
+<title>LLM 时间线 · 2026-12-01 → 2026-12-12</title>
+<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-12 的开源与闭源模型动态。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -57,6 +57,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
     <div class="brand"><span class="mark"></span><span>LLM 雷达 · 时间线</span></div>
     <nav class="nav">
       <a href="./">日报索引</a>
+      <a href="2026-12-12/">12-12 日报</a>
       <a href="2026-12-11/">12-11 日报</a>
       <a href="2026-12-10/">12-10 日报</a>
       <a href="2026-12-09/">12-09 日报</a>
@@ -67,15 +68,15 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
   </header>
 
   <section class="hero">
-    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-11</div>
-    <h1>十一天，<span class="grad">开放开始分层</span></h1>
-    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-09 是 LingDT 与 BerryLM OS 两条专用开放权重；12-10 没有通用旗舰，只有 Grafana O11y-1 Flash 与 Gavel-1 决策头；12-11 出现两条真正的新路线：FM-Pochi-32B 把“开放”推进到训练数据/checkpoint/推理轨迹全给，并在 IMO 2026 拿 21/42；ZAYA1.5-8B-Diffusion 用单次 forward 完成起草+验证，解码 2.1×。同一天，MiniMax 把 M4 的前沿能力分级，内部版 MIM 只给受审机构。时间线按 Asia/Shanghai 日期归档，每天 03:00 后更新。</p>
+    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-12</div>
+    <h1>十二天，<span class="grad">旗舰开始卖时间</span></h1>
+    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-10 没有通用旗舰，只有 Grafana O11y-1 Flash 与 Gavel-1 决策头；12-11 是 FM-Pochi-32B 的全栈开放与 ZAYA1.5 的自投机扩散；12-12 则分成两条线：OpenAI GPT-6.3 Astra 用 persistent 24h 与原生音视频把旗舰推向“任务小时”，Thinking Machines Inkling 2 Mini Base 用 24 层权重跑 48 层的循环 MoE 开放了一个研究基座。同一天 Nex N3 在上海创智学院活动亮相（权重 12-08 已开），Ai2 预告下一代 72.6B OLMo（2027 年初）。时间线按 Asia/Shanghai 日期归档，每天 03:00 后更新。</p>
     <div class="stats">
-      <span><b>11</b> 天</span>
-      <span><b>42+</b> 个模型/事件</span>
-      <span><b>21</b> 个开源/开放权重</span>
-      <span><b>9</b> 个闭源/API/产品</span>
-      <span><b>2</b> 个 12-11 真·新开放权重 LLM</span>
+      <span><b>12</b> 天</span>
+      <span><b>50+</b> 个模型/事件</span>
+      <span><b>22</b> 个开源/开放权重</span>
+      <span><b>11</b> 个闭源/API/产品</span>
+      <span><b>1</b> 个 12-12 真·新开放权重基座</span>
     </div>
   </section>
 
@@ -240,7 +241,23 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
       </div>
     </section>
 
-    <section class="day today" data-day="12-11">
+    <section class="day today" data-day="12-12">
+      <div class="date"><b>12-12</b>周六</div>
+      <div>
+        <div class="col-head">发布 / 可用</div>
+        <article class="ev open"><div class="tags"><span class="tag g">Apache 2.0</span><span class="tag">26.4B / 5.4B</span><span class="tag">looped MoE</span></div><h3>Inkling 2 Mini Base</h3><p>Thinking Machines 开放 Inkling 2 Mini 的预训练基座：24 层 decoder，中间 12 层（6–17）共享权重跑 3 遍，等效 48 次层应用；每层 8/128 experts，无 shared expert；26.4B 总参、3.4B/单 pass、5.4B/三 pass 并集；约 20GB NVFP4/MXFP8，1× DGX Spark / 32GB+ VRAM；512K 训练窗口；无 SFT/RL、无 benchmark。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">活动亮相</span><span class="tag">266B / 13.8B</span><span class="tag y">权重 12-08</span></div><h3>Nex N3-266B-Base</h3><p>上海创智学院“创享日”展示从零训练的 266B/13.8B 原生 agentic 基座；15.8T token、1M ctx、43 层（3 dense + 40 MoE）、256 routed + 1 shared、6 experts/token；自测 6 项 agent 基准 5 项第一。不是 12-12 首发。</p></article>
+      </div>
+      <div>
+        <div class="col-head">闭源 / 注意力</div>
+        <article class="ev closed"><div class="tags"><span class="tag o">闭源旗舰</span><span class="tag">persistent 24h</span><span class="tag">原生音视频</span></div><h3>GPT-6.3 Astra</h3><p>ChatGPT / Codex / API <code>gpt-6.3-astra</code>；约 1.05–1.1M ctx、128K output；$8/$40，&gt;272K 输入按 $16/$60；persistent 模式以 deadline 取代 effort，最长 24h；官方数学研究 67.3→78.5%、KernelGen 60.8→76.5%；AA 指数 64（#2）、$6.13/任务。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">系统卡</span><span class="tag">Cyber Critical</span><span class="tag y">autonomy 退步</span></div><h3>GPT-6.3 安全账本</h3><p>Chrome renderer exploit 90%（6.2 为 60%），Cyber 达 Critical；Respecting Warnings 违规 17.4→29.3%，AgentReplay 12.30→30.25%；多轮越狱抵抗 80.9→88.4%；私密推理提取 1.25%。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">未发布</span><span class="tag">72.6B / 4.1B</span><span class="tag">2027 初</span></div><h3>下一代 OLMo 预览</h3><p>Ai2 12-10 博客：72.6B total / 4.1B active，8/256 routed + shared expert；3072×TPU v4、14T token、17.8 天；7:1 Kimi Delta Attention 混合；初步效果不输 Olmo 3 32B，训练算力约少 70%。目标 2027 年初发布。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">生态回声</span><span class="tag">Qwen4</span><span class="tag">M4 delay</span></div><h3>Qwen4 本地热 / M4 权重仍延迟</h3><p>Qwen4-35B-A3B 12-04 已开源，12-12 的量化与 3060/4070 Ti 部署帖是生态热度；MiniMax M4 API 12-03 可用，权重仍在安全评估后延迟。</p></article>
+      </div>
+    </section>
+
+    <section class="day" data-day="12-11">
       <div class="date"><b>12-11</b>周五</div>
       <div>
         <div class="col-head">发布 / 可用</div>
@@ -271,7 +288,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
 
   <footer class="footer">
     <div>LLM 雷达 · 公开信息整理，不构成采购/投资建议。</div>
-    <div class="mono">last updated 2026-12-12 03:30 UTC+8 · single-file HTML</div>
+    <div class="mono">last updated 2026-12-13 03:30 UTC+8 · single-file HTML</div>
   </footer>
 </div>
 <script>

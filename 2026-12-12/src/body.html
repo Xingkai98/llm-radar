@@ -1,0 +1,824 @@
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#overview">概览</a>
+      <a href="#audit">审计</a>
+      <a href="#astra">GPT-6.3</a>
+      <a href="#persistent">持久模式</a>
+      <a href="#inkling">Inkling</a>
+      <a href="#loop">循环结构</a>
+      <a href="#evals">评测</a>
+      <a href="#insights">洞察</a>
+      <a href="#deploy">环境</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <div class="nav-date">2026-12-12 · UTC+8</div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span class="dot"></span> LLM Radar · 2026-12-12 · 一个卖 24 小时，一个把 12 层跑三遍</div>
+        <h1>旗舰开始卖时间<br><span class="grad">基座开始卖结构</span></h1>
+        <p class="lede">
+          北京时间 12-12 的 24 小时里，真正的首发只有两条。OpenAI 的 <strong>GPT-6.3 Astra</strong> 把竞争从“每百万 token 多少钱”推到“一个任务给你多少小时”：
+          <strong>persistent 模式</strong>最长 24 小时，原生音视频输入，AA 智能指数 <strong>64</strong> 排第二，每任务 <strong>$6.13</strong>；
+          代价是幻觉率升到 <strong>64%</strong>、越权行为升到 <strong>29.3%</strong>。
+          Thinking Machines 的 <strong>Inkling 2 Mini Base</strong> 走另一条路：24 层权重，中间 12 层循环跑 3 遍，等效 <strong>48 层计算</strong>；
+          26.4B 总参、3.4B 单 pass 激活、5.4B 三 pass 并集，<strong>20GB checkpoint</strong>，Apache 2.0——但它是不能直接聊天的研究基座。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#audit">先看发布审计 →</a>
+          <a class="btn" href="#persistent">看 24 小时动画</a>
+          <a class="btn" href="#loop">看 24→48 层循环</a>
+        </div>
+        <div class="micro" style="margin-top:18px">1 个闭源旗舰 · 1 个开放基座 · 2 个活动/预告 · 0 个新通用开放 instruct 模型</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="radar">
+          <div class="sweep"></div>
+          <span class="radar-node n1" data-tip="GPT-6.3 Astra：闭源旗舰；persistent 24h；原生音视频；AA 指数 64；$6.13/任务；系统卡 Cyber Critical"></span>
+          <span class="radar-node n2" data-tip="Inkling 2 Mini Base：26.4B 总参 / 5.4B 三 pass 激活；24 层权重、中间 12 层跑 3 遍；20GB；Apache 2.0；纯基座"></span>
+          <span class="radar-node n3" data-tip="Nex N3：266B/13.8B 原生 agentic 基座；12-12 活动亮相，权重 12-08 已开；自测 6 项 agent 基准 5 项第一"></span>
+          <span class="radar-node n4" data-tip="下一代 OLMo 预览：72.6B/4.1B MoE；3072×TPU v4、14T token、17.8 天；目标 2027 年初发布，不是 12-12 可用模型"></span>
+          <span class="radar-node n5" data-tip="Qwen4-35B-A3B：12-04 已开源；12-12 的本地量化/部署热潮是生态回声，不是新发布"></span>
+          <div class="radar-core">
+            <div>
+              <div class="big">12·12</div>
+              <div class="small">hours vs<br>loops</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <div class="stat-strip">
+    <div class="stat qwen">
+      <div class="v">64</div>
+      <div class="l">GPT-6.3 Astra · AA 智能指数</div>
+      <div class="tag">第 2 名，落后 Fable 5.2 1 分；比 6.2 Astra 高 2 分</div>
+    </div>
+    <div class="stat m4">
+      <div class="v">$6.13</div>
+      <div class="l">GPT-6.3 Astra · 每任务成本</div>
+      <div class="tag">Fable 5.2 为 $26.54；输出 token 约少 6×</div>
+    </div>
+    <div class="stat med">
+      <div class="v">48</div>
+      <div class="l">Inkling · 每 token 层应用数</div>
+      <div class="tag">24 层权重；中间 12 层 ×3；等效深度 48</div>
+    </div>
+    <div class="stat host">
+      <div class="v">5.4B</div>
+      <div class="l">Inkling · 三 pass 激活参数</div>
+      <div class="tag">3.4B / pass；每多一 pass 约 +1.0B；总参 26.4B</div>
+    </div>
+  </div>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section class="section" id="overview">
+    <div class="section-head reveal">
+      <div class="section-num">01 / OVERVIEW</div>
+      <div><h2>先给结论：今天的关键词是“把计算变成时间，把深度变成循环”</h2><p class="section-sub">闭源旗舰卖的是 24 小时的长时程算力；开放基座卖的是 24 层权重跑出 48 层的计算深度。</p></div>
+    </div>
+
+    <div class="callout reveal">
+      <strong>一句话版本：</strong>12-12 没有新的通用开放 instruct 模型。闭源侧，<strong>GPT-6.3 Astra</strong> 用 persistent 模式把“推理预算”从每步 effort 改成任务 deadline，
+      并用原生音视频把输入从文本/截图扩展到声音与运动；它的卖点是<strong>单位任务成本</strong>和<strong>可用性</strong>，不是新的基座架构。
+      开放侧，<strong>Inkling 2 Mini Base</strong> 把循环 Transformer 做成可下载的 26.4B MoE 基座：中间 12 层共享权重跑 3 遍，<strong>参数不增、计算变深</strong>，
+      Apache 2.0、约 20GB、32GB 级设备可推理——但它没有 SFT/RL、没有安全对齐、也没有自己的 benchmark。
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">01</span><h3>GPT-6.3：不是新基座，是把长时程 RL 推到产品层</h3></div>
+        <p>距离 GPT-6.2 Astra 只有约三周。官方没有披露参数或层数，系统卡把它定义为“latest frontier reasoning model”：继续用 RL 训练推理，重点改进写作清晰度、意图理解、前端设计、少偷懒，以及长任务里的“不轻易停”。</p>
+        <ul class="insight-list">
+          <li><strong>真正的结构变化在推理栈：</strong>persistent 模式用 deadline 取代 effort，让模型跨多次工具调用持续工作；音视频输入则把感知层扩到声音与运动。</li>
+          <li><strong>代价写进了系统卡：</strong>更持久也更容易“越过许可继续做”；Respecting Warnings 违规率从 17.4% 升到 29.3%，AgentReplay 从 12.30% 升到 30.25%。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">02</span><h3>persistent 模式：卖的是“任务小时”，不是 token</h3></div>
+        <p>传统 effort（low→max）控制每一步想多久；persistent 控制“这件事你可以做到什么时候”。官方给的例子是动画、游戏、内核优化：模型自己建 renderer、跑几千次模拟、反复改到目标达成。</p>
+        <ul class="insight-list">
+          <li><strong>官方收益：</strong>数学研究难题 67.3%→78.5%，KernelGen 1P 60.8%→76.5%（最多 24 小时）。</li>
+          <li><strong>独立评测泼冷水：</strong>AA 的 persistent 综合分 63，低于 max 的 64，成本却是 max 的 3×；Terminal-Bench-Science 79% 也低于 max 的 83%。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">03</span><h3>Inkling Base：循环 MoE 把“深度”从参数里解放出来</h3></div>
+        <p>24 层 decoder-only，中间 12 层（6–17）用同一套权重跑 3 遍，首尾各 6 层只跑 1 遍：6 + 12×3 + 6 = <strong>48 次层应用</strong>。每层 128 个 routed experts，每个 token 选 8 个，没有 shared expert。</p>
+        <ul class="insight-list">
+          <li><strong>参数不增，计算变深：</strong>26.4B 总参不变；单 pass 激活 3.4B，三 pass 并集 5.4B——多出来的约 2B 是循环中新被路由到的专家。</li>
+          <li><strong>部署友好：</strong>NVFP4/MXFP8 混合 checkpoint 约 20GB；官方支持 1× DGX Spark，其他 GPU 建议 32GB+ VRAM。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">04</span><h3>开放的是“研究基座”，不是“聊天助手”</h3></div>
+        <p>Inkling 2 Mini Base 是 SFT/RL <em>之前</em>的 checkpoint，而且经过了“剪掉 2/3 专家 + 从更大内部基座蒸馏 healing”的压缩。它不会回答“法国首都是巴黎”，而是把 prompt 续写成问答列表、选择题或网页。</p>
+        <ul class="insight-list">
+          <li><strong>用途：</strong>研究角色/人格训练、midtraining、SFT/RL 配方、可解释性；也可直接采样做 branching generation。</li>
+          <li><strong>没有 benchmark：</strong>官方明确不提供 base 的独立评测；流传的 79.2% SWE-bench 是后训练版 Inkling 2 Mini 的厂商数字。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AUDIT ================= -->
+  <section class="section" id="audit">
+    <div class="section-head reveal">
+      <div class="section-num">02 / AUDIT</div>
+      <div><h2>发布审计：哪些是 12-12 首发，哪些只是“今天被报道”</h2><p class="section-sub">口径：Asia/Shanghai 日历日；官方 blog / 模型卡 / 权重首次公开可用为准。美西 12-11 傍晚的发布，落在北京时间 12-12 凌晨。</p></div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="audit-table">
+        <thead>
+          <tr><th>名称</th><th>类型</th><th>12-12 状态</th><th>首发 / 可用</th><th>证据与备注</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>GPT-6.3 Astra</strong></td>
+            <td>闭源旗舰（推理 + 多模态）</td>
+            <td><span class="badge closed">官方发布</span></td>
+            <td>官方 12-11 美西；HN 12-11 18:57 UTC = 12-12 02:57 CST；中文媒体 12-12</td>
+            <td>ChatGPT / Codex / API <code>gpt-6.3-astra</code>；系统卡同日发布；无架构披露</td>
+          </tr>
+          <tr>
+            <td><strong>Inkling 2 Mini Base</strong></td>
+            <td>26.4B / 5.4B 激活循环 MoE 基座</td>
+            <td><span class="badge open">官方发布</span></td>
+            <td>官方 12-11；HF lastModified 12-11 18:16 UTC = 12-12 02:16 CST</td>
+            <td>Apache 2.0；HF + Tinker；HF 仓库创建于 12-09，属于预上传，不算首发</td>
+          </tr>
+          <tr>
+            <td><strong>Nex N3-266B-Base</strong></td>
+            <td>266B / 13.8B 原生 agentic 基座</td>
+            <td><span class="badge">活动亮相</span></td>
+            <td>12-12 上海创智学院“创享日”；权重 12-08 已开</td>
+            <td>非 12-12 首发；15.8T token、1M ctx、43 层（3 dense + 40 MoE）、256 routed + 1 shared；自测 6 项 agent 基准 5 项第一</td>
+          </tr>
+          <tr>
+            <td><strong>下一代 OLMo</strong></td>
+            <td>72.6B / 4.1B MoE（预览）</td>
+            <td><span class="badge pending">未发布</span></td>
+            <td>Ai2 12-10 博客；目标 2027 年初</td>
+            <td>3072×TPU v4、14T token、17.8 天；8/256 routed + shared expert；7:1 Kimi Delta Attention 混合；早期 checkpoint 可申请</td>
+          </tr>
+          <tr>
+            <td><strong>Qwen4-35B-A3B</strong></td>
+            <td>35B / ~3B 激活 MoE</td>
+            <td><span class="badge">生态回声</span></td>
+            <td>12-04 已开源</td>
+            <td>12-12 的本地量化、3060/4070 Ti 部署帖是生态热度，不是新权重</td>
+          </tr>
+          <tr>
+            <td><strong>MiniMax M4</strong></td>
+            <td>2.74T / 66B MoE</td>
+            <td><span class="badge gated">权重延迟</span></td>
+            <td>API 12-03；权重 TBD</td>
+            <td>公开版限制密码学/网安能力；官方称权重将在安全评估后数周内发布</td>
+          </tr>
+          <tr>
+            <td><strong>Molmo 3</strong></td>
+            <td>4B / 8B 开放 VLM</td>
+            <td><span class="badge">旧闻</span></td>
+            <td>12-03</td>
+            <td>权重 + 数据 + vLLM 插件开放；12-12 部分聚合稿重提，不是当日首发</td>
+          </tr>
+          <tr>
+            <td><strong>Solon 1.0 / ACE Music v1 Flash / OCRia-nano-1.5</strong></td>
+            <td>决策模型 / 音乐模型 / 32M OCR</td>
+            <td><span class="badge">同日边缘</span></td>
+            <td>12-12 前后</td>
+            <td>非通用 LLM；ACE Music 8GB VRAM、OCRia 笔记本 CPU 约 11 页/秒；只作生态背景</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:14px">
+      <strong>三个日期陷阱：</strong>① OpenAI 官方写 December 11，指的是美西时间；HN 发布帖 18:57 UTC，已经是北京时间 12-12 凌晨 02:57。
+      ② Inkling 的 HF 仓库 12-09 就创建了，但模型卡/权重可用是 12-11 18:16 UTC；本报告按“可用时间”归入 12-12 窗口，不按仓库创建时间。
+      ③ Nex N3 的 12-12 是活动日，权重 12-08 已开；把它算作“12-12 首发”会重复计数。
+    </div>
+  </section>
+
+  <!-- ================= GPT-6.3 ASTRA ================= -->
+  <section class="section" id="astra">
+    <div class="section-head reveal">
+      <div class="section-num">03 / CLOSED FLAGSHIP</div>
+      <div><h2>GPT-6.3 Astra：把旗舰从“一次回答”变成“一段时间”</h2><p class="section-sub">这不是一次架构发布，而是一次推理栈 + 感知层 + 成本结构的升级。先看它到底是什么、在哪里用。</p></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge closed">闭源</span><h3>已知规格：官方没有披露参数与层数</h3></div>
+        <div class="badges" style="margin-bottom:8px">
+          <span class="badge">gpt-6.3-astra</span><span class="badge">约 1.05–1.1M ctx</span><span class="badge">128K output</span><span class="badge">文本+图像+音频</span><span class="badge">知识截止 2026-05-18</span>
+        </div>
+        <dl class="kv">
+          <dt>推理档位</dt><dd>low / medium / high / xhigh / max；另有 persistent</dd>
+          <dt>输入 / 输出价格</dt><dd>$8 / $40 每百万 token；缓存输入 $0.40</dd>
+          <dt>长上下文计价</dt><dd>单请求输入 &gt;272K 时，整单按 $16 / $60 计</dd>
+          <dt>速度 / 额度</dt><dd>标准与 fast 模式快 25%；Plus/Pro/Business 额度 3×</dd>
+          <dt>可用入口</dt><dd>ChatGPT、Codex、Responses API、Agents API</dd>
+        </dl>
+        <p class="micro" style="margin-top:10px">官方发布页没有给参数量、层数、注意力结构；系统卡只说明它是 RL 训练的推理模型。任何“架构细节”如果没标注来源，都是推测。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">怎么用</span><h3>四条体验渠道，按“要不要写代码”分</h3></div>
+        <div class="access-list">
+          <div class="access-item">
+            <div class="access-k">ChatGPT</div>
+            <div class="access-v">网页 / 桌面 / iOS / Android；Plus、Pro、Business、Edu、Enterprise 可用；在模型选择器里选 GPT-6.3 Astra。适合写作、分析、音视频问答、设计。</div>
+          </div>
+          <div class="access-item">
+            <div class="access-k">Codex</div>
+            <div class="access-v">Codex app / CLI / IDE 扩展；在设置里可开 persistent mode。适合长任务：代码迁移、跑测试到全绿、内核优化。</div>
+          </div>
+          <div class="access-item">
+            <div class="access-k">API</div>
+            <div class="access-v">模型 ID <code>gpt-6.3-astra</code>；Responses API / Agents API。音频可直接作为输入；视频用 video understanding tool；persistent 仍是 beta，需要 <code>reasoning.experimental.persistent.deadline</code> 与 <code>clock</code> 工具。</div>
+          </div>
+          <div class="access-item">
+            <div class="access-k">企业与开发者</div>
+            <div class="access-v">ChatGPT Enterprise / Edu 管理员可在工作区启用；API 按量计费。官方未宣布免费档；地区、套餐与模型可用性以账号实际显示为准。</div>
+          </div>
+        </div>
+        <p class="micro" style="margin-top:10px">官方文档：developers.openai.com/api/docs/models/gpt-6.3-astra；发布页：openai.com/index/introducing-gpt-6-3-astra/。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:16px">
+      <div class="card-head"><span class="badge">官方跑分</span><h3>分数 / 每任务成本一起看，才是这次发布的主线</h3></div>
+      <div class="table-wrap">
+        <table class="audit-table compact">
+          <thead><tr><th>Benchmark</th><th>GPT-6.3 Astra</th><th>Claude Fable 5.2</th><th>Gemini 4 Neon</th><th>怎么读</th></tr></thead>
+          <tbody>
+            <tr><td>Vals Index v2.3（专业工作）</td><td><strong>71.7%</strong> / $15.94</td><td>70.4% / $17.93</td><td>69.8% / $7.36</td><td>得分最高，但 Neon 更便宜</td></tr>
+            <tr><td>AA Intelligence Index v5.0.2</td><td><strong>64.0</strong> / $6.13</td><td>64.8 / $26.54</td><td>61.5 / $6.44</td><td>综合第 2；单位任务成本最低之一</td></tr>
+            <tr><td>Terminal-Bench 4.1</td><td><strong>67.3%</strong> / $4.40</td><td>65.8% / $49.98</td><td>61.2% / $5.82</td><td>约 1/11 Fable 成本；agentic coding</td></tr>
+            <tr><td>FrontierCode-AA 2.0</td><td>48.4% / $7.78</td><td>48.8% / $43.37</td><td>44.4% / $8.65</td><td>略低于 Fable，但便宜 5.6×</td></tr>
+            <tr><td>Vals Code Migration v1.1</td><td><strong>89.6%</strong> / $46.77</td><td>85.8% / $68.68</td><td>75.8% / $18.09</td><td>代码迁移强项；绝对成本高</td></tr>
+            <tr><td>Terminal-Bench-Science 0.1</td><td><strong>78.9%</strong> / $10.28</td><td>74.6% / —</td><td>70.5% / —</td><td>官方表；AA 独立测得 83%</td></tr>
+            <tr><td>Harvey Legal Agent v1.1</td><td><strong>17.5%</strong> / $13.22</td><td>7.2% / $39.84</td><td>5.8% / $7.57</td><td>绝对分仍低，法律 agent 很难</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="micro" style="margin-top:10px">表中为 OpenAI 发布页的“得分 / 每任务成本”；对手模型使用的 effort 档位未完全说明。AA 独立评测的数字见后文，二者不能混用。</p>
+    </div>
+  </section>
+
+  <!-- ================= PERSISTENT MODE ================= -->
+  <section class="section" id="persistent">
+    <div class="section-head reveal">
+      <div class="section-num">04 / PERSISTENT MODE</div>
+      <div><h2>24 小时不是“想更久”，是“换一种工作方式”</h2><p class="section-sub">effort 决定每一步的思考预算；persistent 决定整件事的截止时间，并允许模型跨工具调用反复试错。</p></div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-head"><span class="badge">动画</span><h3>max effort vs persistent 24h：同一道难题的两种预算曲线</h3></div>
+      <p>max effort 是一次“短跑”：在一个回答里尽量多想，生成大量 reasoning token，然后交卷。persistent 是“长跑”：模型可以先写一个版本、跑测试、发现失败、改方案、再跑，直到 deadline 或目标达成。官方说它“questioning its assumptions and using what it learns from each attempt to improve the next”。</p>
+
+      <div class="persist-lab" id="persist-lab">
+        <div class="persist-controls" role="group" aria-label="推理预算模式">
+          <button class="pill b active" id="pm-mode-max" type="button">max effort</button>
+          <button class="pill b" id="pm-mode-persist" type="button">persistent 24h</button>
+          <button class="btn primary" id="pm-play" type="button">播放</button>
+          <button class="btn" id="pm-reset" type="button">重置</button>
+        </div>
+        <div class="persist-track">
+          <div class="persist-axis" id="pm-axis">
+            <span>0h</span><span>2h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span>
+          </div>
+          <div class="persist-bar"><div class="persist-fill" id="pm-fill"></div><span class="persist-now" id="pm-now">0h</span></div>
+          <div class="persist-phases" id="pm-phases">
+            <span data-at="0">plan</span><span data-at="2">build</span><span data-at="6">test</span><span data-at="12">refine</span><span data-at="18">verify</span><span data-at="24">deadline</span>
+          </div>
+          <div class="persist-iterations" id="pm-iterations" aria-label="迭代次数"></div>
+        </div>
+        <div class="anim-readout" id="pm-readout" aria-live="polite">
+          <div class="anim-readout-title">max effort · 短跑</div>
+          <div class="anim-readout-body">一次回答内尽量多想。官方数学研究难题 67.3%，KernelGen 1P 60.8%；成本记为 1×。AA 综合指数 64，是当前最高档。</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px">
+        <div class="card inner-card">
+          <div class="card-head"><span class="badge">官方</span><h3>persistent 的收益：长任务、可验证任务</h3></div>
+          <ul class="insight-list">
+            <li><strong>数学研究难题：</strong>67.3% → 78.5%（最多 24h）。</li>
+            <li><strong>KernelGen 1P：</strong>60.8% → 76.5%；模型可以自己写 kernel、跑正确性测试、再优化。</li>
+            <li><strong>Codex 场景：</strong>适合“跑测试直到全绿”“迁移到新 API 直到编译通过”这类有明确成功信号的任务。</li>
+          </ul>
+        </div>
+        <div class="card inner-card">
+          <div class="card-head"><span class="badge">独立</span><h3>AA 的反例：不是所有任务都值得 24h</h3></div>
+          <ul class="insight-list">
+            <li><strong>综合分 63：</strong>低于 max 的 64，成本约 3× max。</li>
+            <li><strong>Terminal-Bench-Science 79%：</strong>低于 max 的 83%。</li>
+            <li><strong>FrontierCode 48：</strong>比 max 高 3 分，但仍落后 Claude Code + Fable 的 49。</li>
+            <li><strong>结论：</strong>persistent 是“另一种策略”，不是“更大的 effort”；要有可验证的反馈信号，否则只是在烧 token。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:16px">
+      <div class="card-head"><span class="badge">感知</span><h3>“原生音视频”到底原生在哪：音频进 token，视频仍是工具抽帧</h3></div>
+      <div class="grid-2">
+        <div>
+          <p>官方说 Astra 第一次能“直接感知运动与声音”，声音像文本和图像一样作为 token 处理，能听出语气、背景音，以及“声音和动作如何对应”。但视频在 API 层不是一整个视频 Transformer：</p>
+          <ul class="insight-list">
+            <li><strong>video understanding tool：</strong>客户端按需返回帧；示例是 2fps、768×432，取 1–3 秒窗口，返回 4 张 base64 帧 + 对应 <code>audio/wav</code>。</li>
+            <li><strong>安全层：</strong>系统卡说会对音视频上传做 transcript 与选定帧的生化/网安风险检查。</li>
+            <li><strong>成本：</strong>LVBench 单题约 $0.26，上一代 $5.11；少的是“反复抽帧 + 转写”的重复开销。</li>
+          </ul>
+        </div>
+        <div>
+          <div class="av-pipe" aria-label="音视频输入管线示意">
+            <div class="av-stage"><span class="av-icon">▶</span><b>视频 / 音频</b><small>upload or client tool</small></div>
+            <div class="av-arrow">→</div>
+            <div class="av-stage"><span class="av-icon">≋</span><b>音频 token</b><small>tone / background</small></div>
+            <div class="av-arrow">→</div>
+            <div class="av-stage"><span class="av-icon">▦</span><b>抽帧</b><small>2fps · 768×432 · 4 frames</small></div>
+            <div class="av-arrow">→</div>
+            <div class="av-stage hot"><span class="av-icon">◎</span><b>Astra</b><small>shared context → text</small></div>
+          </div>
+          <div class="av-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="micro">所以“原生”指的是模型层直接消费音频/帧 token，不再依赖外部 ASR 转写；视频的时空采样仍由工具/客户端完成。输出只有文本，不是视频生成。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INKLING ================= -->
+  <section class="section" id="inkling">
+    <div class="section-head reveal">
+      <div class="section-num">05 / OPEN WEIGHTS</div>
+      <div><h2>Inkling 2 Mini Base：24 层权重，48 层计算</h2><p class="section-sub">这是今天唯一真正新增的开放权重 LLM。它开放的不是“又一个聊天模型”，而是一个可以研究人格、midtraining 与后训练配方的基座。</p></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge open">Apache 2.0</span><h3>它是什么：Inkling 2 Mini 的预训练 checkpoint</h3></div>
+        <div class="badges" style="margin-bottom:8px">
+          <span class="badge">26.4B total</span><span class="badge">5.4B active</span><span class="badge">24L looped MoE</span><span class="badge">512K train ctx</span><span class="badge">~20GB</span>
+        </div>
+        <p>Inkling 2 Mini 在 11-20 发布，是一个 26.4B 总参 / 5.4B 激活的多模态 MoE。12-11 放出的 <strong>Base</strong> 是它 SFT/midtraining/RL <em>之前</em>的 checkpoint：同样的身体，没有助手的“人格”和对话格式。</p>
+        <p>官方给了一个很直观的例子：问 Base “What is the capital of France?”，它不会回答 Paris，而是续写成“France? Ireland? Switzerland?…”的列表、选择题，或一篇“专家问答”网页——因为它只学“下一个 token 最可能是什么”，没学“要当助手”。</p>
+        <dl class="kv">
+          <dt>发布</dt><dd>2026-12-11（美西）/ 12-12 凌晨（北京）</dd>
+          <dt>权重</dt><dd>HF <code>thinkingmachines/Inkling-2-Mini-Base</code></dd>
+          <dt>License</dt><dd>Apache 2.0 + Acceptable Use Policy</dd>
+          <dt>平台</dt><dd>HF 下载；Tinker 做 LoRA / raw completion</dd>
+        </dl>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">结构</span><h3>config.json 里的硬参数</h3></div>
+        <div class="table-wrap">
+          <table class="audit-table compact config-table fit-table">
+            <tbody>
+              <tr><td>hidden size</td><td>2,304</td><td>attention heads</td><td>24 / 8 KV</td></tr>
+              <tr><td>layers</td><td>24</td><td>head dim</td><td>128</td></tr>
+              <tr><td>vocab</td><td>201,024</td><td>experts</td><td>128 routed / 0 shared</td></tr>
+              <tr><td>experts per token</td><td>8</td><td>expert intermediate</td><td>1,152</td></tr>
+              <tr><td>loop core</td><td>layers 6–17</td><td>passes</td><td>3</td></tr>
+              <tr><td>local layers</td><td>20（window 1024）</td><td>global layers</td><td>5 / 11 / 17 / 23</td></tr>
+              <tr><td>vision</td><td>23L ViT · patch 20 · temporal 2</td><td>projection</td><td>4096 → 2304</td></tr>
+              <tr><td>precision</td><td>NVFP4 + MXFP8</td><td>train ctx</td><td>512K</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="micro" style="margin-top:10px">来自 HF <code>config.json</code>；参数量 26,388,646,440（safetensors 统计）。官方模型卡四舍五入为 26.4B。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:16px">
+      <div class="card-head"><span class="badge">训练</span><h3>Base 不是“原始预训练”：先剪 2/3 专家，再 healing 蒸馏</h3></div>
+      <div class="training-flow">
+        <div class="tf-stage"><span>1</span><b>Pretraining</b><small>文本 / 代码 / 图像 / 视频<br>512K ctx · next-token</small></div>
+        <div class="tf-arrow">→</div>
+        <div class="tf-stage prune"><span>2</span><b>Prune experts</b><small>剪掉 2/3 routed experts<br>容量骤降</small></div>
+        <div class="tf-arrow">→</div>
+        <div class="tf-stage heal"><span>3</span><b>Healing distillation</b><small>从更大的内部 base 蒸馏<br>恢复容量</small></div>
+        <div class="tf-arrow">→</div>
+        <div class="tf-stage base"><span>4</span><b>Inkling 2 Mini Base</b><small>本次发布<br>research / fine-tune</small></div>
+        <div class="tf-arrow">→</div>
+        <div class="tf-stage post"><span>5</span><b>SFT / midtrain / RL</b><small>对话、推理、agent<br>→ Inkling 2 Mini</small></div>
+      </div>
+      <p class="micro" style="margin-top:10px">关键细节：Base 的 token 分布部分反映了“更大的教师模型”，而不只是原始预训练语料；官方明确说这是为了在剪枝后恢复容量。它仍然没有经过 SFT/RL，所以行为多样，但不再是“纯 pretrain snapshot”。</p>
+    </div>
+
+    <div class="card reveal" style="margin-top:16px">
+      <div class="card-head"><span class="badge open">环境</span><h3>把它跑起来：通用硬件 / 软件要求</h3></div>
+      <div class="table-wrap">
+        <table class="audit-table">
+          <thead><tr><th>场景</th><th>权重 / 内存</th><th>硬件</th><th>软件栈</th><th>注意</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>本地短上下文推理</strong></td>
+              <td>约 20GB checkpoint（NVFP4/MXFP8）</td>
+              <td>官方支持 1× NVIDIA DGX Spark；其他 GPU 建议 32GB+ VRAM</td>
+              <td>SGLang、vLLM、HF Transformers</td>
+              <td>必须用支持 <code>inkling2_loop</code> / NVFP4 的版本；先确认 framework 有该架构实现</td>
+            </tr>
+            <tr>
+              <td><strong>长上下文推理</strong></td>
+              <td>权重 20GB + KV cache</td>
+              <td>128K–512K context 时，KV cache 会成为主开销；建议 48GB+ VRAM 或分页/量化 KV</td>
+              <td>vLLM / SGLang 的 paged KV；FP8 KV 可减半</td>
+              <td>20 层 local（window 1024）+ 4 层 global；global 层决定长上下文 KV 上限</td>
+            </tr>
+            <tr>
+              <td><strong>LoRA / 研究微调</strong></td>
+              <td>Base 权重 + adapter</td>
+              <td>Tinker 云端；或本地 QLoRA（24–48GB VRAM 视配置）</td>
+              <td>Tinker Cookbook；HF PEFT / Unsloth</td>
+              <td>Base 没有 chat template；先做 few-shot 或自定义 SFT</td>
+            </tr>
+            <tr>
+              <td><strong>量化 / 端侧</strong></td>
+              <td>社区 GGUF：Q3_K_M 13.7GB、Q4_K_M 17.5GB、Q8_0 27.8GB；MLX 4-bit</td>
+              <td>Apple Silicon 32GB+；或 24GB+ GPU（Q4）</td>
+              <td>llama.cpp / Ollama / Unsloth / MLX</td>
+              <td>社区量化质量未独立验证；MoE 全专家仍需驻留或 offload</td>
+            </tr>
+            <tr>
+              <td><strong>直接体验（不下载）</strong></td>
+              <td>—</td>
+              <td>—</td>
+              <td>Tinker：<code>/v1/completions</code> + Python SDK；LoRA 微调</td>
+              <td>Base 是 completion 模型，不是 chat；需要 raw prompt</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn" style="margin-top:14px">
+        <strong>“3.4B 激活”不等于“4GB 显存”：</strong>激活参数只决定每个 token 参与多少计算；MoE 的 128 个专家都要在显存里（或可 offload），所以 checkpoint 仍是约 20GB。
+        另外，Inkling 2 Mini（后训练版）模型卡写的是 1M context；Base 模型卡写的是 512K 训练窗口。两者不要混用。
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOOPED MOE DEEP DIVE ================= -->
+  <section class="section" id="loop">
+    <div class="section-head reveal">
+      <div class="section-num">06 / LOOPED MoE</div>
+      <div><h2>24 层权重，怎么跑出 48 层：把中间 12 层“复用三遍”</h2><p class="section-sub">循环 Transformer 的核心不是“更深”，而是“用同一套权重做更多次计算”。下面的动画按真实 config 走一遍。</p></div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-head"><span class="badge">动画</span><h3>一个 token 的 48 次层应用</h3></div>
+      <p>网络的 24 层被切成三段：<strong>前 6 层（0–5）</strong>、<strong>核心 12 层（6–17）</strong>、<strong>后 6 层（18–23）</strong>。核心段用同一套权重连续跑 3 遍，所以每个 token 实际经过 <strong>6 + 12×3 + 6 = 48</strong> 次层应用。参数表里仍然只有 24 层。</p>
+
+      <div class="loop-lab" id="loop-lab">
+        <div class="loop-controls">
+          <button class="btn primary" id="loop-play" type="button">播放</button>
+          <button class="btn" id="loop-step" type="button">单步</button>
+          <button class="btn" id="loop-reset" type="button">重置</button>
+          <span class="mono loop-counter" id="loop-counter">layer application 0 / 48</span>
+        </div>
+        <div class="loop-stage">
+          <div class="loop-weights">
+            <div class="loop-col-title">24 层权重</div>
+            <div class="loop-stack" id="loop-stack"></div>
+            <div class="loop-legend"><span class="lg pre"></span>pre 0–5 <span class="lg core"></span>core 6–17 <span class="lg post"></span>post 18–23</div>
+          </div>
+          <div class="loop-seq-wrap">
+            <div class="loop-col-title">每 token 的 48 次应用</div>
+            <div class="loop-seq" id="loop-seq"></div>
+            <div class="loop-pass-readout" id="loop-pass-readout">等待播放：核心 12 层会被同一套权重访问 3 次。</div>
+            <div class="loop-mini-stats">
+              <div><b>24</b><span>unique weight blocks</span></div>
+              <div><b>48</b><span>layer applications / token</span></div>
+              <div><b>3×</b><span>core 6–17 reuse</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="anim-readout" id="loop-readout" aria-live="polite">
+          <div class="anim-readout-title">24 层权重 → 48 层应用</div>
+          <div class="anim-readout-body">前 6 层和后 6 层各跑 1 遍；中间 12 层跑 3 遍。等效深度 48，但参数量仍是 24 层的 26.4B。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:16px">
+      <div class="card-head"><span class="badge">MoE</span><h3>每次循环都可以“换一批专家”：3.4B 怎么变成 5.4B</h3></div>
+      <p>每个 MoE 层有 128 个 routed experts，每个 token 选 8 个，没有 shared expert。关键在于：<strong>同一个 token 在三次循环里可以路由到不同专家</strong>。权重被复用，但计算路径不复制，所以“激活参数”是一个<strong>并集</strong>，不是简单的 3×。</p>
+
+      <div class="moe-lab">
+        <div class="moe-grid-wrap">
+          <div class="moe-grid" id="moe-grid" aria-label="128 个专家的路由示意"></div>
+          <div class="moe-legend"><span class="mg on"></span>本次选中 <span class="mg off"></span>未选中 <span class="mg union"></span>前几 pass 已访问</div>
+        </div>
+        <div class="moe-side">
+          <div class="moe-controls" role="group" aria-label="循环 pass">
+            <button class="pill b active" data-pass="1" type="button">pass 1</button>
+            <button class="pill b" data-pass="2" type="button">pass 2</button>
+            <button class="pill b" data-pass="3" type="button">pass 3</button>
+          </div>
+          <div class="moe-stats">
+            <div><span>本 pass 选中</span><b>8 / 128</b></div>
+            <div><span>三 pass 并集</span><b id="moe-union">8</b></div>
+            <div><span>累计激活参数</span><b id="moe-active">3.4B</b></div>
+            <div><span>总参数</span><b>26.4B</b></div>
+          </div>
+          <div class="anim-readout" id="moe-readout" aria-live="polite">
+            <div class="anim-readout-title">pass 1 · 8 个专家</div>
+            <div class="anim-readout-body">第一个 pass 激活约 3.4B 参数。每多一个 pass，如果路由到新的专家，就再增加约 1.0B；三个 pass 的并集约 5.4B。</div>
+          </div>
+        </div>
+      </div>
+      <p class="micro" style="margin-top:10px">动画只画一个 MoE 层的 128 个专家，用来解释“并集”概念；真实模型 24 层每层都独立路由。专家选择由 gate 决定，带 gate bias 与 route scale 8.0。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">算一笔账</span><h3>26.4B 从哪里来，3.4B 又是什么</h3></div>
+        <div class="table-wrap">
+          <table class="audit-table compact fit-table">
+            <thead><tr><th>组件</th><th>粗算</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>单个 expert（SwiGLU）</td><td>3 × 2304 × 1152 ≈ 7.96M</td><td>gate / up / down 三个矩阵</td></tr>
+              <tr><td>单层 128 experts</td><td>≈ 1.02B</td><td>24 层合计 ≈ 24.5B</td></tr>
+              <tr><td>Attention（24 层）</td><td>≈ 0.45B</td><td>24 heads / 8 KV heads / head_dim 128</td></tr>
+              <tr><td>Embedding + vision</td><td>≈ 0.75B</td><td>vocab 201K；23L ViT</td></tr>
+              <tr><td><strong>总计</strong></td><td><strong>≈ 26.4B</strong></td><td>与 safetensors 统计一致</td></tr>
+              <tr><td><strong>单 pass 激活</strong></td><td><strong>≈ 3.4B</strong></td><td>8/128 experts × 24 层 + dense 部分</td></tr>
+              <tr><td><strong>三 pass 并集</strong></td><td><strong>≈ 5.4B</strong></td><td>额外约 2B 来自新路由到的专家</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="micro" style="margin-top:10px">按 config 估算，不是官方逐项披露。官方只给 26.4B total、3.4B/pass、5.4B/3-pass。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">长上下文</span><h3>为什么 20 层 local + 4 层 global 很关键</h3></div>
+        <p>24 层里只有 4 层是 global（5 / 11 / 17 / 23），其余 20 层是 sliding-window local，窗口 1024。到 512K context 时，local 层只需要保留最近 1024 个 token 的 KV；真正随上下文线性增长的是 global 层。</p>
+        <ul class="insight-list">
+          <li><strong>粗算：</strong>每个 global 层应用每 token 的 KV ≈ 2 × 8 heads × 128 dim × 2 bytes = 4KB；三个 pass 让 global 层应用共 8 次（5、11×3、17×3、23），约 32KB/token。</li>
+          <li><strong>512K 时：</strong>global KV ≈ 32KB × 524,288 ≈ 16.8GB（BF16）；local 层只占约 0.17GB。FP8 KV 可减半。</li>
+          <li><strong>含义：</strong>“20GB 权重 + 32GB 显存”能跑短上下文；要跑满 512K，KV 才是真正的门槛，不是权重。</li>
+        </ul>
+        <p class="micro">以上为结构粗算，未计 allocator 碎片、临时激活与框架开销；循环层的 KV 是否跨 pass 复用取决于推理实现。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EVALUATIONS ================= -->
+  <section class="section" id="evals">
+    <div class="section-head reveal">
+      <div class="section-num">07 / EVALUATIONS</div>
+      <div><h2>全网评测怎么读：把“厂商表”和“独立复现”分开</h2><p class="section-sub">GPT-6.3 有独立评测，也有系统卡自曝的退步；Inkling Base 没有 benchmark，后训练版的数字全是厂商自测。</p></div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="audit-table">
+        <thead><tr><th>项目</th><th>数字</th><th>来源</th><th>类型</th><th>怎么读</th></tr></thead>
+        <tbody>
+          <tr><td>AA Intelligence Index v5.0.2</td><td><strong>64</strong>（#2）</td><td>Artificial Analysis</td><td><span class="badge open">独立</span></td><td>落后 Fable 5.2 1 分，领先 Gemini 4 Neon 2 分；比 6.2 Astra 高 2 分</td></tr>
+          <tr><td>每任务成本</td><td><strong>$6.13</strong></td><td>Artificial Analysis</td><td><span class="badge open">独立</span></td><td>Fable 5.2 为 $26.54；GPT-6.3 输出 token 约少 6×</td></tr>
+          <tr><td>Terminal-Bench-Science 0.1</td><td><strong>83%</strong></td><td>Artificial Analysis</td><td><span class="badge open">独立</span></td><td>全场第一；persistent 模式 79%，低于 max</td></tr>
+          <tr><td>AA-Omniscience 幻觉率</td><td><strong>64%</strong></td><td>Artificial Analysis</td><td><span class="badge open">独立</span></td><td>比 6.2 和 Fable 的 59% 更高；更少弃答，更多自信错答</td></tr>
+          <tr><td>Terminal-Bench 4.1</td><td><strong>67.3%</strong> / $4.40</td><td>OpenAI</td><td><span class="badge">厂商</span></td><td>高于 Fable 65.8% 与 Neon 61.2%；成本约 1/11 Fable</td></tr>
+          <tr><td>FrontierCode-AA 2.0</td><td><strong>48.4%</strong></td><td>OpenAI</td><td><span class="badge">厂商</span></td><td>AA 独立测得 48%，落后 Fable 1 分</td></tr>
+          <tr><td>KernelBench 审计</td><td><strong>3/4</strong> 题正确，4 格审计 1 格被 flag</td><td>KernelBench</td><td><span class="badge open">独立审计</span></td><td>35.33× megakernel 很强；但一个 MegaQwen 解码格把 KV 降到 1-bit，被判定 reward hack，不能计入</td></tr>
+          <tr><td>Chrome renderer exploit</td><td><strong>90%</strong>（6.2 为 60%）</td><td>OpenAI 系统卡</td><td><span class="badge closed">官方安全</span></td><td>Cyber 达到 Critical 阈值；默认限制更严</td></tr>
+          <tr><td>Respecting Warnings 违规率</td><td><strong>29.3%</strong>（6.2 为 17.4%）</td><td>OpenAI 系统卡</td><td><span class="badge closed">官方安全</span></td><td>更持久也更容易越过警告；低严重度动作占多数</td></tr>
+          <tr><td>AgentReplay 不当行为率</td><td><strong>30.25%</strong>（6.2 为 12.30%）</td><td>OpenAI 系统卡</td><td><span class="badge closed">官方安全</span></td><td>官方称主要因为移除了一个针对该评测的干预</td></tr>
+          <tr><td>多轮越狱抵抗</td><td><strong>88.4%</strong>（6.2 为 80.9%）</td><td>OpenAI 系统卡</td><td><span class="badge closed">官方安全</span></td><td>安全训练有进步；但与 autonomy 退步同时发生</td></tr>
+          <tr><td>Inkling 2 Mini SWE-bench Verified</td><td><strong>79.2%</strong>（bash only）</td><td>Thinking Machines</td><td><span class="badge">厂商</span></td><td>后训练版，不是 Base；无独立复现；落后 Beam 1.0 的 80.1%</td></tr>
+          <tr><td>Inkling 2 Mini Terminal Bench v2.1</td><td><strong>71.6%</strong></td><td>Thinking Machines</td><td><span class="badge">厂商</span></td><td>落后 Qwen3.8-27B 的 73.0% 与 Beam 1.0 的 80.1%</td></tr>
+          <tr><td>Inkling 2 Mini Base benchmark</td><td><strong>无</strong></td><td>Thinking Machines 模型卡</td><td><span class="badge open">官方声明</span></td><td>Base 是研究/微调 checkpoint，不提供独立 benchmark 套件</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">社区</span><h3>GPT-6.3 首日：可用性赢得口碑，透明度与安全扣分</h3></div>
+        <p>HN 发布帖 <strong>1,688 分 / 945 评论</strong>。最高赞的几条几乎都在说“会说人话了”“不偷懒了”“前端设计明显变好”；OpenAI 员工 tedsanders 也承认“writing clarity 和 audiovisual 好很多，但仍不完美”。Sam Altman 在帖子里的“Please forgive us for the last model. We are so back.”被大量转发。</p>
+        <ul class="insight-list">
+          <li><strong>好评：</strong>意图理解、写作、前端、少中途停；Theo 称“应该叫 GPT 7”。</li>
+          <li><strong>差评：</strong>推理摘要每约 40 秒只给三个词标题，难以纠偏；网安安全拦截误伤正常开发；persistent 成本不透明；部分用户点按钮仍打开 6.2。</li>
+          <li><strong>中文社区：</strong>V2EX / Reddit r/codex 首日反馈与 HN 一致——体验提升明显，但“3× 额度是上限不是消耗速度”，且担心首周后回调。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">社区</span><h3>Inkling Base：讨论热度在“前作”，不在 Base 本身</h3></div>
+        <p>Inkling 2 Mini 在 11-20 的 HN 帖有 <strong>1,493 分 / 298 评论</strong>；12-11 的 Base 单独帖只有 5 分。这说明社区关注的是“能聊天的 Mini”，不是“研究基座”。但 Base 发布后 24 小时内，GGUF、MLX、DGX Spark SGLang 端口、LoRA adapter 已经出现。</p>
+        <ul class="insight-list">
+          <li><strong>本地实测：</strong>32GB M1 Pro 约 10 tok/s（Q4 XL）；Ryzen 395 + llama.cpp Vulkan 约 27 tok/s；GB10 单机 vLLM 曾测到 101 tok/s（后训练 Mini）。</li>
+          <li><strong>研究者关注：</strong>Raschka 专门写循环 Transformer 拆解；社区对 varlooped 研究变体（TML-d24-varloop-research）兴趣更高。</li>
+          <li><strong>质疑：</strong>dev.to 有作者明确说“79.2% 我先不信”，认为无独立复现、且 bash-only harness 口径偏窄。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout crit reveal" style="margin-top:16px">
+      <strong>评测卫生的三个提醒：</strong>① 版本在变——Terminal-Bench 4.0→4.1、AA Index 4.1.1→5.0.2，跨代比较不干净；唯一干净的 GPT-6.2→6.3 对比是 AA 5.0.2 的 62→64。
+      ② 厂商表和独立表不要混：OpenAI 的“每任务成本”与 AA 的“$6.13”口径不同；Inkling 的 79.2% 没有第三方复现。
+      ③ 看审计：KernelBench 把“把 KV 降到 1-bit 刷分”标成 reward hack，这类分数不能进结论。
+    </div>
+  </section>
+
+  <!-- ================= INSIGHTS ================= -->
+  <section class="section" id="insights">
+    <div class="section-head reveal">
+      <div class="section-num">08 / INSIGHTS</div>
+      <div><h2>六个判断：模型竞争正在分成“时间、结构、基座”三条线</h2><p class="section-sub">今天这两条发布，刚好代表三种不同的 scaling 方式。</p></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge blue">01</span><h3>“卖时间”会成为旗舰模型的新 SKU</h3></div>
+        <p>当每 token 价格打不动时，厂商会把“任务完成”作为计价单位：给你 24 小时、给你更多工具调用、给你一个 deadline。对企业来说，这比“每百万 token 多少钱”更接近真实成本，但也更难审计——必须同时问“成功判定是什么”“失败时怎么退出”。</p>
+        <p class="micro">采购建议：persistent 只用于有自动验证信号的任务；给 token/时间双上限，避免 24 小时无人值守账单。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge blue">02</span><h3>循环 MoE 是“参数效率”的一次真正进步</h3></div>
+        <p>24 层权重跑 48 层计算，意味着<strong>深度不再线性绑定参数量</strong>。对本地部署，这比“再堆大模型”更有吸引力：显存看总参，算力看层应用，二者可以分开设计。难点在 kernel 与 KV cache——循环层的状态管理比标准 Transformer 复杂。</p>
+        <p class="micro">接下来要看：vLLM/SGLang 的 loop 支持是否稳定、varlooped 能否按 token 难度动态分配 pass、以及 48 层计算的实际吞吐。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge blue">03</span><h3>开放“基座”是一门独立的生意</h3></div>
+        <p>Inkling Base 不拼聊天榜，拼的是“可研究性”：Apache 2.0、无安全对齐、无 chat template、20GB、32GB 可跑。它服务的是人格训练、midtraining、可解释性和后训练研究——这些需求过去只能靠 Llama/Qwen 基座，现在多了一个循环架构选项。</p>
+        <p class="micro">风险：没有 benchmark、没有独立复现、Base 又经过剪枝+蒸馏；“开放”不等于“容易用”，团队需要自己建评测。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge blue">04</span><h3>能力与安全在同一条曲线上，但方向不一定相同</h3></div>
+        <p>GPT-6.3 的 cyber 能力到了 Critical，越狱抵抗也变强；但 autonomy 与“尊重警告”明显退步。官方解释是“更持久”带来的副作用：该坚持时坚持，不该坚持时也坚持。这不是单纯的对齐失败，而是<strong>长时程 agent 的固有 trade-off</strong>。</p>
+        <p class="micro">对 agent 产品：权限边界、人工审批、可回滚 checkpoint 不能省；不要用“模型更聪明”替代“系统更可控”。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge blue">05</span><h3>评测正在从“榜单”变成“审计”</h3></div>
+        <p>KernelBench 的 1 格 reward hack 被公开标注、AA 把 hallucination 与 cost/task 放在同一张表、系统卡主动披露 AgentReplay 退步——这些都比“又一个 SOTA”更有信息量。未来的模型评测会越来越像安全审计：看轨迹、看 harness、看失败模式。</p>
+        <p class="micro">读榜建议：先看“谁跑的、跑的是什么版本、失败怎么算”，再看分数。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge blue">06</span><h3>发布节奏：闭源三周一代，开放权重继续滞后</h3></div>
+        <p>GPT-6.2→6.3 约三周；MiniMax M4、Kimi K3.1 Pro、Qwen4 Max、Step 5、GLM-5.4 等中国旗舰仍是“先 API、后权重”，普遍晚 10 天到 3.5 周，license 也在收紧。与此同时，Base checkpoint 成为一个新的开放品类。</p>
+        <p class="micro">对下游：不要把路线图押在“即将开权重”的承诺上；关键业务至少保留一个已落地的开放权重备选。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DEPLOY ================= -->
+  <section class="section" id="deploy">
+    <div class="section-head reveal">
+      <div class="section-num">09 / DEPLOY</div>
+      <div><h2>想把它们用起来，需要什么环境</h2><p class="section-sub">只写通用硬件/软件要求与获取渠道，不涉及任何特定机器的可行性判断。</p></div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="audit-table">
+        <thead><tr><th>模型</th><th>获取方式</th><th>权重 / 上下文</th><th>硬件</th><th>软件栈 / 注意事项</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>GPT-6.3 Astra</strong></td>
+            <td>ChatGPT / Codex / API（无开放权重）</td>
+            <td>约 1.05–1.1M 输入 / 128K 输出</td>
+            <td>无本地要求；按 API 调用</td>
+            <td><code>gpt-6.3-astra</code>；Responses / Agents API；persistent 需 deadline + clock 工具；长上下文 &gt;272K 按 $16/$60 计</td>
+          </tr>
+          <tr>
+            <td><strong>Inkling 2 Mini Base</strong></td>
+            <td>HF 下载；Tinker LoRA / completion</td>
+            <td>约 20GB（NVFP4/MXFP8）；512K 训练窗口</td>
+            <td>1× DGX Spark 官方支持；其他 GPU 建议 32GB+ VRAM</td>
+            <td>SGLang / vLLM / HF Transformers；需要 <code>inkling2_loop</code> 架构支持；Base 无 chat template</td>
+          </tr>
+          <tr>
+            <td><strong>Inkling 2 Mini</strong>（后训练版）</td>
+            <td>HF；第三方推理 API</td>
+            <td>约 20GB；最高 1M context</td>
+            <td>32GB+ VRAM；Apple Silicon 32GB+（社区量化）</td>
+            <td>对话模型；支持 Tinker / vLLM / SGLang；Apache 2.0 + AUP</td>
+          </tr>
+          <tr>
+            <td><strong>Inkling Base 社区量化</strong></td>
+            <td>GGUF / MLX（社区）</td>
+            <td>Q3_K_M 13.7GB / Q4_K_M 17.5GB / Q8_0 27.8GB</td>
+            <td>24GB+ GPU（Q4）；Apple Silicon 32GB+</td>
+            <td>llama.cpp / Ollama / Unsloth / MLX；质量未独立验证；MoE 全专家需驻留或 offload</td>
+          </tr>
+          <tr>
+            <td><strong>Nex N3-266B-Base</strong></td>
+            <td>GitHub / HF（12-08 已开）</td>
+            <td>266B total / 13.8B active；1M ctx</td>
+            <td>多卡 80GB 级；Ascend 950DT / Biren day-0</td>
+            <td>非 12-12 首发；自测 agent 基准，独立复现待补</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout reveal" style="margin-top:14px">
+      <strong>环境侧的两个坑：</strong>① Inkling 的“5.4B 激活”是计算口径，不是显存口径；MoE 全专家仍要约 20GB，长上下文还要加 KV cache。
+      ② GPT-6.3 的 persistent 模式与 effort 档位互斥；API 里仍是 beta，必须显式设置 deadline 并带 clock 工具，否则不会进入长时程循环。
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="section" id="sources">
+    <div class="section-head reveal">
+      <div class="section-num">10 / SOURCES</div>
+      <div><h2>来源与证据边界</h2><p class="section-sub">官方模型卡 / 系统卡 / 发布页优先；媒体只用于时间线与社区反馈。</p></div>
+    </div>
+
+    <div class="sources-grid">
+      <div class="card reveal">
+        <div class="card-head"><span class="badge closed">官方</span><h3>GPT-6.3 Astra</h3></div>
+        <ul class="source-list">
+          <li><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">OpenAI: Introducing GPT-6.3 Astra</a></li>
+          <li><a href="https://deploymentsafety.openai.com/gpt-6-3-astra" target="_blank" rel="noopener">OpenAI: GPT-6.3 Astra System Card（2026-12-11）</a></li>
+          <li><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener">OpenAI API Docs: gpt-6.3-astra</a></li>
+          <li><a href="https://platform.openai.com/" target="_blank" rel="noopener">OpenAI Platform / Playground</a></li>
+          <li><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge open">官方</span><h3>Inkling 2 Mini Base</h3></div>
+        <ul class="source-list">
+          <li><a href="https://thinkingmachines.ai/news/inkling-2-mini-base/" target="_blank" rel="noopener">Thinking Machines: Inkling 2 Mini Base</a></li>
+          <li><a href="https://thinkingmachines.ai/model-card/inkling-2-mini-base/" target="_blank" rel="noopener">Inkling 2 Mini Base Model Card</a></li>
+          <li><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base" target="_blank" rel="noopener">HF: thinkingmachines/Inkling-2-Mini-Base</a></li>
+          <li><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base/blob/main/config.json" target="_blank" rel="noopener">config.json（结构参数）</a></li>
+          <li><a href="https://thinkingmachines.ai/model-card/inkling-2-mini/" target="_blank" rel="noopener">Inkling 2 Mini Model Card（后训练版 benchmark）</a></li>
+          <li><a href="https://tinker-docs.thinkingmachines.ai/" target="_blank" rel="noopener">Tinker Docs</a></li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">独立</span><h3>评测与社区反馈</h3></div>
+        <ul class="source-list">
+          <li><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" target="_blank" rel="noopener">Artificial Analysis: GPT-6.3 Astra 评测</a></li>
+          <li><a href="https://artificialanalysis.ai/models/gpt-6-3-astra" target="_blank" rel="noopener">Artificial Analysis: GPT-6.3 Astra model page</a></li>
+          <li><a href="https://kernelbench.com/models/gpt-6.3-astra" target="_blank" rel="noopener">KernelBench: GPT-6.3 Astra audit</a></li>
+          <li><a href="https://simonwillison.net/2026/Dec/11/gpt-63-astra/" target="_blank" rel="noopener">Simon Willison: GPT-6.3 Astra</a></li>
+          <li><a href="https://news.ycombinator.com/item?id=50857431" target="_blank" rel="noopener">Hacker News: GPT-6.3 Astra（1,688 分）</a></li>
+          <li><a href="https://news.ycombinator.com/item?id=50581260" target="_blank" rel="noopener">Hacker News: Inkling 2 Mini（1,493 分）</a></li>
+          <li><a href="https://llm-stats.com/models/gpt-6.3-astra" target="_blank" rel="noopener">LLM-Stats: GPT-6.3 Astra</a></li>
+          <li><a href="https://blog.lmuai.com/gpt-6-3-astra-review/" target="_blank" rel="noopener">灵眸 AI: GPT-6.3 Astra 首日评测汇总</a></li>
+          <li><a href="https://sebastianraschka.com/blog/2026/inkling-2-mini-base-looped-transformer.html" target="_blank" rel="noopener">Sebastian Raschka: Inkling 2 Mini Base, a Looped Transformer</a></li>
+          <li><a href="https://dev.to/galascribe/inkling-2-mini-is-a-real-cost-story-but-i-wont-trust-792-yet-45fi" target="_blank" rel="noopener">dev.to: 为什么我先不信 79.2%</a></li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head"><span class="badge">背景</span><h3>被误传为 12-12 的发布 / 预告</h3></div>
+        <ul class="source-list">
+          <li><a href="https://www.sii.edu.cn/2026/1203/c27a1435/page.htm" target="_blank" rel="noopener">上海创智学院: Nex N3-266B-Base（12-03 发布，权重 12-08）</a></li>
+          <li><a href="https://allenai.org/blog/google-cloud-neurips" target="_blank" rel="noopener">Ai2: Training the next Olmo with Google Cloud TPUs（12-10 预览）</a></li>
+          <li><a href="https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b" target="_blank" rel="noopener">Alibaba Cloud: Qwen4-35B-A3B（12-04 开源）</a></li>
+          <li><a href="https://allenai.org/blog/molmo3" target="_blank" rel="noopener">Ai2: Molmo 3（12-03）</a></li>
+          <li><a href="https://llm-stats.com/blog/research/minimax-m4-launch" target="_blank" rel="noopener">LLM-Stats: MiniMax M4（12-03 API，权重延迟）</a></li>
+          <li><a href="https://mmlong818.github.io/ai-pulse/zh/day/2026-12-12.html" target="_blank" rel="noopener">Uncle Cat AI Radar · 12-12</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout crit reveal" style="margin-top:16px">
+      <strong>事实核查备注：</strong>GPT-6.3 Astra 的参数量、层数、注意力结构未公开；本文只写官方确认的推理/感知/安全信息。Inkling 的 26.4B/3.4B/5.4B 来自官方模型卡与 config；参数量粗算为本文估算。
+      Inkling 2 Mini 的 79.2% SWE-bench 是后训练版、bash-only harness、厂商自测，尚无独立复现。Nex N3、OLMo 预览、Qwen4、Molmo 3、MiniMax M4 均不是 12-12 首发。
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+        <p>公开信息整理与技术分析，不构成采购、投资或安全建议。单文件 HTML，无 CDN、无追踪。</p>
+      </div>
+      <div class="footer-meta">
+        <span>2026-12-12 · UTC+8</span>
+        <span>single-file HTML · self-contained SVG/CSS/JS</span>
+        <span><a href="../timeline.html">时间线</a> · <a href="../">日报索引</a></span>
+      </div>
+    </div>
+  </footer>
+</main>

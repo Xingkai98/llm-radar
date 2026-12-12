@@ -2081,7 +2081,7 @@ vllm serve Qwen/Qwen4-35B-A3B \
     </div>
 
     <div class="callout good reveal" style="margin-top:18px">
-      <strong>当前环境能干什么：</strong>跑 Lyra-326M 做教学/冒烟；跑 EmbeddingGemma ONNX 做本地语义检索；读 Qwen4/M4 技术报告并用 API 做小样本评测；<strong>不能</strong>把 Qwen4、M4、MiniCPM5-Q4 当作本地生产力。不要用“能加载”冒充“能使用”。
+      <strong>通用选型建议：</strong>Lyra-326M 适合教学、冒烟与端侧试验；EmbeddingGemma ONNX 适合本地语义检索；Qwen4/M4 这类大 MoE 建议先用 API 做小样本评测，再决定是否本地部署。Qwen4-35B-A3B 的 Q4 文件约 36GB，3-bit 约 17–19GB，1M context 还要额外 KV/PLE 带宽；MiniCPM5-Q4 适合低资源试验，不应直接当作生产力。不要用“能加载”冒充“能使用”。
     </div>
   </section>
 
