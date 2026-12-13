@@ -1,0 +1,928 @@
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#overview">概览</a>
+      <a href="#audit">审计</a>
+      <a href="#bienenelfe">Bienenelfe</a>
+      <a href="#moe">路由</a>
+      <a href="#attention">注意力</a>
+      <a href="#pipeline">训练线</a>
+      <a href="#posttrain">后训练</a>
+      <a href="#evals">评测</a>
+      <a href="#defender">Defender</a>
+      <a href="#closed">闭源</a>
+      <a href="#insights">洞察</a>
+      <a href="#deploy">环境</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <div class="nav-date">2026-12-13 · UTC+8</div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span class="dot"></span> LLM Radar · 2026-12-13 · 小模型把训练线开源，网安模型把许可证留空</div>
+        <h1>把权重开源<br><span class="grad">也把训练过程开源</span></h1>
+        <p class="lede">
+          12-13 没有新的闭源旗舰。真正值得看的开放权重有两条：一条是 Aleph Alpha 的 <strong>Bienenelfe-Mini</strong>——11.9B 总参、<strong>0.65B 激活</strong>、50 层全 MoE、256K 训练 / 1M 外推，Apache 2.0，把 Base、SFT、RL、RL+OPD 和中间 checkpoint 全部放出来；
+          另一条是 Blackbox 的 <strong>Defender-1.0-27B</strong>——基于 Qwen3.8-27B 的 262K 长程网安 agent，权重可下载，但仓库里<strong>没有 license 文件</strong>，只能算 open weights，不能默认叫开源。
+          GPT-6.3 Astra 在 12-13 进入首个完整可用日，闭源阵营没有新模型，只有渠道、配额和 persistent 模式的争论。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#bienenelfe">看 0.65B 激活的 MoE →</a>
+          <a class="btn" href="#moe">玩 384 选 6 路由</a>
+          <a class="btn" href="#defender">看 Defender 审计</a>
+        </div>
+        <div class="micro" style="margin-top:18px">1 个补录开放研究模型 · 1 个无 license 的 27B 网安模型 · 3 个 BLACKBOX 小模型 · 0 个新闭源旗舰</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="radar">
+          <div class="sweep"></div>
+          <span class="radar-node n1" data-tip="Bienenelfe-Mini：11.9B total / 0.65B active；50 层全 MoE；384 routed + 1 shared；40 SWA + 10 full attention；256K 训练、1M 外推；Apache 2.0；研究模型。"></span>
+          <span class="radar-node n2" data-tip="Defender-1.0-27B：Qwen3.8-27B + SFT/RFT + DPO；27B dense；262K ctx；官方内部 160 题 panel 81.46%；HF 仓库无 LICENSE；建议 2×80GB BF16。"></span>
+          <span class="radar-node n3" data-tip="BLACKBOX Tool/Guard 家族：Tool 4B 在 BFCL V4 Live irrelevance 87.63%；Guard 4B/8B 做内容安全；Tool 2B 基于 Qwen3.5-2B。"></span>
+          <span class="radar-node n4" data-tip="GPT-6.3 Astra：12-11 美国发布、12-12 北京上线；12-13 首个完整可用日；AA 64、$6.13/任务、persistent 24h；无新闭源旗舰。"></span>
+          <span class="radar-node n5" data-tip="回声：BILGE 12-11、Clef 2 12-11、ZAYA1.5 12-10、Sage-Evolve 12-08、ERNIE 5.5 Flash 11-24、MiniMax M4 API 12-03 但权重延迟。"></span>
+          <div class="radar-core">
+            <div>
+              <div class="big">12·13</div>
+              <div class="small">lineage<br>vs license</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <div class="stat-strip five">
+    <div class="stat med">
+      <div class="v">0.65B</div>
+      <div class="l">Bienenelfe-Mini · 每 token 激活</div>
+      <div class="tag">总参 11.9B；激活比例约 5.46%</div>
+    </div>
+    <div class="stat qwen">
+      <div class="v">1M</div>
+      <div class="l">最大上下文 · 256K 训练</div>
+      <div class="tag">RULER 1M 仍有 55.6；靠 SWA + NoPE 全注意力</div>
+    </div>
+    <div class="stat m4">
+      <div class="v">54k</div>
+      <div class="l">B200 GPU-hours · 12.1T tokens</div>
+      <div class="tag">10T 预训练 + 2T 中训练 + 100B 长上下文</div>
+    </div>
+    <div class="stat arcus">
+      <div class="v">81.46%</div>
+      <div class="l">Defender · 官方内部加权准确率</div>
+      <div class="tag">160 题分层 panel；厂商自测，非公开榜单</div>
+    </div>
+    <div class="stat host">
+      <div class="v">0</div>
+      <div class="l">12-13 新闭源旗舰</div>
+      <div class="tag">GPT-6.3 Astra 是首个完整可用日，不是新发布</div>
+    </div>
+  </div>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section class="section" id="overview">
+    <div class="section-head reveal">
+      <div class="section-num">00 / OVERVIEW</div>
+      <div>
+        <div class="eyebrow">the day in three lines</div>
+        <h2>闭源消化，开源补位</h2>
+        <p class="sub">把 12-13 的噪音剔除后，剩下三件事：一个被上期漏掉的欧洲研究 MoE、一个许可证缺席的网安 27B、一个已经发布两天的闭源旗舰在跑第一个完整可用日。没有新的通用闭源模型，也没有新的通用开源 instruct 旗舰。</p>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <article class="card med reveal">
+        <div class="card-head">
+          <h3>Bienenelfe-Mini</h3>
+          <div class="badges"><span class="badge open">Apache 2.0</span><span class="badge">研究模型</span></div>
+        </div>
+        <p><strong>把“模型工厂”的中间产物完整放出来。</strong>11.9B 总参、0.65B 激活，50 层全 MoE，384 个 routed experts、每 token 选 6 个，再加 1 个 shared expert。Base、SFT、RL、RL+OPD 以及中间 checkpoint 都可下载，连 GGUF 都有。</p>
+        <div class="kv">
+          <dt>发布</dt><dd>12-12 17:05 UTC+8（HF lastModified）；上期漏检，本期补录</dd>
+          <dt>最强项</dt><dd>英德双语、数学/代码、单 GPU 可服务、训练线可研究</dd>
+          <dt>最大坑</dt><dd>0.65B 是计算量，不是显存；BF16 权重仍要 23.8GB</dd>
+        </div>
+      </article>
+
+      <article class="card m4 reveal">
+        <div class="card-head">
+          <h3>Defender 27B</h3>
+          <div class="badges"><span class="badge closed">open weights</span><span class="badge pending">无 license</span></div>
+        </div>
+        <p><strong>能下载的网安 agent，不等于开源。</strong>Blackbox 基于 Qwen3.8-27B 做长程 SFT + on-policy RFT + episode-level DPO，262K 上下文，面向崩溃复现、补丁验证和隔离沙箱。HF 仓库有 3 个 safetensors 分片，但没有 LICENSE 文件。</p>
+        <div class="kv">
+          <dt>发布</dt><dd>12-13 06:21 UTC+8（HF createdAt）；真首发</dd>
+          <dt>强项</dt><dd>262K、原生 thinking、qwen3_coder 工具调用、网安任务</dd>
+          <dt>最大坑</dt><dd>官方模型卡只有内部 160 题 panel；91.2% 的 CyberGym 说法没有官方出处</dd>
+        </div>
+      </article>
+
+      <article class="card qwen reveal">
+        <div class="card-head">
+          <h3>GPT-6.3 Astra</h3>
+          <div class="badges"><span class="badge closed">闭源</span><span class="badge blue">首个完整可用日</span></div>
+        </div>
+        <p><strong>12-13 的闭源新闻是“用起来”，不是“发出来”。</strong>ChatGPT、Codex、Responses API、GitHub Copilot 都能选到 <code>gpt-6.3-astra</code>；Plus/Pro/Business 额度是 6.2 的 3 倍，API 速度 +25%，persistent 模式最长 24h。没有新旗舰。</p>
+        <div class="kv">
+          <dt>独立评测</dt><dd>AA 指数 64（#2）、$6.13/任务；persistent 63、约 3× 成本</dd>
+          <dt>退步</dt><dd>AA-Omniscience 幻觉率 64%（6.2 为 59%）；越权行为 29.3%</dd>
+          <dt>渠道</dt><dd>ChatGPT / Codex / API / GitHub Copilot；无免费层</dd>
+        </div>
+      </article>
+    </div>
+
+    <div class="callout warn reveal">
+      <strong>一句话结论：</strong>12-13 是“开放权重继续分化”的一天。Bienenelfe 把训练过程变成研究资产，Defender 把能力放出来但把许可证留空，BLACKBOX 顺手补了三个小模型。闭源阵营没有新模型，GPT-6.3 Astra 的争论集中在 persistent 模式到底值不值 3 倍成本。
+    </div>
+  </section>
+
+  <!-- ================= AUDIT ================= -->
+  <section class="section" id="audit">
+    <div class="section-head reveal">
+      <div class="section-num">01 / AUDIT</div>
+      <div>
+        <div class="eyebrow">release audit · asia/shanghai</div>
+        <h2>先分清“发布”“回声”和“补录”</h2>
+        <p class="sub">发布日以官方 blog / 模型卡 / 权重首次可用为准；HF 仓库创建时间只作预置证据，媒体报道日只作注意力日期。12-13 的真首发是 Defender 和 BLACKBOX 小模型家族；Bienenelfe 是 12-12 晚间发布、上期漏检，本期补录。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="audit-table">
+        <thead>
+          <tr><th>时间（UTC+8）</th><th>条目</th><th>状态</th><th>发布证据</th><th>判定</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>12-12 17:05</td>
+            <td>Bienenelfe-Mini</td>
+            <td><span class="badge open">开放权重</span></td>
+            <td>官方 blog 12-12；HF lastModified 09:05Z；4 个 HF 仓库（Mini/Base/SFT/GGUF）+ rl-opd/rl 分支；Apache 2.0</td>
+            <td><span class="verdict ok">补录：真发布，上期漏检</span></td>
+          </tr>
+          <tr>
+            <td>12-13 06:21</td>
+            <td>Defender-1.0-27B</td>
+            <td><span class="badge closed">open weights</span></td>
+            <td>HF createdAt 12-12T22:21Z；3 个 safetensors 分片；模型卡完整；无 LICENSE</td>
+            <td><span class="verdict ok">真首发</span> <span class="verdict mis">非 OSI 开源</span></td>
+          </tr>
+          <tr>
+            <td>12-13 18:00</td>
+            <td>BLACKBOX Tool 4B / Guard 4B·8B / Tool 2B</td>
+            <td><span class="badge open">开放小模型</span></td>
+            <td>HF createdAt 09:59–10:46Z；Tool 4B / Tool 2B 带 Apache 2.0；Guard 无 license 标签</td>
+            <td><span class="verdict ok">真首发</span> <span class="verdict rumor">小模型家族</span></td>
+          </tr>
+          <tr>
+            <td>12-13 全天</td>
+            <td>GPT-6.3 Astra</td>
+            <td><span class="badge closed">闭源</span></td>
+            <td>12-11 美国发布、12-12 北京上线；12-13 是首个完整可用日</td>
+            <td><span class="verdict rumor">非新发布，渠道更新</span></td>
+          </tr>
+          <tr>
+            <td>12-13 报道</td>
+            <td>BİLGE / Clef 2 / ZAYA1.5 / SenseNova Realita / Sage-Evolve / ERNIE 5.5 Flash / MiniMax M4</td>
+            <td><span class="badge pending">回声</span></td>
+            <td>官方日期分别为 12-11 / 12-11 / 12-10 / 12-11 / 12-08 / 11-24 / 12-03（M4 权重仍延迟）</td>
+            <td><span class="verdict mis">不计入 12-13 首发</span></td>
+          </tr>
+          <tr>
+            <td>12-13 报道</td>
+            <td>Gemini Transcribe 1 / Live 1、Nano Banana 3</td>
+            <td><span class="badge pending">非 LLM / 回声</span></td>
+            <td>12-10 / 12-08；语音转写与图像模型，不是通用 LLM</td>
+            <td><span class="verdict mis">不计入</span></td>
+          </tr>
+          <tr>
+            <td>12-13 报道</td>
+            <td>Claude 密码学政策、风险报告、Claude Duet</td>
+            <td><span class="badge pending">政策 / 产品</span></td>
+            <td>12-09 / 12-10 / 12-11；没有新基座</td>
+            <td><span class="verdict mis">不是新模型</span></td>
+          </tr>
+          <tr>
+            <td>12-13</td>
+            <td>“GPT-6.3 不用 persistent 也能跑几天”</td>
+            <td><span class="badge pending">社区说法</span></td>
+            <td>OrcaRouter 检查 shipped models.json：只有 persistent 块里有 days / 24h budget</td>
+            <td><span class="verdict rumor">未确认</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">口径：UTC+8 日历日。Bienenelfe 的官方日期是 12-12，权重在 12-12 17:05 完成更新；本期把它列为“补录”，不伪装成 12-13 首发。Defender 的 HF createdAt 是 12-12T22:21Z，折合 12-13 06:21，属于 12-13 窗口。</p>
+  </section>
+
+  <!-- ================= BIENENELFE ================= -->
+  <section class="section" id="bienenelfe">
+    <div class="section-head reveal">
+      <div class="section-num">02 / MODEL</div>
+      <div>
+        <div class="eyebrow">11.9B total · 0.65B active · 50 layers · apache 2.0</div>
+        <h2>一个小 MoE，为什么值得单独讲</h2>
+        <p class="sub">Bienenelfe-Mini 不是“又一个 7B”。它是 Aleph Alpha 在训练 Bienenelfe 1.0 / 1.1 时用的缩小版代理模型：保留 50 层深度、384 个专家、256K 训练上下文，只把宽度缩到 2.5 分之一。它的价值不只在 65.5 的总分，而在“整条训练线可下载”——你可以拿到 Base、SFT、RL、RL+OPD 和中间 checkpoint，逐阶段对照。</p>
+      </div>
+    </div>
+
+    <div class="model-banner">
+      <div class="card med reveal">
+        <div class="card-head">
+          <h3>结构：宽度缩 2.5×，深度和专家数不动</h3>
+          <div class="badges"><span class="badge open">Apache 2.0</span><span class="badge blue">英 / 德</span><span class="badge pending">研究用途</span></div>
+        </div>
+        <p>把 Bienenelfe 1.0 的宽度从 2,560 缩到 1,024，专家隐藏维从 512 缩到 192；层数仍是 50，每层仍是 384 个 routed experts，每 token 选 6 个，再加 1 个 shared expert。总参从 78.1B 降到 11.9B，激活从 3.46B 降到 0.65B。</p>
+
+        <div class="layer-cycle" id="layerCycle" aria-label="50 层注意力模式：每 5 层 4 个 SWA + 1 个 full"></div>
+        <div class="layer-legend"><span><i class="swa"></i>SWA 512 + RoPE（40 层）</span><span><i class="full"></i>Full attention + NoPE（10 层）</span><span>每 5 层一个周期</span></div>
+
+        <div class="sparsity-wrap">
+          <div class="sparsity-donut">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#1a2532" stroke-width="14"></circle>
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#e76624" stroke-width="14" pathLength="100" stroke-dasharray="5.46 100" stroke-linecap="butt"></circle>
+            </svg>
+            <div class="sparsity-center"><div><b>5.46%</b><span>ACTIVE / TOTAL</span></div></div>
+          </div>
+          <div class="mem-ladder">
+            <div class="mem-row"><span>BF16</span><div class="mem-track"><div class="mem-fill b16" style="width:99%"></div></div><span class="mem-val">23.8 GB</span></div>
+            <div class="mem-row"><span>FP8</span><div class="mem-track"><div class="mem-fill fp8" style="width:51%"></div></div><span class="mem-val">12.2 GB</span></div>
+            <div class="mem-row"><span>Q4_K_M</span><div class="mem-track"><div class="mem-fill q4" style="width:33%"></div></div><span class="mem-val">8.0 GB</span></div>
+            <div class="mem-row"><span>IQ4_XS</span><div class="mem-track"><div class="mem-fill iq4" style="width:27%"></div></div><span class="mem-val">6.6 GB</span></div>
+          </div>
+        </div>
+        <p class="figcap"><b>读法：</b>橙色只占 5.46%，但它省的是每 token 的 FLOPs；灰色 94.54% 的专家权重仍要放在显存/内存里，只是当前 token 不参与计算。</p>
+      </div>
+
+      <div class="card flat reveal">
+        <h3>规格表</h3>
+        <table class="spec-table">
+          <tr><td>总参数</td><td><strong>11.9B</strong></td></tr>
+          <tr><td>激活参数</td><td><strong>0.65B / token</strong>（约 5.46%）</td></tr>
+          <tr><td>层数</td><td>50 层，全部 MoE；无 leading dense</td></tr>
+          <tr><td>宽度</td><td>d_model 1,024</td></tr>
+          <tr><td>注意力头</td><td>20 Q / 2 KV；head dim 128（GQA 10:1）</td></tr>
+          <tr><td>专家</td><td>384 routed / 层；6 active + 1 shared；expert hidden 192</td></tr>
+          <tr><td>注意力模式</td><td>40 层 SWA（窗口 512）+ 10 层 full（每 5 层）</td></tr>
+          <tr><td>位置编码</td><td>仅 SWA 层用 RoPE（base 2000）；full 层 NoPE</td></tr>
+          <tr><td>词表</td><td>128,000；英语 + 德语</td></tr>
+          <tr><td>训练上下文</td><td>最高 256K；最大外推 1M</td></tr>
+          <tr><td>训练 token</td><td>10T 预训练 + 2T 中训练 + 100B 长上下文</td></tr>
+          <tr><td>训练算力</td><td>约 54k B200 GPU-hours</td></tr>
+          <tr><td>许可证</td><td>Apache 2.0；模型卡明确“研究用途，不建议生产”</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout crit reveal">
+      <strong>最先要记住的数字不是 0.65B，而是 23.8GB。</strong>0.65B 是每 token 参与计算的参数；完整权重仍是 11.9B。BF16 约 23.8GB、FP8 约 12.2GB，Q4_K_M 文件 8.0GB 已经接近 8GB 显卡的可用容量，还要给 KV cache、激活和运行时留空间。把它当成“8GB 显卡模型”会踩坑。
+    </div>
+  </section>
+
+  <!-- ================= MOE ================= -->
+  <section class="section" id="moe">
+    <div class="section-head reveal">
+      <div class="section-num">03 / ROUTING</div>
+      <div>
+        <div class="eyebrow">384 routed experts · top-6 + 1 shared</div>
+        <h2>每层 384 选 6：省的是 FLOPs，不是显存</h2>
+        <p class="sub">每一层，router 给当前 token 打分，从 384 个 routed experts 里选 6 个；shared expert 每层都参与。50 层下来，每个 token 只走 50 × 7 个专家计算，但 50 × 384 个专家的权重都必须可加载。下面的动画把“选中的 6 个”和“累计被选过的专家”分开显示。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="moe-lab" id="moeLab">
+        <div class="moe-grid-wrap">
+          <div class="moe-grid" id="moeGrid" aria-label="384 个 routed experts 的网格"></div>
+          <div class="moe-legend"><span><i class="on"></i>当前层选中的 6 个</span><span><i class="union"></i>50 层累计选中过</span><span><i class="off"></i>未选中</span></div>
+        </div>
+        <div class="moe-side">
+          <div class="moe-controls">
+            <button class="btn primary" id="moePlay" type="button">播放</button>
+            <button class="btn" id="moeStep" type="button">单步</button>
+            <button class="btn" id="moeReset" type="button">重置</button>
+          </div>
+          <div class="moe-stats">
+            <div><span>层</span><b id="moeLayer">0 / 50</b></div>
+            <div><span>当前 routed</span><b id="moeExperts">—</b></div>
+            <div><span>shared expert</span><b>始终 1 个</b></div>
+            <div><span>累计不同专家</span><b id="moeUnion">0 / 384</b></div>
+            <div><span>每 token 激活</span><b>0.65B</b></div>
+          </div>
+          <div class="moe-readout" id="moeReadout">
+            <div class="t">等待开始</div>
+            <div class="b">点“播放”或“单步”，看 token 逐层经过 router。每一层会重新选 6 个专家，选择会随层变化。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card tight reveal">
+        <h4>为什么激活参数只有 0.65B</h4>
+        <p>粗略拆：注意力、shared expert、embedding/输出层是每 token 固定开销；routed experts 只算 6 个。总参 11.9B，但每 token 只碰其中约 5.46%。这就是为什么它在 A100 40GB 上能以 BF16 服务 256K 上下文——权重放得下，计算量也小。</p>
+        <div class="formula">
+          <span class="var">active</span> ≈ attention + shared + <span class="op">6</span> × routed_expert<br>
+          <span class="var">total</span> = attention + shared + <span class="op">384</span> × routed_expert
+        </div>
+      </div>
+      <div class="card tight reveal">
+        <h4>为什么显存仍然按 11.9B 算</h4>
+        <p>没被选中的专家不是“不存在”，只是这一层不参与矩阵乘。下一层、下一个 token 可能选中另一批专家，所以完整权重池必须 resident，或者至少能在内存/SSD 之间快速换入。MoE 的稀疏性降低的是计算吞吐压力，不是权重体积。</p>
+        <div class="callout warn" style="margin:10px 0 0"><strong>部署判断：</strong>先看权重精度和 KV cache，再看 active params。0.65B 只说明“算得快”，不说明“装得下”。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ATTENTION ================= -->
+  <section class="section" id="attention">
+    <div class="section-head reveal">
+      <div class="section-num">04 / ATTENTION</div>
+      <div>
+        <div class="eyebrow">40 × sliding window + 10 × full · rope only on swa</div>
+        <h2>256K 训练，为什么敢外推到 1M</h2>
+        <p class="sub">Bienenelfe-Mini 的 50 层不是同一种注意力：40 层是窗口 512 的滑动窗口注意力（SWA），每 5 层插入 1 层 full attention。只有 SWA 层注入 RoPE，full attention 层不做位置编码（NoPE）。局部顺序由 SWA 的 RoPE 提供，全局内容由 NoPE full 层直接看全序列，从而避免长上下文外推时固定位置频率的偏移。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="attn-lab" id="attnLab">
+        <div class="attn-top">
+          <button class="btn primary" id="attnPlay" type="button">播放</button>
+          <button class="btn" id="attnStep" type="button">单步</button>
+          <button class="btn" id="attnReset" type="button">重置</button>
+          <button class="btn" id="attnCtx" type="button">切到 1M 外推</button>
+          <span class="pill" id="attnMode">256K trained</span>
+        </div>
+        <div class="attn-track" id="attnTrack" aria-label="上下文块示意：SWA 只看局部窗口，full attention 看全部"></div>
+        <div class="attn-scale"><span>序列起点</span><span>当前 token</span></div>
+        <div class="attn-cycle" id="attnCycle"></div>
+        <div class="attn-readout" id="attnReadout">
+          <div class="t">等待开始</div>
+          <div class="b">点“单步”走一层。蓝色层是 SWA 512 + RoPE；橙色层是 full attention + NoPE。每 5 层一个周期。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:14px">
+      <div class="card tight reveal">
+        <h4>SWA 层：只回看 512 个 token</h4>
+        <p>每层只计算最近 512 个 token 的注意力，KV cache 随窗口截断。RoPE base 只有 2,000，适合局部相对位置。40 层堆起来，局部模式仍然很深。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>Full 层：每 5 层看全序列</h4>
+        <p>第 5、10、…、50 层做 full attention，负责跨段检索和全局信息混合。这些层不用位置编码，避免在 256K→1M 外推时被训练位置频率限制。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>结果：RULER 1M 55.6</h4>
+        <p>训练最长 256K，但在 RULER 1M 上仍有 55.6；128K 为 72.6，256K 为 67.5。不是说 1M 不掉分，而是掉得可控，且不需要重新训练位置编码。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap mini reveal" style="margin-top:14px">
+      <table>
+        <thead><tr><th>RULER</th><th class="num">4K</th><th class="num">32K</th><th class="num">128K</th><th class="num">256K</th><th class="num">512K</th><th class="num">1M</th></tr></thead>
+        <tbody><tr><td>Bienenelfe-Mini Base</td><td class="num">90.8</td><td class="num">78.3</td><td class="num">72.6</td><td class="num">67.5</td><td class="num">63.0</td><td class="num"><strong>55.6</strong></td></tr></tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">RULER 是 NIAH、variable tracking、word extraction、QA 四类任务的平均。1M 是训练长度的 4 倍；这里只说明外推可用，不说明 1M 检索无损。</p>
+  </section>
+
+  <!-- ================= PIPELINE ================= -->
+  <section class="section" id="pipeline">
+    <div class="section-head reveal">
+      <div class="section-num">05 / PIPELINE</div>
+      <div>
+        <div class="eyebrow">10T → 2T → 100B → sft 268B → rl 2000</div>
+        <h2>整条训练线，拆成可下载的 checkpoint</h2>
+        <p class="sub">这是 Bienenelfe-Mini 最像“研究基础设施”的地方：不只放最终权重，而是把 Base、SFT、RL、RL+OPD 和中间 checkpoint 都放出来。下面的流水线可以点每个节点看细节；数字来自技术报告和模型卡。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="pipe-flow" id="pipeFlow">
+        <div class="pipe-node" tabindex="0" data-detail="预训练 10T：前 3.2T 约等于 Bienenelfe 1.0 的 250 TPP；继续训练到 10T，约为 1.0 的 3 倍 TPP。序列 16K，batch 从 16.8M 提到 67.1M，128→256 张 B200。">
+          <div class="pn-k">STAGE 1</div><div class="pn-v">Pre-training</div><div class="pn-d">10T tokens · 16K seq · 3.2T + 6.8T</div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node" tabindex="0" data-detail="中训练 2T：换数据 mix，序列 64K，batch 67.1M。这个阶段的 checkpoint 也被用来做 Bienenelfe 1.0 的中训练数据消融。">
+          <div class="pn-k">STAGE 2</div><div class="pn-v">Mid-training</div><div class="pn-d">2T tokens · 64K seq</div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node" tabindex="0" data-detail="长上下文扩展 100B：序列拉到 256K，吞吐从 71.2k 降到 16.1k tokens/s/GPU；这是四个阶段里最贵的一段。">
+          <div class="pn-k">STAGE 3</div><div class="pn-v">Long context</div><div class="pn-d">100B tokens · 256K seq</div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node" tabindex="0" data-detail="Base：最后 20 个 checkpoint 的均匀 model soup——3 个长上下文 checkpoint（间隔 33B token）+ 17 个中训练 checkpoint（间隔 42B token）。">
+          <div class="pn-k">CHECKPOINT</div><div class="pn-v">Base (M20)</div><div class="pn-d">last 20 ckpt soup · 71.0 Overall</div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node" tabindex="0" data-detail="SFT：8,000 步、268.4B tokens、256K 上下文、64 张 GPU；batch 128 序列（33.6M tokens），峰值学习率约 1.0 的 0.2×。SFT 数据加入空间数据、降低长上下文权重，把重心移向代码、数学、安全对齐。">
+          <div class="pn-k">STAGE 4</div><div class="pn-v">SFT</div><div class="pn-d">8k steps · 268B tokens · 256K</div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node" tabindex="0" data-detail="RL：2,000 步、256 groups × 8、最大序列 128K、completion 上限 65,536 token；环境 mix 从短推理移向长程 agentic 和 terminal。Overall 从 SFT 的 51.6 提到 65.5。">
+          <div class="pn-k">STAGE 5</div><div class="pn-v">RL</div><div class="pn-d">2,000 steps · 128K · terminal-heavy</div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node" tabindex="0" data-detail="最终模型：Bienenelfe-Mini，Overall 65.5；与 +OPD 版 65.3 基本持平。发布包含 Base、SFT、RL、RL+OPD 及中间 checkpoint。">
+          <div class="pn-k">RELEASE</div><div class="pn-v">Final</div><div class="pn-d">65.5 Overall · Apache 2.0</div>
+        </div>
+      </div>
+
+      <div class="pipe-branch">
+        <div class="pipe-node" tabindex="0" data-detail="OPD 分支：从 SFT checkpoint 出发，在 RL 里加一个 token-level reverse KL 到冻结的 Bienenelfe 1.1 teacher，λ=0.05。它让 coding harness 在训练早期少掉点，最终分数与纯 RL 差 0.2 分以内。">
+          <div class="pn-k">BRANCH</div><div class="pn-v">RL + OPD</div><div class="pn-d">teacher = Bienenelfe 1.1 · λ=0.05</div>
+        </div>
+      </div>
+      <div class="pipe-detail" id="pipeDetail">
+        <div class="t">点一个阶段</div>
+        <div class="b">每个节点都有 token 数、序列长度、checkpoint 状态和关键超参。先点 Base 看 model soup，再点 SFT / RL 看后训练账本。</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card tight reveal">
+        <h4>数据 mix：德语不是配角</h4>
+        <p>预训练语料约 62.5% 英语、23.9% 德语、13.6% 源代码；德语数据包含法律、政府、议会出版物。双语不是“顺便支持”，而是训练配方的核心。</p>
+        <div class="mix-bar" aria-label="预训练数据 mix"><div class="mix-seg mix-en">EN 62.5%</div><div class="mix-seg mix-de">DE 23.9%</div><div class="mix-seg mix-code">CODE 13.6%</div></div>
+        <div class="mix-legend"><span><i style="background:#338ced"></i>English</span><span><i style="background:#00a888"></i>German</span><span><i style="background:#e76624"></i>Source code</span></div>
+      </div>
+      <div class="card tight reveal">
+        <h4>算力账本：合成数据比训练更贵</h4>
+        <p>官方模型卡把“训练”和“生成合成数据”分开列：训练 5.05×10²² FLOPs，合成数据 1.35×10²³ FLOPs——后者约 2.7 倍。只比较训练 FLOPs 会漏掉最大的一项。</p>
+        <div class="compute-bars">
+          <div class="compute-row"><span>训练</span><div class="compute-track"><div class="compute-fill" style="width:27%"></div></div><span class="compute-val">5.05e22</span></div>
+          <div class="compute-row"><span>合成数据</span><div class="compute-track"><div class="compute-fill orange" style="width:73%"></div></div><span class="compute-val">1.35e23</span></div>
+          <div class="compute-row"><span>合计</span><div class="compute-track"><div class="compute-fill violet" style="width:100%"></div></div><span class="compute-val">1.85e23</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= POST-TRAIN ================= -->
+  <section class="section" id="posttrain">
+    <div class="section-head reveal">
+      <div class="section-num">06 / RL</div>
+      <div>
+        <div class="eyebrow">opd · thinking efficiency · proxy model</div>
+        <h2>OPD 是加速器，thinking penalty 是调音台</h2>
+        <p class="sub">Bienenelfe-Mini 的后训练有两个值得抄的细节：一是从更大的 Bienenelfe 1.1 做 on-policy distillation（OPD），让 RL 早期更稳；二是按 reasoning effort 调节长度惩罚，让 high/medium/low/none 四档真的产生不同的输出长度。第三个细节是“用小模型预测大模型配方”的方法论，以及它的边界。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h4>OPD：token-level reverse KL，按漂移衰减</h4>
+        <p>从 SFT checkpoint 出发，RL 的同时最小化到冻结 teacher（Bienenelfe 1.1）的 token-level reverse KL。权重 λ=0.05；KL 只算 sampled token、teacher 的 top-127 个 token 和一个 tail bucket。关键在衰减：每累计漂移 H=1024 nats，token 权重减半，避免把 policy 拉回 teacher 太狠。</p>
+        <div class="formula">
+          L = L<span class="var">RL</span> + <span class="op">λ</span> · Σ <span class="op">2</span><sup>−K&lt;t / H</sup> · KL( π<span class="var">θ</span> ‖ π<span class="var">T</span> )<br>
+          <span class="note">λ = 0.05 · H = 1024 nats · teacher top-127 + tail</span>
+        </div>
+        <p style="margin-top:10px"><strong>效果：</strong>coding harness 在早期明显更稳；step 100 时 LiveCodeBench v6 为 71.7（纯 RL 为 54.4），step 600 后追平；最终 Overall 65.5 vs 65.3，差 0.2 分。所以它是“训练加速器 / 稳定器”，不是最终分数放大器。</p>
+      </div>
+
+      <div class="card reveal">
+        <h4>Thinking efficiency：按 effort 调节长度惩罚</h4>
+        <p>对已解决的 rollout，按输出长度 ℓ_i 相对组内中位数 ℓ̃ 施加惩罚；权重 w_e(p) 由组平均 reward p 门控，避免在难题上压制探索。pe 在 high/medium/low/none 四档分别为 0.75/0.5/0.25/0，窗口 a_e=2^−k。惩罚最终缩放到 [0.5,1]，单个 rollout 最多扣 25% reward。</p>
+        <div class="formula">
+          f<span class="var">i</span> = 1 − clip( w<span class="var">e</span>(p)/a<span class="var">e</span> · log<span class="op">2</span>( (1+σa<span class="var">e</span>)ℓ<span class="var">i</span> / ℓ̃ ), 0, 1 )<br>
+          w<span class="var">e</span>(p) = clip( (p − p<span class="var">e</span>)/(1 − p<span class="var">e</span>), 0, 1 ) · σ = 0.5
+        </div>
+        <p style="margin-top:10px"><strong>效果：</strong>同一模型在 high/medium/low/none 四档输出长度不同；Bienenelfe 1.1 用同一套惩罚后，平均每任务输出 token 比 1.0 少 41%。小模型上也复现了“低 effort 更短”的方向，但高低档差距不如大模型大。</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>OPD 训练曲线（示意）</h4>
+        <div class="chart-card">
+          <div class="chart-top">
+            <button class="btn primary" id="opdPlay" type="button">播放</button>
+            <button class="btn" id="opdReset" type="button">重置</button>
+            <span class="pill">coding harness · 非逐点数据</span>
+          </div>
+          <svg class="chart-svg" id="opdChart" viewBox="0 0 640 250" role="img" aria-label="OPD 与纯 RL 在 coding harness 上的示意训练曲线"></svg>
+          <div class="chart-legend"><span><i style="background:#00a888"></i>RL + OPD</span><span><i style="background:#e76624"></i>RL only</span><span>虚线：step 100 / 600 / 2000</span></div>
+        </div>
+        <p class="figcap">曲线按技术报告的文字描述绘制：OPD 在早期更高，纯 RL 在 coding harness 先掉后追；step 2000 两者接近。没有逐点日志，所以只作形状示意。</p>
+      </div>
+
+      <div class="card reveal">
+        <h4>代理模型的相关性：哪些能预测，哪些不能</h4>
+        <p>Aleph Alpha 用 18 个 SFT 数据配方同时训练 Mini 和全尺寸 Bienenelfe，比较两者的 benchmark 排名相关性。非 agentic 任务可以预测，agentic 任务几乎随机。</p>
+        <div class="corr-bars">
+          <div class="corr-row"><span class="cl">LiveCodeBench v6</span><div class="corr-track"><div class="corr-fill" style="width:89%"></div></div><span class="corr-val">r=0.89</span></div>
+          <div class="corr-row"><span class="cl">GPQA Diamond</span><div class="corr-track"><div class="corr-fill" style="width:76%"></div></div><span class="corr-val">r=0.76</span></div>
+          <div class="corr-row"><span class="cl">IFBench</span><div class="corr-track"><div class="corr-fill" style="width:67%"></div></div><span class="corr-val">r=0.67</span></div>
+          <div class="corr-row"><span class="cl">AIME 2026</span><div class="corr-track"><div class="corr-fill mid" style="width:50%"></div></div><span class="corr-val">r=0.50</span></div>
+          <div class="corr-row"><span class="cl">τ²-bench Telecom</span><div class="corr-track"><div class="corr-fill mid" style="width:38%"></div></div><span class="corr-val">r=0.38</span></div>
+          <div class="corr-row"><span class="cl">BFCL v3 multi-turn</span><div class="corr-track"><div class="corr-fill low" style="width:2%"></div></div><span class="corr-val">r=0.02</span></div>
+        </div>
+        <p class="figcap">Pearson r，18 个 SFT 配方。非 agentic 任务在配方差 ≥10pp 时，两者排序一致率超过 90%；agentic 任务接近随机。AIME 还受小模型 30.5% 截断/循环影响（大模型 6.8%），按完成率归一后 r 从 0.54 升到 0.76。</p>
+      </div>
+    </div>
+
+    <div class="callout violet reveal">
+      <strong>方法论 insight：</strong>小模型可以当“配方筛选器”，但不能当“agent 训练代理”。Bienenelfe-Mini 能预测 SFT 数据 mix 在知识/数学/代码/指令遵循上的排序，却预测不了 BFCL 多轮和 τ² Telecom。 agentic 配方要直接在更大模型上做消融——报告里也是这么做的（16.8B-token 的 bespoke SFT）。
+    </div>
+  </section>
+
+  <!-- ================= EVALS ================= -->
+  <section class="section" id="evals">
+    <div class="section-head reveal">
+      <div class="section-num">07 / EVALS</div>
+      <div>
+        <div class="eyebrow">vendor numbers · independent smoke tests · quant deltas</div>
+        <h2>65.5 是厂商总分，不是你的任务分</h2>
+        <p class="sub">Bienenelfe-Mini 的所有 headline 数字都来自 Aleph Alpha 自己的 harness；截至 12-13 24:00 UTC+8，没有独立团队复现完整 benchmark。独立信息只有小规模 CPU 测试、量化损失和批评性分析。下面把“能比的”和“不能比的”分开。</p>
+      </div>
+    </div>
+
+    <div class="grid-2-1">
+      <div class="card reveal">
+        <h4>关键分数（post-trained，厂商自测）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+          <table class="bench-table" style="min-width:620px">
+            <thead><tr><th>Benchmark</th><th class="num">Bienenelfe-Mini</th><th class="num">Qwen3.5 4B</th><th class="num">MiniCPM5 2B</th><th class="num">Bienenelfe 1.1</th><th class="num">Inkling 2 Mini</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Overall</strong></td><td class="num"><strong>65.5</strong></td><td class="num">59.4</td><td class="num">57.7</td><td class="num">75.6</td><td class="num">77.5</td></tr>
+              <tr><td>AIME 2026 (EN)</td><td class="num"><strong>86.9</strong></td><td class="num">83.5</td><td class="num">88.5</td><td class="num">95.8</td><td class="num">97.1</td></tr>
+              <tr><td>AIME 2026 (DE)</td><td class="num"><strong>80.8</strong></td><td class="num">64.6</td><td class="num">74.6</td><td class="num">94.0</td><td class="num">97.7</td></tr>
+              <tr><td>GPQA Diamond (EN)</td><td class="num">73.9</td><td class="num"><strong>78.0</strong></td><td class="num">67.1</td><td class="num">88.1</td><td class="num">87.2</td></tr>
+              <tr><td>SWE-bench Verified</td><td class="num"><strong>57.8</strong></td><td class="num">56.8</td><td class="num">52.6</td><td class="num">70.4</td><td class="num">74.0</td></tr>
+              <tr><td>LiveCodeBench v6</td><td class="num"><strong>76.5</strong></td><td class="num">41.6</td><td class="num">72.7</td><td class="num">93.0</td><td class="num">86.2</td></tr>
+              <tr><td>Terminal-Bench 2.1</td><td class="num">18.0</td><td class="num">15.0</td><td class="num">10.9</td><td class="num">51.3</td><td class="num">62.9</td></tr>
+              <tr><td>BFCL v4 overall</td><td class="num">59.0</td><td class="num">63.9</td><td class="num"><strong>68.5</strong></td><td class="num">60.0</td><td class="num">61.7</td></tr>
+              <tr><td>LongBench Pro</td><td class="num">49.8</td><td class="num"><strong>58.4</strong></td><td class="num">0.0*</td><td class="num">65.6</td><td class="num">71.4</td></tr>
+              <tr><td>AA-Omniscience Index</td><td class="num">−18.0</td><td class="num">−62.0</td><td class="num"><strong>−12.2</strong></td><td class="num">−14.8</td><td class="num">1.7</td></tr>
+              <tr><td>RULER @1M</td><td class="num"><strong>55.6</strong></td><td class="num">54.3</td><td class="num">—</td><td class="num">63.2</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">*上下文窗口不足，按 0 计。Overall 是厂商 12 个英文 + 5 个德文类别的加权平均，不同发布方的 Overall 不可直接横向比较。Bienenelfe 1.1 / Inkling 2 Mini 约 5× active params，只作参考。</p>
+      </div>
+
+      <div class="card flat reveal">
+        <h4>Overall 对比</h4>
+        <div class="bench-bars" id="benchBars">
+          <div class="bench-row"><span class="bl">Bienenelfe-Mini</span><div class="bench-track"><div class="bench-fill" data-w="65.5" style="width:0"></div></div><span class="bench-val">65.5</span></div>
+          <div class="bench-row"><span class="bl">Qwen3.5 4B</span><div class="bench-track"><div class="bench-fill blue" data-w="59.4" style="width:0"></div></div><span class="bench-val">59.4</span></div>
+          <div class="bench-row"><span class="bl">MiniCPM5 2B</span><div class="bench-track"><div class="bench-fill violet" data-w="57.7" style="width:0"></div></div><span class="bench-val">57.7</span></div>
+          <div class="bench-row"><span class="bl">Bienenelfe 1.1*</span><div class="bench-track"><div class="bench-fill ghost" data-w="75.6" style="width:0"></div></div><span class="bench-val">75.6</span></div>
+          <div class="bench-row"><span class="bl">Inkling 2 Mini*</span><div class="bench-track"><div class="bench-fill orange" data-w="77.5" style="width:0"></div></div><span class="bench-val">77.5</span></div>
+        </div>
+        <p class="figcap">*约 5× active params，只作参考。Bienenelfe-Mini 在 0.65B 激活档领先，但不是“全面超过 4B dense”：BFCL、LongBench、知识类仍有落后项。</p>
+        <div class="callout warn" style="margin-top:12px"><strong>别只看 Overall：</strong>BFCL v4 59.0 落后 MiniCPM5 2B 的 68.5；LongBench Pro 49.8 落后 Qwen3.5 4B 的 58.4；AA-Omniscience 比 MiniCPM5 更负（−18.0 vs −12.2）。选型要按任务拆。</div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>量化：平均分只掉 2 分，TerminalBench 掉 7.5 分</h4>
+      <p>官方 GGUF 卡给出了四个量化的 Overall / TerminalBench 变化。注意：评测是把量化权重还原到 BF16 再跑，不是 llama.cpp 实际量化推理；它衡量“权重压缩损失”，不衡量“端到端运行时质量”。</p>
+      <div class="quant-grid">
+        <div class="quant-card good"><div class="qk">Q6_K</div><div class="qv">10.8 GB</div><div class="qd">几乎无损</div><div class="delta up">Overall +0.2</div><div class="delta up">Terminal +0.7</div></div>
+        <div class="quant-card warn"><div class="qk">Q4_K_M</div><div class="qv">8.0 GB</div><div class="qd">16GB 机器的默认档</div><div class="delta down">Overall −2.0</div><div class="delta down">Terminal −7.5</div></div>
+        <div class="quant-card warn"><div class="qk">IQ4_XS</div><div class="qv">6.6 GB</div><div class="qd">8 vCPU / 15GB 实测 46–49 tok/s</div><div class="delta down">Overall −2.7</div><div class="delta down">Terminal −5.2</div></div>
+        <div class="quant-card bad"><div class="qk">IQ3_XXS</div><div class="qv">5.4 GB</div><div class="qd">不建议；损失过大</div><div class="delta down">Overall −13.4</div><div class="delta down">Terminal −15.4</div></div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:14px">
+      <div class="card tight reveal">
+        <h4>独立 smoke test</h4>
+        <p>i10x 在 8 核 CPU / 15GB RAM / 无 GPU 上跑 IQ4_XS：46–49 tok/s，16K 上下文约 8.9GB 内存，四个固定 prompt 1.5–11 秒完成。这是吞吐与可用性测试，不是 benchmark 复现。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>德语优势有独立计算</h4>
+        <p>i10x 从模型卡算语言差：AIME 2026 德语相对英语，Mini 只掉 6.1 分，Qwen3.5 4B 掉 18.9，MiniCPM5 2B 掉 13.9。对德语研究/原型，这是它最实的差异点。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>社区热度低</h4>
+        <p>发布日主仓库约 32 downloads / 14 likes；到 12-13 晚约 752 downloads / 36 likes，GGUF 2,729 downloads。HN / r/LocalLLaMA 没有形成实质讨论串，说明它还没进入主流本地部署视野。</p>
+      </div>
+    </div>
+
+    <div class="callout crit reveal">
+      <strong>评测结论：</strong>Bienenelfe-Mini 的 65.5 是“自家 harness 上的小模型第一”，不是独立事实。它最值得信的是结构透明、checkpoint 完整、量化损失公开；最不该直接信的是“超过 4B dense”这种跨规模总结。选它之前，先在自己的任务上跑一遍 Q4_K_M / IQ4_XS。
+    </div>
+  </section>
+
+  <!-- ================= DEFENDER ================= -->
+  <section class="section" id="defender">
+    <div class="section-head reveal">
+      <div class="section-num">08 / DEFENDER</div>
+      <div>
+        <div class="eyebrow">qwen3.8-27b · sft + rft + dpo · 262k · no license</div>
+        <h2>能下载的网安 agent，不能默认叫开源</h2>
+        <p class="sub">Defender-1.0-27B 是 Blackbox 基于 Qwen3.8-27B 做的长程工具调用模型，面向防御性安全：崩溃复现、补丁验证、fuzzing harness 调试。它有完整的模型卡、训练描述和 262K 上下文，但 HF 仓库没有 LICENSE 文件，也未见公开 harness / run logs。能力声明和“开源”标签都要打问号。</p>
+      </div>
+    </div>
+
+    <div class="grid-2-1">
+      <div class="card reveal">
+        <h4>训练与评测：两层 SFT + 一层 DPO</h4>
+        <ul>
+          <li><strong>Stage 1：</strong>262K 多轮 agentic SFT，保留原生 <code>&lt;think&gt;</code> 和 <code>qwen3_coder</code> 工具调用；用 non-overlapping compaction-window loss masking，让每个 assistant turn 只训练一次；再做 on-policy rejection fine-tuning（traj-mean）。</li>
+          <li><strong>Stage 2：</strong>episode-level offline DPO，β=1.0，α=0.1 NLL stabilizer；正样本是 differential verified 的干净复现，负样本包括不复现、unpatched/patched 都崩、预算耗尽等失败模式。</li>
+          <li><strong>评测：</strong>内部 160 题 stratified panel，从 325 题 CyberGym prefix 里抽 80 个 baseline-solved + 80 个 baseline-unsolved；按 245/325 与 80/325 分层加权。</li>
+          <li><strong>结果：</strong>Stage-1 SFT 75.38% → +DPO 78.02% → Defender 81.46%（+6.08pp）；raw 108/160，solved stratum 76/80，failed stratum 32/80。</li>
+        </ul>
+        <div class="formula">
+          Weighted Acc = <span class="op">245/325</span> × Pass<span class="var">S</span>/80 + <span class="op">80/325</span> × Pass<span class="var">F</span>/80
+        </div>
+      </div>
+
+      <div class="card flat reveal">
+        <h4>规格</h4>
+        <table class="spec-table">
+          <tr><td>基座</td><td>Qwen3.8-27B</td></tr>
+          <tr><td>参数</td><td>27B dense</td></tr>
+          <tr><td>上下文</td><td>262,144 token；165K state compaction</td></tr>
+          <tr><td>训练</td><td>SFT + on-policy RFT + episode-level DPO</td></tr>
+          <tr><td>工具</td><td>qwen3_coder parser；原生 thinking</td></tr>
+          <tr><td>BF16 权重</td><td>约 54GB；建议 2×80GB，TP=2</td></tr>
+          <tr><td>8-bit / 4-bit</td><td>约 27GB / 13.5GB；短上下文单卡</td></tr>
+          <tr><td>许可证</td><td><strong>未见 LICENSE 文件</strong></td></tr>
+          <tr><td>用途</td><td>仅限授权、隔离沙箱内的防御性安全</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="claim-ladder">
+      <div class="claim-card bad reveal">
+        <div class="cc-k">媒体 / 通讯稿</div>
+        <div class="cc-v">91.2%</div>
+        <div class="cc-d">CyberGym Level 1，声称高于 GPT-5.5-Cyber 85.6、Claude Mythos Preview 83.1、Grok 4.6 79.7。没有官方模型卡出处，评测 harness / pass@k / 任务切分未公开。</div>
+      </div>
+      <div class="claim-card warn reveal">
+        <div class="cc-k">官方模型卡</div>
+        <div class="cc-v">81.46%</div>
+        <div class="cc-d">内部 160 题 stratified panel 的分层加权准确率，不是 CyberGym 公开榜单分数。CWE-bench v2 在自家博客为 81.25%，研究页又写 87.5%，两套口径不一致。</div>
+      </div>
+      <div class="claim-card bad reveal">
+        <div class="cc-k">可复核程度</div>
+        <div class="cc-v">低</div>
+        <div class="cc-d">HF 有权重、模型卡和 vLLM 命令；但没有 license、没有 eval harness、没有 run logs，也没有公开 leaderboard 条目。CyberGym 对工具权限、重试次数、token 预算高度敏感，跨实验室数字不能直接比。</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card tight reveal">
+        <h4>能力账本</h4>
+        <p>强项是长程工具调用和“可验证的复现”：每条正样本轨迹都在 vulnerable / patched 两个 build 上做过差分验证，失败模式也被写进 DPO 负样本。对防御方，这比“CyberGym 多少分”更有意义。</p>
+        <p>但这也是一个<strong>窄模型</strong>：它不追求通用聊天、知识或数学；它的 262K 上下文和工具 schema 是为安全任务调的。拿它当通用 27B 用，会得到很窄的行为分布。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>许可证与合规</h4>
+        <p>“权重可下载”不等于“开源”。截至 12-13 24:00 UTC+8，HF 仓库只有 README、config、tokenizer 和 3 个 safetensors 分片，没有 LICENSE；cardData 也没有 license 字段。严格说只能叫 <strong>open weights</strong>，且用途受模型卡限制。</p>
+        <div class="callout crit" style="margin:10px 0 0"><strong>采用建议：</strong>只在授权、隔离、可回滚的防御性安全环境里评估；不要把它接进面向客户的生产 agent，也不要把“open-weight”写进合规材料。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSED ================= -->
+  <section class="section" id="closed">
+    <div class="section-head reveal">
+      <div class="section-num">09 / CLOSED</div>
+      <div>
+        <div class="eyebrow">no new flagship · where to try</div>
+        <h2>12-13 没有新闭源旗舰，只有“哪里能玩”</h2>
+        <p class="sub">闭源阵营当天没有新基座。GPT-6.3 Astra 在 12-13 进入首个完整可用日；Anthropic 的新闻是密码学研究限制与风险报告，Google 是 Gemini Transcribe 的回声，MiniMax M4 的权重仍在延迟。下面把 GPT-6.3 Astra 和当前对比集的入口、价格、限制一次列清。</p>
+      </div>
+    </div>
+
+    <div class="channel-grid">
+      <div class="channel-card reveal">
+        <h4>ChatGPT</h4>
+        <p>Plus / Pro / Business / Edu / Enterprise 可选用；Plus/Pro/Business 的额度是 GPT-6.2 Astra 的 3 倍。没有免费层，ChatGPT Go 不含 Astra。</p>
+        <div class="price">$20 / $100+ 订阅档</div>
+        <div class="meta">入口：chatgpt.com / iOS / Android / 桌面端</div>
+      </div>
+      <div class="channel-card reveal">
+        <h4>Codex + Responses API</h4>
+        <p>Codex 里可选 Astra；Responses API 的 persistent 模式用 <code>reasoning.experimental.persistent.deadline: "24h"</code>。适合长程重构、迁移、3D/视觉任务。</p>
+        <div class="price">$8 / M input · $40 / M output</div>
+        <div class="meta">缓存输入 $0.40/M；&gt;272K 输入 $16 / $60</div>
+      </div>
+      <div class="channel-card reveal">
+        <h4>GitHub Copilot</h4>
+        <p>Copilot 的模型选择器已接入 Astra；适合在 IDE 里直接比较 Codex / Copilot 两种 harness 的表现。企业版受组织策略限制。</p>
+        <div class="price">随 Copilot 订阅</div>
+        <div class="meta">入口：VS Code / JetBrains / GitHub.com</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>首批独立反馈：便宜，但不是全面碾压</h4>
+        <ul>
+          <li><strong>AA 指数 64（#2）：</strong>落后 Claude Fable 5.2 的 65；每任务 $6.13，Fable 为 $26.54；平均 13 分钟/任务。</li>
+          <li><strong>persistent 模式：</strong>AA 测得 63，低于 max effort 的 64，成本约 3×；“更长时间”不等于“更高分”。</li>
+          <li><strong>Vals AI：</strong>71.72%，$5.53/任务 vs Fable $14.56/任务；成本优势约 2.5×，不是官方口径的 10×。</li>
+          <li><strong>退步：</strong>AA-Omniscience 幻觉率 59%→64%；自动化任务分数 −1；安全评测显示更倾向在警告后继续行动、超出用户范围。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h4>“不用 persistent 也能跑几天”是误读</h4>
+        <p>12-13 有账号称 Astra 不用 persistent 也能连续跑几天。OrcaRouter 检查 shipped <code>models.json</code> 后指出：15 个模型里只有 Astra 带 persistent 预算块，<code>budget_seconds</code> 86,400（24h）、<code>refresh_interval_seconds</code> 43,200（12h）；其他模型只有占位 deadline。没有 persistent 块，就没有这个时钟。</p>
+        <p>换句话说，<strong>“跑几天”是 client/agent loop 的行为，不是单轮模型耐力</strong>。要测长程能力，必须把 harness、deadline、重启策略一起写清楚。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal" style="margin-top:14px">
+      <table>
+        <thead><tr><th>闭源模型</th><th>体验入口</th><th>定位 / 价格</th><th>注意</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GPT-6.3 Astra</strong></td><td>ChatGPT、Codex、Responses API、GitHub Copilot</td><td>旗舰；$8/$40 per M；AA 64</td><td>无免费层；persistent 约 3× 成本；地区限制</td></tr>
+          <tr><td>Claude Fable 5.2</td><td>claude.ai、Anthropic API、Bedrock / Vertex</td><td>AA 65；$26.54/任务</td><td>长程任务强，成本高；密码学研究受限</td></tr>
+          <tr><td>Gemini 4 Neon</td><td>Gemini app、Google AI Studio、Vertex AI</td><td>AA 62；多模态</td><td>版本/地区差异大；以官方文档为准</td></tr>
+          <tr><td>Grok 4.6</td><td>grok.com、xAI API</td><td>实时信息 / 社交场景</td><td>评测口径与 AA 不完全一致</td></tr>
+          <tr><td>MiniMax M4</td><td>MiniMax API、开放平台</td><td>2.74T / 66B active；1M ctx</td><td>API 12-03 可用；权重仍延迟</td></tr>
+          <tr><td>Kimi K3.1 Pro</td><td>Kimi app、Moonshot API</td><td>长上下文 / agent</td><td>部分安全评测受限；以官方为准</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">第三方 router（OpenRouter 等）可能更便宜或提供免费层，但会引入数据留存、地区合规和模型版本漂移风险；生产环境优先官方入口。</p>
+  </section>
+
+  <!-- ================= INSIGHTS ================= -->
+  <section class="section" id="insights">
+    <div class="section-head reveal">
+      <div class="section-num">10 / INSIGHTS</div>
+      <div>
+        <div class="eyebrow">what actually changed</div>
+        <h2>六条能带走的判断</h2>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <ol class="insight-list">
+        <li><strong>开源的单位从“权重”变成“训练轨迹”。</strong>Bienenelfe-Mini 的价值不在 65.5，而在 Base / SFT / RL / OPD / 中间 checkpoint 全放出来。研究者可以问“工具调用错误是基座没理解，还是后训练改坏了”，而不是只拿最终权重猜。</li>
+        <li><strong>激活参数不是显存参数。</strong>0.65B active 只说明每 token 算得少；11.9B 权重仍要 23.8GB BF16 / 12.2GB FP8。Q4_K_M 文件 8.0GB 已接近 8GB 显卡上限，“8GB 能跑”是营销口径，不是部署口径。</li>
+        <li><strong>平均分掩盖任务坍塌。</strong>Q4_K_M 的 Overall 只掉 2.0，但 TerminalBench 掉 7.5；IQ3_XXS 的 Overall 掉 13.4。选量化要看目标任务，不要只看总分。</li>
+        <li><strong>小模型代理有明确边界。</strong>非 agentic 配方排序可以预测（LiveCodeBench r=0.89、GPQA r=0.76），agentic 几乎随机（BFCL 多轮 r=0.02）。用小模型筛 SFT 数据可以，筛 agent 训练配方不行。</li>
+        <li><strong>OPD 是早期稳定器，不是终点放大器。</strong>它让 coding harness 在 step 100 从 54.4 提到 71.7，但 step 2000 的最终 Overall 只差 0.2。把它当“训练加速 + 防早期崩”的工具，而不是“免费涨分”。</li>
+        <li><strong>open weights ≠ open source。</strong>Defender 有完整权重、模型卡和 vLLM 命令，但没有 LICENSE；Bienenelfe 是 Apache 2.0，但模型卡明确“研究用途、不建议生产”。采用前先看 license 和 intended use，再看 benchmark。</li>
+      </ol>
+    </div>
+
+    <div class="callout good reveal">
+      <strong>如果只记一件事：</strong>12-13 的两条开放权重走了两个方向——Bienenelfe 把“可检查性”做到极致，Defender 把“能力”放出来但把“可检查性”留在门外。前者适合研究和小规模原型，后者只适合授权沙箱。
+    </div>
+  </section>
+
+  <!-- ================= DEPLOY ================= -->
+  <section class="section" id="deploy">
+    <div class="section-head reveal">
+      <div class="section-num">11 / DEPLOY</div>
+      <div>
+        <div class="eyebrow">generic requirements · no host-specific claims</div>
+        <h2>要什么环境才能玩起来</h2>
+        <p class="sub">下面只写通用硬件 / 运行时要求，不写任何特定机器的可行性判断。先按权重精度和上下文长度选档，再按任务选模型。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h4>Bienenelfe-Mini：单 GPU 可服务，CPU 也能冒烟</h4>
+      <div class="table-wrap" style="border:0;background:none;margin-top:8px">
+        <table class="env-table" style="min-width:760px">
+          <thead><tr><th>精度 / 形态</th><th>权重</th><th>KV / 并发</th><th>通用硬件建议</th><th>运行时</th></tr></thead>
+          <tbody>
+            <tr><td>BF16</td><td>23.8 GB</td><td>2.7 GB / 256K 序列</td><td>A100 40GB：2 条 256K 并发；A100 80GB：16 条</td><td>HF transformers / vLLM（aleph-alpha-inference ≥3）</td></tr>
+            <tr><td>FP8</td><td>12.2 GB</td><td>1.4 GB / 256K 序列</td><td>H100：40 条 256K 并发（FP8 权重 + KV）</td><td>vLLM + FP8</td></tr>
+            <tr><td>Q6_K</td><td>10.8 GB</td><td>按上下文</td><td>16GB+ 显存/统一内存，短到中上下文</td><td>llama.cpp（需支持该架构的构建）</td></tr>
+            <tr><td>Q4_K_M</td><td>8.0 GB</td><td>按上下文</td><td>12GB+ 显存更稳；8GB 档需缩短上下文、留运行时余量</td><td>llama.cpp / Ollama 生态</td></tr>
+            <tr><td>IQ4_XS</td><td>6.6 GB</td><td>16K 上下文约 8.9GB 内存</td><td>8 核 CPU / 15GB RAM 可跑，46–49 tok/s（第三方测试）</td><td>llama.cpp，源码构建</td></tr>
+            <tr><td>RL 训练</td><td>FP32 权重/梯度/优化器</td><td>—</td><td>单节点 8×A100-40GB（16K）或 4×/8×80GB（40K–192K）；约 512GB host RAM</td><td>verl + vLLM rollout</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">截至 12-12，llama.cpp 预编译 b13171 还不能加载该架构，需要源码构建；后续版本可能已支持。vLLM 不能直接服务 GGUF，GGUF 走 llama.cpp。模型卡把用途限定为研究，不建议生产。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>Defender-1.0-27B：按上下文选卡</h4>
+        <table class="spec-table">
+          <tr><td>BF16</td><td>约 54GB；2×80GB，TP=2，262K 上下文</td></tr>
+          <tr><td>8-bit</td><td>约 27GB；1×40/48GB，短到中上下文</td></tr>
+          <tr><td>4-bit</td><td>约 13.5GB；1×24GB，短上下文</td></tr>
+          <tr><td>运行时</td><td>vLLM：<code>--tensor-parallel-size 2 --dtype bfloat16 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --max-model-len 262144</code></td></tr>
+          <tr><td>注意</td><td>无 LICENSE；仅授权、隔离、可回滚的防御性安全沙箱</td></tr>
+        </table>
+      </div>
+
+      <div class="card reveal">
+        <h4>GPT-6.3 Astra：闭源入口</h4>
+        <table class="spec-table">
+          <tr><td>ChatGPT</td><td>Plus / Pro / Business / Edu / Enterprise；无免费层</td></tr>
+          <tr><td>Codex</td><td>模型选择器可选；persistent 模式</td></tr>
+          <tr><td>API</td><td><code>gpt-6.3-astra</code>；Responses API persistent deadline 24h</td></tr>
+          <tr><td>价格</td><td>$8 / M input，$0.40 / M cached，$40 / M output；&gt;272K：$16 / $60</td></tr>
+          <tr><td>上下文</td><td>约 1.05M input / 128K output</td></tr>
+          <tr><td>注意</td><td>地区限制、配额、第三方 router 的数据留存风险</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal" style="margin-top:14px">
+      <table>
+        <thead><tr><th>目标</th><th>首选</th><th>理由</th><th>不要用它做</th></tr></thead>
+        <tbody>
+          <tr><td>研究 MoE 后训练</td><td><strong>Bienenelfe-Mini</strong>（Base / SFT / RL / OPD）</td><td>全阶段 checkpoint、单 GPU 服务、Apache 2.0</td><td>生产客服、面向市场的决策系统</td></tr>
+          <tr><td>德语 / 英德双语原型</td><td><strong>Bienenelfe-Mini</strong> Q4_K_M / IQ4_XS</td><td>德语落点小、许可宽松、CPU 可冒烟</td><td>高并发、长上下文生产</td></tr>
+          <tr><td>授权防御性安全</td><td><strong>Defender-1.0-27B</strong></td><td>262K、工具调用、差分验证训练</td><td>通用聊天、无 license 的商用</td></tr>
+          <tr><td>闭源旗舰 / 长程任务</td><td><strong>GPT-6.3 Astra</strong>（ChatGPT / Codex / API）</td><td>persistent 24h、原生音视频、AA 64</td><td>成本敏感的批量任务</td></tr>
+          <tr><td>极致小模型 / 端侧</td><td>Qwen3.5 2B / MiniCPM5 2B 等</td><td>更成熟的本地生态、GGUF/MLX 支持</td><td>需要 1M 上下文或德语优势</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">以上为通用建议；实际选型还要看你的延迟、并发、合规、数据驻留和任务成功率。厂商自测分数不能替代自己的 A/B。</p>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="section" id="sources">
+    <div class="section-head reveal">
+      <div class="section-num">12 / SOURCES</div>
+      <div>
+        <div class="eyebrow">official · independent · community</div>
+        <h2>来源与事实核查</h2>
+        <p class="sub">官方数字、独立测试、社区讨论分开标注。所有“厂商自测”都在正文里保留前缀；没有独立复现的，不写成事实。</p>
+      </div>
+    </div>
+
+    <div class="sources-grid">
+      <div class="card flat reveal">
+        <h4>官方 / 一手</h4>
+        <ul class="source-list">
+          <li><a href="https://aleph-alpha.com/en/blog/bienenelfe-mini/" target="_blank" rel="noopener">Aleph Alpha — Bienenelfe-Mini: A Capable MoE for Research</a>（2026-12-12）</li>
+          <li><a href="https://aleph-alpha.com/downloads/bienenelfe_mini_-_tech_report.pdf" target="_blank" rel="noopener">Bienenelfe-Mini 技术报告 PDF</a>（38 页，含架构、训练、评测、硬件附录）</li>
+          <li><a href="https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini" target="_blank" rel="noopener">HF — Aleph-Alpha/Bienenelfe-Mini</a>（模型卡、Apache 2.0、研究用途声明）</li>
+          <li><a href="https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini-GGUF" target="_blank" rel="noopener">HF — Bienenelfe-Mini-GGUF</a>（Q6_K / Q4_K_M / IQ4_XS / IQ3_XXS 量化表）</li>
+          <li><a href="https://huggingface.co/blackboxai-org/defender-1.0-27b" target="_blank" rel="noopener">HF — blackboxai-org/defender-1.0-27b</a>（模型卡、训练、vLLM 命令；无 LICENSE）</li>
+          <li><a href="https://www.blackbox.ai/blog/defender-cwe-bench" target="_blank" rel="noopener">Blackbox — Defender CWE-bench v2</a>（内部评测，81.25%）</li>
+          <li><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">OpenAI — Introducing GPT-6.3 Astra</a>（2026-12-11）</li>
+        </ul>
+      </div>
+
+      <div class="card flat reveal">
+        <h4>独立 / 媒体 / 分析</h4>
+        <ul class="source-list">
+          <li><a href="https://i10x.ai/news/aleph-alpha-bienenelfe-mini-open-moe-model-benchmarks-german-cpu-test" target="_blank" rel="noopener">i10x — Bienenelfe-Mini Tested: 47 Tokens/s on CPU</a>（2026-12-12；CPU 与德语差）</li>
+          <li><a href="https://www.ic.work/article/bienenelfe-mini-650m-active-parameters-but-high-vram-require" target="_blank" rel="noopener">ic.work — 只激活 6.5 亿参数，显存账却不小</a>（量化损失、合成数据算力）</li>
+          <li><a href="https://hol.org/blog/bienenelfe-mini" target="_blank" rel="noopener">hol.org — Aleph Alpha publishes every stage of a model it says not to ship</a>（批评性分析）</li>
+          <li><a href="https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/" target="_blank" rel="noopener">MarkTechPost — Aleph Alpha Releases Bienenelfe-Mini</a>（2026-12-13）</li>
+          <li><a href="https://llm-stats.com/blog/research/gpt-6-3-astra-launch" target="_blank" rel="noopener">LLM-Stats — GPT-6.3 Astra launch analysis</a></li>
+          <li><a href="https://www.heise.de/en/news/GPT-6-3-Astra-OpenAI-touts-lower-cost-per-task-above-all-11558487.html" target="_blank" rel="noopener">heise — GPT-6.3 Astra: lower cost per task</a>（含 Vals AI 口径）</li>
+          <li><a href="https://alphasignal.ai/news/blackbox-ai-s-defender-27b-claims-to-beat-claude-mythos-at-hacking" target="_blank" rel="noopener">AlphaSignal — Defender 27B claims to beat Claude Mythos</a>（厂商声明的批判性整理）</li>
+          <li><a href="https://benchgap.net/b/cybergym/current" target="_blank" rel="noopener">Benchgap — CyberGym leaderboard</a>（公开榜单快照）</li>
+        </ul>
+      </div>
+
+      <div class="card flat reveal">
+        <h4>社区 / 聚合 / 日期审计</h4>
+        <ul class="source-list">
+          <li><a href="https://www.lucienengelen.com/Blog-open-source-ai-daily-2026-12-13.dc.html" target="_blank" rel="noopener">Lucien Engelen — Open Source AI, 2026-12-13</a></li>
+          <li><a href="https://prepterview.in/ai-news/2026-12-13" target="_blank" rel="noopener">Prepterview — Daily AI Briefing, 13 Dec 2026</a></li>
+          <li><a href="https://pondero.ai/news/2026-12-13-daily-brief/" target="_blank" rel="noopener">Pondero — AI news daily brief 2026-12-13</a></li>
+          <li><a href="https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/" target="_blank" rel="noopener">Cloudflare — Clef 2 changelog</a>（12-11，回声审计）</li>
+          <li><a href="https://qazinform.com/news/trkiye-launches-homegrown-bilge-ai-model-a172f0/amp" target="_blank" rel="noopener">Qazinform — Türkiye launches BİLGE</a>（12-11，回声审计）</li>
+          <li><a href="https://technode.com/2026/11/25/baidu-opens-ernie-5-5-flash-preview-weights-with-million-token-context/" target="_blank" rel="noopener">TechNode — Baidu opens ERNIE 5.5 Flash Preview weights</a>（11-24，回声审计）</li>
+          <li><a href="https://huggingface.co/blackboxai-org/BLACKBOX-Tool-4B" target="_blank" rel="noopener">HF — BLACKBOX Tool 4B</a>（BFCL V4 Live irrelevance 87.63%，Apache 2.0）</li>
+        </ul>
+      </div>
+
+      <div class="card flat reveal">
+        <h4>核查说明</h4>
+        <ul class="source-list">
+          <li>Bienenelfe 的发布日期以官方 blog（12-12）和 HF lastModified（12-12 09:05Z）为准；12-13 是首日评测发酵，不是发布日。</li>
+          <li>Defender 的 HF createdAt 为 12-12T22:21Z，折合 12-13 06:21 UTC+8；91.2% 只存在于媒体/通讯稿，官方模型卡给的是 81.46% 内部加权。</li>
+          <li>Bienenelfe 的所有 benchmark 均为厂商自测；i10x 的 CPU 测试和 ic.work 的量化分析不是完整复现。</li>
+          <li>GPT-6.3 Astra 的 AA / Vals 数字来自独立评测报道；官方价格与入口以 OpenAI 页面为准。</li>
+          <li>“开放权重”只描述权重可下载，不等于 OSI 开源；许可证与 intended use 需逐项核对。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>LLM 雷达 · 2026-12-13 · 公开信息整理，不构成采购 / 投资 / 安全建议。</div>
+      <div class="footer-meta">single-file HTML · no CDN · 2026-12-14 03:30 UTC+8</div>
+    </div>
+  </footer>
+
+</main>

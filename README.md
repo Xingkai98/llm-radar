@@ -7,8 +7,9 @@
 ## 在线看
 
 - 首页：https://xingkai98.github.io/llm-radar/
-- 最新（2026-12-12）：https://xingkai98.github.io/llm-radar/2026-12-12/
+- 最新（2026-12-13）：https://xingkai98.github.io/llm-radar/2026-12-13/
 - 时间线：https://xingkai98.github.io/llm-radar/timeline.html
+- 2026-12-12：https://xingkai98.github.io/llm-radar/2026-12-12/
 - 2026-12-11：https://xingkai98.github.io/llm-radar/2026-12-11/
 - 2026-12-10：https://xingkai98.github.io/llm-radar/2026-12-10/
 - 2026-12-09：https://xingkai98.github.io/llm-radar/2026-12-09/
@@ -19,6 +20,7 @@
 
 | 日期 | 主题 | 核心内容 |
 |---|---|---|
+| [2026-12-13](2026-12-13/) | 0.65B 激活，整条训练线开源 | Bienenelfe-Mini 开放研究 MoE（11.9B 总参 / 0.65B 激活、50 层、384 选 6 + shared、40 SWA + 10 full NoPE、256K→1M、全阶段 checkpoint、Apache 2.0、研究用途）；Defender-1.0-27B 网安 agent（Qwen3.8-27B、262K、内部 81.46%、无 LICENSE）；GPT-6.3 Astra 首个完整可用日与闭源渠道；MoE 路由、混合注意力、训练流水线、OPD 与量化损失动画 |
 | [2026-12-12](2026-12-12/) | 旗舰卖 24 小时，基座把 12 层跑三遍 | GPT-6.3 Astra 闭源旗舰（persistent 24h、原生音视频、AA 64、$6.13/任务、Cyber Critical）；Inkling 2 Mini Base 开放循环 MoE（26.4B、24 层跑 48 层、5.4B 激活、20GB、Apache 2.0）；24 小时预算动画、24→48 层循环与 8/128 专家路由动画、全网评测与通用环境清单 |
 | [2026-12-11](2026-12-11/) | 第一个“全开放”的 IMO 奖牌模型 | FM-Pochi-32B 全栈开放 IMO 铜牌、ZAYA1.5 自投机扩散解码、BİLGE、Kanana-2-o、MiniMax MIM 分级发布；证明搜索预算实验与部署环境 |
 | [2026-12-10](2026-12-10/) | 没有新旗舰，模型开始长在场景里 | Grafana O11y-1 Flash 27B 可观测性模型、Gavel-1 决策头、Gemini Transcribe 1/Live 1 闭源语音模型、MiMiMo 700B 循环 MoE、LoRA/KL 与 47→69 层动画、o11y-bench/JudgeBench/AISI 评测、部署环境清单 |

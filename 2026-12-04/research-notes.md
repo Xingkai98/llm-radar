@@ -43,7 +43,5 @@
 - OpenAI GPT-6.2 Astra/Sol — unverified aggregator claim.
 - Mistral Crashtral, Salesforce SOV-Omni-1-Mini, Baidu PaddleOCR-VL-1.8 — minor.
 
-## Current host
-- Deployment sizing is derived from weight footprint and quant tiers; no specific host is recorded.
-- No API keys. HF mirror throughput ~1.2MB/s (33GB ~7.6h).
-- Verdict: cannot run Qwen4-35B-A3B any quant (min 27.9GB > RAM, disk); cannot run M4. Can run tokenizer/config inspection, API clients, hosted chat.
+## Deployment sizing
+- Deployment sizing is derived from weight footprint and quant tiers only; no host-specific analysis is retained.
