@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM 雷达 · 每日模型追踪</title>
-<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-13 Bienenelfe-Mini 开放研究 MoE（11.9B 总参 / 0.65B 激活、50 层、384 选 6、40 SWA + 10 full、256K→1M、Apache 2.0、全阶段 checkpoint）与 Blackbox Defender-1.0-27B 网安 agent（Qwen3.8-27B、262K、无 license）；含 MoE 路由、混合注意力、训练流水线、OPD 与量化损失动画。">
+<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-14 DeepSeek-V4.1-Flash-1214 开放权重（763B 总参、8B prefill / 16B decode、1M ctx、MIT、NVIDIA + 昇腾 950DT 联合训练、并行工具调用与 CUA）；SLM4ALL-v1 135M 小模型；闭源 0 新旗舰与 GPT-6.3 Astra 渠道；含 CED、CSA2、Engram、DSpark、Pareto 与成本计算器动画。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -96,10 +96,10 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
     <h1>每天跟进模型，<br><span class="grad">但不止于模型发布</span></h1>
     <p class="lede">跟踪最新开源与闭源 LLM：需要什么环境、哪里能体验、全网评测怎么说、技术报告里的结构创新到底是什么。每份日报都是单文件 HTML，图表、SVG 动画和交互全部自包含。</p>
     <div class="hero-stats">
-      <span><b>10</b> 份日报</span>
-      <span><b>55+</b> 个模型</span>
-      <span><b>50+</b> 个动画</span>
-      <span><b>13</b> 天发布审计</span>
+      <span><b>11</b> 份日报</span>
+      <span><b>60+</b> 个模型</span>
+      <span><b>55+</b> 个动画</span>
+      <span><b>14</b> 天发布审计</span>
       <span><a href="timeline.html">维护中的时间线 →</a></span>
     </div>
   </section>
@@ -110,7 +110,16 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
       <div class="note">latest first · 点击卡片进入</div>
     </div>
     <div class="cards">
-      <a class="day latest" href="2026-12-13/">
+      <a class="day latest" href="2026-12-14/">
+        <div class="date"><b>2026-12-14</b>窗口 24h</div>
+        <div>
+          <h3>763B 的便宜档，把墙钟时间砍掉</h3>
+          <p>DeepSeek-V4.1-Flash-1214 用 MIT 放出 763B 总参 / 8B prefill / 16B decode 的 1M 上下文多模态 MoE：NVIDIA GPU + 昇腾 950DT 联合训练，新增并行工具调用与 CUA，官方自测 Terminal-Bench 4.1 39.2→61.1、OSWorld V2.1 74.9→83.3，但仍落后 Kimi K3.1 Pro / Claude Opus 5.5 的部分行。结构沿用 9 月 V4.1-Flash 的 CED + CSA2 + 196B Engram + DSpark，global KV 890 B/token。同日 SLM4ALL-v1 135M 社区小模型（Apache 2.0）；闭源 0 新旗舰，GPT-6.3 Astra 是 12-11 回声。含 CED 路径、层级稀疏索引器、Engram 查表、mHC/DSpark、并行工具墙钟、Pareto 前沿、成本计算器与全网反馈动画。</p>
+          <div class="tags"><span class="tag g">DeepSeek 1214</span><span class="tag b">CED / CSA2</span><span class="tag">Engram</span><span class="tag o">CUA</span><span class="tag">0 closed</span></div>
+        </div>
+        <span class="open-link">打开日报 →</span>
+      </a>
+      <a class="day" href="2026-12-13/">
         <div class="date"><b>2026-12-13</b>窗口 24h</div>
         <div>
           <h3>0.65B 激活，整条训练线开源</h3>

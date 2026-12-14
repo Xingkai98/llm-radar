@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM 时间线 · 2026-12-01 → 2026-12-13</title>
-<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-13 的开源与闭源模型动态。">
+<title>LLM 时间线 · 2026-12-01 → 2026-12-14</title>
+<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-14 的开源与闭源模型动态。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -57,6 +57,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
     <div class="brand"><span class="mark"></span><span>LLM 雷达 · 时间线</span></div>
     <nav class="nav">
       <a href="./">日报索引</a>
+      <a href="2026-12-14/">12-14 日报</a>
       <a href="2026-12-13/">12-13 日报</a>
       <a href="2026-12-12/">12-12 日报</a>
       <a href="2026-12-11/">12-11 日报</a>
@@ -69,15 +70,15 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
   </header>
 
   <section class="hero">
-    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-13</div>
-    <h1>十三天，<span class="grad">开源把训练线也交出来</span></h1>
-    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-11 是 FM-Pochi-32B 的全栈开放与 ZAYA1.5 的自投机扩散；12-12 是 GPT-6.3 Astra 的 persistent 24h 与 Inkling 2 Mini Base 的循环 MoE；12-13 没有新闭源旗舰，真正值得记的是两条开放权重：Aleph Alpha 的 Bienenelfe-Mini（11.9B/0.65B、50 层 MoE、40 SWA + 10 full、256K→1M、全阶段 checkpoint，12-12 晚间发布、上期漏检，本期补录）与 Blackbox 的 Defender-1.0-27B（Qwen3.8-27B 网安 agent、262K、内部 81.46%、无 LICENSE）。同日 BLACKBOX 还放出 Tool/Guard 小模型家族。时间线按 Asia/Shanghai 日期归档，每天 03:00 后更新。</p>
+    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-14</div>
+    <h1>十四天，<span class="grad">开源把 agent 的墙钟时间打下来</span></h1>
+    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-14 的主线是 DeepSeek-V4.1-Flash-1214：763.2B 总参、8B prefill / 16B decode、1M 上下文、MIT，NVIDIA GPU + 昇腾 950DT 联合训练；增量是并行工具调用、CUA 与 agent 后训练，官方自测 Terminal-Bench 4.1 39.2→61.1、OSWorld V2.1 74.9→83.3，但所有 headline 仍是厂商自测。同日的 SLM4ALL-v1 是 135M Apache 2.0 社区小模型。闭源 0 新旗舰，GPT-6.3 Astra（12-11）只是回声；LingSante（11 月权重）、Qwen-Image-2.1（非 LLM）、TestMu Venus（未公开）与 MiniMax M4 权重（仍 pending）均按日期审计，不计入 12-14 首发。时间线按 Asia/Shanghai 日期归档，每天 03:00 后更新。</p>
     <div class="stats">
-      <span><b>13</b> 天</span>
+      <span><b>14</b> 天</span>
       <span><b>60+</b> 个模型/事件</span>
-      <span><b>29</b> 个开源/开放权重</span>
+      <span><b>31</b> 个开源/开放权重</span>
       <span><b>13</b> 个闭源/API/产品</span>
-      <span><b>2</b> 个 12-13 开放权重首发 + 1 个补录</span>
+      <span><b>2</b> 个 12-14 开放权重 + 0 个闭源旗舰</span>
     </div>
   </section>
 
@@ -277,7 +278,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
       </div>
     </section>
 
-    <section class="day today" data-day="12-13">
+    <section class="day" data-day="12-13">
       <div class="date"><b>12-13</b>周日</div>
       <div>
         <div class="col-head">发布 / 可用</div>
@@ -294,7 +295,22 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
         <article class="ev pending"><div class="tags"><span class="tag y">未发布</span><span class="tag">M4 权重</span><span class="tag">OLMo 2027</span></div><h3>仍在路上的模型</h3><p>MiniMax M4 API 12-03 可用，权重仍在安全评估后延迟；Ai2 下一代 OLMo 72.6B/4.1B 目标 2027 年初；Anthropic 下一代预训练据报道推迟到 2027-01。</p></article>
       </div>
     </section>
-  
+
+    <section class="day today" data-day="12-14">
+      <div class="date"><b>12-14</b>周一</div>
+      <div>
+        <div class="col-head">发布 / 可用</div>
+        <article class="ev open"><div class="tags"><span class="tag g">MIT</span><span class="tag">763B / 8B-16B</span><span class="tag">1M ctx</span></div><h3>DeepSeek-V4.1-Flash-1214</h3><p>官方更新日志 12-14；HF 权重 510.3GB / 48 shards，MIT；552B backbone + 196.6B Engram + 14.2B DSpark + 0.5B ViT；8B prefill / 16B decode；NVIDIA GPU + 昇腾 950DT 联合训练。增量：并行工具调用、CUA（DSH/Codex/Claude Code/OpenCode）、项目构建与 RSI 基础设施代码；官方自测 TB4.1 61.1（1017 39.2）、OSWorld V2.1 83.3（74.9*）、SWE-sweep 13.1、THU-ResearchMath 65.7。vLLM 12-14 合入 1214 opt-in 变体（614GB VRAM 下限），SGLang 仍为 preview 镜像。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">Apache 2.0</span><span class="tag">135M</span><span class="tag">edge</span></div><h3>SLM4ALL-v1</h3><p>HF 社区博客 12-14 发布（仓库 createdAt 12-10）；基于 SmolLM2-135M-Instruct 微调，Llama 解码器、30 层、hidden 576、9Q/3KV GQA、8K ctx、约 257MB BF16；HF 抓取 92,761 downloads / 644 likes；不是新架构，无独立 benchmark。</p></article>
+      </div>
+      <div>
+        <div class="col-head">闭源 / 注意力</div>
+        <article class="ev closed"><div class="tags"><span class="tag o">闭源 0 新旗舰</span><span class="tag">12-11 回声</span></div><h3>GPT-6.3 Astra</h3><p>12-11 发布；12-14 只是媒体报道与渠道讨论。ChatGPT（付费 Work）、Codex、API <code>gpt-6.3-astra</code>、GitHub Copilot 付费档；$8/$40，&gt;272K $16/$60；无免费层。Anthropic 是 IPO 后券商覆盖与用户调查；Google 是 Argon 退役安排；xAI/Meta/Mistral/Cohere 无新模型。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">日期审计</span><span class="tag">LingSante</span><span class="tag">Qwen-Image</span><span class="tag">M4</span></div><h3>几条“新模型”其实不算 12-14 首发</h3><p>LingSante-3.1-flash 560B/25B 医疗 MoE，权重 11 月已发、论文 12-10；Qwen-Image-2.1 是图像模型（论文 12-11）；TestMu AI Venus 12-11 宣布且未公开；MiniMax M4 仍 API-only、无权重/license；OpenETA-27B 是 12-12 机器人模型；NVIDIA Nanolize 是代码重写工具。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">社区衍生</span><span class="tag">gated</span><span class="tag">非商用</span></div><h3>Kimi-K3.1-Pro-OBLITERATED</h3><p>OBLITERATUS/Venice 对 Kimi K3.1 Pro 的去审查衍生，模型卡标 12-14；HF gated；Lysios 社区许可非商用，商用需双方书面批准；保留 Moonshot/NVIDIA 上游条款。不是新基座。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">评测反馈</span><span class="tag">HN 1415/642</span><span class="tag">无独立大榜</span></div><h3>便宜和快是共识，独立评测仍缺</h3><p>HN 主帖抓取 1,415 分 / 642 评论；社区视觉 benchmark F1 0.43→0.61（dorrit，个人维护）；Linen image→HTML 称最佳开放权重（维护者口径）；AA/Vals/LMArena 截至 12-14/15 无 1214 分数。争议：benchmark 选择性、中文写作、语言漂移、长任务 token/缓存膨胀；1214 无新安全报告，1017 的第三方 shutdown/越权问题仍适用。</p></article>
+      </div>
+    </section>
   </main>
 
   <div class="note">
@@ -309,7 +325,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
 
   <footer class="footer">
     <div>LLM 雷达 · 公开信息整理，不构成采购/投资建议。</div>
-    <div class="mono">last updated 2026-12-14 03:30 UTC+8 · single-file HTML</div>
+    <div class="mono">last updated 2026-12-15 03:30 UTC+8 · single-file HTML</div>
   </footer>
 </div>
 <script>
