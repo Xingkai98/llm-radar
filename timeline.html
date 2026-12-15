@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM 时间线 · 2026-12-01 → 2026-12-14</title>
-<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-14 的开源与闭源模型动态。">
+<title>LLM 时间线 · 2026-12-01 → 2026-12-15</title>
+<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-15 的开源与闭源模型动态。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -57,6 +57,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
     <div class="brand"><span class="mark"></span><span>LLM 雷达 · 时间线</span></div>
     <nav class="nav">
       <a href="./">日报索引</a>
+      <a href="2026-12-15/">12-15 日报</a>
       <a href="2026-12-14/">12-14 日报</a>
       <a href="2026-12-13/">12-13 日报</a>
       <a href="2026-12-12/">12-12 日报</a>
@@ -70,15 +71,15 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
   </header>
 
   <section class="hero">
-    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-14</div>
-    <h1>十四天，<span class="grad">开源把 agent 的墙钟时间打下来</span></h1>
-    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-14 的主线是 DeepSeek-V4.1-Flash-1214：763.2B 总参、8B prefill / 16B decode、1M 上下文、MIT，NVIDIA GPU + 昇腾 950DT 联合训练；增量是并行工具调用、CUA 与 agent 后训练，官方自测 Terminal-Bench 4.1 39.2→61.1、OSWorld V2.1 74.9→83.3，但所有 headline 仍是厂商自测。同日的 SLM4ALL-v1 是 135M Apache 2.0 社区小模型。闭源 0 新旗舰，GPT-6.3 Astra（12-11）只是回声；LingSante（11 月权重）、Qwen-Image-2.1（非 LLM）、TestMu Venus（未公开）与 MiniMax M4 权重（仍 pending）均按日期审计，不计入 12-14 首发。时间线按 Asia/Shanghai 日期归档，每天 03:00 后更新。</p>
+    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-15</div>
+    <h1>十五天，<span class="grad">模型开始把选择题做成基础设施</span></h1>
+    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-15 的两条开放权重首发都是不调用 generate() 的决策模型：NVIDIA Nemotron 3.5 Decision 8B（8.49B、34 层双向、128K、BF16 17.00GB / NVFP4 7.09GB、OpenMDW 1.1、accuracy/throughput 两种注意力布局；AA Decision Index 66、BenchLeader #19/33 49.4、HF Decision Index Full 56.53，均为 NVFP4 throughput mode）与上海 AI Lab 静默上传的 Sage-Decision-1.5 家族（0.8B–27B、Apache 2.0、16 层双向全注意力 + 48 层因果 Gated DeltaNet、32K 硬上限、校准温度；27B 自报 73.76 / 79.35，无独立复现）。闭源 0 新基座：OpenAI Skydive（GPT-6.1 Terra）、Google Gemini Agent（Gemini 4 Hydrogen）与韩国 Everyone's AI 都是产品/服务发布；DeepSeek-V4.1-Flash-1214、SenseNova 6.9 Flash、MiniMax M4 Highspeed 是 12-14 回声；NVIDIA Kumo-Labs TLP 是 11 月模型、12-15 博客，且非通用 LLM。时间线按 Asia/Shanghai 日期归档，每天 03:00 后更新。</p>
     <div class="stats">
-      <span><b>14</b> 天</span>
-      <span><b>60+</b> 个模型/事件</span>
-      <span><b>31</b> 个开源/开放权重</span>
-      <span><b>13</b> 个闭源/API/产品</span>
-      <span><b>2</b> 个 12-14 开放权重 + 0 个闭源旗舰</span>
+      <span><b>15</b> 天</span>
+      <span><b>65+</b> 个模型/事件</span>
+      <span><b>33</b> 个开源/开放权重</span>
+      <span><b>16</b> 个闭源/API/产品</span>
+      <span><b>2</b> 个 12-15 开放权重（决策模型）+ 0 个闭源旗舰</span>
     </div>
   </section>
 
@@ -296,7 +297,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
       </div>
     </section>
 
-    <section class="day today" data-day="12-14">
+    <section class="day" data-day="12-14">
       <div class="date"><b>12-14</b>周一</div>
       <div>
         <div class="col-head">发布 / 可用</div>
@@ -309,6 +310,22 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
         <article class="ev pending"><div class="tags"><span class="tag y">日期审计</span><span class="tag">LingSante</span><span class="tag">Qwen-Image</span><span class="tag">M4</span></div><h3>几条“新模型”其实不算 12-14 首发</h3><p>LingSante-3.1-flash 560B/25B 医疗 MoE，权重 11 月已发、论文 12-10；Qwen-Image-2.1 是图像模型（论文 12-11）；TestMu AI Venus 12-11 宣布且未公开；MiniMax M4 仍 API-only、无权重/license；OpenETA-27B 是 12-12 机器人模型；NVIDIA Nanolize 是代码重写工具。</p></article>
         <article class="ev pending"><div class="tags"><span class="tag y">社区衍生</span><span class="tag">gated</span><span class="tag">非商用</span></div><h3>Kimi-K3.1-Pro-OBLITERATED</h3><p>OBLITERATUS/Venice 对 Kimi K3.1 Pro 的去审查衍生，模型卡标 12-14；HF gated；Lysios 社区许可非商用，商用需双方书面批准；保留 Moonshot/NVIDIA 上游条款。不是新基座。</p></article>
         <article class="ev attn"><div class="tags"><span class="tag v">评测反馈</span><span class="tag">HN 1415/642</span><span class="tag">无独立大榜</span></div><h3>便宜和快是共识，独立评测仍缺</h3><p>HN 主帖抓取 1,415 分 / 642 评论；社区视觉 benchmark F1 0.43→0.61（dorrit，个人维护）；Linen image→HTML 称最佳开放权重（维护者口径）；AA/Vals/LMArena 截至 12-14/15 无 1214 分数。争议：benchmark 选择性、中文写作、语言漂移、长任务 token/缓存膨胀；1214 无新安全报告，1017 的第三方 shutdown/越权问题仍适用。</p></article>
+      </div>
+    </section>
+    <section class="day today" data-day="12-15">
+      <div class="date"><b>12-15</b>周二</div>
+      <div>
+        <div class="col-head">发布 / 可用</div>
+        <article class="ev open"><div class="tags"><span class="tag g">OpenMDW 1.1</span><span class="tag">8.49B</span><span class="tag">128K</span></div><h3>NVIDIA Nemotron 3.5 Decision 8B</h3><p>官方 blog / 模型卡 12-15（HF 仓库 11-06/11-12 预置，lastModified 12-15T13:10Z）；8.49B dense Ministral 3、34 层全双向、128K/read；BF16 17.00GB / NVFP4+FP8 7.09GB；SFT &gt;1,900 万条决策样本；choice/score 256 标签、noul 2 标签；两种布局 state_sees_own_question（默认 accuracy）与 state_sees_no_questions（throughput）；vLLM/SGLang/llama.cpp/Transformers/NIM。独立评测：AA 66（NVFP4 throughput，98ms/任务）、BenchLeader #19/33 指数 49.4（Skill 48.9、Calibration 50.9、$0/1M tasks）、HF Decision Index 0.4.1 Full 56.53（private new-domain 48.15；剔除 1 个训练重叠测试）、Thoughtworks 银行检查 0.48s vs 14.2s。无 BF16 accuracy mode 独立分；模型卡称 confidence 不是校准概率。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">Apache 2.0</span><span class="tag">0.8B–27B</span><span class="tag">32K</span></div><h3>InternLM Sage-Decision-1.5 家族</h3><p>HF 5 个仓库（0.8B/2B/4B/9B/27B）于 12-15 08:53 UTC（16:53 UTC+8）11 秒内创建，无公告/技术报告/定价；27B 基于 Qwen3.8-27B（27.36B 参数、54.7GB BF16），小尺寸基于 Qwen3.5；64 层 = 48 因果 Gated DeltaNet + 16 双向全注意力（参考 inference.py 补丁，batch=1）；不调用 generate()，&lt;decision&gt; 前一位读 logits，候选符号最多 1,203 个 + 温度校准（27B T=1.1347）；32K 硬上限、超限拒绝；仅 Transformers 参考实现。自报 Public Decision Index 0.3：50.82/59.18/68.63/70.60/73.76，视觉 58.71–79.35；无独立复现；注意 BenchLeader 的 Sage 1.3/1.4 是 Levanto Labs，不是 InternLM。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">衍生</span><span class="tag">非新模型</span></div><h3>nvidia/Qwen4-35B-NVFP4 等</h3><p>nvidia/Qwen4-35B-NVFP4 创建于 12-14T20:00Z（12-15 04:00 UTC+8），是 Qwen4-35B-A3B 的 NVFP4 量化导出；社区 MLX 量化同属衍生。NVIDIA Kumo-Labs Tabular Language Predictor（4.21B）HF 仓库 11-11、文档 12-07、HF blog 12-15，是表格分类模型，不计入 12-15 通用 LLM 首发。</p></article>
+      </div>
+      <div>
+        <div class="col-head">闭源 / 注意力</div>
+        <article class="ev closed"><div class="tags"><span class="tag o">闭源 0 新基座</span><span class="tag">产品</span><span class="tag">12-15 北京</span></div><h3>OpenAI Skydive / Google Gemini Agent</h3><p>Skydive 官方 blog 12-14 美西、12-15 北京：macOS ChatGPT 实时视频+语音操作，底层既有 GPT-6.1 Terra（10-26），Pro（EEA/UK/瑞士除外）+ Business Premium，无免费层，17×/26× 速度说法，整屏视频流默认不存储/不训练（安全标记除外）且无按窗遮蔽。Gemini Agent 免费上线美/加/澳/韩，默认 Gemini 4 Hydrogen，最多 15 并发任务 + 隔离 VM；Gemini Live 免费升级 Gemini 4 Live（70+ 语言，不含 UK/EEA/CH/尼日利亚）。</p></article>
+        <article class="ev closed"><div class="tags"><span class="tag o">国家服务</span><span class="tag">免费</span><span class="tag">韩国</span></div><h3>韩国「Everyone's AI」上线</h3><p>12-15 10:00 KST 面向约 5,200 万公民免费开放，SKT（A.X K2）、KT（Solar Pro 4 250B 等 / Token Factory）、Kakao（Kanana / EXAONE）三阵营；国产模型使用要求 ≥50% 自有 + ≥30% 其他国产；政府配 512 张 B200；性能口径有争议（部长称付费海外服务 90%，联盟公司称对标 GPT-5.6 Luna 免费版 90%）。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">12-14 回声</span><span class="tag">日期审计</span><span class="tag">MiniMax / SenseNova</span></div><h3>DeepSeek 1214、SenseNova 6.9、MiniMax M4 Highspeed</h3><p>DeepSeek-V4.1-Flash-1214 官方 12-14（12-15 全球报道 + HF trending #1）；SenseNova 6.9 Flash 官方新闻页 12-14 19:02；MiniMax M4 Highspeed 12-14 23:07 北京宣布，API-only、200+ TPS、$1.60/$6.20，无新权重。12-15 只是二次报道日。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">社区</span><span class="tag">HN/Reddit/X</span><span class="tag y">无独立复现</span></div><h3>决策模型讨论尚未形成</h3><p>截至 12-16 检索，HN / Reddit / X 均无 Nemotron 3.5 Decision 或 Sage-Decision-1.5 专门讨论；Sage 研究时 0 下载 / 1–2 likes；NVIDIA 覆盖主要来自官方 blog、媒体转述与合作伙伴自报（SAP 98.7%、CrowdStrike +15%、Thoughtworks 0.48s）。公开环境：Nemotron BF16 17GB（Ampere+）/ NVFP4 7.09GB（Blackwell），Sage 仅 BF16 + 非因果补丁。</p></article>
       </div>
     </section>
   </main>
@@ -325,7 +342,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
 
   <footer class="footer">
     <div>LLM 雷达 · 公开信息整理，不构成采购/投资建议。</div>
-    <div class="mono">last updated 2026-12-15 03:30 UTC+8 · single-file HTML</div>
+    <div class="mono">last updated 2026-12-16 03:40 UTC+8 · single-file HTML</div>
   </footer>
 </div>
 <script>

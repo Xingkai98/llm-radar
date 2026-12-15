@@ -7,7 +7,8 @@
 ## 在线看
 
 - 首页：https://xingkai98.github.io/llm-radar/
-- 最新（2026-12-14）：https://xingkai98.github.io/llm-radar/2026-12-14/
+- 最新（2026-12-15）：https://xingkai98.github.io/llm-radar/2026-12-15/
+- 2026-12-14：https://xingkai98.github.io/llm-radar/2026-12-14/
 - 时间线：https://xingkai98.github.io/llm-radar/timeline.html
 - 2026-12-13：https://xingkai98.github.io/llm-radar/2026-12-13/
 - 2026-12-12：https://xingkai98.github.io/llm-radar/2026-12-12/
@@ -21,6 +22,7 @@
 
 | 日期 | 主题 | 核心内容 |
 |---|---|---|
+| [2026-12-15](2026-12-15/) | 不写答案，只给每个选项的概率 | NVIDIA Nemotron 3.5 Decision 8B（8.49B、34 层双向、128K、BF16 17.00GB / NVFP4 7.09GB、OpenMDW 1.1、accuracy/throughput 两种布局、vLLM/SGLang/llama.cpp/NIM）与 InternLM Sage-Decision-1.5（0.8B–27B、Apache 2.0、16 层双向全注意力 + 48 层因果 Gated DeltaNet、32K 硬上限、1,203 选项、温度校准）；两条均为不调用 generate() 的决策模型；闭源 0 新基座，OpenAI Skydive / Google Gemini Agent / 韩国 Everyone's AI 为产品/服务，DeepSeek 1214 / SenseNova 6.9 / MiniMax M4 Highspeed 为 12-14 回声；AA 66 / BenchLeader #19/33 / HF Full 56.53 与 Sage 自测 73.76；决策管线、mask 布局、64 层混合注意力、评测与显存阶梯动画 |
 | [2026-12-14](2026-12-14/) | 763B 的便宜档，把墙钟时间砍掉 | DeepSeek-V4.1-Flash-1214 开放权重（763B 总参 / 8B prefill / 16B decode、1M ctx、MIT、510.3GB、NVIDIA + 昇腾 950DT 联合训练、并行工具调用、CUA、890 B/token KV、196B Engram、DSpark）；SLM4ALL-v1 135M Apache 2.0 社区小模型；闭源 0 新旗舰，GPT-6.3 Astra 12-11 回声与体验渠道；CED、CSA2 层级索引、Engram、mHC/DSpark、并行工具墙钟、Pareto 与成本计算器动画；全网评测反馈、安全争议与通用部署环境 |
 | [2026-12-13](2026-12-13/) | 0.65B 激活，整条训练线开源 | Bienenelfe-Mini 开放研究 MoE（11.9B 总参 / 0.65B 激活、50 层、384 选 6 + shared、40 SWA + 10 full NoPE、256K→1M、全阶段 checkpoint、Apache 2.0、研究用途）；Defender-1.0-27B 网安 agent（Qwen3.8-27B、262K、内部 81.46%、无 LICENSE）；GPT-6.3 Astra 首个完整可用日与闭源渠道；MoE 路由、混合注意力、训练流水线、OPD 与量化损失动画 |
 | [2026-12-12](2026-12-12/) | 旗舰卖 24 小时，基座把 12 层跑三遍 | GPT-6.3 Astra 闭源旗舰（persistent 24h、原生音视频、AA 64、$6.13/任务、Cyber Critical）；Inkling 2 Mini Base 开放循环 MoE（26.4B、24 层跑 48 层、5.4B 激活、20GB、Apache 2.0）；24 小时预算动画、24→48 层循环与 8/128 专家路由动画、全网评测与通用环境清单 |

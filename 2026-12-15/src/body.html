@@ -1,0 +1,1147 @@
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#overview">概览</a>
+      <a href="#audit">审计</a>
+      <a href="#models">模型</a>
+      <a href="#decision">决策管线</a>
+      <a href="#layout">布局</a>
+      <a href="#hybrid">混合注意力</a>
+      <a href="#evals">评测</a>
+      <a href="#feedback">反馈</a>
+      <a href="#closed">闭源</a>
+      <a href="#deploy">环境</a>
+      <a href="#insights">洞察</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <div class="nav-date">2026-12-15 · UTC+8</div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span class="dot"></span> LLM Radar · 2026-12-15 · 决策模型日：不做生成，只做选择</div>
+        <h1>不写答案，<br><span class="grad">只给每个选项的概率</span></h1>
+        <p class="lede">
+          12-15 有两条真正的开放权重首发，而且都不是聊天模型，而是 <strong>decision model（决策模型）</strong>：
+          NVIDIA <strong>Nemotron 3.5 Decision 8B</strong>（8.49B、Ministral 3 双向注意力、128K、BF16 17.00GB / NVFP4 7.09GB、OpenMDW 1.1、官方 blog 12-15）；
+          上海 AI Lab 的 <strong>Sage-Decision-1.5</strong> 家族（0.8B / 2B / 4B / 9B / 27B、Qwen3.5/3.8 微调、Apache 2.0、最大 54.7GB，16 层双向全注意力 + 48 层因果 Gated DeltaNet、32K 硬上限、公开校准温度）。
+          两者都<strong>不调用 generate()</strong>：一次前向，在 readout / 占位符位置取 logits，只对候选选项做 softmax，输出概率、期望分或升级信号。
+        </p>
+        <p class="lede" style="margin-top:10px">
+          当天<strong>闭源新基座为 0</strong>：OpenAI Skydive、Google Gemini Agent、韩国「Everyone's AI」都是产品/服务发布，不是新模型；DeepSeek-V4.1-Flash-1214、SenseNova 6.9 Flash、MiniMax M4 Highspeed 都是 12-14 的回声。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#decision">看一次前向怎么算概率 →</a>
+          <a class="btn" href="#layout">切换两种注意力布局</a>
+          <a class="btn" href="#evals">独立评测缺口</a>
+        </div>
+        <div class="micro" style="margin-top:18px">2 条开放权重首发（1 官方 + 1 静默上传）· 5 个 Sage 尺寸 · 0 个闭源新基座 · 4 类日期/路线图需复核</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="radar">
+          <div class="sweep"></div>
+          <span class="radar-node n1" data-tip="NVIDIA Nemotron 3.5 Decision 8B：8.49B dense、Ministral 3 双向注意力、34 层、128K/read、OpenMDW 1.1；BF16 17.00GB / NVFP4+FP8 7.09GB；vLLM/SGLang/llama.cpp/Transformers/NIM。"></span>
+          <span class="radar-node n2" data-tip="Sage-Decision-1.5：0.8B/2B/4B/9B/27B 五档，Apache 2.0，Qwen3.5/3.8 微调；HF 仓库 12-15 08:53 UTC 自动创建，无公告；27B 27.36B 参数、54.7GB、32K 硬上限。"></span>
+          <span class="radar-node n3" data-tip="readout：NVIDIA 在 &lt;SPECIAL_100&gt;（mask token 100）位置读 logits，只把 readout 行投影到 lm_head；Sage 在 &lt;decision&gt; 占位符前一位置读 logits，按字段候选符号 softmax。"></span>
+          <span class="radar-node n4" data-tip="两种注意力布局：state_sees_own_question（默认 accuracy，每题重读 state）与 state_sees_no_questions（throughput，共享 state，state 只见自己，多题一读）。Sage 则是 48 层 GDN + 16 层双向全注意力。"></span>
+          <span class="radar-node n5" data-tip="独立评测：AA Decision Index v2.1 66；BenchLeader #19/33（49.4）；HF Decision Index 0.4.1 Full 56.53；Sage 仅厂商自测 73.76，无独立复现。闭源 0 新基座。"></span>
+          <div class="radar-core">
+            <div>
+              <div class="big">12·15</div>
+              <div class="small">choice<br>not chat</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <div class="stat-strip five">
+    <div class="stat qwen">
+      <div class="v">8.49B</div>
+      <div class="l">Nemotron 3.5 Decision</div>
+      <div class="tag">34 层 Ministral 3 dense · 双向注意力 · 128K/read · OpenMDW 1.1</div>
+    </div>
+    <div class="stat med">
+      <div class="v">5 档</div>
+      <div class="l">Sage-Decision-1.5 家族</div>
+      <div class="tag">0.8B–27B · Apache 2.0 · 16 双向 full + 48 因果 GDN · 32K</div>
+    </div>
+    <div class="stat m4">
+      <div class="v">66</div>
+      <div class="l">AA Decision Index v2.1</div>
+      <div class="tag">NVFP4 + throughput mode 测得；98ms/任务；BF16 accuracy mode 无独立分</div>
+    </div>
+    <div class="stat arcus">
+      <div class="v">73.76</div>
+      <div class="l">Sage 27B · 厂商自测</div>
+      <div class="tag">Public Decision Index 0.3；无 AA / BenchLeader / 独立复现</div>
+    </div>
+    <div class="stat host">
+      <div class="v">0</div>
+      <div class="l">12-15 闭源新基座</div>
+      <div class="tag">Skydive / Gemini Agent / Everyone's AI 是产品与服务，不是新模型</div>
+    </div>
+  </div>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section class="section" id="overview">
+    <div class="section-head reveal">
+      <div class="section-num">00 / OVERVIEW</div>
+      <div>
+        <div class="eyebrow">the day in three lines</div>
+        <h2>今天没有新旗舰：两条开放权重都长成“决策器”</h2>
+        <p class="sub">12-15 不是通用大模型发布日，而是 decision model（结构化决策模型）第一次同时出现在中美两个开源阵营。两个发布都不生成文本：输入 state + questions + options，输出候选选项的概率分布。NVIDIA 走工程化全栈（官方 blog、双精度、vLLM/SGLang/Transformers/NIM、托管端点），InternLM 走静默研究上传（五档尺寸、多模态、非因果补丁、只给参考推理脚本）。</p>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <article class="card qwen reveal">
+        <div class="card-head">
+          <h3>NVIDIA Nemotron 3.5 Decision 8B</h3>
+          <div class="badges"><span class="badge open">OpenMDW 1.1</span><span class="badge blue">开放权重</span><span class="badge">8.49B</span></div>
+        </div>
+        <p><strong>NVIDIA 第一个专用决策模型。</strong>从 Nemotron-Labs-Diffusion-8B（底子是 Ministral 3 8B）做决策 SFT，8.49B dense、全双向注意力、单次前向打分，不迭代扩散解码。支持 choice / noul（是/否）/ score（有序评分）三类题，一次调用可问多题。定位是 agent 循环里的工具选择、安全检查、分诊、升级判断。</p>
+        <div class="kv">
+          <dt>发布</dt><dd>官方 blog 与模型卡 12-15；HF 仓库 11-06 / 11-12 预创建，12-15 21:10 UTC+8 更新公开；NVIDIA API Catalog 同日上线</dd>
+          <dt>最强项</dt><dd>BF16 + NVFP4 双 checkpoint、128K/read、vLLM/SGLang/llama.cpp/Transformers/NIM 全栈；BenchLeader 上 $0/1M tasks、98ms/任务，最便宜最快一档</dd>
+          <dt>最大坑</dt><dd>独立榜全部用 NVFP4 + throughput mode，不是默认 BF16 accuracy mode；private new-domain 48.15、HLE 多选 0% 准确率；官方明说 confidence 不是校准概率</dd>
+        </div>
+      </article>
+
+      <article class="card med reveal">
+        <div class="card-head">
+          <h3>InternLM Sage-Decision-1.5</h3>
+          <div class="badges"><span class="badge open">Apache 2.0</span><span class="badge blue">开放权重</span><span class="badge">5 档</span></div>
+        </div>
+        <p><strong>上海 AI Lab 书·明决系列的升级版，但这次没有公告。</strong>0.8B / 2B / 4B / 9B / 27B 五个仓库在 12-15 08:53 UTC 的 11 秒内一次性创建，无 gated、无 blog、无技术报告、无定价。支持图像输入与 JSON 结构化字段，选项映射为单 token 符号（最多 1,203 个），按字段做候选 softmax 再套温度校准。</p>
+        <div class="kv">
+          <dt>发布</dt><dd>HF 权重首次公开：12-15 16:53 UTC+8；截至研究时 0 下载、1–2 likes；上一代 Intern-Decision 是 2026-09 发布</dd>
+          <dt>最强项</dt><dd>全家族开源、多模态、1,203 选项、公开每个尺寸的校准温度与 ECE；27B 自测 73.76（Public Decision Index 0.3）</dd>
+          <dt>最大坑</dt><dd>全部数字来自模型卡；非因果全注意力需 patch，参考脚本 batch=1；32K 硬上限、超限拒绝；无 vLLM/SGLang/GGUF 官方支持；静默上传的发布状态待观察</dd>
+        </div>
+      </article>
+
+      <article class="card m4 reveal">
+        <div class="card-head">
+          <h3>闭源：0 新基座，产品层很热闹</h3>
+          <div class="badges"><span class="badge closed">closed</span><span class="badge pending">product</span></div>
+        </div>
+        <p><strong>12-15 没有新闭源 LLM 基座。</strong>OpenAI 的 Skydive 是 macOS 实时视频+语音电脑操作功能，底层用既有的 GPT-6.1 Terra；Google 把免费个人 Gemini Agent 推到 4 个国家（Gemini 4 Hydrogen），Gemini Live 免费升级 Gemini 4 Live；韩国政府主导的「Everyone's AI」全国服务上线，路由 SKT / KT / Kakao 的国产模型。</p>
+        <div class="kv">
+          <dt>体验</dt><dd>Skydive 仅 macOS，Pro（EEA/UK/瑞士以外）+ Business Premium；Gemini Agent 免费但仅美/加/澳/韩；Everyone's AI 面向韩国公民</dd>
+          <dt>回声</dt><dd>DeepSeek-V4.1-Flash-1214、SenseNova 6.9 Flash、MiniMax M4 Highspeed 都是 12-14 发布，12-15 只是报道/跟进</dd>
+          <dt>注意</dt><dd>把“产品发布”记成“模型发布”是今天最典型的日期错误</dd>
+        </div>
+      </article>
+    </div>
+
+    <div class="callout warn reveal">
+      <strong>一句话结论：</strong>12-15 的关键词是“从生成到选择”。两条真首发都把 LLM 的 logits 变成可编排的系统 1 基础设施：一次前向、候选概率、低延迟、低单价、可升级阈值。但两者都还不是独立验证过的生产默认件——Nemotron 的独立分来自非默认配置，Sage 只有厂商自测；先在自己的任务上测选项顺序、阈值校准、长上下文与安全边界。
+    </div>
+  </section>
+
+  <!-- ================= AUDIT ================= -->
+  <section class="section" id="audit">
+    <div class="section-head reveal">
+      <div class="section-num">01 / AUDIT</div>
+      <div>
+        <div class="eyebrow">release audit · asia/shanghai</div>
+        <h2>先分清：两条真首发、一堆 12-14 回声、产品层不是模型</h2>
+        <p class="sub">发布日以官方 blog / 模型卡 / 权重或 API 首次公开可用为准；HF createdAt 只作预置证据，媒体报道日只作注意力日期。12-15 真正新增的开放权重是 NVIDIA Nemotron 3.5 Decision 8B（官方）与 InternLM Sage-Decision-1.5 家族（静默上传）；闭源新基座 0 条。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="audit-table">
+        <thead>
+          <tr><th>时间（UTC+8）</th><th>条目</th><th>状态</th><th>证据</th><th>判定</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>12-15 21:10</td>
+            <td>NVIDIA Nemotron 3.5 Decision 8B</td>
+            <td><span class="badge open">开放权重</span></td>
+            <td>官方 blog 12-15；模型卡 Release Date 12-15（HF + build.nvidia.com）；HF BF16 createdAt 11-06、NVFP4 11-12 属预置，lastModified 12-15T13:10Z（21:10 UTC+8）；BF16 17.00GB / NVFP4 7.09GB；8.49B；OpenMDW 1.1</td>
+            <td><span class="verdict ok">真首发（官方）</span> <span class="verdict rumor">HF 创建时间早于发布，属预置</span></td>
+          </tr>
+          <tr>
+            <td>12-15 16:53</td>
+            <td>internlm/Sage-Decision-1.5（0.8B/2B/4B/9B/27B）</td>
+            <td><span class="badge open">Apache 2.0</span></td>
+            <td>5 个 HF 仓库 createdAt 12-15T08:53:04Z–08:53:15Z（11 秒内）；ungated；README/config 修改至 10:01Z；无 blog、技术报告、定价或托管端点；研究时 0 downloads / 1–2 likes</td>
+            <td><span class="verdict ok">真首发（权重首次公开）</span> <span class="verdict rumor">静默上传，无官方公告</span></td>
+          </tr>
+          <tr>
+            <td>12-15 04:00</td>
+            <td>nvidia/Qwen4-35B-NVFP4</td>
+            <td><span class="badge pending">衍生量化</span></td>
+            <td>HF createdAt 12-14T20:00Z（12-15 04:00 UTC+8）；Qwen4-35B-A3B 的 NVFP4 量化导出，不是新基座，无新能力声明</td>
+            <td><span class="verdict mis">衍生品，不计入新模型</span></td>
+          </tr>
+          <tr>
+            <td>12-15 博客</td>
+            <td>NVIDIA Kumo-Labs Tabular Language Predictor</td>
+            <td><span class="badge pending">非 LLM</span></td>
+            <td>HF blog 12-15；HF 仓库 createdAt 11-11；文档发布日 12-07；4.21B tabular classification 模型（Kumo 表格编码器 + Nemotron 3 Nano 4B），OpenMDW 1.1</td>
+            <td><span class="verdict mis">非 12-15 首发；表格分类模型，不计入通用 LLM</span></td>
+          </tr>
+          <tr>
+            <td>12-15 报道</td>
+            <td>DeepSeek-V4.1-Flash-1214</td>
+            <td><span class="badge open">MIT · 12-14</span></td>
+            <td>官方更新日志与权重 12-14（HF lastModified 12-14T15:00Z = 23:00 UTC+8）；12-15 全球媒体跟进并登 HF trending #1</td>
+            <td><span class="verdict mis">12-14 首发回声（已见 12-14 日报）</span></td>
+          </tr>
+          <tr>
+            <td>12-15 报道</td>
+            <td>SenseNova 6.9 Flash</td>
+            <td><span class="badge closed">闭源 · 12-14</span></td>
+            <td>官方新闻页 URL 日期 20261214-1902（12-14 19:02）；12-15 港媒/新浪等二次报道；¥1 / ¥4 per M，缓存 ¥0.1</td>
+            <td><span class="verdict mis">12-14 首发回声</span></td>
+          </tr>
+          <tr>
+            <td>12-14 23:07</td>
+            <td>MiniMax M4 Highspeed</td>
+            <td><span class="badge closed">闭源 API</span></td>
+            <td>12-14 23:07 北京宣布；文档释出日期 12-14；<code>minimax-m4-highspeed</code>，200+ TPS，$1.60/$6.20 per M，1M ctx；仅 API，无新权重</td>
+            <td><span class="verdict mis">12-14 晚间 API 变体，非 12-15</span></td>
+          </tr>
+          <tr>
+            <td>12-15 北京</td>
+            <td>OpenAI Skydive</td>
+            <td><span class="badge closed">产品功能</span></td>
+            <td>官方 blog 12-14（美西）；底层模型 GPT-6.1 Terra（10-26 已发布）；macOS ChatGPT 桌面端；17× / 26× 速度说法</td>
+            <td><span class="verdict mis">不是新模型；是 CUA 交互产品</span></td>
+          </tr>
+          <tr>
+            <td>12-15 北京</td>
+            <td>Google Gemini Agent / Gemini Live 升级</td>
+            <td><span class="badge closed">产品 / 服务</span></td>
+            <td>12-14 美西发布；Agent 默认 Gemini 4 Hydrogen，Live 升级用 Gemini 4 Live（12 月初发布）；免费但限美/加/澳/韩（Live 70+ 语言，不含 UK/EEA/CH/尼日利亚）</td>
+            <td><span class="verdict mis">不是新基座；是分发与产品更新</span></td>
+          </tr>
+          <tr>
+            <td>12-15 10:00 KST</td>
+            <td>韩国「Everyone's AI」全国服务</td>
+            <td><span class="badge closed">国家服务</span></td>
+            <td>韩国 MSIT 项目，SKT（A.X K2）、KT（Solar Pro 4 250B 等）、Kakao（Kanana/EXAONE）三阵营；免费；国产模型使用比例要求</td>
+            <td><span class="verdict mis">服务上线，不是新模型首发</span></td>
+          </tr>
+          <tr>
+            <td>12-15 报道</td>
+            <td>LingSante-3.1-flash / Clef 2 / Dexter-1 / Qwen4 Unbound v1.4</td>
+            <td><span class="badge pending">echo</span></td>
+            <td>LingSante 权重 11 月、论文 12-10；Clef 2 权重 12-08/11；Dexter-1 12-10；Qwen4 Unbound v1.4 是社区微调（仓库 12-05）</td>
+            <td><span class="verdict mis">榜单/论文/社区回声，不是 12-15 首发</span></td>
+          </tr>
+          <tr>
+            <td>路线图 / 待发布</td>
+            <td>Nemotron 4 Super、MiniMax M4 权重、Anthropic 下一代、Grok 5</td>
+            <td><span class="badge pending">pending</span></td>
+            <td>Nemotron 4 Super 目标 2027 初；MiniMax M4 权重仍 API-only；Anthropic 下一代预训练据报道推迟到 2027-01；xAI Grok 5 仍在训练</td>
+            <td><span class="verdict rumor">未发布 / 未确认，不作为 12-15 模型</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">时间审计按 Asia/Shanghai（UTC+8）。NVIDIA 的模型卡明确写 Release Date 为 December 15, 2026，因此 HF 仓库 11-06/11-12 的 createdAt 只说明提前上传；InternLM 的 5 个仓库在 11 秒内创建、无任何公告，属于“权重先公开、官方未宣传”的静默发布。12-15 的闭源侧没有新基座，但产品层发生了三件大事：Skydive、Gemini Agent、Everyone's AI。</p>
+  </section>
+
+  <!-- ================= MODELS ================= -->
+  <section class="section" id="models">
+    <div class="section-head reveal">
+      <div class="section-num">02 / MODELS</div>
+      <div>
+        <div class="eyebrow">two model cards · one engineered, one quiet</div>
+        <h2>两张模型卡：一张全栈工程化，一张研究型静默上传</h2>
+        <p class="sub">它们解决同一个问题：把“从几个候选里选一个 / 打一个分 / 判断是或否”从生成式 LLM 里拆出来，做成单次前向的概率输出。但工程取舍完全不同：NVIDIA 做全套推理生态和两种注意力布局，InternLM 做多尺寸、多模态、混合线性注意力和逐尺寸校准。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="card-head">
+          <h4 style="margin:0">NVIDIA Nemotron 3.5 Decision 8B</h4>
+          <div class="badges"><span class="badge open">OpenMDW 1.1</span><span class="badge blue">官方</span></div>
+        </div>
+        <table class="spec-table">
+          <tr><td>参数 / 结构</td><td>8.49B dense；Ministral 3 Transformer，34 层、hidden 4096、32 头 / 8 KV、head_dim 128、intermediate 14336、vocab 131072；全双向注意力（<code>is_causal: false</code>）、<code>use_cache: false</code></td></tr>
+          <tr><td>来源</td><td>从 Nemotron-Labs-Diffusion-8B 做决策 SFT；底层 Ministral-3-8B-Instruct-2512-BF16（Apache 2.0）；不使用迭代扩散解码</td></tr>
+          <tr><td>输入 / 输出</td><td>输入 <code>state</code>（文本/JSON）+ 命名 <code>questions</code>（choice / noul / score，含选项描述）；输出 JSON：选项概率、confidence、yes 概率、期望分与图例；不生成自由文本、不流式</td></tr>
+          <tr><td>限制</td><td>128K tokens / read；每 choice/score 题最多 256 个选项；每次共享读最多 1,024 个候选、512 道题；超限拒绝而非截断</td></tr>
+          <tr><td>精度 / 体积</td><td>BF16 17.00GB（4 shards）；NVFP4 + FP8 混合 7.09GB（139 个 decoder 投影 NVFP4、99 个 FP8，嵌入/输出头/norm BF16）</td></tr>
+          <tr><td>训练</td><td>超过 1,900 万条决策训练样本，SFT；混合 NVIDIA 数据集、公开数据集与合成数据；训练前对 Decision Index v0.3、JevBench、AA Decision Index 做去污染</td></tr>
+          <tr><td>运行时</td><td>Transformers 5.23+（<code>decision</code> pipeline，<code>trust_remote_code=True</code>）；vLLM 镜像 <code>vllm/vllm-openai:nemotron-3.5-decision-8b</code>；SGLang nightly；llama.cpp（官方 blog 提及）；NIM；HTTP 端点 <code>/v1/systemone</code></td></tr>
+          <tr><td>许可证</td><td>OpenMDW 1.1（允许商用/非商用）；上游保留 Ministral Apache 2.0 与 Nemotron-Labs 许可</td></tr>
+        </table>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head">
+          <h4 style="margin:0">InternLM Sage-Decision-1.5 家族</h4>
+          <div class="badges"><span class="badge open">Apache 2.0</span><span class="badge">静默上传</span></div>
+        </div>
+        <table class="spec-table">
+          <tr><td>五档尺寸</td><td>0.8B / 2B / 4B / 9B 基于 Qwen3.5 对应尺寸；27B 基于 Qwen3.8-27B。全部 ungated、Apache 2.0，保留 Qwen 上游许可</td></tr>
+          <tr><td>27B 结构</td><td>64 层 = 48 层因果 Gated DeltaNet + 16 层全注意力（每 4 层 1 个 full）；hidden 5120、24 头 / 4 KV、head_dim 256、intermediate 17408、vocab 248320；视觉编码器 27 层、hidden 1152、patch 16</td></tr>
+          <tr><td>决策改造</td><td>全注意力 16 层改为非因果双向（<code>sage_decision_attention.mode=noncausal_full_attention</code>），GDN 48 层保持因果递推；<code>inference.py</code> 自动打补丁，patch 数不等于 16 直接报错，拒绝静默退化</td></tr>
+          <tr><td>输入 / 输出</td><td>共享 <code>state</code> + 命名 <code>questions</code>（choice / score / noul）+ 可选 <code>images</code>；映射到单 token 答案符号（62 个 ASCII + 单 token CJK，最多 1,203 个选项），返回每字段校准概率、confidence、期望分</td></tr>
+          <tr><td>限制</td><td>硬上限 32,768 tokens（含图像 token）；超限拒绝、不截断；batch=1 无 padding 序列；不调用 <code>generate()</code></td></tr>
+          <tr><td>精度 / 体积</td><td>仅 BF16；27B 27,356,728,560 参数、仓库约 54.74GB（含视觉塔/投影器）；0.8B ≈1.7GB、2B ≈4.4GB、4B ≈9.1GB、9B ≈18.8GB</td></tr>
+          <tr><td>运行时</td><td>Python 3.12+，<code>torch==2.9.1</code>、<code>torchvision==0.24.1</code>、<code>transformers==5.14.1</code>、Pillow≥10；参考 <code>inference.py</code> 的 <code>DecisionEngine</code>；sdpa / flash_attention_2 / eager；可选 <code>flash-linear-attention</code> + <code>causal-conv1d</code></td></tr>
+          <tr><td>发布状态</td><td>HF 仓库 12-15 08:53 UTC 一次性创建；无 blog/技术报告/托管端点/定价；研究时 0 下载</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>Sage-Decision-1.5 五档：自报分数、校准温度与 BF16 体积</h4>
+      <div class="table-wrap" style="border:0;background:none">
+        <table class="bench-table" style="min-width:820px">
+          <thead>
+            <tr><th>模型</th><th>基座</th><th class="num">参数</th><th class="num">BF16 权重</th><th class="num">Public DI 0.3</th><th class="num">Vision DI 0.3</th><th class="num">校准温度 T</th><th class="num">Held-out Acc</th><th class="num">ECE 原始 → 校准</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Sage-Decision-1.5-0.8B</strong></td><td>Qwen3.5-0.8B</td><td class="num">0.85B</td><td class="num">≈1.7GB</td><td class="num">50.82</td><td class="num">58.71</td><td class="num">1.153619</td><td class="num">66.17%</td><td class="num">4.36% → 1.36%</td></tr>
+            <tr><td><strong>Sage-Decision-1.5-2B</strong></td><td>Qwen3.5-2B</td><td class="num">2.21B</td><td class="num">≈4.4GB</td><td class="num">59.18</td><td class="num">68.62</td><td class="num">1.178300</td><td class="num">72.44%</td><td class="num">4.05% → 1.39%</td></tr>
+            <tr><td><strong>Sage-Decision-1.5-4B</strong></td><td>Qwen3.5-4B</td><td class="num">4.54B</td><td class="num">≈9.1GB</td><td class="num">68.63</td><td class="num">75.61</td><td class="num">1.125386</td><td class="num">79.84%</td><td class="num">1.88% → 1.21%</td></tr>
+            <tr><td><strong>Sage-Decision-1.5-9B</strong></td><td>Qwen3.5-9B</td><td class="num">9.41B</td><td class="num">≈18.8GB</td><td class="num">70.60</td><td class="num">76.24</td><td class="num">1.139244</td><td class="num">81.48%</td><td class="num">1.66% → 0.61%</td></tr>
+            <tr><td><strong>Sage-Decision-1.5-27B</strong></td><td>Qwen3.8-27B</td><td class="num">27.36B</td><td class="num">54.74GB</td><td class="num"><strong>73.76</strong></td><td class="num"><strong>79.35</strong></td><td class="num">1.134724</td><td class="num">83.67%</td><td class="num">1.22% → 0.94%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">全部来自模型卡自报；Public Decision Index 0.3 由 37 个公开基准 / 110,087 请求组成，Vision 为 11 个多模态基准 / 12,210 请求。校准评估：NLL 最小化在 20% source-group 划分上拟合温度，在不相交 80% 留出集（80,890 组 / 87,334 请求 / 187,971 字段）上测 ECE；27B 原始 NLL 0.4728 → 0.4691，ToolRet/BRIGHT Top-10 保持 100%。该套件由 TypeSafe（Jev 维护方）维护，与 AA Decision Index v2.1 不可直接横比。</p>
+    </div>
+
+    <div class="callout reveal"><strong>决策模型不是“小号聊天模型”。</strong>聊天模型是自回归地生成 token；决策模型把“选择”变成对候选符号 logits 的一次性读出。它不能陪你聊天、写代码、做开放生成，也不应该被拿来和通用 LLM 比 MMLU——它替代的是 agent 循环里那些“if 大模型输出用 JSON 判断一下”的固定调用。</div>
+  </section>
+
+  <!-- ================= DECISION PIPELINE ================= -->
+  <section class="section" id="decision">
+    <div class="section-head reveal">
+      <div class="section-num">03 / DECISION</div>
+      <div>
+        <div class="eyebrow">one forward pass · logits → option probabilities</div>
+        <h2>一次前向，怎么把 logits 变成每个选项的概率</h2>
+        <p class="sub">两家实现细节不同，但核心管线相同：把 state、问题指令、选项和描述拼进同一个序列 → 双向注意力编码 → 在 readout / 占位符位置取 logits → 只保留该题候选符号的 logits → softmax →（Sage 还做温度校准）→ 用阈值决定自动接受还是升级。下面用可播放的分步动画看每一格发生了什么。</p>
+      </div>
+    </div>
+
+    <div class="pipe-diagram reveal">
+      <div class="pipe-node"><b>① 组装</b><span>state + question + options + 模板 token</span></div>
+      <div class="pipe-node"><b>② 编码</b><span>一次前向；无 KV cache；全/混合双向注意力</span></div>
+      <div class="pipe-node"><b>③ 读 logits</b><span>readout token / &lt;decision&gt; 前一位</span></div>
+      <div class="pipe-node"><b>④ 受限 softmax</b><span>只在该题候选符号 A/B/C… 上归一化</span></div>
+      <div class="pipe-node"><b>⑤ 阈值</b><span>高置信自动执行；低置信升级给人/大模型</span></div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动实验：从 state 到选项概率，再到升级决策</h4>
+          <p class="lab-sub">切换题型、逐步推进；拖动温度和阈值，观察置信度如何变化。数值是示意性 logits（不是模型实测输出），用来解释两类模型的共同机制与 Sage 的温度校准差异。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="decChoice" type="button">choice</button>
+          <button class="btn sm" id="decNoul" type="button">noul</button>
+          <button class="btn sm" id="decScore" type="button">score</button>
+          <button class="btn sm" id="decStep" type="button">单步 →</button>
+          <button class="btn sm" id="decPlay" type="button">播放</button>
+          <button class="btn sm" id="decReset" type="button">重置</button>
+        </div>
+      </div>
+
+      <div class="dec-lab">
+        <div class="dec-left">
+          <div class="dec-steps" id="decSteps">
+            <div class="dec-step" data-step="0"><b>① 组装</b>state / schema / 选项</div>
+            <div class="dec-step" data-step="1"><b>② 双向编码</b>所有 token 互相可见</div>
+            <div class="dec-step" data-step="2"><b>③ 读 logits</b>只投影 readout 行</div>
+            <div class="dec-step" data-step="3"><b>④ 候选 softmax</b>屏蔽其余词表</div>
+            <div class="dec-step" data-step="4"><b>⑤ 校准 + 阈值</b>接受或升级</div>
+          </div>
+          <div class="dec-prompt" id="decPrompt"></div>
+          <div class="dec-bars" id="decBars"></div>
+          <div class="dec-sliders">
+            <label>
+              <span class="row"><span>校准温度 T（p' ∝ p<sup>1/T</sup>）</span><span class="val" id="decTempV">1.000</span></span>
+              <input id="decTemp" type="range" min="0.70" max="1.60" step="0.0001" value="1.00">
+            </label>
+            <label>
+              <span class="row"><span>自动接受阈值</span><span class="val" id="decThresholdV">0.60</span></span>
+              <input id="decThreshold" type="range" min="0.40" max="0.99" step="0.01" value="0.60">
+            </label>
+          </div>
+          <div class="lab-controls" style="margin-top:8px">
+            <button class="btn sm active" id="decTempNv" type="button">T = 1.0（NVIDIA 默认）</button>
+            <button class="btn sm" id="decTempSage" type="button">T = 1.1347（Sage 27B）</button>
+          </div>
+        </div>
+        <div class="dec-side">
+          <div class="lab-stats">
+            <div><span>阶段</span><b id="decStage">① 组装请求</b></div>
+            <div><span>最高选项</span><b id="decTop">—</b></div>
+            <div><span>校准后置信度</span><b id="decConf">—</b></div>
+            <div><span>模式</span><b id="decMode">choice · T=1.000</b></div>
+          </div>
+          <div class="dec-verdict" id="decVerdictBox">
+            <div class="lab">THRESHOLD DECISION</div>
+            <div class="out" id="decVerdict">自动接受</div>
+            <div class="hint" id="decVerdictHint">置信度高于阈值，交给下游直接执行。</div>
+          </div>
+          <div class="lab-readout" id="decReadout">
+            <div class="t">① 组装请求</div>
+            <div class="b">state 与问题、选项描述被拼进一个序列；NVIDIA 用规范模板以 &lt;SPECIAL_100&gt; 结尾，Sage 在 assistant JSON 骨架的每个字段放一个 &lt;decision&gt; 占位符。</div>
+          </div>
+        </div>
+      </div>
+      <p class="figcap">动画为教学示意：真实模型 logits 来自整段前向；NVIDIA 读出位置是 readout token（mask token id 100），Sage 读出位置是 &lt;decision&gt; 占位符前一位。Sage 的温度校准是候选分布上的温度缩放，不是采样温度，且保持 argmax 不变。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>NVIDIA 的读出方式：readout token + 候选符号</h4>
+        <p style="color:var(--muted);font-size:.86rem;line-height:1.65">模板以 <code>&lt;think&gt;&lt;/think&gt;&lt;SPECIAL_100&gt;</code> 结尾；<code>&lt;SPECIAL_100&gt;</code> 就是 mask token（id 100）。模型对整段 state + question + options 做一次全双向注意力前向，只把 readout 行经 <code>lm_head</code> 投影，再在 <code>decision.json</code> 定义的标签里取候选：choice/score 各 256 个符号（A–Z、a–z、0–9 及双字符扩展），noul 为 2 个（false/true 对应 A/B）。默认各题型 temperature 都是 1.0。</p>
+        <div class="formula">readout = last token &lt;SPECIAL_100&gt;
+logits = lm_head(h[readout])          <b># 只投影 readout 行</b>
+p_i = softmax(logits[cand_ids])      <b># 仅该题候选符号</b>
+confidence = max(p_i); choice = argmax(p_i)</div>
+        <p class="table-note">decision.json：readout_token_id=100，state_end_token_id=101，max_candidates_per_read=1024，max_questions=512，max_input_tokens=131072，默认布局 <code>state_sees_own_question</code>。</p>
+      </div>
+
+      <div class="card reveal">
+        <h4>Sage 的读出方式：JSON 骨架占位符 + 字段级 softmax</h4>
+        <p style="color:var(--muted);font-size:.86rem;line-height:1.65">把 state、字段 schema、每个选项的描述渲染进消息，再在 assistant JSON 骨架里给每个字段放一个 <code>&lt;decision&gt;</code>。一次前向里，脚本取每个 marker 前一位的 logits，只保留该字段允许的候选符号（最多 1,203 个），做 softmax 后套 checkpoint 校准温度：<code>p' = softmax(log(p)/T)</code>。配置里的训练损失字段写着 <code>full-vocabulary native soft-target CE</code>，说明训练时用的是全词表软目标交叉熵，而不是只在候选符号上训练。</p>
+        <div class="formula">positions = index_of(&lt;decision&gt;) - 1   <b># 每字段一个位置</b>
+p = softmax(logits[pos][cand_symbol_ids])
+p_cal = softmax(log(p) / T)           <b># T_27B = 1.13472393</b>
+score = Σ level_i × p_cal(level_i)    <b># score 题取期望值</b></div>
+        <p class="table-note">inference.py 用 <code>logits_to_keep=positions</code>、<code>use_cache=False</code>；若输入超过 32,768 token 直接抛错，不截断；若输入含保留 marker 也直接拒绝。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ATTENTION LAYOUTS ================= -->
+  <section class="section" id="layout">
+    <div class="section-head reveal">
+      <div class="section-num">04 / LAYOUT</div>
+      <div>
+        <div class="eyebrow">accuracy mode vs throughput mode · one same 8B</div>
+        <h2>同一个 8B，两种注意力布局：多读一遍，还是共享 state</h2>
+        <p class="sub">Nemotron 3.5 Decision 最有工程价值的细节不是“8B”，而是显式暴露了两种 mask：默认 <code>state_sees_own_question</code> 给每道题单独复制一份 state、极尽准确；<code>state_sees_no_questions</code> 让多道题共享一份 state、换吞吐。两者读出的答案可能不同——模型卡明确提醒要在自己的任务上对比。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动实验：切换布局，看 mask 与 state 计算量怎么变</h4>
+          <p class="lab-sub">用 2 道题（Q1、Q2）与一段 state（S）演示。实心格表示 query 行能看到 key 列；点击单步或播放，逐行高亮当前 query 组。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="layoutAccurate" type="button">accuracy（默认）</button>
+          <button class="btn sm" id="layoutThroughput" type="button">throughput（共享 state）</button>
+          <button class="btn sm" id="layoutStep" type="button">单步 →</button>
+          <button class="btn sm" id="layoutPlay" type="button">播放</button>
+          <button class="btn sm" id="layoutReset" type="button">重置</button>
+        </div>
+      </div>
+      <div class="layout-lab">
+        <div class="layout-stage">
+          <svg id="layoutSvg" class="layout-svg" viewBox="0 0 680 330" role="img" aria-label="两种决策注意力布局的 mask 示意"></svg>
+          <div class="layout-legend">
+            <span><i class="on"></i>可见（attend）</span>
+            <span><i class="off"></i>屏蔽</span>
+            <span><i class="hi"></i>当前高亮行</span>
+            <span>■ = 行 attends to 列</span>
+          </div>
+        </div>
+        <div class="layout-side">
+          <div class="lab-stats">
+            <div><span>读次数</span><b id="layoutReads">2 次</b></div>
+            <div><span>state 处理量</span><b id="layoutState">2 × |S|</b></div>
+            <div><span>state 能看到问题?</span><b id="layoutSees">能</b></div>
+            <div><span>问题之间互相可见?</span><b id="layoutQs">否（各自独立读）</b></div>
+          </div>
+          <div class="lab-readout" id="layoutReadout">
+            <div class="t">accuracy 模式 · state_sees_own_question</div>
+            <div class="b">每道题与一份独立的 state 组成一次全双向 read：S 与 Q 互相可见，问题之间不共享上下文。2 道题 = 2 次前向，state 被编码 2 遍；准确模式默认。</div>
+          </div>
+          <div class="formula">accuracy:   [S₁ Q₁]  +  [S₂ Q₂]      <b># 各读各的</b>
+throughput: [S  Q₁ Q₂]
+  S  → S only        <b># state 不再看问题</b>
+  Q₁ → S, Q₁         <b># 看 state + 自己</b>
+  Q₂ → S, Q₂         <b># 问题间不可见</b></div>
+        </div>
+      </div>
+      <p class="figcap">实现上，throughput 布局通过自定义 <code>decision_attention.py</code> 生成块稀疏 mask（FlexAttention BlockMask 按 128-token 块分类，仅边界块走 token 级 predicate；FA2 用 varlen 分组，单组 key 行上限 2²⁰）。vLLM/SGLang 支持通过请求字段 <code>read_kwargs.decision_attention_layout</code> 或启动参数切换；模型卡提醒共享 state 可能改变预测、降低准确率。</p>
+    </div>
+
+    <div class="grid-3" style="margin-top:14px">
+      <div class="card tight reveal">
+        <h4>什么时候用 accuracy</h4>
+        <p style="color:var(--muted);font-size:.82rem;line-height:1.6">长文档、同一段证据对不同问题有不同解释、安全/合规判断、题量少。代价是 state 重复编码 K 次，长输入下成本线性增长。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>什么时候用 throughput</h4>
+        <p style="color:var(--muted);font-size:.82rem;line-height:1.6">同一段短 state 上问很多互不依赖的固定检查（如 PII、prompt injection、路由、字段校验）。一次读、共享前缀，适合高 QPS 的安全层。</p>
+      </div>
+      <div class="card tight reveal">
+        <h4>为什么会被独立榜低估/高估</h4>
+        <p style="color:var(--muted);font-size:.82rem;line-height:1.6">AA、HF Decision Index、BenchLeader 的 Nemotron 分数都来自 NVFP4 + throughput mode；与默认 BF16 + accuracy mode 是“不同配置”，不能直接当生产默认表现。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HYBRID ATTENTION ================= -->
+  <section class="section" id="hybrid">
+    <div class="section-head reveal">
+      <div class="section-num">05 / HYBRID</div>
+      <div>
+        <div class="eyebrow">sage 64 layers · 48 causal GDN + 16 bidirectional full</div>
+        <h2>Sage 的 64 层：48 层因果线性 + 16 层双向全注意力</h2>
+        <p class="sub">Qwen3.8-27B 本身是 3:1 的混合架构：每 4 层里有 3 层 Gated DeltaNet 线性注意力、1 层全注意力。InternLM 做决策微调时把 16 个全注意力层改成非因果双向，48 个 GDN 层保持因果递推——这既解释了为什么它能塞图像和 JSON schema 做联合打分，也解释了为什么“用普通因果推理框架加载会掉点”。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动实验：64 层网格与“非因果补丁”</h4>
+          <p class="lab-sub">每一列是一组 4 层：3 个 Gated DeltaNet + 1 个 full attention（橙色/绿色）。切换“参考实现”与“纯因果回退”，点击单步或播放逐组高亮。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="hyNoncausal" type="button">noncausal_full_attention</button>
+          <button class="btn sm" id="hyCausal" type="button">因果回退（causal-only）</button>
+          <button class="btn sm" id="hyStep" type="button">单步 →</button>
+          <button class="btn sm" id="hyPlay" type="button">播放</button>
+          <button class="btn sm" id="hyReset" type="button">重置</button>
+        </div>
+      </div>
+      <div class="hy-lab">
+        <div class="hy-wrap">
+          <div class="hy-grid" id="hyGrid" role="img" aria-label="Sage 64 层混合注意力网格"></div>
+          <div class="hy-ticks"><span>L0–3</span><span>L16–19</span><span>L32–35</span><span>L48–51</span><span>L60–63</span></div>
+          <div class="hy-legend">
+            <span><i class="gdn"></i>Gated DeltaNet（因果递推，48 层）</span>
+            <span><i class="bi"></i>full attention · 双向（16 层）</span>
+            <span><i class="causal"></i>full attention · 因果回退（不推荐）</span>
+          </div>
+        </div>
+        <div class="hy-side">
+          <div class="lab-stats">
+            <div><span>当前组</span><b id="hyActive">G0 · L0–3</b></div>
+            <div><span>双向全注意力层</span><b id="hyBi">16 / 16</b></div>
+            <div><span>全注意力 KV 口径</span><b id="hyKv">64 KiB / token（BF16）</b></div>
+            <div><span>GDN 递推</span><b>48 层 · causal · 固定状态</b></div>
+          </div>
+          <div class="lab-readout" id="hyReadout">
+            <div class="t">noncausal_full_attention · 组 G0（L0–3）</div>
+            <div class="b">L0–2 是 Gated DeltaNet 因果线性递推；L3 是全注意力层，参考推理脚本把它的 is_causal 设为 False，让整段 state / schema / 选项 token 互相可见。补丁数若与 config 里的 16 不一致，inference.py 直接报错，拒绝静默按因果模式服务。</div>
+          </div>
+        </div>
+      </div>
+      <p class="figcap">KV 口径按 16 个全注意力层、4 个 KV 头、head_dim 256、K/V 各 BF16 2 字节估算：16×4×256×2×2 = 65,536 B = 64 KiB/token；若 64 层全做全注意力缓存，会是 256 KiB/token。GDN 层的循环状态为固定大小，不随上下文线性增长。模型卡只定性说“因果 masking 会降准确率”，没有给出具体掉点数字。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>为什么是“3 线性 + 1 全注意力”</h4>
+        <p style="color:var(--muted);font-size:.86rem;line-height:1.65">GDN 层用线性时间递推处理长序列，状态固定，适合状态区和长拼接输入；全注意力层负责跨 token 的精确检索与对齐。对决策任务来说，选项、题目描述、证据片段需要彼此双向对齐——只把 16 层全注意力改成双向，收益集中在“读全题再选项”，代价远小于把 64 层都做成全注意力。</p>
+      </div>
+      <div class="card reveal">
+        <h4>部署代价：为什么没有 vLLM/SGLang 即插即用</h4>
+        <p style="color:var(--muted);font-size:.86rem;line-height:1.65">非因果补丁通过 Transformers 前向 pre-hook 强制 <code>attention_mask=None</code>、<code>is_causal=False</code>，并要求 batch_size=1 的无 padding 序列。通用推理引擎默认按因果 LM 调度（KV cache、chunked prefill、动态 batch），要支持它需要显式处理 16 层非因果 + 48 层 GDN 混合。截至发布，官方只给 Transformers 参考脚本；GGUF/FP8/INT4 量化也未提供。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>校准不是采样温度：Sage 公布的逐尺寸校准方法</h4>
+      <div class="grid-2" style="margin-top:6px">
+        <div>
+          <ol class="insight-list" style="font-size:.84rem">
+            <li><strong>候选分布先归一化：</strong>仅对该字段的候选符号 logits 做 softmax：<code>p = softmax(candidate_logits.float())</code>。</li>
+            <li><strong>再套温度：</strong><code>p' = softmax(log(p) / T)</code>；这是概率校准，不是生成采样，argmax 不变，只改 confidence / noul 概率 / score 期望值。</li>
+            <li><strong>拟合方式：</strong>在确定性 20% source-group 划分上按 NLL 最小化拟合 T，在不相交 80% 留出集上评估；27B 的 T=1.134724，ECE 从 1.22% 降到 0.94%。</li>
+            <li><strong>意义：</strong>决策模型下游用阈值升级时，置信度是否可信比 argmax 多 1 分更重要；Sage 公开了每档 T 与留出集指标，这一点比很多模型卡透明。</li>
+          </ol>
+        </div>
+        <div>
+          <div class="formula" style="margin-top:0">raw:        ECE 1.22%   NLL 0.4728   Acc 83.67%
+calibrated: ECE 0.94%   NLL 0.4691   Acc 83.67%
+T_27B = 1.13472393
+p = softmax(candidate_logits.float())
+calibrated_p = softmax(log(p) / T)
+<b># 注意：这是候选概率校准，不是 sampling temperature</b>
+<b># 若需未校准概率，传 DecisionEngine(temperature=1.0)</b></div>
+          <p class="table-note">Sage 每个尺寸有独立 T：0.8B 1.153619、2B 1.178300、4B 1.125386、9B 1.139244、27B 1.134724；各档留出集 ECE 与检索 Top-10 保持率见上表。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EVALS ================= -->
+  <section class="section" id="evals">
+    <div class="section-head reveal">
+      <div class="section-num">06 / EVALS</div>
+      <div>
+        <div class="eyebrow">independent boards vs vendor card · what is missing</div>
+        <h2>全网评测：独立榜把 Nemotron 排在第 19 / 33；Sage 还只有厂商自测</h2>
+        <p class="sub">12-15 当天，Artificial Analysis（Decision Index v2.1）、BenchLeader（Decision Index）、HF Decision Index（Jev / TypeSafe 0.4.1）都给 Nemotron 3.5 Decision 出了分，但全部是 NVFP4 + throughput mode；Thoughtworks 做了银行助手检查的第三方测试。Sage-Decision-1.5 只有模型卡自报的 Public Decision Index 0.3，尚无任何独立复现。LMArena、Terminal-Bench、Vals、llm-stats 等聊天/agent 榜未见两者收录。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h4>NVIDIA Nemotron 3.5 Decision：独立评测汇总</h4>
+      <div class="table-wrap" style="border:0;background:none">
+        <table class="bench-table eval-table" style="min-width:960px">
+          <thead>
+            <tr><th>评测</th><th>类型</th><th>配置 / 口径</th><th class="num">结果</th><th>读法</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Artificial Analysis Decision Index v2.1</strong></td>
+              <td><span class="badge blue">独立</span></td>
+              <td>NVFP4，throughput mode，DeepInfra 托管端点</td>
+              <td class="num"><strong>66</strong><br>98ms/任务</td>
+              <td>分项：AA-Paperclip 58、EvalSafe-O*NET-AA 83、When2Call 95、Omniscience 57、HLE-MultiChoice 48、Symmetry 75。工具时机很强，HLE 多选准确率 0% / Omniscience 11%；成本栏 $0/1M tasks 疑为未填价。</td>
+            </tr>
+            <tr>
+              <td><strong>BenchLeader Decision Index</strong></td>
+              <td><span class="badge blue">独立</span></td>
+              <td>自有指数（AA + JevBench 合成）；Nemotron 经 DeepInfra；33 个模型</td>
+              <td class="num">49.4 ±1.9<br>#19 / 33</td>
+              <td>Skill 48.9、Calibration 50.9、AA 66.4 (#21)、$0.00/1M tasks、98ms/任务。榜首 GLiDE v1.3 71.5；平均决策模型 50；中位成本 $137/1M tasks。Nemotron 是“最便宜 + 很快”，不是最准。</td>
+            </tr>
+            <tr>
+              <td><strong>HF Decision Index 0.4.1</strong></td>
+              <td><span class="badge blue">独立榜</span></td>
+              <td>NVFP4，throughput mode，1× RTX PRO 6000；Full = 60% 私有同技能 + 40% 私有新域</td>
+              <td class="num">Full 56.53</td>
+              <td>私有同技能 62.44 → 公开尺度 62.11；私有新域 36.85 → 48.15；Public index 70.61 权重 0%。维护方因训练数据重叠剔除 1 个私有新域测试并重新缩放；模型卡明确这些分数不代表 BF16。</td>
+            </tr>
+            <tr>
+              <td><strong>EXO Labs local.ai（DGX Spark）</strong></td>
+              <td><span class="badge">独立（转引）</span></td>
+              <td>4 项评测平均；端到端计时；NVIDIA DGX Spark</td>
+              <td class="num">前沿位置</td>
+              <td>NVIDIA blog 称落在速度-准确率前沿（图 2，越快越靠右）；未检索到 EXO 原始数值表，只能当方向性证据。</td>
+            </tr>
+            <tr>
+              <td><strong>Thoughtworks 银行助手检查</strong></td>
+              <td><span class="badge pending">第三方（合作发布）</span></td>
+              <td>合成银行对话；同机 H200，逐条消息；对比 Nemotron 3.5 Lightning 推理 / 非推理</td>
+              <td class="num">0.48s / 消息</td>
+              <td>隐藏注入 59/66（Lightning 推理 47/66、非推理 12/66）；敏感数据 72/72（64/72）；路由 97%（95%）；回复五项检查全对 91%（90%）；注入误报同为 2/391；较 Lightning 非推理用 ~2.5× GPU 时间；精简输入后 GPU 时间约降 5×。非同行评审，单一合成集。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">AA / BenchLeader / HF Decision Index 的数字全部来自 NVFP4 导出 + throughput 布局（<code>state_sees_no_questions</code>），不是默认的 BF16 + accuracy 布局；这是今天最重要的评测口径差异。NVIDIA 未给出 BF16 accuracy mode 的独立分数。</p>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动图表：三个榜单与 Sage 家族自报分数</h4>
+          <p class="lab-sub">切换视图看不同口径。AA 分项是 0–100 指数；BenchLeader 指数 50 为平均决策模型；Sage 家族为厂商自报 Public Decision Index 0.3（不可与 AA 直接横比）。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="evalAA" type="button">AA 分项</button>
+          <button class="btn sm" id="evalBench" type="button">BenchLeader 对比</button>
+          <button class="btn sm" id="evalSage" type="button">Sage 家族</button>
+        </div>
+      </div>
+      <div class="eval-lab">
+        <div class="eval-chart-wrap">
+          <svg id="evalSvg" class="eval-svg" viewBox="0 0 680 320" role="img" aria-label="评测对比柱状图"></svg>
+        </div>
+        <div class="eval-side">
+          <div class="lab-readout" id="evalReadout">
+            <div class="t">AA Decision Index v2.1 · Nemotron 3.5 Decision</div>
+            <div class="b">总分 66；When2Call 95、EvalSafe 83 说明“工具调用时机 / 安全分类”是强项；HLE-MultiChoice 48 指数但准确率 0%、Omniscience 57 指数但准确率 11%，暴露知识类多选与事实性短板。Symmetry 75 指数对应 48% 全排列通过率，说明选项顺序仍会影响一部分答案。</div>
+          </div>
+          <div class="lab-stats">
+            <div><span>AA 总分 / 排名</span><b>66 · #21（BenchLeader 记录）</b></div>
+            <div><span>BenchLeader 指数 / 排名</span><b>49.4 · #19 / 33</b></div>
+            <div><span>成本 / 延迟（AA 口径）</span><b>$0/1M tasks · 98ms</b></div>
+            <div><span>BF16 accuracy mode 独立分</span><b>暂无</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>厂商自测：NVIDIA 合作方结果（均未独立复现）</h4>
+        <table class="spec-table">
+          <tr><td>CrowdStrike</td><td>安全分诊微调后相对准确率 +15%，算力约 1/5；未给绝对基准与数据集细节</td></tr>
+          <tr><td>SAP</td><td>发票应付流程 4,062 条留出决策 98.7% 正确；重复发票识别近 100%；规则写在 prompt 里</td></tr>
+          <tr><td>Harvey</td><td>法律安全检查中“对比模型里误报最少”；无公开数值</td></tr>
+          <tr><td>Docusign</td><td>文档分类 LoRA F1 ≈66% → 82%；法律基准 1 GPU 约 3 小时微调，一致性 93% → 94%</td></tr>
+          <tr><td>Plurai</td><td>自有决策 benchmark 37.6% → 52.3%（后训练）</td></tr>
+          <tr><td>WRITER</td><td>Palmyra Signal 线索评分/意图判断 +17 点准确率</td></tr>
+          <tr><td>Factory / ServiceNow</td><td>在 Droid / Arc 中做工具选择、团队聊天分诊、模型路由；无公开数值</td></tr>
+        </table>
+        <p class="table-note">这些是 early-access 合作方自报或 NVIDIA 转述，含微调后的上限，既不是基座零样本分数，也不是独立横向评测。</p>
+      </div>
+
+      <div class="card reveal">
+        <h4>厂商自测：Sage-Decision-1.5（模型卡）</h4>
+        <table class="spec-table">
+          <tr><td>套件</td><td>Public Decision Index 0.3：37 个公开基准 / 5 领域 / 110,087 请求；Vision：11 个多模态基准 / 12,210 请求；声称相同 prompt 与官方 scorer</td></tr>
+          <tr><td>27B 总分</td><td>73.76 / 79.35（决策 / 视觉）</td></tr>
+          <tr><td>27B 分领域</td><td>Knowledge 62.99 · Language 76.03 · Retrieval 76.14 · Tools 89.01 · Arts 63.11</td></tr>
+          <tr><td>卡内对比</td><td>GPT-6 Luna (Decisions) 47.34；Microsoft Decision 1.1 60.78；Gemini Decision 1 60.82；Jev 1.14 60.70；上一代 Intern-Decision 0.8B/2B/4B 为 8.45 / 14.99 / 25.48</td></tr>
+          <tr><td>校准</td><td>27B：T 1.134724；留出集 Acc 83.67%、ECE 1.22%→0.94%、NLL 0.4728→0.4691；ToolRet/BRIGHT Top-10 保持 100%</td></tr>
+          <tr><td>缺失</td><td>无 AA / BenchLeader / HF Decision Index / LMArena / Terminal-Bench / Vals / llm-stats 条目；无延迟/吞吐/价格；无第三方复现；无技术报告</td></tr>
+        </table>
+        <p class="table-note">注意：BenchLeader / JevBench 上的 “Sage 1.3 / Sage 1.4” 是 Levanto Labs 的闭源 API 模型，不是 InternLM 的 Sage-Decision-1.5，不能混用排名。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>证据阶梯：什么能信到什么程度</h4>
+      <div class="claim-ladder">
+        <div class="claim-card warn">
+          <div class="cc-k">厂商自测</div>
+          <div class="cc-v">73.76 / 98.7%</div>
+          <div class="cc-d">Sage 家族分数全部来自模型卡；NVIDIA 合作方 SAP / CrowdStrike / Docusign / Plurai / WRITER 等均为 early-access 自报，且不少是微调后。</div>
+        </div>
+        <div class="claim-card ok">
+          <div class="cc-k">独立决策榜</div>
+          <div class="cc-v">66 · 49.4</div>
+          <div class="cc-d">AA Decision Index v2.1 66；BenchLeader #19/33（49.4）；HF Decision Index 0.4.1 Full 56.53。三者都是 NVFP4 + throughput；HF 榜因训练重叠剔除 1 个私有新域测试。</div>
+        </div>
+        <div class="claim-card bad">
+          <div class="cc-k">缺失项</div>
+          <div class="cc-v">BF16 / Sage</div>
+          <div class="cc-d">没有 BF16 accuracy mode 独立分；Sage 没有任何第三方评测；两大模型均无聊天/agent 榜条目；HN/Reddit/X 无专门讨论帖。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout crit reveal">
+      <strong>评测结论：</strong>Nemotron 3.5 Decision 的独立信号是“校准和延迟很好、成本极低，但技能分中游（49.4，低于平均线附近），新域泛化只有 48.15，知识多选很弱”。它适合做 agent 的高频检查/路由/分诊，不适合替代推理模型做最终裁决。Sage 的自报分数更高、校准方法更透明，但完全缺少独立验证，且 32K 上限与自定义注意力限制了落地。所有比较都不要跨榜单直接减分。
+    </div>
+  </section>
+
+  <!-- ================= FEEDBACK ================= -->
+  <section class="section" id="feedback">
+    <div class="section-head reveal">
+      <div class="section-num">07 / FEEDBACK</div>
+      <div>
+        <div class="eyebrow">hacker news · reddit · x · media roundups</div>
+        <h2>社区反馈：不是没人讨论，是讨论还没形成</h2>
+        <p class="sub">截至 12-16 检索，Hacker News、Reddit、X 上都没有 Nemotron 3.5 Decision 或 Sage-Decision-1.5 的专门讨论帖；NVIDIA 的覆盖主要来自官方 blog 与行业媒体转述，Sage 几乎只有聚合站对“静默上传”的报道。以下把能找到的媒体与第三方反馈分开列出。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h4>社区与媒体信号</h4>
+        <ul class="source-list" style="font-size:.8rem">
+          <li><strong>Hacker News：</strong>没有专门帖；只有更早的 Nemotron 3.5 Lightning / ASR / Transcribe 讨论。搜索 “Nemotron 3.5 Decision”“Sage-Decision” 均无 HN 条目。</li>
+          <li><strong>Reddit r/LocalLLaMA：</strong>site 检索 0 结果；没有量化、实测或部署分享帖。</li>
+          <li><strong>X / 中文社区：</strong>未检索到独立实测；中文 AI 日报把 NVIDIA 发布列为当日条目，对 Sage 几乎无覆盖。</li>
+          <li><strong>聚合/媒体：</strong>tpsreport 与 orcarouter 报道 Sage 静默上传，指出无 blog、无定价、0 下载；thenewstack / alphasignal / unite.ai / i10x 报道 NVIDIA，主要基于官方 blog 与 AA 数据。</li>
+          <li><strong>i10x 对比（媒体分析）：</strong>Nemotron 在与 Clef 2 共享的 12 项基准中输 10 项（MMLU-Pro 66.8 vs 91.0），只赢 ToolRet（69.8 vs 65.3）与家电模拟器；但输入价 $0.042 vs $0.24/M（约 1/6）。</li>
+          <li><strong>Thoughtworks：</strong>把 Decision 放进银行助手检查层，结论是“保持推理级准确率、把 14.2s 降到 0.48s”，但同文承认输入精简可把 GPU 时间再降约 5×，且比非推理 Lightning 多约 2.5× GPU 时间。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h4>主要争议与失败账本</h4>
+        <ol class="insight-list" style="font-size:.82rem">
+          <li><strong>“confidence 不是校准概率”：</strong>NVIDIA 模型卡原话。下游若把 confidence 当 P(correct) 直接设阈值，可能系统性过度自信或欠自信；必须在自己的标注集上校准。</li>
+          <li><strong>选项顺序 / 措辞敏感：</strong>AA-Symmetry 只有 48% 全排列通过率；模型卡也提醒选项重叠、顺序和缺失 fallback（如“以上都不是”）会改变答案。</li>
+          <li><strong>新域掉点：</strong>HF Decision Index 私有新域 48.15 vs 私有同技能 62.11；且一个私有新域测试因训练数据重叠被剔除。NVIDIA 声称训练前已去污染公开 v0.3/JevBench/AA，但私有测试仍出现重叠信号。</li>
+          <li><strong>独立分来自非默认配置：</strong>NVFP4 + throughput；默认是 BF16 + accuracy。没人公开“默认配置在真实 agent loop 里到底多少分”。</li>
+          <li><strong>知识题偏弱：</strong>AA HLE 多选准确率 0%、Omniscience 11%；它是决策层，不是知识库。</li>
+          <li><strong>Sage 的透明度问题：</strong>无公告、无技术报告、无延迟/价格；模型卡自报套件由 TypeSafe（Jev 维护方）维护，跨套件分差可达 ~5-6 分（Gemini Decision 1：供应商套件 60.82 vs AA 66）。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      <strong>看什么信号：</strong>如果 Nemotron 3.5 Decision 真有价值，接下来应出现：独立 BF16 accuracy-mode 评测、多题 throughput 的真实吞吐/延迟、prompt injection 针对性红队、以及社区微调后在新域上的提升。对 Sage，关键问题是会不会补公告/技术报告、是否进入 vLLM/SGLang 或有人复现 73.76。
+    </div>
+  </section>
+
+  <!-- ================= CLOSED ================= -->
+  <section class="section" id="closed">
+    <div class="section-head reveal">
+      <div class="section-num">08 / CLOSED</div>
+      <div>
+        <div class="eyebrow">0 new closed base models · products and access</div>
+        <h2>闭源新基座为 0：12-15 发的是“怎么用模型”，不是新模型</h2>
+        <p class="sub">闭源阵营当天没有新 LLM 基座。三个大动作都在产品/服务层：OpenAI Skydive、Google Gemini Agent（+ Gemini Live 升级）、韩国 Everyone's AI。下面把入口、价格、免费层、地区限制和第三方路由风险分开列清。</p>
+      </div>
+    </div>
+
+    <div class="channel-grid">
+      <div class="channel-card reveal">
+        <h4>OpenAI Skydive</h4>
+        <p>macOS ChatGPT 桌面端的实时电脑操作模式：持续把整块桌面视频流 + 麦克风音频输入模型，边听边说边点，支持随时打断。底层是既有 <strong>GPT-6.1 Terra</strong>（10-26 发布），不是新模型；官方称默认档 17×、Fastest 档 26×，OSWorld 2.1 单任务约 11 分钟 → 2 分钟。</p>
+        <div class="price">随 ChatGPT Pro / Business Premium</div>
+        <div class="meta">Pro 100/200/500：$100/$200/$500 每月；每档每周额度约 5h/10h/25h，Fastest 2.7h；Business Premium 约 $125/席位/月（年付 $100）。无免费/Plus 入口。</div>
+      </div>
+      <div class="channel-card reveal">
+        <h4>Google Gemini Agent</h4>
+        <p>Gemini App 新 Agent 标签：连续对话线程、后台并行任务、Gmail/Calendar/Drive 个人智能、可调用 Google Pay 付款与商家电话。默认模型 <strong>Gemini 4 Hydrogen</strong>，最多 15 个并发任务，网页操作跑在隔离 VM（Agent Compute Engine）。同批 Gemini Live 免费升级到 Gemini 4 Live，70+ 语言。</p>
+        <div class="price">免费（限地区）</div>
+        <div class="meta">美 / 加 / 澳 / 韩首发，2027 初扩展；18+ 个人账号；Google Pay 仅美国；电话仅美/加/澳/新西兰；与 Tasks 共享配额；付费 Plus 2× / Pro 4× / Ultra 20×。Live 不含 UK/EEA/瑞士/尼日利亚。</div>
+      </div>
+      <div class="channel-card reveal">
+        <h4>韩国 Everyone's AI</h4>
+        <p>韩国 MSIT 主导的免费国民 AI 服务，12-15 10:00 KST 上线，约 5,200 万公民可用。三阵营分别跑 SKT A.ll（A.X K2）、KT（Solar Pro 4 250B + Solar Mini + Mi:dm K 2.5 Pro 等，经 Token Factory 路由）、Kakao Toktok Baksa（Kanana / EXAONE）。</p>
+        <div class="price">对韩国公民免费</div>
+        <div class="meta">要求联盟内国产模型占 ≥50%、其他国产 ≥30%；政府配 512 张 B200；性能口径有争议（部长称“付费海外服务 90%”，联盟公司称对标 GPT-5.6 Luna 免费版 90%）。Nota 计划开源剪枝版 A.X K2 NVFP4。</div>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal" style="margin-top:14px">
+      <table>
+        <thead><tr><th>闭源 / 托管模型</th><th>体验渠道（官方优先）</th><th>价格 / 免费层</th><th>地区与注意</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Nemotron 3.5 Decision</strong><br><span class="mini-tag">开放权重 + 托管</span></td>
+            <td>build.nvidia.com（API Catalog 在线试用）；OpenRouter；BLACKBOX.AI；DeepInfra；Baseten；Crusoe；Lambda；AWS SageMaker JumpStart；Google Cloud；Microsoft Foundry；自托管 NIM / vLLM / SGLang / llama.cpp</td>
+            <td>权重免费（OpenMDW 1.1）；DeepInfra $0.042 / M 输入 token；build.nvidia.com 原型试用有限速、生产 NIM 走 NVIDIA AI Enterprise 订阅；各云按 token/小时计费</td>
+            <td>全球；独立榜分数来自 NVFP4 + throughput 端点（DeepInfra），不是所有 provider 同配置；注意数据留存与版本/量化漂移</td>
+          </tr>
+          <tr>
+            <td><strong>Sage-Decision-1.5</strong><br><span class="mini-tag">仅自托管</span></td>
+            <td>Hugging Face 五个仓库（internlm/Sage-Decision-1.5-{0.8B,2B,4B,9B,27B}）；参考 <code>inference.py</code></td>
+            <td>Apache 2.0，免费；<strong>无托管端点、无 API、无定价</strong></td>
+            <td>全球；需自备 GPU 与 Python 3.12+/Transformers 5.14.1 环境；无官方量化</td>
+          </tr>
+          <tr>
+            <td><strong>MiniMax M4 Highspeed</strong><br><span class="mini-tag">12-14 深夜 API</span></td>
+            <td>MiniMax 开放平台（模型 ID <code>minimax-m4-highspeed</code>）；第三方聚合如 EmpirioLabs</td>
+            <td>官方 $1.60 / $6.20 per M（标准 M4 两倍；缓存读 $0.10）；仅按量付费，不含订阅计划；EmpirioLabs 报 $2.00/$7.75（溢价）</td>
+            <td>全球 API；200+ TPS、1M ctx、reasoning 默认 max、最大输出 262K；无权重、无免费层；第三方价格与限额不一致</td>
+          </tr>
+          <tr>
+            <td><strong>Gemini 4 Live</strong><br><span class="mini-tag">12 月初模型</span></td>
+            <td>Gemini App（Android/iOS，免费升级）；Google AI Studio；Vertex AI / Live API</td>
+            <td>App 内免费；API：文本入 $0.75 / 出 $4.50 per M，音频入 $3.00 / 出 $12.00 per M（或按分钟）</td>
+            <td>App 70+ 语言，不含 UK/EEA/瑞士/尼日利亚；API 按地区条款；实时音视频数据留存需看 Google 条款</td>
+          </tr>
+          <tr>
+            <td><strong>GPT-6.3 Astra</strong><br><span class="mini-tag">12-11 回声</span></td>
+            <td>ChatGPT（付费 Work）、Codex、OpenAI API <code>gpt-6.3-astra</code>、GitHub Copilot 付费档</td>
+            <td>$8 / $40 per M；&gt;272K 输入 $16 / $60；无免费层</td>
+            <td>12-15 无变化；地区/套餐限制；persistent 模式另算</td>
+          </tr>
+          <tr>
+            <td><strong>DeepSeek-V4.1-Flash-1214</strong><br><span class="mini-tag">12-14 回声</span></td>
+            <td>chat.deepseek.com / App / API <code>deepseek-flash</code>；HF/ModelScope 权重</td>
+            <td>off-peak $0.15 输入 / $0.60 输出 per M（缓存 $0.003）；peak 翻倍</td>
+            <td>开放权重 MIT；自托管需 8×H200 级；12-15 只是报道回声</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">第三方 router / 转售渠道可能更便宜或提供试用，但会带来数据留存、地区合规、静默量化、模型版本漂移和计费口径不一致风险；生产环境优先官方入口。Skydive 会把整块屏幕持续编码成视频送入模型，官方说明默认不存储/不用于训练（安全标记除外），且上线时不支持按窗口遮蔽；涉及敏感窗口时需自行隔离桌面。</p>
+
+    <div class="callout warn reveal">
+      <strong>闭源侧真正变化的是分发：</strong>OpenAI 用同一模型（Terra）换交互方式抢 CUA 入口；Google 用免费 Agent 换用户习惯与 Google 生态数据；韩国政府用国产模型联盟换主权 AI 落地。它们都不是 12-15 的新 LLM 基座——把它们写成“新模型发布”会混淆模型能力和产品能力。
+    </div>
+  </section>
+
+  <!-- ================= DEPLOY ================= -->
+  <section class="section" id="deploy">
+    <div class="section-head reveal">
+      <div class="section-num">09 / ENVIRONMENT</div>
+      <div>
+        <div class="eyebrow">generic requirements · weights · memory tiers · minimal commands</div>
+        <h2>开源怎么玩：权重、显存阶梯、运行时与最小命令</h2>
+        <p class="sub">下面只写通用硬件 / 运行时要求，不针对任何具体设备做可行性判断。两个模型都要求 CUDA GPU；Nemotron 的 BF16 路径支持 Ampere 及以上、NVFP4 路径要求 Blackwell；Sage 只有 BF16 + Transformers 参考实现，且需要非因果注意力补丁。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h4>Nemotron 3.5 Decision 8B：权重、精度与运行时</h4>
+      <div class="table-wrap" style="border:0;background:none;margin-top:8px">
+        <table class="env-table" style="min-width:840px">
+          <thead><tr><th>项目</th><th>要求 / 数值</th><th>解释</th></tr></thead>
+          <tbody>
+            <tr><td>BF16 权重</td><td><strong>17.00 GB</strong>（4 个 shard）</td><td>8,489,553,920 参数；约 15.8 GiB；微调与 Transformers 推理建议从 BF16 开始</td></tr>
+            <tr><td>NVFP4 权重</td><td><strong>7.09 GB</strong>（单文件，6.60 GiB）</td><td>ModelOpt 量化感知蒸馏：139 个 decoder 投影 NVFP4、99 个 FP8；嵌入/输出头/norm 保留 BF16；需 Blackwell 原生 FP4</td></tr>
+            <tr><td>硬件（BF16）</td><td>NVIDIA Ampere 及以上（compute capability 8.0+），Linux</td><td>24GB 级显卡可跑短读；32K 文本建议 32–48GB 级；128K 长读或并发建议 80GB 级（含 KV/激活余量）</td></tr>
+            <tr><td>硬件（NVFP4）</td><td>NVIDIA Blackwell</td><td>12–16GB 级 Blackwell 可跑短读；32K 建议 24–48GB 级；128K 建议 80GB 级</td></tr>
+            <tr><td>KV / 上下文</td><td>128K tokens / read；理论 KV ≈136 KiB/token（BF16）</td><td>34 层 × 8 KV 头 × 128 dim × K/V × 2B = 139,264 B/token；32K ≈4.25 GiB、128K ≈17 GiB（按全量 KV 缓存口径估算，不含激活与框架开销）；实际 <code>use_cache=False</code> 单次前向，峰值随读长度与 attention 后端变化；超出拒绝、不截断</td></tr>
+            <tr><td>题量限制</td><td>choice/score 最多 256 选项/题；1024 候选/共享读；512 题/请求</td><td>Transformers HTTP serving 默认收紧到 26 选项 / 64 题；Python pipeline 可用完整上限；大规模或 128K 质量未全面验证</td></tr>
+            <tr><td>运行时</td><td>Transformers ≥5.23（<code>decision</code> pipeline，<code>trust_remote_code=True</code>）；vLLM 镜像 <code>vllm/vllm-openai:nemotron-3.5-decision-8b</code>；SGLang nightly-dev-cu13-20261215；llama.cpp；NIM</td><td>vLLM/SGLang 示例默认 <code>max_model_len/context 32768</code>；要 128K 需同时抬高 token 上限（vLLM 预留 1 个 readout token，输入上限 = max_model_len − 1）；每 read 必须落在一个调度步内</td></tr>
+            <tr><td>服务端点</td><td><code>/v1/systemone</code>（Transformers/vLLM/SGLang 示例）</td><td>请求体：<code>state</code> + <code>questions</code>；响应：<code>answers</code>（choice/probabilities/confidence、noul 概率、score 期望值与图例）</td></tr>
+            <tr><td>许可证</td><td>OpenMDW 1.1</td><td>允许商用与非商用；保留 NOTICE 与上游 Ministral Apache 2.0 / Nemotron-Labs 许可声明</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>Sage-Decision-1.5：五档权重与显存阶梯</h4>
+      <div class="table-wrap" style="border:0;background:none;margin-top:8px">
+        <table class="env-table" style="min-width:840px">
+          <thead><tr><th>型号</th><th>BF16 权重</th><th>通用硬件档位（估算）</th><th>KV 口径（32K 上限）</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><strong>0.8B</strong></td><td>≈1.7 GB</td><td>4GB 级 GPU 可短读；8GB 级更稳</td><td>32K ≈2.0 GiB</td><td>权重含视觉/投影约 1.7GB；最小档，适合边缘/路由实验</td></tr>
+            <tr><td><strong>2B</strong></td><td>≈4.4 GB</td><td>8GB 级 GPU</td><td>32K ≈2.0 GiB</td><td>2.21B 参数；视觉塔与投影器另计约 0.9GB</td></tr>
+            <tr><td><strong>4B</strong></td><td>≈9.1 GB</td><td>12–16GB 级 GPU</td><td>32K ≈2.0 GiB</td><td>4.54B 参数</td></tr>
+            <tr><td><strong>9B</strong></td><td>≈18.8 GB</td><td>24–32GB 级 GPU</td><td>32K ≈2.0 GiB</td><td>9.41B 参数；24GB 卡运行 32K 需留足激活/框架余量</td></tr>
+            <tr><td><strong>27B</strong></td><td>54.74 GB</td><td>80GB 级单卡较稳；多卡需先验证非因果补丁 + batch=1</td><td>32K ≈2.0 GiB</td><td>27.36B 参数；BF16 无官方量化；1×64GB 级偏紧</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">KV 估算：16 个全注意力层 × 4 KV 头 × head_dim 256 × K/V × BF16 2 字节 = 65,536 B = 64 KiB/token；32K = 2.0 GiB。48 层 Gated DeltaNet 的循环状态固定，不随上下文线性增长。以上为权重 + KV 理论下限，不含 CUDA 上下文、激活、图像 token（也计入 32K）与框架开销。</p>
+      <div class="grid-2" style="margin-top:10px">
+        <div>
+          <h4 style="font-size:.9rem">运行时与限制</h4>
+          <table class="spec-table">
+            <tr><td>依赖</td><td>Python 3.12+；<code>torch==2.9.1</code>、<code>torchvision==0.24.1</code>、<code>transformers==5.14.1</code>、Pillow≥10</td></tr>
+            <tr><td>注意力</td><td>默认 <code>sdpa</code>；支持 <code>flash_attention_2</code> / <code>eager</code>；16 层 full attention 非因果，48 层 GDN 因果；batch_size 必须 1 且无 padding</td></tr>
+            <tr><td>可选加速</td><td>CUDA 上安装 <code>flash-linear-attention</code> 与 <code>causal-conv1d</code> 启用融合 GDN 核；否则自动回退 PyTorch 参考实现</td></tr>
+            <tr><td>输入限制</td><td>32,768 token 硬上限（含图像 token）；超限拒绝，不截断；最多 1,203 选项/题；上下文不可调高</td></tr>
+            <tr><td>框架支持</td><td>截至发布仅 Transformers + <code>inference.py</code>；无官方 vLLM / SGLang / llama.cpp / GGUF / FP8 导出；因果专用 wrapper 会降准确率</td></tr>
+            <tr><td>许可证</td><td>Apache 2.0（保留 Qwen LICENSE-QWEN 与上游声明）</td></tr>
+          </table>
+        </div>
+        <div>
+          <h4 style="font-size:.9rem">最小可跑命令（通用示例）</h4>
+          <div class="formula" style="margin-top:0"><b># Sage 27B：下载权重并调用参考 DecisionEngine</b>
+git clone https://huggingface.co/internlm/Sage-Decision-1.5-27B
+cd Sage-Decision-1.5-27B
+pip install -r requirements.txt   <b># torch 2.9.1 / transformers 5.14.1 / Pillow</b>
+python - &lt;&lt;'PY'
+from inference import DecisionEngine
+eng = DecisionEngine(device="cuda", dtype="bfloat16")
+req = {
+  "state": "The customer was charged twice and asks for a refund.",
+  "questions": {
+    "team": {"type": "choice", "instructions": "Which team?",
+             "criteria": {"billing": "Payments", "delivery": "Shipping"}},
+    "refund": {"type": "noul", "instructions": "Asking for a refund?"}
+  }
+}
+print(eng.predict(req)["answers"])
+PY</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动显存阶梯：权重 + 理论 KV（不含激活与框架开销）</h4>
+          <p class="lab-sub">切换模型与上下文长度，估算最低显存档位。NVIDIA 为 BF16/NVFP4，KV 按 136 KiB/token；Sage 为 BF16，KV 按 64 KiB/token，上限 32K（自动截断到 32K 计算）。</p>
+        </div>
+      </div>
+      <div class="mem-lab" id="memLab">
+        <div class="mem-chips" id="memChips">
+          <button class="mem-chip active" data-variant="nv-bf16" type="button">Nemotron BF16</button>
+          <button class="mem-chip" data-variant="nv-nvfp4" type="button">Nemotron NVFP4</button>
+          <button class="mem-chip" data-variant="sage-0.8b" type="button">Sage 0.8B</button>
+          <button class="mem-chip" data-variant="sage-2b" type="button">Sage 2B</button>
+          <button class="mem-chip" data-variant="sage-4b" type="button">Sage 4B</button>
+          <button class="mem-chip" data-variant="sage-9b" type="button">Sage 9B</button>
+          <button class="mem-chip" data-variant="sage-27b" type="button">Sage 27B</button>
+        </div>
+        <div class="mem-body">
+          <div>
+            <div class="mem-bars" id="memBars">
+              <div class="mem-bar-row"><span class="mem-bar-label">权重</span><div class="mem-bar-track"><i class="w" id="memBarW"></i></div><span class="mem-bar-val" id="memWVal">—</span></div>
+              <div class="mem-bar-row"><span class="mem-bar-label">理论 KV</span><div class="mem-bar-track"><i class="k" id="memBarK"></i></div><span class="mem-bar-val" id="memKVal">—</span></div>
+              <div class="mem-bar-row"><span class="mem-bar-label">合计下限</span><div class="mem-bar-track"><i class="t" id="memBarT"></i></div><span class="mem-bar-val" id="memTVal">—</span></div>
+            </div>
+            <div class="mem-ctx-row" style="margin-top:10px">
+              <span>上下文长度</span>
+              <input id="memCtx" type="range" min="4" max="128" step="4" value="32" aria-label="上下文长度（千 token）">
+              <span class="val" id="memCtxV">32K</span>
+            </div>
+            <p class="table-note" id="memNote">BF16 权重 17.00GB；KV = 136 KiB/token × 32K = 4.25 GiB；合计约 21.25GB（理论下限，不含激活/框架开销）。通用档位：32K 建议 32–48GB 级 GPU。</p>
+          </div>
+          <div class="mem-side">
+            <div class="lab-stats">
+              <div><span>模型</span><b id="memModel">Nemotron BF16</b></div>
+              <div><span>权重（GB）</span><b id="memWeights">17.00</b></div>
+              <div><span>理论 KV（GiB）</span><b id="memKv">4.25</b></div>
+              <div><span>合计下限（GB≈GiB）</span><b id="memTotal">21.25</b></div>
+              <div><span>上下文上限</span><b id="memMax">128K</b></div>
+            </div>
+            <div class="lab-readout" id="memReadout">
+              <div class="t">Nemotron 3.5 Decision · BF16 · 32K</div>
+              <div class="b">Ampere+ 可跑 BF16；32K 读建议 32–48GB 级 GPU；128K 长读按 80GB 级规划。KV 为 34 层全注意力理论口径，实际单次前向无 KV cache，峰值随读长度与后端变化。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>Nemotron 最小可跑命令（Transformers / vLLM / SGLang）</h4>
+      <div class="grid-2" style="margin-top:6px">
+        <div>
+          <div class="formula" style="margin-top:0"><b># 方式一：Transformers decision pipeline（BF16，通用 CUDA）</b>
+pip install "transformers>=5.23.0" torch
+python - &lt;&lt;'PY'
+import json, torch
+from transformers import pipeline
+decide = pipeline("decision",
+    model="nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+    trust_remote_code=True, device=0, dtype=torch.bfloat16)
+req = {
+  "state": {"ticket": "The service is down."},
+  "questions": {
+    "team": {"type": "choice", "instructions": "Which team?",
+             "criteria": {"billing": "Payments", "operations": "Outages"}},
+    "urgent": {"type": "noul", "instructions": "Needs urgent attention?"}
+  }
+}
+print(json.dumps(decide(req), indent=2))
+PY</div>
+        </div>
+        <div>
+          <div class="formula" style="margin-top:0"><b># 方式二：vLLM 容器（示例 32K；128K 需同时抬高 token 上限）</b>
+docker run --rm --gpus all --shm-size=1g -p 127.0.0.1:8000:8000 \
+  vllm/vllm-openai:nemotron-3.5-decision-8b \
+  nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16 \
+  --host 0.0.0.0 --port 8000 --dtype bfloat16 \
+  --max-model-len 32768 --max-num-batched-tokens 32768
+
+curl --fail-with-body http://127.0.0.1:8000/v1/systemone \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+       "state":"The service is down.",
+       "questions":{"urgent":{"type":"noul","instructions":"Urgent?"}}}'
+
+<b># 切换 throughput 布局：</b>--hf-overrides.decision_attention_layout state_sees_no_questions</div>
+        </div>
+      </div>
+      <p class="table-note">SGLang 用镜像 <code>lmsysorg/sglang:nightly-dev-cu13-20261215-2e64d25d</code> 启动 <code>sglang serve --model-path nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16 --context-length 32768 --max-prefill-tokens 32768</code>；NVFP4 checkpoint 走相同命令但需 Blackwell 与 vLLM 镜像支持。OpenRouter/DeepInfra 等托管端点未必是同一精度或布局。</p>
+    </div>
+
+    <div class="callout warn reveal">
+      <strong>通用选型建议：</strong>如果是 24GB 级 GPU 做 agent 路由 / 安全检查，<strong>Nemotron NVFP4（Blackwell 机型）或 BF16（Ampere+ 短读）</strong>更现成；如果要做多模态字段抽取、需要 Apache 2.0 与公开校准温度，<strong>Sage 4B/9B</strong> 更合适；Sage 27B 需要 80GB 级单卡并自行验证非因果补丁。无论哪个，先把 confidence 阈值、选项顺序、fallback 选项和超长输入拒绝策略写成测试，再接生产。
+    </div>
+  </section>
+
+  <!-- ================= INSIGHTS ================= -->
+  <section class="section" id="insights">
+    <div class="section-head reveal">
+      <div class="section-num">10 / INSIGHTS</div>
+      <div>
+        <div class="eyebrow">what actually changed</div>
+        <h2>七条能带走的判断</h2>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <ol class="insight-list">
+        <li><strong>12-15 是“决策模型日”，不是聊天模型日。</strong>真首发只有 Nemotron 3.5 Decision 与 Sage-Decision-1.5 两个非生成式决策模型；闭源新基座为 0。OpenAI Skydive、Gemini Agent、Everyone's AI 都是产品/服务层，不是新模型。</li>
+        <li><strong>决策模型比的是“准确率 × 校准 × 延迟 × 成本”，不是 IQ。</strong>BenchLeader 上 Nemotron 指数 49.4（#19/33，平均线 50）、Skill 48.9、Calibration 50.9，但成本 $0/1M tasks、98ms/任务；相比 LLM 基线 Claude Haiku 5.5 max effort（Skill 68.0、Calibration 35.5、AA 76.5、$6,218、32s/任务），它用极低成本换来远好于 LLM 的校准和低延迟，但技能分明显更低。把它放在“高频检查/路由/分诊”，而不是最终裁决。</li>
+        <li><strong>独立榜分数不是默认配置分数。</strong>AA 66、BenchLeader 49.4、HF Full 56.53 全部是 NVFP4 + throughput mode；默认是 BF16 + accuracy mode。HF 私有新域只有 48.15，且剔除了 1 个训练重叠测试；AA 的 HLE 多选准确率 0%、Omniscience 11%。上线前用自己的任务对比两种布局。</li>
+        <li><strong>“confidence 不是校准概率”是生产红线。</strong>NVIDIA 模型卡自己写明；Sage 虽然做了温度校准，但没有独立复现。阈值、选项顺序（AA-Symmetry 全排列通过率 48%）、fallback 选项、长上下文与最大选项数都必须用标注集验证。</li>
+        <li><strong>Sage 的价值是“透明的方法 + 多模态 + Apache 2.0”。</strong>五档尺寸、内建图像、每档 T 与 ECE 留出集公开，27B 自报 73.76 / 79.35；但无公告、无技术报告、无独立评测、无 vLLM/SGLang/GGUF、32K 硬上限、batch=1。它更像研究/自托管实验品，而不是生产即插即用。</li>
+        <li><strong>架构两条路线：全双向 dense vs 混合线性 + 双向全注意力。</strong>Nemotron 34 层全部双向、无 cache、理论 KV 136 KiB/token；Sage 48 层 GDN 因果递推 + 16 层双向全注意力，KV 只算 16 层（64 KiB/token）。双向注意力是“整题一起看”的收益来源，代价是长上下文算力与推理框架适配；非因果补丁不能静默退化，否则会掉点。</li>
+        <li><strong>模型发布与体验入口正在解耦。</strong>闭源侧今天卖的是 CUA 交互（Skydive 用旧模型 Terra）、免费个人 Agent（Gemini 4 Hydrogen）、国家 AI 服务（韩国国产模型联盟）；开源侧用决策模型补上 agent 的控制面。接下来看 Nemotron 的 BF16 accuracy-mode 独立复现与安全红队、Sage 是否补文档/进 vLLM、以及 12-16 是否出现通用新旗舰。</li>
+      </ol>
+    </div>
+
+    <div class="callout good reveal">
+      <strong>如果只记一件事：</strong>决策模型把“从选项里选一个”从自回归生成降维成一次前向的候选概率，让 agent 的检查层可以便宜、低延迟、带置信度升级。今天两个模型都还没有在默认配置下被独立验证：先用小规模真实任务测 calibration、选项顺序、阈值与长输入拒绝，再决定是否替换 prompt 里的 JSON 判断或专用分类器。
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="section" id="sources">
+    <div class="section-head reveal">
+      <div class="section-num">11 / SOURCES</div>
+      <div>
+        <div class="eyebrow">official · independent · community</div>
+        <h2>来源与事实核查</h2>
+        <p class="sub">官方数字、独立测试、社区讨论分开标注。所有厂商自测在正文中保留前缀；没有独立复现的，不写成事实。日期按 UTC+8 审计。</p>
+      </div>
+    </div>
+
+    <div class="sources-grid">
+      <div class="card flat reveal">
+        <h4>官方 / 一手</h4>
+        <ul class="source-list">
+          <li><a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/" target="_blank" rel="noopener">NVIDIA 技术博客 — Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents</a>（2026-12-15）</li>
+          <li><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16" target="_blank" rel="noopener">HF — NVIDIA-Nemotron-3.5-Decision-8B-BF16</a>（模型卡、config、decision.json、explainability/safety/bias/privacy）</li>
+          <li><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4" target="_blank" rel="noopener">HF — NVIDIA-Nemotron-3.5-Decision-8B-NVFP4</a>（7.09GB，mixed NVFP4/FP8）</li>
+          <li><a href="https://build.nvidia.com/nvidia/nemotron-3-5-decision-8b" target="_blank" rel="noopener">NVIDIA API Catalog — nemotron-3.5-decision-8b</a></li>
+          <li><a href="https://docs.nvidia.com/nemo/automodel/recipes-e2e-examples/nemotron-3-5-decision" target="_blank" rel="noopener">NVIDIA NeMo AutoModel — Nemotron 3.5 Decision 微调配方</a></li>
+          <li><a href="https://huggingface.co/internlm/Sage-Decision-1.5-27B" target="_blank" rel="noopener">HF — internlm/Sage-Decision-1.5-27B</a>（以及 0.8B/2B/4B/9B 仓库；模型卡、inference.py、config、requirements）</li>
+          <li><a href="https://github.com/InternLM/Intern-Decision" target="_blank" rel="noopener">GitHub — InternLM/Intern-Decision</a>（上一代书生·明决，2026-09）</li>
+          <li><a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">OpenAI — Meet Skydive</a>（2026-12-14 美西；GPT-6.1 Terra）</li>
+          <li><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" target="_blank" rel="noopener">Google — A new Gemini agent in the Gemini app</a>（2026-12-14；Gemini 4 Hydrogen）</li>
+          <li><a href="https://aistudio.google.com/docs/models/gemini-4-live" target="_blank" rel="noopener">Google AI Studio — Gemini 4 Live docs</a></li>
+          <li><a href="https://sensetime.com/cn/news/sensenova-6-9-flash-launch-20261214-1902" target="_blank" rel="noopener">商汤 — SenseNova 6.9 Flash 发布</a>（2026-12-14 19:02，日期审计用）</li>
+          <li><a href="https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model" target="_blank" rel="noopener">HF Blog — NVIDIA Kumo-Labs Tabular Language Prediction Model</a>（12-15 博客，模型 11 月预置 / 12-07 文档）</li>
+        </ul>
+      </div>
+
+      <div class="card flat reveal">
+        <h4>运行时 / 部署文档</h4>
+        <ul class="source-list">
+          <li><a href="https://docs.sglang.io/cookbook/autoregressive/NVIDIA/Nemotron3.5-Decision" target="_blank" rel="noopener">SGLang Cookbook — Nemotron Decision</a>（镜像日期、32K 配置、/v1/systemone）</li>
+          <li><a href="https://docs.sglang.io/docs/supported-models/decision_models#nemotron-decision" target="_blank" rel="noopener">SGLang — Decision API guide</a>（request/response 字段）</li>
+          <li>vLLM 镜像：<code>vllm/vllm-openai:nemotron-3.5-decision-8b</code>；nvfp4/bf16 命令与 <code>--hf-overrides.decision_attention_layout</code> 见模型卡 Quick Start</li>
+          <li>Transformers 5.23 <code>decision</code> pipeline / <code>transformers serve</code>（HTTP 限 26 选项、64 题；Python pipeline 用完整上限）</li>
+          <li>Sage 参考实现：<code>inference.py</code> 的 <code>DecisionEngine</code>、<code>_apply_attention_policy</code>、<code>compile_row</code>、<code>scale_probabilities</code>；依赖 torch 2.9.1 / transformers 5.14.1 / torchvision 0.24.1 / Pillow≥10</li>
+          <li>模型卡里的部署硬件：Nemotron BF16 Ampere+（cc 8.0+）/ NVFP4 Blackwell；Sage 仅列 CUDA BF16 参考路径与可选 flash-linear-attention + causal-conv1d</li>
+        </ul>
+      </div>
+
+      <div class="card flat reveal">
+        <h4>独立 / 媒体 / 分析</h4>
+        <ul class="source-list">
+          <li><a href="https://artificialanalysis.ai/decision-models/nemotron-3-5-decision" target="_blank" rel="noopener">Artificial Analysis — Nemotron 3.5 Decision</a>（Decision Index v2.1：66；98ms/任务；6 个分项）</li>
+          <li><a href="https://www.benchleader.com/decision-models" target="_blank" rel="noopener">BenchLeader — Decision models leaderboard</a>（33 个模型；Nemotron #19，49.4；平均 50；中位成本 $137/1M tasks）</li>
+          <li><a href="https://huggingface.co/spaces/multimodalart/jev-decision-index" target="_blank" rel="noopener">HF Decision Index 0.4（Jev / TypeSafe）</a>；<a href="https://multimodalart-jev-decision-index.static.hf.space/methodology.html" target="_blank" rel="noopener">方法与权重</a></li>
+          <li><a href="https://www.thoughtworks.com/insights/blog/generative-ai/reasoning-level-accuracy-without-the-reasoning-cost" target="_blank" rel="noopener">Thoughtworks — Reasoning-level accuracy without the reasoning cost</a>（2026-12-15；银行助手检查实测）</li>
+          <li><a href="https://tpsreport.news/news/sage-decision-1-5-27b-structured-decision-model" target="_blank" rel="noopener">TPS Report — Sage-Decision-1.5-27B</a>（2026-12-15 10:07 UTC）</li>
+          <li><a href="https://www.orcarouter.ai/zh-CN/blog/sage-decision-1-5-27b-quiet-release" target="_blank" rel="noopener">OrcaRouter — Sage-Decision-1.5-27B 静默发布分析</a>（无公告、0 下载、系列对比）</li>
+          <li><a href="https://i10x.ai/news/nvidia-nemotron-3-5-decision-price-benchmarks-clef-2" target="_blank" rel="noopener">i10x — Nvidia undercuts Cloudflare’s Clef 2 price</a>（12 项共享基准输 10 项、价格/6）</li>
+          <li><a href="https://thenewstack.io/nvidia-nemotron-decision-model/" target="_blank" rel="noopener">The New Stack — Nvidia’s new Nemotron decision model</a>；<a href="https://www.unite.ai/nvidia-releases-nemotron-3-5-decision-for-structured-agent-choices/" target="_blank" rel="noopener">Unite.AI</a>；<a href="https://alphasignal.ai/news/nvidia-s-nemotron-3-5-decision-turns-agent-choices-into-probabilities-at-98ms" target="_blank" rel="noopener">AlphaSignal</a></li>
+          <li><a href="https://en.infomaxai.com/news/articleView.html?idxno=152846" target="_blank" rel="noopener">Yonhap Infomax — ‘Everyone’s AI’ Launches Today</a>；<a href="https://aidailybrief.cn/archives/2026-12-15" target="_blank" rel="noopener">AI Daily Brief 2026-12-15</a>；<a href="https://ai0.news/posts/2026-12-15-daily-digest/" target="_blank" rel="noopener">ai0.news 12-15 digest</a></li>
+          <li><a href="https://en.theblockbeats.news/flash/382822" target="_blank" rel="noopener">BlockBeats — MiniMax M4 Highspeed 200+ TPS</a>（12-14 23:07 北京；API 定价）</li>
+        </ul>
+      </div>
+
+      <div class="card flat reveal">
+        <h4>核查说明</h4>
+        <ul class="source-list">
+          <li>Nemotron 3.5 Decision 的发布日按官方 blog（12-15）与模型卡 Release Date（12-15）为准；HF 仓库 createdAt 11-06/11-12 是预置证据，不作为发布日。</li>
+          <li>Nemotron 的 AA / BenchLeader / HF Decision Index 分数均来自 NVFP4 + throughput mode；没有 BF16 accuracy mode 的独立分数。AA 成本栏 $0/1M tasks 与 DeepInfra $0.042/M 输入价的差异按“未填价/端点定价”处理，不当作免费。</li>
+          <li>HF Decision Index 0.4.1 中“剔除 1 个私有新域测试并重缩放”来自模型卡 Benchmarks 段；与 NVIDIA 训练前去污染声明并存，属于需要关注的口径差异。</li>
+          <li>Sage-Decision-1.5 的五个 HF 仓库创建于 12-15 08:53:04Z–08:53:15Z（原始 API 快照保存在 research/），无官方公告/技术报告；所有 73.76 / 79.35 等数字来自模型卡，未经独立复现。BenchLeader/JevBench 的 “Sage 1.3 / 1.4” 是 Levanto Labs 模型，与 InternLM 无关，已在正文区分。</li>
+          <li>截至 12-16 检索：HN / Reddit / X 未发现两条模型专门讨论帖；LMArena / Terminal-Bench / Vals / llm-stats 未见收录（这些榜主要评聊天/agent 模型）。</li>
+          <li>Skydive / Gemini Agent / Everyone's AI / MiniMax M4 Highspeed 的日期、地区、价格、配额来自官方页面与多家媒体；它们不计入 12-15 新模型首发。DeepSeek 1214、SenseNova 6.9 Flash、MiniMax M4 Highspeed 均为 12-14 发布。</li>
+          <li>本文不含任何针对当前运行环境/特定设备可行性的判断；硬件档位为通用估算，基于权重文件体积与 KV 公式（NVIDIA 136 KiB/token、Sage 64 KiB/token），不含激活与框架开销。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>LLM 雷达 · 2026-12-15 · 公开信息整理，不构成采购 / 投资 / 安全建议。</div>
+      <div class="footer-meta">single-file HTML · no CDN · 2026-12-16 03:40 UTC+8</div>
+    </div>
+  </footer>
+
+</main>
