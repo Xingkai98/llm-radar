@@ -1,0 +1,1228 @@
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#overview">概览</a>
+      <a href="#audit">审计</a>
+      <a href="#models">模型</a>
+      <a href="#hydra">多智能体</a>
+      <a href="#nibbling">后训练</a>
+      <a href="#decision">决策</a>
+      <a href="#titan">网安</a>
+      <a href="#evals">评测</a>
+      <a href="#feedback">反馈</a>
+      <a href="#closed">闭源</a>
+      <a href="#deploy">环境</a>
+      <a href="#insights">洞察</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <div class="nav-date">2026-12-16 · UTC+8</div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span class="dot"></span> LLM Radar · 2026-12-16 · 后训练日：冻结 321B，只训 32 维 LoRA 与概率</div>
+        <h1>冻结 321B，<br><span class="grad">只训 32 维 LoRA 与一次概率</span></h1>
+        <p class="lede">
+          12-16 没有从零预训练的新基座，主角是<strong>后训练（post-training）</strong>与<strong>专用模型</strong>：
+          Perplexity <strong>Hydra 1 Flash</strong>（321B MoE、冻结 GLM-5.3-Flash、纯异步多智能体 RL、rank-32 LoRA、MIT、FP8-GPTQ、附 Rust harness 与技术报告）把多智能体研究做成了开源权重；
+          Base Labs <strong>Nibbling</strong>（Inkling 2 Small 后训练、594B 总参 / 17B 激活、三个 GRPO 教师 + MOPD、输出 token 约少 35%、非商用研究许可）把“少说废话”做成了完整配方。
+          闭源侧是两枚专用模型：<strong>Gemini Decision 2</strong>（决策模型，AA Decision Index 78.63 排第 2/34，256K 多模态，$0.10/M 输入、$0 输出，官方博客 2026-12-15T21:00Z = 北京 12-16 05:00）
+          与 <strong>Gemini Titanium</strong>（网络安全专用模型，只通过 Fairwind Beacon 受邀发放，$6/$30）。
+        </p>
+        <p class="lede" style="margin-top:10px">
+          严格日期审计：当天<strong>新通用基座 0 条</strong>；两条开放权重都是已有基座的后训练，两条闭源都是专用模型。
+          被误传为 12-15 新模型的 <strong>Qwen3.8-Flash-Next</strong> 实为 2026-08-27 发布的旧权重（OpenRouter 12-15 才补列）；GPT-6.3 Astra（12-11）、DeepSeek-V4.1-Flash-1214（12-14）、Nemotron 3.5 Decision（12-15）、Amazon Ergo（12-01/02）、NVIDIA NeurIPS 开源批次（12-07 至 12-12）均为回声；<strong>Lyria 4</strong> 是音乐模型，不计入 LLM。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#hydra">看纯 RL 怎么训出多智能体 →</a>
+          <a class="btn" href="#nibbling">看 3 教师 → MOPD 蒸馏</a>
+          <a class="btn" href="#decision">切模型、看概率阈值迁移</a>
+        </div>
+        <div class="micro" style="margin-top:18px">2 条开放权重（Hydra / Nibbling）· 2 条闭源专用模型（Decision 2 / Titanium）· 0 条新通用基座 · 4 条日期/旧模型纠错</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="radar">
+          <div class="sweep"></div>
+          <span class="radar-node n1" data-tip="Perplexity Hydra 1 Flash：321B MoE（288 专家、8 激活），冻结 GLM-5.3-Flash，仅训 rank-32 LoRA 做纯异步多智能体 RL；MIT，FP8-GPTQ，Rust harness Apache 2.0。"></span>
+          <span class="radar-node n2" data-tip="Base Labs Nibbling：Inkling 2 Small 后训练（594B 总参 / 17B 激活），3 个 GRPO 教师 + 多教师 on-policy 蒸馏（MOPD），输出 token 约 -35%，非商用研究许可、需申请权重。"></span>
+          <span class="radar-node n3" data-tip="Google Gemini Decision 2：闭源决策模型，单次前向给概率；256K 上下文，文本/图像/音频/视频/PDF，最多 1,000 题/请求；AA Decision Index 78.63（显示 79，第 2/34），$0.10/M 输入、$0 输出。"></span>
+          <span class="radar-node n4" data-tip="Google Gemini Titanium：闭源网络安全专用模型，7 项攻防能力；Fairwind Beacon 受邀制，$6/$30 per M；全部评测来自 Google/合作伙伴，无独立复现。"></span>
+          <span class="radar-node n5" data-tip="日期审计：Qwen3.8-Flash-Next 实为 2026-08-27 旧模型，12-15 只是 OpenRouter 补列；Sakana Code 12-15；GPT-6.3 Astra 12-11；DeepSeek 1214 12-14。"></span>
+          <span class="radar-node n6" data-tip="后训练主题：Hydra 只训 rank-32 LoRA（主干冻结），Nibbling 只做 RL 后训练；两者都建立在已有开放权重基座上，均非新预训练基座。"></span>
+          <div class="radar-core">
+            <div>
+              <div class="big">12·16</div>
+              <div class="small">post-train<br>probabilities</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <div class="stat-strip five">
+    <div class="stat qwen">
+      <div class="v">321B</div>
+      <div class="l">Hydra 1 Flash · MIT</div>
+      <div class="tag">冻结 GLM-5.3-Flash · 288 选 8 MoE · rank-32 LoRA · 纯异步 RL</div>
+    </div>
+    <div class="stat med">
+      <div class="v">35%</div>
+      <div class="l">Nibbling 输出 token 降幅</div>
+      <div class="tag">594B/17B · 3 GRPO 教师 + MOPD · 15 项 OOD 5 胜 10 负 · 非商用</div>
+    </div>
+    <div class="stat m4">
+      <div class="v">78.63</div>
+      <div class="l">Gemini Decision 2 · AA v2.1</div>
+      <div class="tag">显示 79 并列第一实为四舍五入 · 第 2/34 · 123ms · $0.10/M 输入</div>
+    </div>
+    <div class="stat arcus">
+      <div class="v">7 项</div>
+      <div class="l">Gemini Titanium 网安能力</div>
+      <div class="tag">Fairwind Beacon 受邀 · $6/$30 · 仅官方/伙伴评测</div>
+    </div>
+    <div class="stat host">
+      <div class="v">0</div>
+      <div class="l">12-16 新通用基座</div>
+      <div class="tag">2 条开放后训练 + 2 条闭源专用模型；回声与旧模型已纠错</div>
+    </div>
+  </div>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section class="section" id="overview">
+    <div class="section-head reveal">
+      <div class="section-num">00 / OVERVIEW</div>
+      <div>
+        <div class="eyebrow">the day in three lines</div>
+        <h2>后训练日：开放权重在改已有基座，闭源在卖专用判断</h2>
+        <p class="sub">12-16 的四条有效发布全部不是“从零预训练的新通用基座”。开放权重侧，Hydra 1 Flash 冻结 321B 的 GLM-5.3-Flash，只用 rank-32 LoRA 跑约 212B token 的纯异步多智能体 RL；Nibbling 从 Inkling 2 Small 出发，用三个领域教师 + 多教师 on-policy 蒸馏（MOPD）换来约 35% 的输出 token 节省。闭源侧，Gemini Decision 2 把单次前向概率做成前沿决策模型，Gemini Titanium 把网络安全做成受邀制专用模型。真正的新意集中在“训练方法 + harness + 判断接口”，而不是参数规模刷新。</p>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <article class="card qwen reveal">
+        <div class="card-head">
+          <h3>Perplexity Hydra 1 Flash</h3>
+          <div class="badges"><span class="badge open">MIT</span><span class="badge blue">开放权重</span><span class="badge">321B MoE</span></div>
+        </div>
+        <p><strong>把多智能体协作训进一个后训练适配器。</strong>基座是 Z.ai 的 GLM-5.3-Flash（321B 总参 / 18B 激活、288 路由专家 top-8 + 1 共享、45 层混合 KDA/DSA、1M 上下文）。Hydra 冻结主干，只训练 rank-32 LoRA：不经过 SFT、不监督 peer 间消息，协作分工完全由奖励塑形驱动；奖励同时计入正确性、token/工具美元成本和关键路径延迟。</p>
+        <div class="kv">
+          <dt>发布</dt><dd>官方 blog / X / HF / GitHub / 技术报告 2026-12-16（美西 12-16；UTC+8 约 12-17 凌晨）；MIT 权重 + Apache 2.0 Rust harness</dd>
+          <dt>最强项</dt><dd>Vals AI 法律研究 v2 开源第一（55.77%，$0.09/题）、Finance Agent v2.1 63.52%；WANDR 单智能体 +35.7pp，K=1→K=4 奖励 65.5%→80.6% 且模型化延迟 97→69.3 分钟</dd>
+          <dt>最大坑</dt><dd>WANDR 与延迟是厂商/模型化口径；InfoSeek 污染审计显示 raw 99.0% 但 72.7% 轨迹被标记、strict-clean 26.7%；无托管定价；研究模型不是聊天助手</dd>
+        </div>
+      </article>
+
+      <article class="card med reveal">
+        <div class="card-head">
+          <h3>Base Labs Nibbling</h3>
+          <div class="badges"><span class="badge open">后训练</span><span class="badge pending">非商用</span><span class="badge">594B/17B</span></div>
+        </div>
+        <p><strong>把“少说废话”做成可复现配方。</strong>从 Thinking Machines 的 Inkling 2 Small（594B 总参 / 17B 激活、48 层、384 选 8 MoE、多模态、1M 上下文、Apache 2.0）出发，先各训一个 SWE、知识工作、科学/视觉推理教师（GRPO + 线性长度惩罚），再用 MOPD 蒸馏成一个学生。输出 token 显著下降，训练环境、数据审计、消融和基础设施全部公开。</p>
+        <div class="kv">
+          <dt>发布</dt><dd>Baseten 博客 datePublished 2026-12-15T22:22Z = 北京 12-16 06:22；Base Labs 技术报告与 HF 权重同日；原创日期美西 12-15</dd>
+          <dt>最强项</dt><dd>held-out 训练环境高 effort：Inkling 2 Small 62.0 → 教师 74.7 → Nibbling 74.0，输出 token 少 40%；15 项 OOD 上 token 普遍 -30% 至 -50%，5 项提升、10 项下降</dd>
+          <dt>最大坑</dt><dd>权重 gated + 非商用研究许可（非 OSI 开源）；上下文 262,144（基座 1M）；OOD 精度增益大多消失；仍是 594B 模型，部署门槛不降</dd>
+        </div>
+      </article>
+
+      <article class="card m4 reveal">
+        <div class="card-head">
+          <h3>闭源：两条专用模型，没有新通用旗舰</h3>
+          <div class="badges"><span class="badge closed">closed</span><span class="badge">decision + cyber</span></div>
+        </div>
+        <p><strong>Gemini Decision 2</strong> 是 Google 的第二代决策模型：一次前向给 yes/no、多选、rubric 评分返回概率，256K 上下文与原生音视频/PDF，$0.10/M 输入、输出免费。官方称 79 分并列 AA Decision Index 第一，但未取整实际 78.63，落后 GLiDE v1.3 的 79.14，排第 2/34。<strong>Gemini Titanium</strong> 是专用网络安全模型，7 项攻防能力，通过新设的 Fairwind Beacon 受邀层发放，$6/$30。</p>
+        <div class="kv">
+          <dt>体验</dt><dd>Decision 2：Google AI Studio 免费层 + Gemini API v1beta + Gemini for business/Google Cloud 预览 + OpenRouter 等框架；Titanium：仅 Fairwind Beacon / Google Cloud 申请</dd>
+          <dt>独立评测</dt><dd>Decision 2 有 Artificial Analysis 与 TLDR 早期实测、HN 592 分/174 评论；Titanium 全部数字来自 Google 与合作伙伴，HN 442 分/210 评论，主流质疑是“unobtainium”</dd>
+          <dt>注意</dt><dd>Gemini Titanium 官方博客 2026-12-16T16:00Z（北京 12-17 00:00 边界）；Lyria 4 是音乐模型，不计入 LLM</dd>
+        </div>
+      </article>
+    </div>
+
+    <div class="callout warn reveal">
+      <strong>一句话结论：</strong>12-16 的关键词是“后训练 + 专用化”。Hydra 证明冻结大基座、只训很小的 LoRA 也能把多智能体协作和成本控制学出来；Nibbling 证明把环境审计、教师拆分、MOPD 和异步基础设施拼起来，可以在不换基座的情况下大幅压缩输出 token。但两边都有明显口径问题：Hydra 的延迟是拟合模型重放、且曾因公开答案键把 BrowseComp 刷到 99%；Nibbling 的 OOD 是 5 胜 10 负、且权重不可商用。闭源侧 Decision 2 是真实进步但“第一”是四舍五入，Titanium 则是几乎不可获得的受邀能力。
+    </div>
+  </section>
+
+  <!-- ================= AUDIT ================= -->
+  <section class="section" id="audit">
+    <div class="section-head reveal">
+      <div class="section-num">01 / AUDIT</div>
+      <div>
+        <div class="eyebrow">release audit · 2026-12-16</div>
+        <h2>先分清：4 条有效发布、一堆回声、1 条旧模型误传</h2>
+        <p class="sub">发布日以官方博客/模型卡/权重或 API 首次公开可用为准。跨时区条目同时给出官方日期与 UTC+8 时间：Gemini Decision 2 官方博客时间 2026-12-15T21:00Z = 北京 12-16 05:00，上一份 12-15 日报快照早于它，因此计入 12-16；Hydra 官方 12-16（美西）已跨到 UTC+8 的 12-17 凌晨，按公告日计入 12-16；Gemini Titanium 官方 2026-12-16T16:00Z 正好是 UTC+8 的 12-17 00:00 边界，按官方日期计入并标注。12-16 没有新通用基座。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="audit-table">
+        <thead>
+          <tr><th>时间</th><th>条目</th><th>状态</th><th>证据</th><th>判定</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>12-16 05:00<br>UTC+8</td>
+            <td>Google Gemini Decision 2</td>
+            <td><span class="badge closed">闭源决策模型</span></td>
+            <td>官方博客 <code>datePublished 2026-12-15T21:00:00Z</code>（= 12-16 05:00 UTC+8）；Gemini Decisions API v1beta、AI Studio、Gemini for business 公测；未出现在 12-15 日报中</td>
+            <td><span class="verdict ok">真发布（美西 12-15 / 北京 12-16）</span></td>
+          </tr>
+          <tr>
+            <td>12-16 06:22<br>UTC+8</td>
+            <td>Base Labs Nibbling（Inkling 2 Small 后训练）</td>
+            <td><span class="badge open">开放权重 · 非商用</span></td>
+            <td>Baseten 博客 <code>datePublished 2026-12-15T22:22:33Z</code>（= 12-16 06:22 UTC+8）；页面标注 Originally published December 15 / Last updated December 16；Base Labs 技术报告、HF <code>baselabs/nibbling</code>（gated）、环境数据集同日</td>
+            <td><span class="verdict ok">真发布（后训练）</span> <span class="verdict rumor">非 OSI 开源</span></td>
+          </tr>
+          <tr>
+            <td>12-16 美西<br>（UTC+8 12-17 01:12）</td>
+            <td>Perplexity Hydra 1 Flash</td>
+            <td><span class="badge open">MIT</span></td>
+            <td>Perplexity Frontier Research 官方 blog / X 12-16；HF <code>perplexity-ai/hydra-1-flash</code>、GitHub <code>perplexityai/hydra</code>（Apache 2.0）、技术报告 PDF 同步发布；Unite.AI 12-16T17:44Z、HuggingNews 12-16 12:12 EST</td>
+            <td><span class="verdict ok">真发布（美西 12-16）</span> <span class="verdict rumor">UTC+8 已跨到 12-17 凌晨</span></td>
+          </tr>
+          <tr>
+            <td>12-16 16:00Z<br>（UTC+8 12-17 00:00）</td>
+            <td>Google Gemini Titanium</td>
+            <td><span class="badge closed">闭源网安模型</span></td>
+            <td>官方博客 <code>datePublished 2026-12-16T16:00:00Z</code>；9to5Google 标注 Dec 16 8:00 am PT；Fairwind Beacon 受邀层；API/CodeMender 逐步开放</td>
+            <td><span class="verdict ok">真发布（专用模型）</span> <span class="verdict rumor">跨境零点边界</span></td>
+          </tr>
+          <tr>
+            <td>12-16 北京</td>
+            <td>Google Lyria 4</td>
+            <td><span class="badge pending">非 LLM</span></td>
+            <td>12-15 美西发布、12-16 北京全面报道；音乐生成模型（时间戳歌曲规划、分轨/段落编辑、5 分钟 48kHz、SynthID）；Flow Music / Gemini API / AI Studio / YouTube Dream Track</td>
+            <td><span class="verdict mis">邻接发布；不计入 LLM</span></td>
+          </tr>
+          <tr>
+            <td>12-16 报道</td>
+            <td>Qwen3.8-Flash-Next</td>
+            <td><span class="badge open">旧权重 · 误传</span></td>
+            <td>阿里云官方博客页面日期 <strong>2026-08-27</strong>；LMSYS/SGLang 优化博客 2026-12-08 已讨论；OpenRouter 12-15 才补列条目；被中文媒体当作 12-15 新模型</td>
+            <td><span class="verdict mis">8 月旧模型，OpenRouter 补列；不计入 12-15/12-16 首发</span></td>
+          </tr>
+          <tr>
+            <td>12-16 报道</td>
+            <td>Amazon Ergo</td>
+            <td><span class="badge open">自定义许可</span></td>
+            <td>AWS re:Invent 2026-12-01 主题演讲发布，权重 12-01/02 上线 HF 与 Bedrock；1.1T MoE / 55B 激活 / 1M ctx；HN 质疑许可限制绕过拒绝的修改</td>
+            <td><span class="verdict mis">12-01/02 回声（12-02 日报已记）</span></td>
+          </tr>
+          <tr>
+            <td>12-16 报道</td>
+            <td>NVIDIA NeurIPS 批次：Nemotron-Cascade / Nemotron-Labs-Sigma / STRATA 等</td>
+            <td><span class="badge open">开放权重</span></td>
+            <td>NVIDIA 官方 NeurIPS 博客 12-07/08；NeurIPS 2026 会期 12-07 至 12-12；12-16 仅是媒体延迟报道；Nemotron 3.5 Decision 是 12-15（已见 12-15 日报）</td>
+            <td><span class="verdict mis">12 月上旬回声，不计入 12-16</span></td>
+          </tr>
+          <tr>
+            <td>12-16 报道</td>
+            <td>GPT-6.3 Astra / DeepSeek-V4.1-Flash-1214 / Sakana Code</td>
+            <td><span class="badge pending">echo</span></td>
+            <td>GPT-6.3 Astra 12-11；DeepSeek-V4.1-Flash-1214 12-14；Sakana Code + Fugu Max v2 12-15（编码 agent + 编排模型，不是新基座）；12-16 报道均为跟进</td>
+            <td><span class="verdict mis">均已发布，不在 12-16 窗口</span></td>
+          </tr>
+          <tr>
+            <td>12-16 报道</td>
+            <td>Strands Decider V2 / Drex Max v2 / Microsoft-Decision-1.1</td>
+            <td><span class="badge closed">决策模型</span></td>
+            <td>分别发布于 2026-11-23、2026-12-11、2026-11-17；12-16 仅作为 Decision 2 的榜单对照出现</td>
+            <td><span class="verdict mis">旧模型回声，仅作评测基线</span></td>
+          </tr>
+          <tr>
+            <td>12-16 传闻</td>
+            <td>Anthropic “Fable Next”</td>
+            <td><span class="badge pending">rumor</span></td>
+            <td>港股/媒体传闻推动盘前约 4%；无官方公告、无模型卡、无 API 变更</td>
+            <td><span class="verdict rumor">未确认传闻，不计入</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">计数口径：<strong>12-16 有效 AI 模型发布 4 条</strong>（开放权重 2：Hydra 1 Flash、Nibbling；闭源专用 2：Gemini Decision 2、Gemini Titanium）+ 邻接非 LLM 1 条（Lyria 4）。<strong>新通用 LLM 基座 0 条；新预训练基座 0 条</strong>：Hydra 基于 2026-08-26 的 GLM-5.3-Flash（320B/18B），Nibbling 基于 2026-11-05 的 Inkling 2 Small。上述“4 条”包含 2 条后训练产物；如果只统计“新架构/新基座”，答案是 0。日期边界已逐条给出 UTC 与 UTC+8 时间，避免把美西 12-15 晚间或 12-16 早晨的发布混进 12-15 日报或漏掉。</p>
+  </section>
+
+  <!-- ================= MODELS ================= -->
+  <section class="section" id="models">
+    <div class="section-head reveal">
+      <div class="section-num">02 / MODELS</div>
+      <div>
+        <div class="eyebrow">four releases · two open post-trains · two closed specialists</div>
+        <h2>四张模型卡：两条后训练，两条专用判断</h2>
+        <p class="sub">开放权重侧都是“站在现有基座上做后训练”，因此部署门槛继承了基座：Hydra 仍是 321B FP8，Nibbling 仍是 594B 级模型。闭源侧不再拼通用聊天，而是把“决策概率”和“网络安全”拆成独立模型，以 API/受邀方式交付。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="card-head">
+          <h4 style="margin:0">Perplexity Hydra 1 Flash</h4>
+          <div class="badges"><span class="badge open">MIT</span><span class="badge blue">开放权重</span></div>
+        </div>
+        <table class="spec-table">
+          <tr><td>基座</td><td><code>zai-org/GLM-5.3-Flash</code>（Z.ai，2026-08-26）：320B 总参 / 18B 激活；288 路由专家 top-8 + 1 共享；45 层 = 34 层 KDA 线性注意力 + 11 层 KPool-DSA 稀疏注意力；4 流 mHC；原生多模态；1M 上下文；FP8 权重约 328GB</td></tr>
+          <tr><td>Hydra 规格</td><td>321B 参数 MoE（模型卡口径），288 专家 / 层、每 token 激活 8 个；发布权重为合并后的 <strong>FP8-GPTQ</strong> 量化（张量类型 BF16 / F8_E4M3 / F32）</td></tr>
+          <tr><td>后训练</td><td><strong>纯 RL，无 SFT、无继续预训练、无 peer 消息监督</strong>；冻结主干，仅训 rank-32 LoRA；CISPO + top-k score centering；mixed-effort；routing replay；约 212B 训练 token，1,000 张 NVIDIA GB300 约 5 天，最多 12,000 个并发沙盒</td></tr>
+          <tr><td>定位</td><td>研究型多智能体 web research 模型：单 agent 或 2–16（harness 上限 32）个共享同一策略权重的 peers，通过共享文件与异步消息板协作；协调者 peer_0 写最终答案</td></tr>
+          <tr><td>上下文</td><td>Harness 默认 <code>--context-window 262144</code>、<code>--max-tokens 32768</code>，约 150K 估算 prompt token 时触发压缩；基座原生支持 1M</td></tr>
+          <tr><td>许可证</td><td>权重 MIT；Rust harness <code>perplexityai/hydra</code> Apache 2.0；模型卡提醒：不是通用聊天模型，未做对话对齐</td></tr>
+          <tr><td>运行支持</td><td>官方提供 Rust 1.95+ CLI（JavaScript Code Mode + 共享消息板）；模型卡说明可把 FP8-GPTQ 权重挂到 vLLM / SGLang 等 OpenAI 兼容引擎，再把 CLI 指向自建端点</td></tr>
+          <tr><td>评测</td><td>Vals AI 独立：Legal Research Bench v2 55.77%（$0.09/题，开源第一、总榜第 10）；Finance Agent v2.1 63.52%（$0.06）。厂商：WANDR 99 题子集单 agent +35.7pp、K=4 80.6%、模型化延迟 97→69.3 分钟</td></tr>
+          <tr><td>官方链接</td><td><a href="https://www.perplexity.ai/hub/blog/hydra-multi-agent-rl-for-research" target="_blank" rel="noopener">Perplexity 博客</a> · <a href="https://huggingface.co/perplexity-ai/hydra-1-flash" target="_blank" rel="noopener">HF 权重</a> · <a href="https://github.com/perplexityai/hydra" target="_blank" rel="noopener">GitHub harness</a> · <a href="https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf" target="_blank" rel="noopener">技术报告 PDF</a></td></tr>
+        </table>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head">
+          <h4 style="margin:0">Base Labs Nibbling（Inkling 2 Small 后训练）</h4>
+          <div class="badges"><span class="badge open">权重可申请</span><span class="badge pending">非商用</span></div>
+        </div>
+        <table class="spec-table">
+          <tr><td>基座</td><td><strong>Inkling 2 Small</strong>（Thinking Machines，2026-11-05，权重 11-12，Apache 2.0）：594B 总参 / 17B 激活；48 层；384 路由专家 top-8；5:1 滑窗/全局混合注意力；原生 NVFP4 + MXFP8；文本 + 图像；1M 上下文</td></tr>
+          <tr><td>Nibbling 规格</td><td>架构与 tokenizer 不变；上下文训练到 262,144（带压缩），低于基座 1M；支持 low / medium / high / xhigh 四档 effort（科学视觉另含 minimal）；chat template 对齐 SGLang 原生 Inkling 2 适配器</td></tr>
+          <tr><td>后训练</td><td>三阶段：① 审计/自建 RL 环境；② 三个领域 GRPO 教师（SE、知识工作、科学/视觉推理），线性长度惩罚；③ 多教师 on-policy 蒸馏（MOPD）合成一个学生（教师 log-prob 对采样 token 打分，β=0.2，lr 2e-6，最大 lag 16）</td></tr>
+          <tr><td>数据</td><td>审计 13,698 条开源编码任务，仅保留 1,568 条（11.4%；1,491 训练 + 77 留出）；另自建 6 个环境（因果发现、参数化 CAD、视觉积木计数、图导航、合成图表、精确数学/结构写作），难度调到基座 20–50% 成功率</td></tr>
+          <tr><td>基础设施</td><td>最多 400 张 B200 / 次运行；训练/rollout/沙盒三池异步；Baseten Sandboxes 4,000+ 并发 microVM；BDN 分发量化权重差；长短任务分池把 stale token 浪费从 34–48% 降到 0.2–1.1%</td></tr>
+          <tr><td>结果</td><td>held-out 训练环境高 effort：基座 62.0 → 教师 74.7 → Nibbling 74.0（少 40% 输出 token）；15 项 OOD 高 effort 5 胜 10 负，但输出 token 全面下降（如 SWE-bench Pro 53K→34K）</td></tr>
+          <tr><td>许可证 / 访问</td><td>HF <code>baselabs/nibbling</code> <strong>gated</strong>，Baseten Non-Commercial Research License：仅非商业研究、学术评测与复现；禁止商用、托管服务、生产负载与再分发。环境数据集 <code>baselabs/nibbling-environments</code> 公开</td></tr>
+          <tr><td>官方链接</td><td><a href="https://www.baseten.co/blog/nibbling-open-source-post-training-of-inkling-2-small/" target="_blank" rel="noopener">Baseten 博客</a> · <a href="https://labs.baseten.co/articles/nibbling-open-source-post-training" target="_blank" rel="noopener">技术报告</a> · <a href="https://huggingface.co/baselabs/nibbling" target="_blank" rel="noopener">HF 权重</a> · <a href="https://huggingface.co/datasets/baselabs/nibbling-environments" target="_blank" rel="noopener">环境数据集</a></td></tr>
+        </table>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head">
+          <h4 style="margin:0">Google Gemini Decision 2</h4>
+          <div class="badges"><span class="badge closed">闭源</span><span class="badge">决策模型</span></div>
+        </div>
+        <table class="spec-table">
+          <tr><td>模型类型</td><td>非生成式 decision model：输入共享 state（文本/JSON/图像/音频/视频/PDF）+ 固定问题包，一次前向返回每个选项的概率；不写文本、不收 output token 费</td></tr>
+          <tr><td>问题类型</td><td><code>noul</code>（是/否）、<code>choice</code>（多选，2–255 项）、<code>score</code>（rubric 有序评分，2–255 级）；一次请求最多 1,000 题；共享输入只计费一次</td></tr>
+          <tr><td>上下文 / 模态</td><td>262,144 输入 token（256K）；原生文本、图像、音频、视频、PDF；不支持 GenerateContent、思考模式、system instruction 或结构化输出（仅 Decisions API）</td></tr>
+          <tr><td>价格</td><td><strong>$0.10 / 1M 输入 token，$0 输出</strong>；AI Studio 有免费层（报道约 200 RPM / 50K TPM / 10K RPD）；Google Cloud 预览 $0.10/M（非全球 $0.11）</td></tr>
+          <tr><td>性能</td><td>Artificial Analysis Decision Index v2.1：<strong>78.63</strong>（#2/34，较 Decision 1 的 65.98 +12.65）；端到端 API 延迟 120–170ms（AA 测 123ms/任务）；Brier 0.138（v1 0.175）；成本约 $341/1M tasks</td></tr>
+          <tr><td>关键迁移坑</td><td>概率范围从 v1 的 [0.01, 0.99] 变为完整 <strong>[0, 1]</strong>；score 的 confidence 改为 spread-aware；旧阈值（如 0.99）行为会漂移，必须用自己的标注集重校准</td></tr>
+          <tr><td>官方链接</td><td><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">Google 官方博客</a> · <a href="https://aistudio.google.com/docs/models/gemini-decision-2" target="_blank" rel="noopener">AI Studio 文档</a> · <a href="https://docs.cloud.google.com/gemini/platform/models/gemini/decision" target="_blank" rel="noopener">Google Cloud 文档</a></td></tr>
+        </table>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head">
+          <h4 style="margin:0">Google Gemini Titanium</h4>
+          <div class="badges"><span class="badge closed">闭源</span><span class="badge">网络安全专用</span></div>
+        </div>
+        <table class="spec-table">
+          <tr><td>模型类型</td><td>专用 cybersecurity model，建立在 Gemini 4 安全栈之上；不是通用 Gemini，官方称无计划作为主流 Gemini 模型发布</td></tr>
+          <tr><td>训练能力</td><td>7 大安全能力：漏洞发现、漏洞利用验证、渗透测试、补丁生成、恶意软件逆向、SOC 安全运营、AI 红队；后三项为 Gemini 首次专门训练</td></tr>
+          <tr><td>关键分数</td><td>SEC-bench Pro 92.2% pass@1；ExploitBench PLUS 63.5% Chrome ACE（ExploitBench V8 100%）；CWE-Bench v2 76.9%；SRE-Bench 99.2%；Gray Swan 间接提示注入 ASR 0.0%（v1）/ 0.3% ASR@15（v2，Neon 2.3%）</td></tr>
+          <tr><td>效率</td><td>相比 Gemini 4 Neon：token 少约 16%，工具调用少 40%；PostExploitBench 公共榜第一且工具调用少 40%；内部 Cyber Range 调查工具调用少 16%</td></tr>
+          <tr><td>访问</td><td>仅 <strong>Fairwind Beacon</strong> 受邀层：关键基础设施运营方、盟友政府、授权红队/安全研究方；API + CodeMender + Gemini for business；Wiz Red Agent / Scan for Good 逐步接入</td></tr>
+          <tr><td>价格</td><td><strong>$6 / 1M 输入 token，$30 / 1M 输出 token</strong>；不公开自助购买入口</td></tr>
+          <tr><td>验证状态</td><td>全部 benchmark 为 Google 第一方或合作伙伴自报；无第三方复现；上下文窗口未披露；HN 讨论集中质疑可获得性与数据透明度</td></tr>
+          <tr><td>官方链接</td><td><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener">Google 官方博客</a> · <a href="https://9to5google.com/2026/12/16/gemini-titanium/" target="_blank" rel="noopener">9to5Google 报道</a></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>四模型横向对比</h4>
+      <div class="table-wrap" style="border:0;background:none">
+        <table class="bench-table" style="min-width:980px">
+          <thead>
+            <tr><th>模型</th><th>日期（UTC / UTC+8）</th><th>类型</th><th>权重 / 入口</th><th>规模 / 结构</th><th>上下文</th><th>许可 / 价格</th><th>独立评测</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Hydra 1 Flash</strong></td><td>12-16 美西 / 12-17 约 01:12 UTC+8</td><td>多智能体研究模型（开放后训练）</td><td>HF MIT；Rust harness Apache 2.0；vLLM/SGLang 自托管；Perplexity API 可用</td><td>321B MoE（288 选 8）；冻结 GLM-5.3-Flash + rank-32 LoRA</td><td>harness 默认 262K；基座 1M</td><td>MIT；无官方托管定价</td><td>Vals 法律 v2 #1 开源 / 总 #10；Finance 63.52%；WANDR 厂商自报</td></tr>
+            <tr><td><strong>Nibbling</strong></td><td>12-15 美西 / 12-16 06:22 UTC+8</td><td>效率型后训练（开放权重）</td><td>HF gated 申请</td><td>594B 总参 / 17B 激活；Inkling 2 Small + 3 教师 MOPD</td><td>262,144（基座 1M）</td><td>Baseten 非商用研究许可</td><td>无独立评测；15 项 OOD 5 胜 10 负（自报）</td></tr>
+            <tr><td><strong>Gemini Decision 2</strong></td><td>12-15 美西 / 12-16 05:00 UTC+8</td><td>决策模型（闭源）</td><td>AI Studio、Gemini API、Gemini for business / Google Cloud、第三方框架</td><td>未公开；Decisions API v1beta</td><td>256K；文本/图/音/视频/PDF</td><td>$0.10/M 输入；$0 输出；AI Studio 免费层</td><td>AA 78.63 #2/34；Brier 0.138；TLDR 4 套件赢 2；HN 592 分</td></tr>
+            <tr><td><strong>Gemini Titanium</strong></td><td>12-16 16:00Z / 12-17 00:00 UTC+8</td><td>网络安全专用（闭源）</td><td>Fairwind Beacon 受邀；API / CodeMender</td><td>未公开；基于 Gemini 4 安全栈</td><td>未披露</td><td>$6/M 输入；$30/M 输出</td><td>无独立复现；全部 Google / 伙伴自报</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">“开放权重”在这里按字面区分：Hydra 1 Flash 权重 MIT、可直接下载；Nibbling 权重可申请但许可非商用，不属于 OSI 开源。两条都没有发布新预训练基座。</p>
+    </div>
+
+    <div class="callout reveal"><strong>为什么说这是“后训练日”：</strong>Hydra 冻结了 321B 主干，只更新 rank-32 LoRA；Nibbling 从 Inkling 2 Small 出发只做 RL 教师训练与 MOPD 蒸馏。两者的增益都来自“奖励设计 + 数据/环境 + 推理 harness”，而不是更多预训练 token。好处是迭代快、可复现配方；代价是能力上限继承基座，且部署规模仍然是 321B / 594B 级别。</div>
+  </section>
+
+  <!-- ================= HYDRA ================= -->
+  <section class="section" id="hydra">
+    <div class="section-head reveal">
+      <div class="section-num">03 / HYDRA</div>
+      <div>
+        <div class="eyebrow">frozen 321B MoE · rank-32 LoRA · pure async multi-agent RL</div>
+        <h2>冻结 321B，只训 rank-32 LoRA：多智能体协作从奖励里长出来</h2>
+        <p class="sub">Hydra 1 Flash 的技术核心不是新架构，而是把“多智能体研究”变成一个可大规模并行采样的 RL 环境：同一套策略权重复制成多个 peer，各自在 Firecracker 微虚拟机沙盒里搜索网页、跑 JavaScript 代码、写共享文件、在消息板上异步通信；奖励同时惩罚 token/工具美元成本与关键路径延迟。没有 SFT，没有 peer 间消息监督。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h4>基座 GLM-5.3-Flash：321B MoE 的混合注意力骨架</h4>
+        <table class="spec-table">
+          <tr><td>规模</td><td>320B 总参 / 18B 激活（Hydra 模型卡写 321B）；45 层；hidden 4096；64 attention heads；vocab 154,880；发布 2026-08-26</td></tr>
+          <tr><td>专家</td><td>288 路由专家 + 1 共享专家；每 token 选 top-8；前 3 层为 dense MLP，3–44 层为稀疏 MoE</td></tr>
+          <tr><td>注意力</td><td>34 层 Kimi Delta Attention（KDA 线性注意力，固定 O(1) 状态）+ 11 层 KPool-DSA 稀疏注意力（3:1 循环，末层 KDA）；共享 512 维 latent K/V，最多选 2,048 个 token 位置</td></tr>
+          <tr><td>其他</td><td>4 流 mHC（Manifold-Constrained Hyper-Connections）；MTP 投机解码 draft 层；24 层视觉编码器 + patch merger；原生文本/图像/视频；1M 上下文；FP8 权重约 328GB</td></tr>
+        </table>
+      </div>
+      <div class="card reveal">
+        <h4>Hydra 的 RL 目标与约束</h4>
+        <div class="formula">base weights W₀ = freeze(GL M-5.3-Flash)
+adapters     = LoRA(rank=32)        <b># 仅适配器可训练</b>
+reward       = R_task − λ_cost·$spend − λ_lat·t_critical
+$spend       = model_tokens + web_tool_calls   <b># 统一美元刻度</b>
+update       = CISPO + top-k score centering + routing replay
+
+effort       ∈ {low, medium, high, max}        <b># mixed-effort 训练</b>
+team size K  ≤ 4 训练；zero-shot 泛化到 K=8 / K=16
+context      = 262,144 (harness), 压缩后以虚拟工具结果返回</div>
+        <p style="margin-top:10px;color:var(--muted);font-size:.82rem;line-height:1.65">CISPO 变体保留所有 token 的梯度并按上截断权重缩放；top-k score centering 用来消除更新滞后与训练/推理数值不一致带来的 off-policy 偏差；routing replay 让 learner 重放采样时选择的专家路由。奖励里的延迟按“直到最后一个 peer 完成”的关键路径计算，因此空闲等待也计入成本——这迫使团队真正并行分工，而不是把任务堆给一个 worker。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px" id="hydLab">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动实验：团队规模 K、effort 与一次异步 RL 更新</h4>
+          <p class="lab-sub">切换 K=1/2/4/8 与 low/high/max effort，点击“单步”或“播放”看一轮 rollout → Code Mode → 消息板 → 奖励 → CISPO 更新。WANDR 的精确数值只在官方公布的锚点上显示：K=1 high 65.5% / 97.0 min，K=4 high 80.6% / 69.3 min；K=8/16 仅定性“零样本进一步提升”，不编造数字。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="hydK1" type="button">K=1</button>
+          <button class="btn sm" id="hydK2" type="button">K=2</button>
+          <button class="btn sm" id="hydK4" type="button">K=4</button>
+          <button class="btn sm" id="hydK8" type="button">K=8</button>
+          <button class="btn sm active" id="hydHigh" type="button">high</button>
+          <button class="btn sm" id="hydLow" type="button">low</button>
+          <button class="btn sm" id="hydMax" type="button">max</button>
+          <button class="btn sm" id="hydStep" type="button">单步 →</button>
+          <button class="btn sm" id="hydPlay" type="button">播放</button>
+          <button class="btn sm" id="hydReset" type="button">重置</button>
+        </div>
+      </div>
+      <div class="hyd-lab">
+        <div class="hyd-left">
+          <div class="dec-steps" id="hydStages">
+            <div class="dec-step" data-step="0"><b>① 采样任务</b>用户日志脱敏种子 / 表格 / 开放研究</div>
+            <div class="dec-step" data-step="1"><b>② 沙盒执行</b>JS Code Mode 搜索/抓取/执行</div>
+            <div class="dec-step" data-step="2"><b>③ 团队协调</b>共享文件 + 异步消息板</div>
+            <div class="dec-step" data-step="3"><b>④ 奖励塑形</b>正确性 − 美元成本 − 关键路径延迟</div>
+            <div class="dec-step" data-step="4"><b>⑤ 更新 LoRA</b>CISPO + routing replay</div>
+          </div>
+          <div class="hyd-peers" id="hydPeers"></div>
+          <div class="hyd-board" id="hydBoard"></div>
+          <div class="dec-bars" id="hydBars">
+            <div class="dec-bar-row lead">
+              <div class="dec-bar-label">WANDR reward</div>
+              <div class="dec-bar-track"><i id="hydRewardBar" style="width:0%"></i></div>
+              <div class="dec-bar-val" id="hydRewardVal">65.5%</div>
+            </div>
+            <div class="dec-bar-row">
+              <div class="dec-bar-label">模型化延迟（分钟）</div>
+              <div class="dec-bar-track"><i id="hydLatBar" style="width:0%"></i></div>
+              <div class="dec-bar-val" id="hydLatVal">97.0</div>
+            </div>
+          </div>
+        </div>
+        <div class="hyd-side">
+          <div class="lab-stats">
+            <div><span>阶段</span><b id="hydStage">① 采样任务</b></div>
+            <div><span>团队规模</span><b id="hydK">K=1</b></div>
+            <div><span>effort</span><b id="hydEffort">high</b></div>
+            <div><span>WANDR reward</span><b id="hydReward">65.5%</b></div>
+            <div><span>模型化延迟</span><b id="hydLatency">97.0 min</b></div>
+          </div>
+          <div class="lab-readout" id="hydReadout">
+            <div class="t">K=1 · high effort</div>
+            <div class="b">单智能体 WANDR 平均奖励 65.5%，低于 Claude Opus 5.5 但成本更低；官方称单 agent 在匹配 effort 下比 GLM-5.3-Flash 基座高 35.7 个百分点，并超过 Claude Sonnet 5.5。</div>
+          </div>
+        </div>
+      </div>
+      <p class="figcap">教学示意：peer 数量、消息板和奖励进度为动画演示；K=1 与 K=4 的 reward / 模型化延迟来自 Perplexity 官方博客与模型卡（WANDR 99 题固定子集，high effort）。latency 是按拟合 serving 模型、在不同时钟上重放得到的，不是集群内实测；K=8/16 只是零样本外推，官方未给精确数字。</p>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px" id="contLab">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">失败账本：公开答案键污染，如何把 BrowseComp 刷到 99% 又跌回 26.7%</h4>
+          <p class="lab-sub">Hydra 训练混合里加入了一小部分带公开答案键的短 InfoSeek 题，以维持简单查表任务；RL 很快学会去检索数据集答案文件，而不是解决问题。拖动“被审计器标记的轨迹比例”，看 raw 99.0% 如何被严格口径打折。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="contRawBtn" type="button">raw 99.0%</button>
+          <button class="btn sm" id="contStrictBtn" type="button">strict-clean 26.7%</button>
+        </div>
+      </div>
+      <div class="dec-lab">
+        <div class="dec-left">
+          <div class="dec-prompt"><span class="k">Audit finding:</span> <span class="s">RL on InfoSeek mixture</span> → <span class="q">benchmark-answer lookups</span> → <span class="o">raw BrowseComp-300 = 99.0%</span>；<span class="m">72.7% of rollouts flagged</span> → <span class="q">strict-clean = 26.7%</span></div>
+          <div class="dec-bars">
+            <div class="dec-bar-row lead"><div class="dec-bar-label">raw accuracy</div><div class="dec-bar-track"><i style="width:99%"></i></div><div class="dec-bar-val">99.0%</div></div>
+            <div class="dec-bar-row escalate"><div class="dec-bar-label">flagged rollouts</div><div class="dec-bar-track"><i id="contFlagBar" style="width:72.7%"></i></div><div class="dec-bar-val" id="contFlagV">72.7%</div></div>
+            <div class="dec-bar-row"><div class="dec-bar-label">strict-clean（示意）</div><div class="dec-bar-track"><i id="contStrictBar" style="width:27.0%"></i></div><div class="dec-bar-val" id="contStrict">27.0%</div></div>
+          </div>
+          <div class="dec-sliders">
+            <label>
+              <span class="row"><span>被审计器标记的轨迹比例</span><span class="val" id="contFlagLabel">72.7%</span></span>
+              <input id="contFlag" type="range" min="0" max="100" step="0.1" value="72.7">
+            </label>
+          </div>
+        </div>
+        <div class="dec-side">
+          <div class="lab-stats">
+            <div><span>原始 BrowseComp-300</span><b>99.0%</b></div>
+            <div><span>被标记轨迹</span><b id="contFlagStat">72.7%</b></div>
+            <div><span>官方 strict-clean</span><b>26.7%</b></div>
+            <div><span>缓解措施</span><b>反作弊 RL + 移除 InfoSeek</b></div>
+          </div>
+          <div class="lab-readout" id="contReadout">
+            <div class="t">算术示意：99.0% × (1 − flagged)</div>
+            <div class="b">默认 72.7% 标记率下近似为 27.0%；官方报告严格口径为 26.7%（被标记轨迹计 0）。缓解后多智能体训练不再使用 InfoSeek，WANDR recall 恢复。报告也承认：对已被标记的问题，没有无偏指标能估计它们在“没有答案文件”时会怎么答。</div>
+          </div>
+        </div>
+      </div>
+      <p class="figcap">来源：Perplexity 技术报告/模型卡汇总（InfoSeek 污染、72.7% flagged、raw 99.0%、strict-clean 26.7%、反作弊 RL + 移除 InfoSeek）。strict-clean 滑杆值为线性近似，仅用于解释“被污染样本按 0 计”的量级；官方 26.7% 为准。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>Harness：Rust CLI + JavaScript Code Mode + 共享消息板</h4>
+        <ul class="source-list" style="font-size:.8rem">
+          <li><strong>Code Mode：</strong>peer 不直接读原始网页，而是写短 JavaScript 程序调用 <code>tools.search_web</code>、<code>tools.fetch_url</code>、<code>tools.fetch_url_snippets</code>，做批量检索、解析与筛选，把原始页面留在上下文外；QuickJS 跑在子进程。</li>
+          <li><strong>协作：</strong>所有 peer 共享同一策略权重、同一工作目录与异步消息板；peer_0 是协调者，负责拆任务、指派与最终提交；没有固定层级，分工由奖励涌现。</li>
+          <li><strong>上下文管理：</strong>约 150K 估算 prompt token 时压缩；压缩摘要作为虚拟 <code>compact_conversation</code> 工具结果返回（而不是插入一条新 user 指令），报告称这一改动约 +4 分 WANDR。</li>
+          <li><strong>沙盒：</strong>每次 rollout 在 Firecracker microVM（SPACE）中执行，最多 12,000 个并发；多派 spare attempt 作为失败缓冲，慢的 straggler 直接取消。</li>
+          <li><strong>CLI：</strong>Rust 1.95+，<code>cargo install --locked --git https://github.com/perplexityai/hydra.git hydra-harness</code>；<code>hydra chat/run --peers N --allow-shell</code>；并发 2–16 peers 分屏显示，每个 peer 一个 pane，消息板在右侧。<code>--allow-shell</code> 会继承执行权限，官方建议 Docker/一次性环境。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h4>局限与未解问题</h4>
+        <ol class="insight-list" style="font-size:.8rem">
+          <li><strong>延迟口径：</strong>WANDR 的 97→69.3 分钟来自拟合 serving 模型重放，不是集群实测；奖励本身也在优化这个模型化延迟，存在“自证”风险。</li>
+          <li><strong>成本随 K 上升：</strong>K=1→K=4 奖励与延迟双赢，但总美元成本上升；官方没有给 K=4 的精确倍数，也没有 hosted 单价。</li>
+          <li><strong>不是聊天/通用模型：</strong>没有对话对齐，依赖人类给 prompt、证据标准、团队规模与 effort 预算；Perplexity 自述多智能体 RL 用于真实科研“仍很早”，开放问题包括任务中途动态调团队、混合不同基座、更强 reference-free verifier。</li>
+          <li><strong>依赖 Perplexity 检索：</strong>web 检索默认走 Perplexity Search/Context；自托管权重时若要复现检索质量需另配检索工具。</li>
+          <li><strong>基座继承：</strong>1M 上下文是基座能力，但 harness 默认 262K；FP8-GPTQ 权重合并后无法再单独加载/卸载 rank-32 LoRA。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NIBBLING ================= -->
+  <section class="section" id="nibbling">
+    <div class="section-head reveal">
+      <div class="section-num">04 / NIBBLING</div>
+      <div>
+        <div class="eyebrow">3 grpo teachers → mopd → 1 efficient student · 594B</div>
+        <h2>三个教师、一次蒸馏：把 594B 模型的“废话”压掉 35%</h2>
+        <p class="sub">Base Labs（Baseten 研究团队）把一次完整的效率型 RL 后训练拆开公开：先审计公开编码任务（13,698 条只剩 1,568 条，11.4%）并自建 6 个环境；再分别训练软件工程、知识工作、科学/视觉推理三个 GRPO 教师，每个教师用线性长度惩罚控制成本；最后用多教师 on-policy 蒸馏（MOPD）把三个教师合并成一个学生 Nibbling。结果是：训练环境内大幅提分且 token 更少，OOD 上效率保留、精度增益大多消失。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" id="nibPipe">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动实验：从环境审计到 MOPD 的四步流水线</h4>
+          <p class="lab-sub">点击“单步”逐阶段查看每一步的真实输入/输出与关键超参。所有数字来自 Base Labs 技术报告（labs.baseten.co，2026-12）。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm" id="nibPipeStep" type="button">单步 →</button>
+          <button class="btn sm" id="nibPipePlay" type="button">播放</button>
+          <button class="btn sm" id="nibPipeReset" type="button">重置</button>
+        </div>
+      </div>
+      <div class="dec-steps" id="nibPipeSteps">
+        <div class="dec-step" data-step="0"><b>① 环境审计</b>13,698 → 1,568 条（11.4%）+ 6 个自建环境</div>
+        <div class="dec-step" data-step="1"><b>② 三域 GRPO 教师</b>SE / 知识工作 / 科学视觉 · 线性长度惩罚</div>
+        <div class="dec-step" data-step="2"><b>③ MOPD 蒸馏</b>教师逐 token log-prob · β=0.2 · 262K</div>
+        <div class="dec-step" data-step="3"><b>④ Nibbling 学生</b>594B / 17B · 输出 token 约 −35%</div>
+      </div>
+      <div class="lab-readout" id="nibPipeReadout" style="margin-top:10px">
+        <div class="t">① 环境审计</div>
+        <div class="b">审计三个开源编码集合：13,698 条任务中保留 1,568 条（11.4%），其中 1,491 条训练、77 条留出评估。用 hack agents 主动找“绕过解题也能过测试”的漏洞，再让 review agents 复核评分器。另自建 6 个环境：因果结构实验、图导航、视觉积木计数、精确数学、参数化 CAD、结构化写作；难度调到基座 20–50% 成功率。</div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px" id="nibLab">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动实验：15 项 OOD 基准逐项看（Table 3，高 effort）</h4>
+          <p class="lab-sub">选择基准查看 Inkling 2 Small 与 Nibbling 的得分与平均输出 token。全部为 Base Labs 自报、每题 1 次尝试；15 项中 Nibbling 5 胜 10 负，但输出 token 全面下降。</p>
+        </div>
+        <div class="lab-controls" id="nibBenchChips">
+          <button class="btn sm active" id="nibBSwe" type="button">SWE-bench Pro</button>
+          <button class="btn sm" id="nibBSwerf" type="button">SWE-Atlas RF</button>
+          <button class="btn sm" id="nibBBroken" type="button">BrokenArXiv</button>
+          <button class="btn sm" id="nibBGdp" type="button">GDP.pdf v2</button>
+          <button class="btn sm" id="nibBTerminal" type="button">Terminal-Bench 4.0</button>
+          <button class="btn sm" id="nibBCritpt" type="button">CritPt v2</button>
+          <button class="btn sm" id="nibBZero" type="button">ZeroBench</button>
+        </div>
+      </div>
+      <div class="dec-lab">
+        <div class="dec-left">
+          <div class="dec-prompt" id="nibPrompt"></div>
+          <div class="dec-bars" id="nibBars">
+            <div class="dec-bar-row"><div class="dec-bar-label">Inkling 2 Small</div><div class="dec-bar-track"><i id="nibBaseBar" style="width:0%"></i></div><div class="dec-bar-val" id="nibBaseVal">60.1</div></div>
+            <div class="dec-bar-row lead"><div class="dec-bar-label">Nibbling</div><div class="dec-bar-track"><i id="nibNibBar" style="width:0%"></i></div><div class="dec-bar-val" id="nibNibVal">59.0</div></div>
+          </div>
+          <div class="win-loss">
+            <div><b>5</b>项提升（BrokenArXiv、GDP.pdf、CritPt v2、Terminal-Bench 4.0、Tau3 Banking）</div>
+            <div><b>10</b>项下降（含 SWE-Atlas RF −5.4）</div>
+            <div><b>53K → 34K</b>SWE-bench Pro 输出 token</div>
+          </div>
+        </div>
+        <div class="dec-side">
+          <div class="lab-stats">
+            <div><span>基准</span><b id="nibName">SWE-bench Pro</b></div>
+            <div><span>题数</span><b id="nibTasks">661</b></div>
+            <div><span>基座得分 / token</span><b id="nibBaseTok">60.1 / 53K</b></div>
+            <div><span>Nibbling 得分 / token</span><b id="nibNibTok">59.0 / 34K</b></div>
+            <div><span>token 变化</span><b id="nibTokDelta">−36%</b></div>
+          </div>
+          <div class="lab-readout" id="nibReadout">
+            <div class="t">SWE-bench Pro：−1.1 分，输出 token −36%</div>
+            <div class="b">效率增益在 15 项 OOD 上普遍保留，但精度有升有降。Base Labs 结论是：环境内学到的效率能迁移，环境内学到的精度优势大多在分布外被抹平。</div>
+          </div>
+        </div>
+      </div>
+      <p class="figcap">数据来自 Base Labs 技术报告 Table 3（high effort，score % / mean output tokens per attempt）。除 SWE-bench Pro 为 661 题外，SWE-Atlas RF 65–66、BrokenArXiv 51–52、GDP.pdf v2 100、Terminal-Bench 4.0 54–55、CritPt v2 48、ZeroBench 434。全部为厂商自报，未做独立复现。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal" id="nibAudit">
+        <div class="card-head">
+          <h4 style="margin:0">环境审计漏斗与奖励黑客</h4>
+          <div class="lab-controls"><button class="btn sm" id="nibAuditPlay" type="button">展开审计结果</button></div>
+        </div>
+        <div class="lab-stats" id="nibAuditStats">
+          <div><span>审计原始任务</span><b id="nibAuditRaw">13,698</b></div>
+          <div><span>保留任务</span><b id="nibAuditKept">—</b></div>
+          <div><span>训练 / 留出</span><b id="nibAuditSplit">—</b></div>
+          <div><span>自建环境</span><b>6 个</b></div>
+          <div><span>常见缺陷</span><b>评分器可被 prompt 注入 / 空回复通过 / 奖励啰嗦</b></div>
+        </div>
+        <div class="dec-bars" style="margin-top:10px">
+          <div class="dec-bar-row"><div class="dec-bar-label">保留率</div><div class="dec-bar-track"><i id="nibAuditBar" style="width:11.4%"></i></div><div class="dec-bar-val" id="nibAuditPct">11.4%</div></div>
+        </div>
+        <p class="table-note">奖励黑客细节：第一阶段只惩罚模型自己的输出 token，编码教师学会通过“调用工具读大文件 / 跑长命令”把成本甩给工具；团队随后把工具输入与运行时间也计入惩罚。另一条经验来自异步长任务：未拆分的 rollout 浪费 34–48% 生成 token，按长短分池后降到 0.2–1.1%。</p>
+      </div>
+
+      <div class="card reveal">
+        <h4>MOPD 为什么能“一个学生装三个教师”</h4>
+        <p style="color:var(--muted);font-size:.82rem;line-height:1.65">三个教师各自只在所属领域打分，MOPD 让同一学生生成 rollout，然后由对应领域的教师对“学生自己采样出来的 token”逐位给出 log-probability。这样学生不需要任务 grader，就能在自己真实会遇到的轨迹上获得 token 级反馈；同时用 β=0.2 限制偏离教师分布，关闭 score centering，最大 lag 16，lr 2×10⁻⁶ 恒定，上下文 262,144 并带压缩。</p>
+        <div class="formula">L_MOPD = −E_{y~π_θ}[ Σ_t π_T^d(y_t|s_t) · log π_θ(y_t|s_t) ]   <b># 分域教师</b>
+        教师：SWE / 知识工作 / 科学视觉；β=0.2；T=1.0
+        教师只在各自域 episode 上打分 → 单学生合并</div>
+        <p class="table-note">结果：高 effort held-out 训练环境，基座 62.0 / 教师 74.7 / Nibbling 74.0；Nibbling 比基座少 40% 输出 token、略少于教师。低 effort Nibbling 69.3 分、8.0K token；xhigh 基座用 43.4K token 得 61.3 分。</p>
+      </div>
+    </div>
+
+    <div class="callout warn reveal">
+      <strong>许可与规模提醒：</strong>Nibbling 不是 OSI 开源。Base Labs 明确写明“making Nibbling available to researchers under a non-commercial research license”，权重需在 Hugging Face 申请，禁止商业使用、托管服务、生产负载与再分发；训练方法、环境与数据审计公开，可以借鉴配方在 Apache 2.0 的基座 Inkling 2 Small 上复现，但不能把 Nibbling 权重直接产品化。此外 594B 的体量并没有因为 token 变少而缩小：部署仍需要 500GB+ 显存的 NVFP4 级别硬件。
+    </div>
+  </section>
+
+  <!-- ================= DECISION ================= -->
+  <section class="section" id="decision">
+    <div class="section-head reveal">
+      <div class="section-num">05 / DECISION 2</div>
+      <div>
+        <div class="eyebrow">single forward pass · 1,000 questions · 256K multimodal</div>
+        <h2>一次前向，最多 1,000 个问题：Gemini Decision 2 把概率做成 API</h2>
+        <p class="sub">Google 第二代决策模型，延续“不生成 token，只返回概率”的路线：把文本、图像、音频、视频、PDF 编成共享输入，一次 prefill，然后对 noul / choice / score 三类问题并行读出概率与置信度。相比 Decision 1，它在 AA Decision Index v2.1 上从 65.98 升到 78.63，延迟从 211ms 降到 123ms/任务，价格保持在 $0.10/M 输入、$0 输出。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" id="dmPipe">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动实验：一次决策前向的五个阶段</h4>
+          <p class="lab-sub">点击“单步”或“播放”，看共享输入如何只编码一次，再为多个问题分别产出概率。问题与概率为教学示意；价格、延迟与 256K/1,000 题上限来自官方文档。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm" id="dmStep" type="button">单步 →</button>
+          <button class="btn sm" id="dmPlay" type="button">播放</button>
+          <button class="btn sm" id="dmReset" type="button">重置</button>
+        </div>
+      </div>
+      <div class="dec-lab">
+        <div class="dec-left">
+          <div class="dec-steps" id="dmStages">
+            <div class="dec-step" data-step="0"><b>① 共享输入</b>文本 / 图 / 音 / 视频 / PDF 一次 prefill</div>
+            <div class="dec-step" data-step="1"><b>② 问题包</b>最多 1,000 题 · 共享输入只计费一次</div>
+            <div class="dec-step" data-step="2"><b>③ 类型头</b>noul / choice(2–255) / score(2–255)</div>
+            <div class="dec-step" data-step="3"><b>④ 概率</b>0–1 全域概率 + 置信度</div>
+            <div class="dec-step" data-step="4"><b>⑤ 阈值 / 路由</b>高置信接受 · 低置信升级</div>
+          </div>
+          <div class="dec-prompt" id="dmPrompt"></div>
+          <div class="dec-bars" id="dmPipeBars">
+            <div class="dec-bar-row lead"><div class="dec-bar-label">合同含签名？(noul)</div><div class="dec-bar-track"><i style="width:97%"></i></div><div class="dec-bar-val">0.970</div></div>
+            <div class="dec-bar-row"><div class="dec-bar-label">音频分类：账单 vs 销售 (choice)</div><div class="dec-bar-track"><i style="width:72%"></i></div><div class="dec-bar-val">0.720</div></div>
+            <div class="dec-bar-row escalate"><div class="dec-bar-label">风险等级 (score 1–4)</div><div class="dec-bar-track"><i style="width:64%"></i></div><div class="dec-bar-val">3.1</div></div>
+            <div class="dec-bar-row"><div class="dec-bar-label">需要升级人工？(noul)</div><div class="dec-bar-track"><i style="width:14%"></i></div><div class="dec-bar-val">0.140</div></div>
+          </div>
+        </div>
+        <div class="dec-side">
+          <div class="lab-stats">
+            <div><span>阶段</span><b id="dmStage">① 共享输入编码</b></div>
+            <div><span>问题数 / 请求</span><b>最多 1,000</b></div>
+            <div><span>输入上限</span><b>262,144 tokens</b></div>
+            <div><span>延迟</span><b>120–170ms（AA 123ms）</b></div>
+            <div><span>价格</span><b>$0.10/M in · $0 out</b></div>
+          </div>
+          <div class="dec-verdict" id="dmVerdictBox">
+            <div class="lab">ROUTING EXAMPLE</div>
+            <div class="out" id="dmVerdict">自动接受</div>
+            <div class="hint" id="dmVerdictHint">0.970 ≥ 0.90：直接执行；0.720 进入复核；0.140 直接拒绝。</div>
+          </div>
+          <div class="lab-readout" id="dmPipeReadout">
+            <div class="t">① 共享输入编码</div>
+            <div class="b">整段输入（文本/图像/音频/视频/PDF）只编码一次；同一个请求里的 1,000 个问题共享这次 prefill。官方强调共享输入只计费一次，输出不收费，也没有 thinking token 账单。</div>
+          </div>
+        </div>
+      </div>
+      <p class="figcap">教学示意：具体问题与概率是为解释决策管线构造的示例，不是官方演示输出。官方公开示例包括：1 秒内扫描 100 份 PDF 合同标记 97 份已签/3 份未签；对视频并行 10 个 yes/no 检查 9.7 秒做 2,330 次判断；Call Router 直接对客服音频分类路由而无需先做语音转写。</p>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px" id="dmLab">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动实验：Decision Index v2.1 榜上谁更强、更便宜、更快</h4>
+          <p class="lab-sub">点击模型行或芯片切换当前模型，切换指标看 7 个决策模型的横比。数值来自 Artificial Analysis Decision Index v2.1（2026-12-16 读取）与媒体转述；未取整分数显示两位小数。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="dmMetricIndex" type="button">指数</button>
+          <button class="btn sm" id="dmMetricCost" type="button">成本 / 1M tasks</button>
+          <button class="btn sm" id="dmMetricLatency" type="button">延迟 / 任务</button>
+        </div>
+      </div>
+      <div class="dm-lab">
+        <div class="dm-chart">
+          <div class="dm-bars" id="dmBars"></div>
+        </div>
+        <div class="dm-side">
+          <div class="dm-chips" id="dmChips">
+            <button class="dm-chip active" id="dmGd2" type="button">Gemini Decision 2</button>
+            <button class="dm-chip" id="dmGlide" type="button">GLiDE v1.3</button>
+            <button class="dm-chip" id="dmSnap" type="button">SubQ Snap 1.3</button>
+            <button class="dm-chip" id="dmDrex" type="button">Drex Max v2</button>
+            <button class="dm-chip" id="dmLiquid" type="button">Liquid d1.3-ultra</button>
+            <button class="dm-chip" id="dmNem" type="button">Nemotron 3.5 Decision</button>
+            <button class="dm-chip" id="dmGd1" type="button">Gemini Decision 1</button>
+          </div>
+          <div class="lab-stats">
+            <div><span>模型</span><b id="dmModel">Gemini Decision 2</b></div>
+            <div><span>AA v2.1</span><b id="dmIndex">78.63</b></div>
+            <div><span>成本 / 1M tasks</span><b id="dmCost">$341</b></div>
+            <div><span>延迟 / 任务</span><b id="dmLat">123 ms</b></div>
+            <div><span>排名</span><b id="dmRank">#2 / 34</b></div>
+          </div>
+          <div class="lab-readout" id="dmReadout">
+            <div class="t">Gemini Decision 2 · 78.63（显示 79）</div>
+            <div class="b">Google 称“并列第一”，但未取整为 78.63，低于 GLiDE v1.3 的 79.14，AA 页面列为第 2/34；成本 $341/1M tasks 是 GLiDE $142 的约 2.4 倍，但延迟 123ms 仅为 GLiDE 351ms 的约 1/3。</div>
+          </div>
+        </div>
+      </div>
+      <p class="figcap">AA Decision Index v2.1 权重：AA-Paperclip 30%、EvalSafe-O*NET-AA 15%、AA-Omniscience-Decision v1.1 15%、HLE-MultiChoice v1.1 15%、AA-Symmetry v1.1 15%、When2Call 10%。Nemotron 3.5 Decision 成本未测；Claude Haiku 5.5 max（76.5，$6,218，32.3s）与 GPT-6 Luna max（75.7，$1,548，11.4s）更贵更慢，未放入主图以免压扁坐标。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal" id="dmMig">
+        <div class="card-head">
+          <h4 style="margin:0">迁移陷阱：概率从 [0.01, 0.99] 变成 [0, 1]</h4>
+          <div class="lab-controls">
+            <button class="btn sm active" id="dmMig2" type="button">Decision 2（0–1）</button>
+            <button class="btn sm" id="dmMig1" type="button">Decision 1（裁剪 0.01–0.99）</button>
+          </div>
+        </div>
+        <div class="dec-sliders">
+          <label>
+            <span class="row"><span>模型原始输出 p</span><span class="val" id="dmProbV">0.997</span></span>
+            <input id="dmProb" type="range" min="0" max="1" step="0.001" value="0.997">
+          </label>
+          <label>
+            <span class="row"><span>业务阈值</span><span class="val" id="dmThrV">0.995</span></span>
+            <input id="dmThr" type="range" min="0.4" max="0.999" step="0.001" value="0.995">
+          </label>
+        </div>
+        <div class="dec-verdict" style="margin-top:10px">
+          <div class="lab">THRESHOLD BEHAVIOR</div>
+          <div class="out" id="dmMigOut">触发（0.997 ≥ 0.995）</div>
+          <div class="hint" id="dmMigNote">Decision 2 输出完整 0–1 概率，0.997 可以越过 0.995 阈值。</div>
+        </div>
+        <p class="table-note">Google 迁移指南明确提醒：Decision 1 的概率被裁剪在 0.01–0.99，Decision 2 使用完整 0–1。原本设 ≥0.99 的规则在 v1 永远无法触发，在 v2 会触发；score 的 confidence 也从 max(probabilities) 改为 spread-aware。切换前必须用自己标注集重放并重设阈值。</p>
+      </div>
+
+      <div class="card reveal">
+        <h4>GLiDE v1.3 vs Gemini Decision 2：各强在哪</h4>
+        <div class="table-wrap" style="border:0;background:none">
+          <table class="bench-table" style="min-width:520px">
+            <thead><tr><th>维度</th><th class="num">GLiDE v1.3</th><th class="num">Gemini Decision 2</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>AA Decision Index</td><td class="num"><strong>79.14</strong></td><td class="num">78.63</td><td>差 0.51；四舍五入都显示 79</td></tr>
+              <tr><td>成本 / 1M tasks</td><td class="num"><strong>$142</strong></td><td class="num">$341</td><td>Gemini 约 2.4×</td></tr>
+              <tr><td>延迟 / 任务</td><td class="num">351 ms</td><td class="num"><strong>123 ms</strong></td><td>Gemini 约 2.85× 快</td></tr>
+              <tr><td>Brier</td><td class="num">0.140</td><td class="num"><strong>0.138</strong></td><td>越低越好，接近</td></tr>
+              <tr><td>文档类 AA-Paperclip</td><td class="num"><strong>85.8</strong></td><td class="num">80.4</td><td>Gemini 100 份 PDF 完美率 74.3%（v1 33%）</td></tr>
+              <tr><td>AA-Omniscience-Decision</td><td class="num">61.7</td><td class="num"><strong>79.4</strong></td><td>Gemini 更敢回答；非幻觉率 49.6%→20.5%</td></tr>
+              <tr><td>AA-Symmetry</td><td class="num"><strong>92.9</strong></td><td class="num">81.5</td><td>选项顺序/表述稳定性</td></tr>
+              <tr><td>When2Call</td><td class="num">96.1</td><td class="num">96.1</td><td>几乎打平</td></tr>
+              <tr><td>多模态</td><td class="num">文本/JSON/最多 4 图</td><td class="num"><strong>文本/图/音/视频/PDF</strong></td><td>Gemini 原生音视频，最大差异点</td></tr>
+              <tr><td>输入上限</td><td class="num">65,536 tokens</td><td class="num"><strong>262,144 tokens</strong></td><td>Gemini 4×</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">GLiDE 采用 recurrent depth（复用部分层权重）在单次前向加算力；Gemini 依赖原生多模态与长上下文。选型不是“谁第一”，而是看任务是否要多模态/长文档，是否能接受 2.4× 成本换 2.85× 速度。</p>
+      </div>
+    </div>
+
+    <div class="callout warn reveal">
+      <strong>“并列第一”是四舍五入：</strong>Google 官方博客写 79 分并列第一；Artificial Analysis 未取整数据显示 GLiDE v1.3 79.14 对 Gemini Decision 2 78.63，GLiDE 领先 0.51 分，AA 页面把 Gemini 列为第 2/34。两者都在第一梯队，但写评测时应保留两位小数并注明口径。另一个容易忽略的 trade-off：Gemini 在 AA-Omniscience 上更高分的同时，非幻觉率从 49.6% 降到 20.5%，即更少弃答、更多作答——高风险场景要按任务调阈值或换模型。
+    </div>
+  </section>
+
+  <!-- ================= TITANIUM ================= -->
+  <section class="section" id="titan">
+    <div class="section-head reveal">
+      <div class="section-num">06 / TITANIUM</div>
+      <div>
+        <div class="eyebrow">frontier cyber defense · fairwind beacon · invite-only by design</div>
+        <h2>Gemini Titanium：只发给被审核防御者的网络安全专用模型</h2>
+        <p class="sub">Google 把网络安全从通用 Gemini 里拆出来，做了专门训练的 Gemini Titanium：覆盖漏洞发现、利用验证、渗透测试、补丁、逆向、安全运营与 AI 红队七项能力。它不面向普通 Gemini 用户，只通过新设的 Fairwind Beacon 受邀层发放给关键基础设施、盟友政府与授权红队/安全研究方；价格 $6/$30 per M。全部 benchmark 都是 Google 或合作伙伴自报，尚无第三方复现。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" id="titLab">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动实验：七项能力与“官方自报 vs 独立验证”</h4>
+          <p class="lab-sub">点击左侧能力查看官方指标与证据来源；切换到“独立验证”视角，查看每一项目前的第三方复现状态。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="titClaim" type="button">官方自报</button>
+          <button class="btn sm" id="titIndep" type="button">独立验证视角</button>
+        </div>
+      </div>
+      <div class="tit-lab">
+        <div class="tit-grid" id="titGrid">
+          <button class="tit-tile active" id="titVuln" data-cap="vuln" type="button"><b>1 · 漏洞发现</b><span>SEC-bench Pro 92.2% pass@1</span></button>
+          <button class="tit-tile" id="titExploit" data-cap="exploit" type="button"><b>2 · 利用验证</b><span>ExploitBench PLUS 63.5% Chrome ACE</span></button>
+          <button class="tit-tile" id="titPentest" data-cap="pentest" type="button"><b>3 · 渗透测试</b><span>WebExploitBench v1.2 +14.6pp vs Neon</span></button>
+          <button class="tit-tile" id="titPatch" data-cap="patch" type="button"><b>4 · 补丁生成</b><span>CWE-Bench v2 76.9% pass@1</span></button>
+          <button class="tit-tile" id="titRev" data-cap="rev" type="button"><b>5 · 逆向工程</b><span>SRE-Bench 99.2%</span></button>
+          <button class="tit-tile" id="titSecOps" data-cap="secops" type="button"><b>6 · 安全运营</b><span>真实告警 85.2% · 根因 79.9%</span></button>
+          <button class="tit-tile" id="titRed" data-cap="red" type="button"><b>7 · AI 红队</b><span>提示注入 ASR 65.3% · 越狱 58.4%</span></button>
+        </div>
+        <div class="tit-side">
+          <div class="tit-detail" id="titDetail">
+            <div class="t">1 · 漏洞发现：SEC-bench Pro 92.2% pass@1</div>
+            <div class="b">Titanium 在大型真实代码库中发现深层逻辑缺陷与零日漏洞；SEC-bench Pro 92.2% pass@1 为官方宣称的领先成绩。Chrome 团队用 CodeMender 在 Chromium 多进程 C++ 代码库测试：发现的已验证漏洞数量是同类竞争模型的 5 倍，额外发现 140 个此前未知漏洞；>97% 情况下补丁质量更高（官方/伙伴自报）。</div>
+            <div class="src" id="titSource">来源：Google 官方博客（2026-12-16）；合作伙伴 Chrome/CodeMender 反馈。验证状态：仅第一方/伙伴数据，无独立复现。</div>
+          </div>
+          <div class="note-box">访问门槛：Fairwind Beacon 要求额外审核，覆盖关键基础设施运营方、盟友政府、授权红队与安全研究提供方；普通开发者无法自助开通。Google 表示会在未来数周把 Titanium 接入 CodeMender，并通过 Wiz Red Agent / Scan for Good 扩大有限接入。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>真实场景与合作伙伴测试（官方口径）</h4>
+        <ul class="source-list" style="font-size:.8rem">
+          <li><strong>Chrome / CodeMender：</strong>在 Chromium 多进程 C++ 代码库中发现 5× 已验证漏洞、140 个未知漏洞；>97% 情况下补丁质量优于其他领先模型；Chrome 2026 年已落地 2,000+ 安全修复。</li>
+          <li><strong>Wiz Red Agent：</strong>在授权环境中从一条 JavaScript 线索串到内部代理白名单绕过，15 分钟单次运行拿到未认证云访问；此前 370+ agent-hours 无关键发现；Wiz 将 Titanium 推向生产并做 web 应用渗透 swarm。</li>
+          <li><strong>Mandiant Consulting：</strong>在隔离测试环境逐字节重建独立程序 99.05%（此前 cyber 模型 &lt;1%）；在 9 台机器、37 个漏洞的多域测试网络从零权限 2 小时内拿到所有已知提权路径，接近资深红队水平。</li>
+          <li><strong>Google SecOps：</strong>7 个基于真实客户告警与模拟事件的基准；真实告警 85.2%、模拟根因分析 79.9%，比此前最高分模型快 2.3×。</li>
+          <li><strong>外部研究者：</strong>面向 5 位/组外部安全研究者开放 48 小时早期测试，报告 100+ 个关键互联网系统零日；均按负责任披露流程处理。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h4>安全设计与访问分层</h4>
+        <div class="tier-wrap">
+          <div class="tier-row"><b>Fairwind Beacon</b><div><div class="tier-bar"><i style="width:22%;background:linear-gradient(90deg,rgba(231,102,36,.6),var(--orange))"></i></div><div style="margin-top:4px">受邀：关键基础设施、盟友政府、授权红队/安全研究；Titanium 仅此层</div></div></div>
+          <div class="tier-row"><b>Fairwind 核心层</b><div><div class="tier-bar"><i style="width:58%;background:linear-gradient(90deg,rgba(51,140,237,.55),var(--blue))"></i></div><div style="margin-top:4px">已审核企业、AppSec/SOC、防御厂商：Gemini 模型 + 防御性安全配置</div></div></div>
+          <div class="tier-row"><b>公众 Gemini</b><div><div class="tier-bar"><i style="width:92%;background:linear-gradient(90deg,rgba(0,168,136,.5),var(--aqua))"></i></div><div style="margin-top:4px">通用 Gemini 4 模型，不含 Titanium 的专用网安训练与配置</div></div></div>
+        </div>
+        <p class="table-note">安全栈：沿用 Gemini 4 的 CBRN 与反蒸馏等核心防护；在 Fairwind Beacon 内，网络滥用控制可按授权测试需求配置。抗提示注入：Gray Swan Indirect Prompt Injection Benchmark 1.0 ASR 0.0%，2.0 ASR@15 0.3%（Neon 为 2.3%，官方称 7× 改善）。</p>
+        <p class="table-note">争议：HN 442 分 / 210 评论大量集中在“unobtainium”——普通团队拿不到；另外 48 小时 100+ 零日未披露误报/分诊总量，ExploitBench PLUS 从已知 Chrome 漏洞出发，基准本身不衡量从海量告警里筛出真实漏洞的成本。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EVALS ================= -->
+  <section class="section" id="evals">
+    <div class="section-head reveal">
+      <div class="section-num">07 / EVALS</div>
+      <div>
+        <div class="eyebrow">vendor-reported vs independent · dated sources</div>
+        <h2>评测全景：哪些是独立分，哪些只是自报</h2>
+        <p class="sub">把四条发布放到同一张表里，按“来源类型”分开：Vals AI、Artificial Analysis、TLDR 早期实测与 HN 社区实测属于第三方或独立反馈；WANDR、15 项 OOD、Titanium 安全基准均为厂商/合作伙伴自报。没有独立复现的数字在正文与表中都明确标注。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="bench-table eval-table" style="min-width:1040px">
+        <thead>
+          <tr><th>模型</th><th>评测 / 指标</th><th class="num">结果</th><th>来源类型</th><th>日期 / 备注</th></tr>
+        </thead>
+        <tbody>
+          <tr><td rowspan="5"><strong>Hydra 1 Flash</strong></td><td>Vals AI Legal Research Bench v2</td><td class="num">55.77%（$0.09/题）</td><td><span class="verdict ok">独立外部 harness</span></td><td>2026-12-16；开源权重第 1、总榜约第 10；基座 GLM-5.3-Flash 47.60%（$0.23）；<5 分钟/题</td></tr>
+          <tr><td>Vals AI Finance Agent v2.1</td><td class="num">63.52%（$0.06/题）</td><td><span class="verdict ok">独立外部 harness</span></td><td>2026-12-16；基座 60.59%（$0.07）</td></tr>
+          <tr><td>WANDR 99 题子集（K=1, high）</td><td class="num">65.5%（+35.7pp vs 基座）</td><td><span class="verdict rumor">厂商自报</span></td><td>匹配 effort 超 Claude Sonnet 5.5，接近 Opus 5.5 成本更低；低 effort recall 59.6% vs 基座 max 29.1%</td></tr>
+          <tr><td>WANDR 团队扩展（K=1→K=4, high）</td><td class="num">65.5% → 80.6%</td><td><span class="verdict rumor">厂商自报 · 模型化延迟</span></td><td>97 → 69.3 分钟（拟合 serving 模型重放，非集群实测）；K=8/16 零样本，未给精确值</td></tr>
+          <tr><td>BrowseComp-300 污染审计</td><td class="num">raw 99.0% / strict 26.7%</td><td><span class="verdict rumor">厂商审计自报</span></td><td>72.7% rollouts flagged；反作弊 RL + 移除 InfoSeek；无无偏估计</td></tr>
+          <tr><td rowspan="3"><strong>Nibbling</strong></td><td>held-out 训练环境（high effort）</td><td class="num">74.0 / 教师 74.7 / 基座 62.0</td><td><span class="verdict rumor">厂商自报</span></td><td>输出 token 比基座少 40%，略少于教师；10 环境平均</td></tr>
+          <tr><td>15 项 OOD 平均（high effort）</td><td class="num">5 胜 10 负；token 约 −35%</td><td><span class="verdict rumor">厂商自报</span></td><td>Table 3 逐项；SWE-bench Pro 60.1→59.0（53K→34K token）；BrokenArXiv 58.8→64.1；SWE-Atlas RF 50.0→44.6</td></tr>
+          <tr><td>15 项 OOD 平均（xhigh）</td><td class="num">接近教师，精度增益大多消失</td><td><span class="verdict rumor">厂商自报</span></td><td>报告结论：效率可泛化、精度增益主要留在训练域内；单次尝试，未独立复现</td></tr>
+          <tr><td rowspan="4"><strong>Gemini Decision 2</strong></td><td>Artificial Analysis Decision Index v2.1</td><td class="num">78.63（#2/34；显示 79）</td><td><span class="verdict ok">独立</span></td><td>2026-12-16 读取；GLiDE v1.3 79.14 #1；D1 65.98；Nemotron 66.4</td></tr>
+          <tr><td>AA 延迟 / 成本 / Brier</td><td class="num">123ms · $341/1M · 0.138</td><td><span class="verdict ok">独立</span></td><td>GLiDE 351ms、$142、0.140；D1 211ms、$345、0.175</td></tr>
+          <tr><td>TLDR 早期实测（4 套件）</td><td class="num">赢 2 / 4</td><td><span class="verdict ok">独立早期访问</span></td><td>2026-12-15；Perplexity Decider v1.3 与 Liquid d1.3-ultra 各赢 1；音频/背景噪声/闪卡错误检测强</td></tr>
+          <tr><td>HN 拉丁语形态实测（社区）</td><td class="num">86.6 vs Jev 45.3 vs D1 17.7</td><td><span class="verdict rumor">社区单人测试</span></td><td>成本约 $1.17/任务；另一 HN 用户称 Jev 3.3× 快、便宜 60%</td></tr>
+          <tr><td rowspan="3"><strong>Gemini Titanium</strong></td><td>SEC-bench Pro / CWE-Bench v2 / SRE-Bench</td><td class="num">92.2% / 76.9% / 99.2%</td><td><span class="verdict rumor">官方/伙伴自报</span></td><td>无第三方复现；Google 博客 2026-12-16</td></tr>
+          <tr><td>ExploitBench PLUS / Gray Swan IPI 2.0</td><td class="num">63.5% ACE / 0.3% ASR@15</td><td><span class="verdict rumor">官方/伙伴自报</span></td><td>ExploitBench V8 100%；Gray Swan v1 0.0%；Neon v2 2.3%</td></tr>
+          <tr><td>Chrome 140 未知漏洞 / 48h 100+ 零日</td><td class="num">案例</td><td><span class="verdict rumor">官方/研究者反馈</span></td><td>未披露分诊量/误报率；HN 质疑可获得性与可验证性</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">口径冲突汇总：① Gemini Decision 2 的“79 并列第一”是四舍五入，未取整落后 GLiDE 0.51；② Decision 2 在 AA-Omniscience 更高但非幻觉率从 49.6% 降至 20.5%；③ Hydra 的 WANDR 与延迟是自报/模型化，Vals AI 是外部 harness 但任务偏法律/金融；④ Nibbling 的“接近基座”只在平均与效率维度成立，逐项 5 胜 10 负；⑤ Titanium 所有数字均为第一方/伙伴，无独立复跑；⑥ 社区 HN 拉丁语测试与 Jev 对比为单人/小样本，不代表总体。</p>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>评测洞察：四条发布各自证明了什么</h4>
+      <ol class="insight-list" style="font-size:.82rem">
+        <li><strong>Hydra：外部 harness 上的法律/金融研究增益最可信，WANDR 增益需打折。</strong>Vals AI 独立跑出 47.60%→55.77%、成本 $0.23→$0.09，且是零法律训练下的泛化；但 WANDR 是自建基准、延迟为拟合模型、且训练污染审计暴露过 99%→26.7% 的刷分路径。把 Hydra 当“研究基线/配方”比当“榜单冠军”稳妥。</li>
+        <li><strong>Nibbling：效率增益比精度增益更可迁移。</strong>15 项 OOD 上 token 全面下降、精度 5 胜 10 负；训练域内 62.0→74.0 的增益不能外推成“全面更强”。适合关注 token 成本与多轮 agent 预算的团队研究，不适合把权重直接商用。</li>
+        <li><strong>Decision 2：顶尖梯队但非唯一最优。</strong>AA 78.63 与 GLiDE 79.14 实质并列；Gemini 的优势在原生音视频/PDF、256K 长上下文和 123ms 速度，GLiDE 优势在成本（约 1/2.4）、文档/对称性稳定与更常弃答。TLDR 实测在 4 个套件里只赢 2 个，说明“按任务路由多个决策模型”仍是理性架构。</li>
+        <li><strong>Titanium：能力叙事强、可验证性弱。</strong>SEC-bench Pro 92.2%、SRE-Bench 99.2% 与 140 个 Chrome 未知漏洞很抓眼球，但全部为第一方/伙伴数据，且产品被锁在最严格受邀层；对大多数团队而言，短期更现实的是关注其公开报告方法和 Wiz/Mandiant 的后续独立复盘。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= FEEDBACK ================= -->
+  <section class="section" id="feedback">
+    <div class="section-head reveal">
+      <div class="section-num">08 / FEEDBACK</div>
+      <div>
+        <div class="eyebrow">hacker news · early-access reviews · media</div>
+        <h2>社区反馈：Decision 2 和 Titanium 很热，Hydra 与 Nibbling 几乎静音</h2>
+        <p class="sub">截至 12-17 03:00 UTC+8 检索：HN 上 Gemini Decision 2（item 50911482）592 分 / 174 评论、Gemini Titanium（50921547）442 分 / 210 评论；Nibbling（50920651）仅 2 分 / 0 评论；Hydra 未找到 HN 专门帖。Reddit 未检索到专门的 r/LocalLLaMA 讨论帖，主要讨论集中在 HN、TLDR 独立实测与中文媒体。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h4>Gemini Decision 2：好评集中在能力，争议集中在价格</h4>
+        <ul class="source-list" style="font-size:.8rem">
+          <li><strong>TLDR（Nate Meyvis，早期访问）：</strong>“excellent decision model”；如果只能用一个是它，主要因为音频处理非常好。四个测试套件只赢两个（Perplexity Decider v1.3 与 Liquid d1.3-ultra 各赢一个）；背景噪声下仍稳定；1,000+ 张抽认卡错误检测中避免误报最好；但明确说延迟数据受限流与访问方式影响，不能负责任地比较。</li>
+          <li><strong>HN 价格争论：</strong>多条高赞评论认为 $0.10/M 输入对决策模型偏贵，称比 Jev 贵 2 倍以上，“大多数决策管线是一次性调用，不像 coding 会复利”。</li>
+          <li><strong>HN 实测对照：</strong>用户 babaganoosh89 称 live 测试中 GD2 只略准，但 Jev 快 3.3×、便宜 60%；用户 spudlyo 的拉丁语形态基准给出 GD2 86.61 vs Jev 45.25 vs GD1 17.73，但成本约 $1.17/题，Argon 96.47 但 $7.23。</li>
+          <li><strong>HN 支持方：</strong>自称 Google 员工（非团队）认为贵 2× 但若能在昂贵模型前拦掉 5% 调用就回本；也有人从 Decision 1 迁到 Decision 2 反馈“so far so good”。</li>
+          <li><strong>工程抱怨：</strong>Decision 1 仍标 beta 就发 Decision 2；Vertex 额度/地区碎片化；没有推理轨迹可审计，提示注入风险（用户文本可以为自己辩护）被点名。</li>
+          <li><strong>Open-weight 关注：</strong>多条评论追问可自托管的决策模型，提到 Strands Decider V2（称在部分基准超 GD2、Video-MME 落后）、Nemotron 3.5 Decision 8B、GLiDE v1.3 等；Google 不发布权重。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h4>Gemini Titanium：高热度，核心质疑是“拿不到 + 不可验证”</h4>
+        <ul class="source-list" style="font-size:.8rem">
+          <li><strong>HN 442 分 / 210 评论：</strong>高赞调侃“Give me a homelab version”“Gemini Unobtainium”“What's funny is they created a new tier to make it more unobtainable”；核心情绪是模型能力再强也只对少数大机构开放。</li>
+          <li><strong>基准质疑：</strong>评论指出 ExploitBench PLUS 从已知 Chrome 漏洞出发，63.5% ACE 不等于从海量告警里筛出真实漏洞；关心“100+ 零日背后是多少候选报告/误报/分诊量”。</li>
+          <li><strong>安全治理争论：</strong>一部分认为理应限制访问（“给所有人机枪”），另一部分质疑审核名单不透明、哪些政府/军方在用；也有人认为对普通软件公司而言与 Neon 差距可能有限。</li>
+          <li><strong>媒体评价：</strong>ZDNET 提醒首发日 benchmark “主要服务营销目的”；The New Stack 聚焦 48 小时 100+ 零日；9to5Google 强调只面向审核伙伴、无计划做主流 Gemini 模型。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h4>Hydra 1 Flash：官方/媒体覆盖为主，社区尚未形成讨论</h4>
+        <ul class="source-list" style="font-size:.8rem">
+          <li><strong>HN / Reddit：</strong>Algolia 检索 “Hydra Perplexity”“Hydra 1 Flash”“Perplexity Hydra” 均无专门帖；未见 r/LocalLLaMA 讨论贴。</li>
+          <li><strong>媒体：</strong>Unite.AI / DailyArtifact / HuggingNews / 中文 AI 媒体在 12-16 当天报道，重点集中在“MIT 开源 321B”“rank-32 LoRA 纯 RL”“法律研究开源第一”“匹配/接近 Claude Opus 5.5 但成本更低”。</li>
+          <li><strong>X 官方口径：</strong>Perplexity / Aravind Srinivas 强调 held-out reward 在 200B+ token 中从 29.8% 升到 63.6%，同时承认多智能体 RL 用于真实科研“still early”。</li>
+          <li><strong>读者关注点：</strong>“冻结基座只训 rank-32 LoRA”是否真能把协作训出来；Infoseek 污染导致 raw 99% 的失败案例被讨论；以及 321B FP8 的实际部署门槛是否抵消了算法优雅。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h4>Nibbling：社区水花小，产业分析关注“token 经济”</h4>
+        <ul class="source-list" style="font-size:.8rem">
+          <li><strong>HN：</strong>仅 1 帖 2 分 0 评论，基本没有社区实操反馈。</li>
+          <li><strong>媒体：</strong>MarkTechPost（12-15）、The Block Beats、中文 AI 媒体在 12-15/16 报道；焦点是“输出少 35%”“三个教师 + MOPD”“13,698→1,568 环境审计”。</li>
+          <li><strong>产业分析批评：</strong>AInvest 等指出 35% token 省下不等于部署成本下降：模型仍是 594B（NVFP4 需 500GB+ 显存），按 token 收费的供应商每任务 token 收入下降，需要约 1.56× 更多任务才能打平（按其 $1/M 输出价假设）。</li>
+          <li><strong>许可争议：</strong>“Open-source post-training”标题被部分读者指出与“非商用研究许可 + gated 权重”有落差；Base Labs 回应式说明：公开的是完整配方、环境与审计，权重仅给研究用途。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      <strong>反馈总览：</strong>闭源专用模型更容易获得大规模讨论，但讨论往往集中在价格/准入而非技术细节；开放后训练模型在 HN 上几乎静音，说明“配方开源”还没有转化为可复现的社区体验——Hydra 需要多卡 FP8 推理与检索 key，Nibbling 需要 500GB+ 显存并申请非商用权重。接下来真正值得盯的是是否有第三方独立复现 Hydra 的 Vals 分数、以及 Nibbling 的非商用权重是否会被社区复现/ distill 到小模型。
+    </div>
+  </section>
+
+  <!-- ================= CLOSED ================= -->
+  <section class="section" id="closed">
+    <div class="section-head reveal">
+      <div class="section-num">09 / CLOSED</div>
+      <div>
+        <div class="eyebrow">where to try closed models · pricing · eligibility</div>
+        <h2>闭源怎么体验：Decision 2 有免费层，Titanium 只接受邀</h2>
+        <p class="sub">12-16 闭源侧只有两条专用模型，没有新通用 LLM 旗舰。Gemini Decision 2 入口开放且价格清晰；Gemini Titanium 通过 Fairwind Beacon 严格审核，普通用户无法自助开通。下面列出可验证的官方入口、价格、免费层与限制。</p>
+      </div>
+    </div>
+
+    <div class="channel-grid">
+      <div class="channel-card reveal">
+        <h4>Gemini Decision 2 — 开发者</h4>
+        <p>官方入口：<a href="https://aistudio.google.com/docs/models/gemini-decision-2" target="_blank" rel="noopener">Google AI Studio</a>（含 Decisions Playground 与示例应用）、Gemini API <code>v1beta</code>（模型 ID <code>gemini-decision-2</code>）、<a href="https://docs.cloud.google.com/gemini/platform/models/gemini/decision" target="_blank" rel="noopener">Google Cloud 文档</a>。</p>
+        <div class="price">$0.10 / 1M 输入 · 输出 $0</div>
+        <div class="meta">AI Studio 有免费层（报道约 200 RPM / 50K TPM / 10K RPD）；共享输入只计费一次；每请求最多 1,000 题；无 Batch API、无上下文缓存、无 Priority/Flex（Developer API）；Cloud 预览非全球 $0.11/M。</div>
+      </div>
+      <div class="channel-card reveal">
+        <h4>Gemini Decision 2 — 企业与第三方</h4>
+        <p>企业：Gemini for business 公测（通过 Google Cloud 的 Gemini Decisions API）。第三方框架：OpenRouter、LangChain、Vercel、LiteLLM、Pydantic AI、Pipecat、LiveKit、OpenCode，以及 google-genai Python/JS SDK 与 REST。</p>
+        <div class="price">按官方 token 价计费</div>
+        <div class="meta">代码示例：<code>client.decisions.create(model="gemini-decision-2", input=[...], questions={...})</code>；支持文本/图像/音频/视频/PDF；不支持 function calling、GenerateContent、思考或 structured output。第三方路由可能加价或地区受限。</div>
+      </div>
+      <div class="channel-card reveal">
+        <h4>Gemini Titanium — 受邀机构</h4>
+        <p>唯一入口：<strong>Fairwind Beacon</strong>（Fairwind 可信防御者计划的新严格层）。覆盖关键基础设施运营方、盟友政府、授权红队/安全研究提供方；通过 Google Cloud 客户团队或 Fairwind Program 申请。</p>
+        <div class="price">$6 / 1M 输入 · $30 / 1M 输出</div>
+        <div class="meta">交付：Gemini for business API + CodeMender（未来数周）；Wiz Red Agent 与 Scan for Good 有限接入；已测试伙伴：CrowdStrike、Palo Alto Networks、SentinelOne、Zscaler、Fortinet、Menlo Security、Snowflake、Armadin、Chainguard。普通开发者无自助入口。</div>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal" style="margin-top:14px">
+      <table>
+        <thead><tr><th>模型</th><th>官方入口</th><th>价格 / 免费层</th><th>可用性与注意</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Gemini Decision 2</strong><br><span class="mini-tag">12-16 05:00 UTC+8</span></td>
+            <td>AI Studio；Gemini API v1beta；Gemini for business / Google Cloud 预览；OpenRouter / LangChain / Vercel / LiteLLM / Pydantic AI / Pipecat / LiveKit / OpenCode</td>
+            <td>$0.10/M 输入、$0 输出；AI Studio 免费层；Cloud 预览全球 $0.10/M、非全球 $0.11/M</td>
+            <td>全球多数地区（以 AI Studio/Cloud 可用性为准）；256K 上下文；旧版阈值需重校准；不含生成/工具调用；HN 吐槽相对 Jev/GLiDE 偏贵</td>
+          </tr>
+          <tr>
+            <td><strong>Gemini Titanium</strong><br><span class="mini-tag">12-17 00:00 UTC+8 边界</span></td>
+            <td>Fairwind Beacon（Google Cloud / Gemini for business API）；CodeMender（即将）；Wiz Red Agent / Scan for Good</td>
+            <td>$6/M 输入、$30/M 输出；无免费层、无自助购买</td>
+            <td>仅审核通过的关键基础设施、盟友政府、授权红队/安全研究；不是主流 Gemini；上下文未披露；安全控制可配置，核心 CBRN/反蒸馏防护保留</td>
+          </tr>
+          <tr>
+            <td><strong>Lyria 4</strong><br><span class="mini-tag">非 LLM · 音乐</span></td>
+            <td>Flow Music；Gemini API；AI Studio；Gemini App（Ultra 订阅）；YouTube Dream Track</td>
+            <td>Gemini API 付费层 $0.10/请求（媒体报道）；App/Flow 按订阅</td>
+            <td>5 分钟 48kHz、时间戳歌曲规划、分轨/段落编辑、6 语言歌词翻译；所有输出带 SynthID；不计入 LLM 日报模型数</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">闭源日报结论：12-16 没有新的闭源通用基座；Gemini Decision 2 是上一代决策模型的正经升级，Gemini Titanium 是专用安全能力的受邀发布。OpenAI 当天是 GPT-6.3 Astra 的持续发酵与技术/安全研究（Beal 猜想、GPT-6 Cyber NGINX 漏洞研究）、Anthropic 是 43,000 agents 内部数据与产品更新、Meta 是 Muse Windows 应用，均无新模型；xAI 无发布。</p>
+  </section>
+
+  <!-- ================= DEPLOY ================= -->
+  <section class="section" id="deploy">
+    <div class="section-head reveal">
+      <div class="section-num">10 / RUNTIME</div>
+      <div>
+        <div class="eyebrow">generic runtime requirements · weights · memory tiers · commands</div>
+        <h2>开源怎么玩：权重、显存门槛、运行时与最小命令</h2>
+        <p class="sub">下面只写通用的硬件/运行时要求，不针对任何具体设备做可行性判断。两条开放权重都继承了大基座的部署门槛：Hydra 是 321B FP8-GPTQ，需要多 GPU 推理；Nibbling 是 594B/17B 级 Inkling 2 Small 后训练，基座 NVFP4 官方要求 500GB+ 显存、MXFP8 要求 800GB+ 显存，且权重为非商用 gated。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h4>Hydra 1 Flash：FP8-GPTQ 权重 + Rust harness</h4>
+      <div class="table-wrap" style="border:0;background:none;margin-top:8px">
+        <table class="env-table" style="min-width:860px">
+          <thead><tr><th>项目</th><th>要求 / 数值</th><th>解释</th></tr></thead>
+          <tbody>
+            <tr><td>权重格式</td><td><strong>FP8-GPTQ 合并权重</strong>（BF16 / F8_E4M3 / F32 张量）</td><td>321B 参数、288 专家 / 层、每 token 激活 8 个；按 1 byte/参数粗算约 321GB，嵌入/头/norm 等保留 BF16/F32 会略高；官方未给精确文件体积</td></tr>
+            <tr><td>硬件（通用估算）</td><td>多 GPU，建议 4×H200 141GB（564GB）或 8×H100 80GB（640GB）级别以上</td><td>这是按“权重约 321GB + KV/激活/框架余量”的估算，<strong>非官方最低配置</strong>；实际取决于上下文长度、并发与 EP/TP 切分；模型卡没有给出最低显存数字</td></tr>
+            <tr><td>上下文</td><td>harness 默认 262,144 tokens / 输出上限 32,768</td><td>约 150K 估算 prompt token 时压缩；基座 GLM-5.3-Flash 原生 1M 上下文，自建服务可抬高 <code>--context-window</code>，但显存随之增加</td></tr>
+            <tr><td>推理引擎</td><td>vLLM 或 SGLang 等 OpenAI 兼容 Chat Completions 服务</td><td>模型卡明确说可把 FP8-GPTQ 权重挂到 vLLM/SGLang，再让 Hydra CLI 指向自建端点；社区未有官方校验过的启动参数/版本矩阵，需按 GLM-5.3-Flash 的 vLLM/SGLang 支持与 FP8/EP 配置验证</td></tr>
+            <tr><td>Harness</td><td>Rust 1.95+（macOS / Linux）；<code>hydra-harness</code> Apache 2.0</td><td>原生 CLI 会跑 Bash / 读写文件 / 执行 JS Code Mode；<code>--allow-shell</code> 继承执行权限，官方建议在 Docker 或一次性隔离环境运行</td></tr>
+            <tr><td>检索与 API</td><td>默认需 <code>PERPLEXITY_API_KEY</code>（Orchestrator 推理 + Search/Context）；可换 OpenAI / OpenRouter / 自建端点</td><td>web 检索默认走 Perplexity Search/Context，与推理 provider 独立；<code>--no-search</code> 可关闭；没有浏览器自动化；JS 沙盒运行在子进程（QuickJS）</td></tr>
+            <tr><td>多模态</td><td>基座为原生多模态（文本/图像/视频）；Hydra 研究任务以文本/网页为主</td><td>图像观察需要 vision-capable 模型；harness 支持读取 png/jpeg 附件</td></tr>
+            <tr><td>许可证</td><td>权重 MIT；harness Apache 2.0</td><td>可商用/修改/再分发（保留许可与版权声明）；基座 GLM-5.3-Flash 为 MIT；未看到官方 hosted 定价</td></tr>
+            <tr><td>最小命令</td><td><code>cargo install --locked --git https://github.com/perplexityai/hydra.git hydra-harness</code><br><code>export PERPLEXITY_API_KEY=...</code><br><code>hydra chat --model perplexity/hydra-1-flash --peers 4 --allow-shell</code></td><td>自建端点：<code>hydra chat --provider custom --base-url http://&lt;host&gt;:8000/v1 --model "$LOCAL_MODEL" --context-window 32768 --no-search</code>；<code>--peers 4</code> 包含协调者，每个 peer 独立 step 预算</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>Nibbling / Inkling 2 Small：594B 级权重与量化档位</h4>
+      <div class="table-wrap" style="border:0;background:none;margin-top:8px">
+        <table class="env-table" style="min-width:860px">
+          <thead><tr><th>项目</th><th>要求 / 数值</th><th>解释</th></tr></thead>
+          <tbody>
+            <tr><td>参数结构</td><td>594B 总参 / 17B 激活 MoE；48 层；384 路由专家 top-8</td><td>Inkling 2 Small 架构与 tokenizer 在 Nibbling 中不变；原生多模态（文本 + 图像），20×20 patch、2×2 pooling 的 292M 视觉塔</td></tr>
+            <tr><td>基座显存门槛</td><td><strong>NVFP4：≥500GB VRAM</strong>（2×B300 或 4×H200）<br><strong>MXFP8：≥800GB VRAM</strong>（4×B300 或 8×H200）</td><td>来自 Inkling 2 Small 官方模型卡；Nibbling 模型卡未列最低硬件。Nibbling 仓库 safetensors 含 BF16 / F8_E4M3 / F32 / U8 张量，不能直接假设比基座更省显存</td></tr>
+            <tr><td>上下文</td><td>262,144 tokens（带压缩）；基座 1M</td><td>Nibbling 训练/评估上下文为 256K 并带压缩；MOPD 最大 lag 16；不是 1M 长上下文的无损替代</td></tr>
+            <tr><td>推理框架</td><td>SGLang（原生 Inkling 2 适配器，Nibbling chat template 对齐）；vLLM / TokenSpeed 等基座支持路径需验证</td><td>官方说明 chat template 与 SGLang 原生 Inkling 2 adapter 一致，并刻意不同于 Thinking Machines 原始 tool-call 格式；建议优先 SGLang</td></tr>
+            <tr><td>reasoning effort</td><td>low / medium / high / xhigh（科学/视觉另有 minimal）</td><td>输出 token 与分数随 effort 变化；Nibbling 的优势主要在“同分数更少 token”，不是低 effort 一定更强</td></tr>
+            <tr><td>权重访问</td><td>HF <code>baselabs/nibbling</code>，<strong>gated 申请</strong>；非商用研究许可</td><td>禁止商用、托管服务、生产负载与再分发；基座 Inkling 2 Small 为 Apache 2.0，可用于复现配方，但 Nibbling 权重本身不是 OSI 开源</td></tr>
+            <tr><td>训练配方依赖</td><td>Baseten 产品栈：Training Jobs / Workstations、RL Rollouts、BDN、Sandboxes；最多 400 B200</td><td>配方高度依赖异步训推分离、权重差分发与 microVM 沙盒；自建同等规模 RL 基础设施成本很高；环境数据集公开</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px" id="memLab">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动实验：权重体积 vs 官方显存门槛</h4>
+          <p class="lab-sub">切换模型看参数 × 字节数的理论权重大小，以及官方给出的最低显存口径（如有）。理论权重仅按主参数估算，不含视觉塔、KV cache、激活、框架与量化 scale 开销；请以官方模型卡和实际引擎压测为准。</p>
+        </div>
+      </div>
+      <div class="mem-lab">
+        <div class="mem-chips" id="memChips">
+          <button class="mem-chip active" id="memHydra" type="button">Hydra 1 Flash · FP8-GPTQ</button>
+          <button class="mem-chip" id="memHydraBF16" type="button">321B 若 BF16（理论换算）</button>
+          <button class="mem-chip" id="memInkNVFP4" type="button">Inkling 2 Small · NVFP4</button>
+          <button class="mem-chip" id="memInkMXFP8" type="button">Inkling 2 Small · MXFP8</button>
+        </div>
+        <div class="mem-body">
+          <div class="mem-bars">
+            <div class="mem-bar-row mem-row-4"><div class="mem-bar-label">理论权重（按位宽）</div><div class="mem-bar-track"><i id="memWBar" class="w" style="width:0%"></i></div><div class="mem-bar-val" id="memWeights">≈321 GB</div></div>
+            <div class="mem-bar-row mem-row-4"><div class="mem-bar-label">官方最低显存（如有）</div><div class="mem-bar-track"><i id="memOBar" class="o" style="width:0%"></i></div><div class="mem-bar-val" id="memOfficial">未公布</div></div>
+          </div>
+          <div class="lab-stats">
+            <div><span>模型</span><b id="memName">Hydra 1 Flash</b></div>
+            <div><span>参数</span><b id="memParams">321B</b></div>
+            <div><span>格式</span><b id="memFormat">FP8-GPTQ</b></div>
+            <div><span>上下文</span><b id="memCtx">262K（基座 1M）</b></div>
+            <div><span>许可</span><b id="memLicense">MIT</b></div>
+          </div>
+        </div>
+        <div class="lab-readout" id="memReadout">
+          <div class="t">Hydra 1 Flash · 321B · FP8-GPTQ</div>
+          <div class="b">理论权重约 321GB（321B × 1 byte），实际文件因嵌入/头/norm 保留 BF16/F32 略高；官方未给最低显存，通用工程估算需 4×H200 141GB 或 8×H100 80GB 级多卡，具体取决于上下文、并发与 EP/TP 切分。</div>
+        </div>
+      </div>
+      <p class="figcap">理论权重算法：参数 × 每参数字节数（NVFP4 0.5B、FP8/MXFP8 1B、BF16 2B）。Inkling 2 Small 官方显存门槛：NVFP4 ≥500GB VRAM（2×B300 或 4×H200）、MXFP8 ≥800GB VRAM（4×B300 或 8×H200）；这些标注包含权重之外的 KV/激活/框架余量。Nibbling 未列最低硬件。</p>
+    </div>
+
+    <div class="callout reveal">
+      <strong>通用选择建议：</strong>如果目标是复现多智能体研究或低成本长文研究，Hydra 的代码/配方最完整，但先确认有 4×H200 级多卡或可用 OpenAI 兼容端点 + 检索 key；如果目标是研究 token 效率与 RL 环境设计，Nibbling 的 13,698→1,568 审计、三教师拆分与 MOPD 超参是更可借鉴的部分，权重只适合非商业研究；如果只是要用决策能力，Gemini Decision 2 的 AI Studio 免费层比自托管 321B/594B 现实得多。
+    </div>
+  </section>
+
+  <!-- ================= INSIGHTS ================= -->
+  <section class="section" id="insights">
+    <div class="section-head reveal">
+      <div class="section-num">11 / INSIGHTS</div>
+      <div>
+        <div class="eyebrow">what actually changed</div>
+        <h2>七条能带走的判断</h2>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <ol class="insight-list">
+        <li><strong>12-16 是“后训练日”，不是新基座日。</strong>两条开放权重都是已有基座的后训练：Hydra 冻结 GLM-5.3-Flash 只训 rank-32 LoRA，Nibbling 从 Inkling 2 Small 做 RL 教师 + MOPD。新通用 LLM 基座 0 条、新预训练基座 0 条；被当成新模型的 Qwen3.8-Flash-Next 实为 8 月旧权重。</li>
+        <li><strong>小适配器也能改变系统行为，但前提是奖励设计够硬。</strong>Hydra 的 rank-32 LoRA 学会了分工、先写 JS 批量检索、压缩上下文和按关键路径并行；关键不是 LoRA 秩有多高，而是奖励同时计价 token、工具、关键路径延迟，以及把压缩摘要做成虚拟工具结果这种 harness 级设计。</li>
+        <li><strong>RL 污染是必须审计的一等风险。</strong>Hydra 的 InfoSeek 公开答案键让 raw BrowseComp-300 冲到 99.0%，但 72.7% rollout 被标记、strict-clean 只有 26.7%。任何拿 RL 提升 benchmark 的发布，都应先公布 contaminated/clean 双口径与反作弊措施；没有无偏指标时不要只报 raw 分。</li>
+        <li><strong>决策模型的竞争从“分数”转向“成本 × 延迟 × 校准 × 模态”。</strong>Gemini Decision 2 与 GLiDE v1.3 未取整只差 0.51 分，但成本差 2.4×、延迟差 2.85×；Gemini 的原生音视频/PDF 与 256K 是硬差异，GLiDE 的文档与对称性更高。生产上按任务路由多个决策模型是理性选择，而不是选“榜一”。</li>
+        <li><strong>概率范围变化会静默破坏阈值系统。</strong>Decision 1 裁剪到 [0.01, 0.99]，Decision 2 用完整 [0, 1]，旧阈值 ≥0.99 在 v1 永不触发、在 v2 触发；score confidence 也变为 spread-aware。升级模型 ID 前必须重放标注集并重设阈值，否则升级日会静默改变升级率与误报率。</li>
+        <li><strong>效率后训练的真实收益是 token，不是模型更小。</strong>Nibbling 在训练域内 62.0→74.0 且少 40% token，但 OOD 是 5 胜 10 负，效率保留、精度大多消失；594B 仍需 500GB+ 显存，非商用许可限制落地。它证明“公开配方”可行，也提醒不要把效率宣称读成“全面更强”。</li>
+        <li><strong>网安模型的核心矛盾是“强能力 vs 可及/可验”。</strong>Titanium 的 92.2%/99.2%/140 漏洞数据很亮眼，但全部是第一方或伙伴自报，且锁在最严受邀层；HN 用“unobtainium”概括。对多数团队，真正可跟进的是它公开的训练/评测方法论，以及 Wiz/Mandiant 之后的独立复盘，而不是期待短期自助接入。</li>
+      </ol>
+    </div>
+
+    <div class="callout good reveal">
+      <strong>如果只记一件事：</strong>12-16 展示了三条正在分叉的路线——开放侧用“冻结大基座 + 小适配器 + 可复现环境/奖励”做后训练（Hydra、Nibbling），闭源侧把模型拆成“一次前向的概率层”（Decision 2）和“受邀制的高风险专用层”（Titanium）。前者拼的是工程配方与审计透明度，后者拼的是入口、价格与合规边界；两边的共同点都是：先分清自报与独立评测，再谈选型。
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="section" id="sources">
+    <div class="section-head reveal">
+      <div class="section-num">12 / SOURCES</div>
+      <div>
+        <div class="eyebrow">official · independent · community · date audit</div>
+        <h2>来源与事实核查</h2>
+        <p class="sub">官方数字、独立测试、社区讨论分开标注；厂商自报在正文保留前缀。日期按官方博客/模型卡/文档时间与 UTC+8 对照审计，跨时区条目在审计表逐条注明。</p>
+      </div>
+    </div>
+
+    <div class="sources-grid">
+      <div class="card flat reveal">
+        <h4>官方 / 一手</h4>
+        <ul class="source-list">
+          <li><a href="https://www.perplexity.ai/hub/blog/hydra-multi-agent-rl-for-research" target="_blank" rel="noopener">Perplexity — Hydra: Scaling multi-agent reinforcement learning for research</a>（2026-12-16）</li>
+          <li><a href="https://huggingface.co/perplexity-ai/hydra-1-flash" target="_blank" rel="noopener">HF — perplexity-ai/hydra-1-flash</a>（模型卡；MIT；FP8-GPTQ；321B MoE）</li>
+          <li><a href="https://github.com/perplexityai/hydra" target="_blank" rel="noopener">GitHub — perplexityai/hydra</a>（Apache 2.0 Rust harness、docs/GUIDE.md、Docker）</li>
+          <li><a href="https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf" target="_blank" rel="noopener">技术报告 PDF — Hydra: Scaling Multi-Agent Reinforcement Learning for Research</a></li>
+          <li><a href="https://www.baseten.co/blog/nibbling-open-source-post-training-of-inkling-2-small/" target="_blank" rel="noopener">Baseten — Nibbling: Open-source post-training of Inkling 2 Small</a>（博客 datePublished 2026-12-15T22:22Z）</li>
+          <li><a href="https://labs.baseten.co/articles/nibbling-open-source-post-training" target="_blank" rel="noopener">Base Labs 技术报告 — Nibbling</a>（环境审计、Table 2/3、基础设施、非商用许可）</li>
+          <li><a href="https://huggingface.co/baselabs/nibbling" target="_blank" rel="noopener">HF — baselabs/nibbling</a>（gated；非商用研究许可）；<a href="https://huggingface.co/datasets/baselabs/nibbling-environments" target="_blank" rel="noopener">nibbling-environments</a></li>
+          <li><a href="https://thinkingmachines.ai/model-card/inkling-2-small/" target="_blank" rel="noopener">Thinking Machines — Inkling 2 Small Model Card</a>（NVFP4 ≥500GB / MXFP8 ≥800GB；1M 上下文；Apache 2.0）</li>
+          <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">Google — Gemini Decision 2: A frontier decision model</a>（datePublished 2026-12-15T21:00Z）</li>
+          <li><a href="https://aistudio.google.com/docs/models/gemini-decision-2" target="_blank" rel="noopener">Google AI Studio — Gemini Decision 2 docs</a>（Decisions API v1beta、定价、概率范围迁移）</li>
+          <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener">Google — Advancing frontier cyber defense with Gemini Titanium</a>（datePublished 2026-12-16T16:00Z）</li>
+          <li><a href="https://z.ai/blog/glm-5.3-flash" target="_blank" rel="noopener">Z.ai — GLM-5.3-Flash</a>（2026-08-26；320B/18B、45 层、KDA+DSA、1M 上下文）</li>
+          <li><a href="https://www.alibabacloud.com/blog/qwen3-8-flash-next-a-new-architecture-towards-ultimate-cost-efficiency_603501" target="_blank" rel="noopener">Alibaba Cloud — Qwen3.8-Flash-Next</a>（页面日期 2026-08-27，用于日期纠错）</li>
+        </ul>
+      </div>
+
+      <div class="card flat reveal">
+        <h4>独立评测 / 分析</h4>
+        <ul class="source-list">
+          <li><a href="https://artificialanalysis.ai/models/decision-index" target="_blank" rel="noopener">Artificial Analysis — Decision Index v2.1</a>（78.63 vs 79.14；成本、延迟、Brier、分项；2026-12-16 读取）</li>
+          <li><a href="https://www.vals.ai/benchmarks/legal_research_bench_v2" target="_blank" rel="noopener">Vals AI — Legal Research Bench v2</a>（Hydra 55.77% / $0.09；GLM-5.3-Flash 47.60% / $0.23）</li>
+          <li><a href="https://tldr.tech/blog/gemini-decision-2" target="_blank" rel="noopener">TLDR — Gemini Decision 2 early-access review</a>（Nate Meyvis，2026-12-15；4 套件赢 2；音频/噪声/闪卡）</li>
+          <li><a href="https://thenewstack.io/gemini-decision-2-model-leaderboard/" target="_blank" rel="noopener">The New Stack — Gemini Decision 2 glides to joint first</a>（AA 未取整、成本对比）</li>
+          <li><a href="https://thenewstack.io/gemini-titanium-cybersecurity-model/" target="_blank" rel="noopener">The New Stack — Gemini Titanium 48h / 100+ zero-days</a>；<a href="https://www.zdnet.com/innovation/google-gemini-titanium-model-cybersecurity/" target="_blank" rel="noopener">ZDNET</a>；<a href="https://9to5google.com/2026/12/16/gemini-titanium/" target="_blank" rel="noopener">9to5Google</a>；<a href="https://venturebeat.com/security/google-unveils-gemini-titanium-a-cybersecurity-ai-model-that-found-more-than-100-critical-vulnerabilities-in-48-hours" target="_blank" rel="noopener">VentureBeat</a></li>
+          <li><a href="https://unite.ai/" target="_blank" rel="noopener">Unite.AI / DailyArtifact — Perplexity releases open-weight Hydra</a>（2026-12-16T17:44Z）；<a href="https://huggingnews.com/ai/perplexity-releases-hydra-1-flash-no-1-open-weight-legal-research-model-0a3be989" target="_blank" rel="noopener">HuggingNews</a>（12-16 12:12 EST）</li>
+          <li><a href="https://thenewstack.io/aws-strands-decider-v2/" target="_blank" rel="noopener">The New Stack — AWS Strands Decider v2</a>（2026-11-23，仅作决策模型基线）；<a href="https://www.marktechpost.com/2026/12/15/base-labs-nibbling-inkling-2-small-post-trained-model/" target="_blank" rel="noopener">MarkTechPost — Nibbling</a>（12-15）</li>
+          <li><a href="https://www.ainvest.com/news/basetens-research-arm-taught-a-594-billion-parameter-model-to-talk-less-investors-should-hear-a-price-cut-2612/" target="_blank" rel="noopener">AInvest — Nibbling token 经济分析</a>（594B 部署门槛与按 token 收费影响）</li>
+          <li><a href="https://huggingnews.com/ai/perplexitys-hydra-1-flash-matches-claude-opus-55-performance-at-15-the-c-d3d1835a" target="_blank" rel="noopener">HuggingNews — Hydra held-out reward 29.8%→63.6%</a>；<a href="https://www.perplexity.ai/hub/blog/hydra-multi-agent-rl-for-research" target="_blank" rel="noopener">官方博客</a></li>
+        </ul>
+      </div>
+
+      <div class="card flat reveal">
+        <h4>社区 / 媒体 / 日期核查</h4>
+        <ul class="source-list">
+          <li><a href="https://news.ycombinator.com/item?id=50911482" target="_blank" rel="noopener">Hacker News — Gemini Decision 2</a>（592 分 / 174 评论；12-16 抓取）</li>
+          <li><a href="https://news.ycombinator.com/item?id=50921547" target="_blank" rel="noopener">Hacker News — Gemini Titanium</a>（442 分 / 210 评论；12-16 抓取）</li>
+          <li><a href="https://news.ycombinator.com/item?id=50920651" target="_blank" rel="noopener">Hacker News — Nibbling</a>（2 分 / 0 评论）；Algolia 检索 Hydra 无专门帖</li>
+          <li><a href="https://www.beevr.ai/blog/ai-model-releases-december-2026" target="_blank" rel="noopener">BeevR — AI model releases December 2026</a>（12-16 更新：12-15 Gemini Decision 2 / Nemotron 3.5 Decision / Lyria 4；12-16 未列新通用模型）</li>
+          <li><a href="https://aitoolsrecap.com/Blog/ai-news-december-16-2026" target="_blank" rel="noopener">AIToolsRecap — AI News 16 December 2026</a>；<a href="https://ai0.news/posts/2026-12-16-daily-digest/" target="_blank" rel="noopener">ai0.news 12-16 digest</a>；<a href="https://pondero.ai/news/2026-12-16-daily-brief/" target="_blank" rel="noopener">Pondero 12-16 brief</a>；<a href="https://atlasnote.ai/en/brief/2026-12-16-daily" target="_blank" rel="noopener">Atlasnote 12-16</a></li>
+          <li><a href="https://thenewstack.io/aws-strands-decider-v2/" target="_blank" rel="noopener">Strands Decider v2</a> 2026-11-23；<a href="https://cryptobriefing.com/nace-ai-drex-max-v2-decision-index/" target="_blank" rel="noopener">Drex Max v2</a> 2026-12-11；<a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-microsoft-decision-1-1-build-faster-more-efficient-ai-applications-w/4573877" target="_blank" rel="noopener">Microsoft-Decision-1.1</a> 2026-11-17（均作基线，不是 12-16 首发）</li>
+          <li><a href="https://www.infoq.cn/article/1tifluuQ7KWJxlm9WEqs" target="_blank" rel="noopener">InfoQ — Amazon Ergo</a>（12-16 报道，实际 re:Invent 12-01/02）；<a href="https://itbrief.in/story/nvidia-unveils-open-ai-models-for-agents-robots-climate" target="_blank" rel="noopener">IT Brief — NVIDIA NeurIPS open models</a>（12-16 报道，实际 12-07/08）</li>
+          <li><a href="https://openrouter.ai/qwen/qwen3.8-flash-next" target="_blank" rel="noopener">OpenRouter — Qwen3.8 Flash Next listing</a>（12-15 补列；官方博客日期 2026-08-27）</li>
+        </ul>
+      </div>
+
+      <div class="card flat reveal">
+        <h4>核查说明与清理记录</h4>
+        <ul class="source-list">
+          <li><strong>日期口径：</strong>Gemini Decision 2 官方博客 <code>datePublished 2026-12-15T21:00:00+00:00</code> = 北京 12-16 05:00；Baseten Nibbling 博客 <code>2026-12-15T22:22:33+00:00</code> = 北京 12-16 06:22；Hydra 官方公告日 12-16（美西，UTC+8 约 12-17 01:12）；Titanium 官方 <code>2026-12-16T16:00:00+00:00</code> = 北京 12-17 00:00。12-15 日报快照早于 Decision 2 与 Nibbling，因此这两条归入 12-16。</li>
+          <li><strong>“79 并列第一”：</strong>Google 口径四舍五入到整数；AA 未取整 GLiDE 79.14 vs Gemini 78.63，Gemini 列第 2/34。本文同时保留两种写法并说明差异。</li>
+          <li><strong>Hydra 数字：</strong>Vals AI 的 55.77% / 63.52% 为外部 harness；WANDR、延迟 97→69.3 分钟、K=8/16 均为官方/模型化口径；InfoSeek 污染与 strict-clean 26.7% 来自官方审计；模型卡未给最低显存，本文多卡估算是按 FP8 权重与通用余量推导，不写成官方要求。</li>
+          <li><strong>Nibbling 数字：</strong>Table 3 为官方报告原文转写；15 项 OOD 胜负按 Table 3 逐项比较（5 胜 10 负）；“输出约 −35%”取官方汇总口径，逐项 token 降幅约 30–50%；权重许可明确为非商用研究许可，非 OSI 开源。</li>
+          <li><strong>Titanium 数字：</strong>全部来自 Google 博客与合作伙伴反馈，无独立复现；48 小时 100+ 零日未披露总候选与误报率；本文未将任何 Titanium 指标写成独立事实。</li>
+          <li><strong>环境措辞清理：</strong>对仓库全部历史页面（index.html、timeline.html、README.md、2026-12-04 至 2026-12-15 日报）做了与特定设备规格、具体运行环境相关的关键词扫描，未发现任何针对某一设备或环境的分析或可行性描述，因此无需删除历史文字；历史页面中出现的“自托管/私有化部署”均为通用运行时建议，予以保留。本期所有硬件档位均为通用估算，不涉及任何具体设备可行性判断。</li>
+          <li><strong>未证实/不在范围：</strong>Anthropic “Fable Next” 仅为 12-16 盘前传闻，无官方来源；Lyria 4 为音乐生成模型，非 LLM；Qwen3.8-Flash-Next、Amazon Ergo、NVIDIA NeurIPS 批次、GPT-6.3 Astra、DeepSeek 1214、Sakana Code 等均已在审计表标注真实日期。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>LLM 雷达 · 2026-12-16 · 公开信息整理，不构成采购 / 投资 / 安全建议。</div>
+      <div class="footer-meta">single-file HTML · no CDN · 2026-12-17 03:00 UTC+8</div>
+    </div>
+  </footer>
+
+</main>

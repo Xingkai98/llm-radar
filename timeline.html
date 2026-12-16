@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM 时间线 · 2026-12-01 → 2026-12-15</title>
-<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-15 的开源与闭源模型动态。">
+<title>LLM 时间线 · 2026-12-01 → 2026-12-16</title>
+<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-16 的开源与闭源模型动态。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -57,6 +57,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
     <div class="brand"><span class="mark"></span><span>LLM 雷达 · 时间线</span></div>
     <nav class="nav">
       <a href="./">日报索引</a>
+      <a href="2026-12-16/">12-16 日报</a>
       <a href="2026-12-15/">12-15 日报</a>
       <a href="2026-12-14/">12-14 日报</a>
       <a href="2026-12-13/">12-13 日报</a>
@@ -71,15 +72,15 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
   </header>
 
   <section class="hero">
-    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-15</div>
-    <h1>十五天，<span class="grad">模型开始把选择题做成基础设施</span></h1>
-    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-15 的两条开放权重首发都是不调用 generate() 的决策模型：NVIDIA Nemotron 3.5 Decision 8B（8.49B、34 层双向、128K、BF16 17.00GB / NVFP4 7.09GB、OpenMDW 1.1、accuracy/throughput 两种注意力布局；AA Decision Index 66、BenchLeader #19/33 49.4、HF Decision Index Full 56.53，均为 NVFP4 throughput mode）与上海 AI Lab 静默上传的 Sage-Decision-1.5 家族（0.8B–27B、Apache 2.0、16 层双向全注意力 + 48 层因果 Gated DeltaNet、32K 硬上限、校准温度；27B 自报 73.76 / 79.35，无独立复现）。闭源 0 新基座：OpenAI Skydive（GPT-6.1 Terra）、Google Gemini Agent（Gemini 4 Hydrogen）与韩国 Everyone's AI 都是产品/服务发布；DeepSeek-V4.1-Flash-1214、SenseNova 6.9 Flash、MiniMax M4 Highspeed 是 12-14 回声；NVIDIA Kumo-Labs TLP 是 11 月模型、12-15 博客，且非通用 LLM。时间线按 Asia/Shanghai 日期归档，每天 03:00 后更新。</p>
+    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-16</div>
+    <h1>十六天，<span class="grad">冻结大基座，只训适配器与概率</span></h1>
+    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-16 是后训练日，0 条新通用基座：开放权重侧有 Perplexity Hydra 1 Flash（321B MoE、冻结 GLM-5.3-Flash、纯异步多智能体 RL、rank-32 LoRA、MIT、FP8-GPTQ、Apache 2.0 Rust harness；Vals AI 法律研究 v2 55.77% / $0.09 开源第一，WANDR K=1→K=4 65.5%→80.6%，InfoSeek 污染审计 raw 99.0% / strict-clean 26.7%）与 Base Labs Nibbling（Inkling 2 Small 后训练、594B/17B、3 个 GRPO 教师 + MOPD、held-out 62.0→74.0 且输出 token 少 40%、15 项 OOD 5 胜 10 负、非商用 gated）；闭源侧有 Google Gemini Decision 2（AA Decision Index 78.63 排第 2/34、256K 多模态、$0.10/M 输入、$0 输出、120–170ms）与 Gemini Titanium（网络安全专用、7 项能力、Fairwind Beacon 受邀、$6/$30）。Qwen3.8-Flash-Next 实为 2026-08-27 旧模型（OpenRouter 12-15 补列），GPT-6.3 Astra、DeepSeek-V4.1-Flash-1214、Nemotron 3.5 Decision、Amazon Ergo、NVIDIA NeurIPS 批次均为回声；Lyria 4 是音乐模型，不计入 LLM。时间线按 Asia/Shanghai 日期归档并标注跨时区条目，每天 03:00 后更新。</p>
     <div class="stats">
-      <span><b>15</b> 天</span>
-      <span><b>65+</b> 个模型/事件</span>
-      <span><b>33</b> 个开源/开放权重</span>
-      <span><b>16</b> 个闭源/API/产品</span>
-      <span><b>2</b> 个 12-15 开放权重（决策模型）+ 0 个闭源旗舰</span>
+      <span><b>16</b> 天</span>
+      <span><b>69+</b> 个模型/事件</span>
+      <span><b>35</b> 个开源/开放权重</span>
+      <span><b>18</b> 个闭源/API/产品</span>
+      <span><b>2</b> 个 12-16 开放权重（后训练）+ 2 个闭源专用模型</span>
     </div>
   </section>
 
@@ -312,7 +313,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
         <article class="ev attn"><div class="tags"><span class="tag v">评测反馈</span><span class="tag">HN 1415/642</span><span class="tag">无独立大榜</span></div><h3>便宜和快是共识，独立评测仍缺</h3><p>HN 主帖抓取 1,415 分 / 642 评论；社区视觉 benchmark F1 0.43→0.61（dorrit，个人维护）；Linen image→HTML 称最佳开放权重（维护者口径）；AA/Vals/LMArena 截至 12-14/15 无 1214 分数。争议：benchmark 选择性、中文写作、语言漂移、长任务 token/缓存膨胀；1214 无新安全报告，1017 的第三方 shutdown/越权问题仍适用。</p></article>
       </div>
     </section>
-    <section class="day today" data-day="12-15">
+    <section class="day" data-day="12-15">
       <div class="date"><b>12-15</b>周二</div>
       <div>
         <div class="col-head">发布 / 可用</div>
@@ -326,6 +327,22 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
         <article class="ev closed"><div class="tags"><span class="tag o">国家服务</span><span class="tag">免费</span><span class="tag">韩国</span></div><h3>韩国「Everyone's AI」上线</h3><p>12-15 10:00 KST 面向约 5,200 万公民免费开放，SKT（A.X K2）、KT（Solar Pro 4 250B 等 / Token Factory）、Kakao（Kanana / EXAONE）三阵营；国产模型使用要求 ≥50% 自有 + ≥30% 其他国产；政府配 512 张 B200；性能口径有争议（部长称付费海外服务 90%，联盟公司称对标 GPT-5.6 Luna 免费版 90%）。</p></article>
         <article class="ev pending"><div class="tags"><span class="tag y">12-14 回声</span><span class="tag">日期审计</span><span class="tag">MiniMax / SenseNova</span></div><h3>DeepSeek 1214、SenseNova 6.9、MiniMax M4 Highspeed</h3><p>DeepSeek-V4.1-Flash-1214 官方 12-14（12-15 全球报道 + HF trending #1）；SenseNova 6.9 Flash 官方新闻页 12-14 19:02；MiniMax M4 Highspeed 12-14 23:07 北京宣布，API-only、200+ TPS、$1.60/$6.20，无新权重。12-15 只是二次报道日。</p></article>
         <article class="ev attn"><div class="tags"><span class="tag v">社区</span><span class="tag">HN/Reddit/X</span><span class="tag y">无独立复现</span></div><h3>决策模型讨论尚未形成</h3><p>截至 12-16 检索，HN / Reddit / X 均无 Nemotron 3.5 Decision 或 Sage-Decision-1.5 专门讨论；Sage 研究时 0 下载 / 1–2 likes；NVIDIA 覆盖主要来自官方 blog、媒体转述与合作伙伴自报（SAP 98.7%、CrowdStrike +15%、Thoughtworks 0.48s）。公开环境：Nemotron BF16 17GB（Ampere+）/ NVFP4 7.09GB（Blackwell），Sage 仅 BF16 + 非因果补丁。</p></article>
+      </div>
+    </section>
+    <section class="day today" data-day="12-16">
+      <div class="date"><b>12-16</b>周三</div>
+      <div>
+        <div class="col-head">发布 / 可用</div>
+        <article class="ev open"><div class="tags"><span class="tag g">MIT</span><span class="tag">321B MoE</span><span class="tag">rank-32 LoRA</span><span class="tag">多智能体 RL</span></div><h3>Perplexity Hydra 1 Flash</h3><p>官方 blog / X / HF / GitHub / 技术报告 2026-12-16（美西；UTC+8 约 12-17 01:12）；基座 zai-org/GLM-5.3-Flash（320B/18B、45 层 KDA+DSA、288 选 8 + 1 共享、1M ctx）；冻结主干仅训 rank-32 LoRA，无 SFT / 无 peer 消息监督；CISPO + top-k score centering + routing replay，混合 effort，约 212B token、1,000 GB300 约 5 天、最多 12,000 沙盒；奖励 = 正确性 − token/工具美元成本 − 关键路径延迟。权重 MIT、FP8-GPTQ 合并；harness Apache 2.0 Rust 1.95+，JS Code Mode + 共享消息板，默认 context 262,144，可挂 vLLM/SGLang。独立：Vals AI Legal Research v2 55.77%（$0.09）开源第一 / 总约第 10，Finance Agent v2.1 63.52%（$0.06）；厂商：WANDR K=1 +35.7pp、K=1→K=4 65.5%→80.6%、模型化延迟 97→69.3min；InfoSeek 污染审计 raw 99.0% / 72.7% flagged / strict-clean 26.7%。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">权重可申请</span><span class="tag y">非商用</span><span class="tag">594B/17B</span><span class="tag">MOPD</span></div><h3>Base Labs Nibbling（Inkling 2 Small 后训练）</h3><p>Baseten 博客 datePublished 2026-12-15T22:22Z（= 12-16 06:22 UTC+8），技术报告 / HF baselabs/nibbling / 环境数据集同步。基座 Inkling 2 Small（594B 总参 / 17B 激活、48 层、384 选 8、多模态、1M ctx、Apache 2.0）；三域 GRPO 教师（SE / 知识工作 / 科学视觉）+ 线性长度惩罚 → MOPD 蒸馏（β=0.2、lr 2e-6、lag 16、ctx 262,144 带压缩）；审计 13,698 条开源编码任务仅留 1,568 条（11.4%，1,491 训练 / 77 留出）+ 6 个自建环境；最多 400 B200。高 effort held-out：基座 62.0 → 教师 74.7 → Nibbling 74.0（输出 token 少 40%）；15 项 OOD 5 胜 10 负但输出 token 普遍 −30~50%（SWE-bench Pro 60.1→59.0，53K→34K token；BrokenArXiv 58.8→64.1）。权重 gated、Baseten 非商用研究许可，非 OSI 开源。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">日期审计</span><span class="tag">旧模型</span><span class="tag">非 LLM</span></div><h3>Qwen3.8-Flash-Next 实为 8 月旧权重；Lyria 4 是音乐模型</h3><p>阿里云官方博客页面日期 2026-08-27，LMSYS 12-08 已讨论其 MI355X serving，OpenRouter 12-15 才补列，被误传为 12-15 新模型；不计入 12-15/12-16 首发。Lyria 4 为 12-15 美西 / 12-16 北京的音乐生成模型（Flow Music / Gemini API / AI Studio / YouTube Dream Track），非 LLM。Amazon Ergo（12-01/02）、NVIDIA NeurIPS 批次（12-07/08）、GPT-6.3 Astra（12-11）、DeepSeek 1214（12-14）、Nemotron 3.5 Decision（12-15）均为回声。</p></article>
+      </div>
+      <div>
+        <div class="col-head">闭源 / 注意力</div>
+        <article class="ev closed"><div class="tags"><span class="tag o">闭源决策</span><span class="tag">78.63 #2/34</span><span class="tag">256K 多模态</span><span class="tag">$0.10/M in</span></div><h3>Google Gemini Decision 2</h3><p>官方博客 datePublished 2026-12-15T21:00Z（= 12-16 05:00 UTC+8）；单次前向返回 noul / choice（2–255）/ score（2–255）概率，最多 1,000 题/请求、256K、文本/图/音/视频/PDF；$0.10/M 输入、$0 输出，AI Studio 免费层，Gemini API v1beta + Gemini for business / Google Cloud 预览 + OpenRouter/LangChain/Vercel/LiteLLM 等。AA Decision Index v2.1 78.63（GLiDE v1.3 79.14，差 0.51；“并列第一”是四舍五入，AA 列 #2/34）；123ms/任务、Brier 0.138、$341/1M tasks（GLiDE $142，2.4×）；概率范围从 [0.01,0.99] 变 [0,1]，旧阈值须重校准。TLDR 早期实测 4 套件赢 2，音频/噪声/闪卡强；HN 592 分 / 174 评论，主要争议是价格与相对 Jev/GLiDE 的性价比。</p></article>
+        <article class="ev closed"><div class="tags"><span class="tag o">闭源网安</span><span class="tag">受邀</span><span class="tag">$6/$30</span><span class="tag">Fairwind Beacon</span></div><h3>Google Gemini Titanium</h3><p>官方博客 datePublished 2026-12-16T16:00Z（= UTC+8 12-17 00:00 边界）；网络安全专用模型，7 项能力：漏洞发现 SEC-bench Pro 92.2%、利用 ExploitBench PLUS 63.5% Chrome ACE、渗透 WebExploitBench v1.2 +14.6pp vs Neon、补丁 CWE-Bench v2 76.9%、逆向 SRE-Bench 99.2%、SecOps 85.2%/79.9%、AI 红队 65.3%/58.4%；Gray Swan IPI 0.0%（v1）/ 0.3% ASR@15（v2）。Chrome/CodeMender 140 未知漏洞、5× 验证漏洞；Wiz 15 分钟云绕过；Mandiant 99.05% 逐字节重建；48h 5 组研究者 100+ 零日。仅 Fairwind Beacon 受邀（关键基础设施/盟友政府/授权红队），API + CodeMender，$6/$30，非主流 Gemini；全部为 Google/伙伴自报，无独立复现；HN 442 分 / 210 评论质疑“unobtainium”。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">社区反馈</span><span class="tag">HN</span><span class="tag">TLDR</span><span class="tag y">无独立复现</span></div><h3>Decision 2 与 Titanium 高热，Hydra / Nibbling 静音</h3><p>HN：Gemini Decision 2 592 分 / 174 评论、Gemini Titanium 442 分 / 210 评论；Nibbling 仅 2 分 / 0 评论，Hydra 无专门帖；Reddit 未见专门讨论。TLDR（Nate Meyvis）称 Decision 2 是 excellent decision model、音频/背景噪声/1,000+ 闪卡错误检测最强，但 4 套件只赢 2（Perplexity Decider v1.3、Liquid d1.3-ultra 各一）。Titanium 评论区集中在准入门槛与 100+ 零日未披露误报/分诊量。Hydra 部署需多卡 FP8（321B 权重约 321GB，官方未列最低显存）+ 检索 key；Nibbling 权重 gated 非商用且基座需 500GB+ 显存（NVFP4）/800GB+（MXFP8）。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">传闻</span><span class="tag">未确认</span></div><h3>Anthropic “Fable Next” 仅为盘前传闻</h3><p>12-16 港股/媒体传闻推动盘前约 4%，无官方公告、模型卡或 API 变更；Anthropic 当日公开的是内部 43,000 agents 运行数据与产品更新（Claude Science 合并、MCP events、voice beta），无新模型。OpenAI 是 GPT-6.3 Astra 持续发酵与安全研究，Meta 是 Muse Windows 应用，xAI 无发布。</p></article>
       </div>
     </section>
   </main>
@@ -342,7 +359,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
 
   <footer class="footer">
     <div>LLM 雷达 · 公开信息整理，不构成采购/投资建议。</div>
-    <div class="mono">last updated 2026-12-16 03:40 UTC+8 · single-file HTML</div>
+    <div class="mono">last updated 2026-12-17 03:00 UTC+8 · single-file HTML</div>
   </footer>
 </div>
 <script>
