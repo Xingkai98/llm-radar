@@ -4721,11 +4721,11 @@ context      = 262,144 (harness), 压缩后以虚拟工具结果返回</div>
     const models = [
       { id: 'gd2', name: 'Gemini Decision 2', index: 78.63, cost: 341, lat: 123, rank: '#2 / 34', brier: 0.138, note: 'Google 称“并列第一”，但未取整 78.63 低于 GLiDE v1.3 的 79.14（差 0.51）；成本 $341/1M tasks 约为 GLiDE 的 2.4 倍，延迟 123ms 约为其 1/3。' },
       { id: 'glide', name: 'GLiDE v1.3', index: 79.14, cost: 142, lat: 351, rank: '#1 / 34', brier: 0.140, note: '未取整第一，成本 $142/1M tasks 最低档之一；文档类与 AA-Symmetry 更强，但 351ms 慢、输入上限 65,536、仅文本/JSON/最多 4 图。' },
-      { id: 'snap', name: 'SubQ Snap 1.3', index: 76.95, cost: 137, lat: 138, rank: '#3 / 34', brier: null, note: '低成本低延迟的文本决策模型；与 Drex Max v2 分数接近，列第 3。' },
-      { id: 'drex', name: 'Drex Max v2', index: 76.89, cost: 137, lat: 300, rank: '#4 / 34', brier: null, note: 'Nace.AI 多模态决策模型，最多 8 图、256K 上下文、$0.04/M 输入；2026-12-11 GA，12-16 仅作基线。' },
-      { id: 'liquid', name: 'Liquid d1.3-ultra', index: 76.43, cost: 133, lat: 191, rank: '#5 / 34', brier: null, note: '低成本；Google 自家表显示其在 RewardBench 2（85.5% vs 84.0%）与 When2Call（92.9% vs 91.8%）上超过 Gemini Decision 2。' },
-      { id: 'nem', name: 'Nemotron 3.5 Decision', index: 66.4, cost: null, lat: 98, rank: '#22 / 34', brier: null, note: 'NVIDIA 开放权重 8B 决策模型；98ms/任务，AA 成本未测；12-15 发布，本期只作对照。' },
-      { id: 'gd1', name: 'Gemini Decision 1', index: 65.98, cost: 345, lat: 211, rank: '#24 / 34', brier: 0.175, note: '上一代决策模型：比 v2 低 12.65 分、慢约 88ms、Brier 0.175；概率范围裁剪在 [0.01, 0.99]。' }
+      { id: 'snap', name: 'SubQ Snap 1.3', index: 76.95, cost: 137, lat: 138, rank: '—', brier: null, note: '低成本低延迟的文本决策模型；与 Drex Max v2 分数接近，处于第一梯队。' },
+      { id: 'drex', name: 'Drex Max v2', index: 76.89, cost: 137, lat: 300, rank: '—', brier: null, note: 'Nace.AI 多模态决策模型，最多 8 图、256K 上下文、$0.04/M 输入；2026-12-11 GA，12-16 仅作基线。' },
+      { id: 'liquid', name: 'Liquid d1.3-ultra', index: 76.43, cost: 133, lat: 191, rank: '—', brier: null, note: '低成本；Google 自家表显示其在 RewardBench 2（85.5% vs 84.0%）与 When2Call（92.9% vs 91.8%）上超过 Gemini Decision 2。' },
+      { id: 'nem', name: 'Nemotron 3.5 Decision', index: 66.4, cost: null, lat: 98, rank: '—', brier: null, note: 'NVIDIA 开放权重 8B 决策模型；98ms/任务，AA 成本未测；12-15 发布，本期只作对照。' },
+      { id: 'gd1', name: 'Gemini Decision 1', index: 65.98, cost: 345, lat: 211, rank: '—', brier: 0.175, note: '上一代决策模型：比 v2 低 12.65 分、慢约 88ms、Brier 0.175；概率范围裁剪在 [0.01, 0.99]。' }
     ];
     const st = { id: 'gd2', metric: 'index' };
     const barsHost = $('#dmBars');
