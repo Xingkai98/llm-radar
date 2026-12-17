@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM 时间线 · 2026-12-01 → 2026-12-16</title>
-<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-16 的开源与闭源模型动态。">
+<title>LLM 时间线 · 2026-12-01 → 2026-12-17</title>
+<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-17 的开源与闭源模型动态。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -57,6 +57,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
     <div class="brand"><span class="mark"></span><span>LLM 雷达 · 时间线</span></div>
     <nav class="nav">
       <a href="./">日报索引</a>
+      <a href="2026-12-17/">12-17 日报</a>
       <a href="2026-12-16/">12-16 日报</a>
       <a href="2026-12-15/">12-15 日报</a>
       <a href="2026-12-14/">12-14 日报</a>
@@ -72,15 +73,15 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
   </header>
 
   <section class="hero">
-    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-16</div>
-    <h1>十六天，<span class="grad">冻结大基座，只训适配器与概率</span></h1>
-    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-16 是后训练日，0 条新通用基座：开放权重侧有 Perplexity Hydra 1 Flash（321B MoE、冻结 GLM-5.3-Flash、纯异步多智能体 RL、rank-32 LoRA、MIT、FP8-GPTQ、Apache 2.0 Rust harness；Vals AI 法律研究 v2 55.77% / $0.09 开源第一，WANDR K=1→K=4 65.5%→80.6%，InfoSeek 污染审计 raw 99.0% / strict-clean 26.7%）与 Base Labs Nibbling（Inkling 2 Small 后训练、594B/17B、3 个 GRPO 教师 + MOPD、held-out 62.0→74.0 且输出 token 少 40%、15 项 OOD 5 胜 10 负、非商用 gated）；闭源侧有 Google Gemini Decision 2（AA Decision Index 78.63 排第 2/34、256K 多模态、$0.10/M 输入、$0 输出、120–170ms）与 Gemini Titanium（网络安全专用、7 项能力、Fairwind Beacon 受邀、$6/$30）。Qwen3.8-Flash-Next 实为 2026-08-27 旧模型（OpenRouter 12-15 补列），GPT-6.3 Astra、DeepSeek-V4.1-Flash-1214、Nemotron 3.5 Decision、Amazon Ergo、NVIDIA NeurIPS 批次均为回声；Lyria 4 是音乐模型，不计入 LLM。时间线按 Asia/Shanghai 日期归档并标注跨时区条目，每天 03:00 后更新。</p>
+    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-17</div>
+    <h1>十七天，<span class="grad">开源 422B 与全双工语音</span></h1>
+    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-17 是“新开放基座 + 实时语音专用化”日：Mistral 5 Flash Preview / Nano Preview 从零预训练（422.1B/24.1B、95.2B/6.7B、512 路由专家 top-10 + 1 共享、40/32 层 GDP + 12/8 层 DSA top-2048 稀疏 MQA、1M 上下文、MXFP4、修改版 MIT、与 NVIDIA Nemotron Coalition 联合预训练；厂商自报 AA 智能指数 40.4/35.7，独立榜单尚未上线）；闭源 Google Gemini Live 1（GA、70+ 语言、131K/65K、token 计费、AA S2S 89.6 #3、任务成功率 95.8%）与 Gemini Live Duplex 1（首款全双工音视频模型、v1beta、英语优先、按分钟计费含静音、AA S2S 90.9 #1、LiveAV 72.8）。补录 12-16 字节豆包 Seed 2.2 Turbo / Coze 2.2 Turbo（闭源 API、1024K 上下文、音频输入、¥3/¥45/¥15）。0 条新闭源通用基座；Qwen4-35B-A3B（12-03/04）、Qwen3.8-Flash-Next（8 月旧权重）、GPT-6.3 Astra（12-11）、DeepSeek 1214（12-14）、Hydra/Titanium/Decision 2（12-16）均为回声。时间线按 Asia/Shanghai 日期归档并标注跨时区条目，每天 03:00 后更新。</p>
     <div class="stats">
-      <span><b>16</b> 天</span>
-      <span><b>69+</b> 个模型/事件</span>
-      <span><b>35</b> 个开源/开放权重</span>
-      <span><b>18</b> 个闭源/API/产品</span>
-      <span><b>2</b> 个 12-16 开放权重（后训练）+ 2 个闭源专用模型</span>
+      <span><b>17</b> 天</span>
+      <span><b>73+</b> 个模型/事件</span>
+      <span><b>37</b> 个开源/开放权重</span>
+      <span><b>21</b> 个闭源/API/产品</span>
+      <span><b>2</b> 个 12-17 开放权重（新基座）+ 2 个闭源实时语音模型 + 1 条 12-16 补录</span>
     </div>
   </section>
 
@@ -329,7 +330,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
         <article class="ev attn"><div class="tags"><span class="tag v">社区</span><span class="tag">HN/Reddit/X</span><span class="tag y">无独立复现</span></div><h3>决策模型讨论尚未形成</h3><p>截至 12-16 检索，HN / Reddit / X 均无 Nemotron 3.5 Decision 或 Sage-Decision-1.5 专门讨论；Sage 研究时 0 下载 / 1–2 likes；NVIDIA 覆盖主要来自官方 blog、媒体转述与合作伙伴自报（SAP 98.7%、CrowdStrike +15%、Thoughtworks 0.48s）。公开环境：Nemotron BF16 17GB（Ampere+）/ NVFP4 7.09GB（Blackwell），Sage 仅 BF16 + 非因果补丁。</p></article>
       </div>
     </section>
-    <section class="day today" data-day="12-16">
+    <section class="day" data-day="12-16">
       <div class="date"><b>12-16</b>周三</div>
       <div>
         <div class="col-head">发布 / 可用</div>
@@ -343,6 +344,22 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
         <article class="ev closed"><div class="tags"><span class="tag o">闭源网安</span><span class="tag">受邀</span><span class="tag">$6/$30</span><span class="tag">Fairwind Beacon</span></div><h3>Google Gemini Titanium</h3><p>官方博客 datePublished 2026-12-16T16:00Z（= UTC+8 12-17 00:00 边界）；网络安全专用模型，7 项能力：漏洞发现 SEC-bench Pro 92.2%、利用 ExploitBench PLUS 63.5% Chrome ACE、渗透 WebExploitBench v1.2 +14.6pp vs Neon、补丁 CWE-Bench v2 76.9%、逆向 SRE-Bench 99.2%、SecOps 85.2%/79.9%、AI 红队 65.3%/58.4%；Gray Swan IPI 0.0%（v1）/ 0.3% ASR@15（v2）。Chrome/CodeMender 140 未知漏洞、5× 验证漏洞；Wiz 15 分钟云绕过；Mandiant 99.05% 逐字节重建；48h 5 组研究者 100+ 零日。仅 Fairwind Beacon 受邀（关键基础设施/盟友政府/授权红队），API + CodeMender，$6/$30，非主流 Gemini；全部为 Google/伙伴自报，无独立复现；HN 442 分 / 210 评论质疑“unobtainium”。</p></article>
         <article class="ev attn"><div class="tags"><span class="tag v">社区反馈</span><span class="tag">HN</span><span class="tag">TLDR</span><span class="tag y">无独立复现</span></div><h3>Decision 2 与 Titanium 高热，Hydra / Nibbling 静音</h3><p>HN：Gemini Decision 2 592 分 / 174 评论、Gemini Titanium 442 分 / 210 评论；Nibbling 仅 2 分 / 0 评论，Hydra 无专门帖；Reddit 未见专门讨论。TLDR（Nate Meyvis）称 Decision 2 是 excellent decision model、音频/背景噪声/1,000+ 闪卡错误检测最强，但 4 套件只赢 2（Perplexity Decider v1.3、Liquid d1.3-ultra 各一）。Titanium 评论区集中在准入门槛与 100+ 零日未披露误报/分诊量。Hydra 部署需多卡 FP8（321B 权重约 321GB，官方未列最低显存）+ 检索 key；Nibbling 权重 gated 非商用且基座需 500GB+ 显存（NVFP4）/800GB+（MXFP8）。</p></article>
         <article class="ev pending"><div class="tags"><span class="tag y">传闻</span><span class="tag">未确认</span></div><h3>Anthropic “Fable Next” 仅为盘前传闻</h3><p>12-16 港股/媒体传闻推动盘前约 4%，无官方公告、模型卡或 API 变更；Anthropic 当日公开的是内部 43,000 agents 运行数据与产品更新（Claude Science 合并、MCP events、voice beta），无新模型。OpenAI 是 GPT-6.3 Astra 持续发酵与安全研究，Meta 是 Muse Windows 应用，xAI 无发布。</p></article>
+      </div>
+    </section>
+    <section class="day today" data-day="12-17">
+      <div class="date"><b>12-17</b>周四</div>
+      <div>
+        <div class="col-head">发布 / 可用</div>
+        <article class="ev open"><div class="tags"><span class="tag g">开放权重</span><span class="tag">422.1B/24.1B</span><span class="tag">1M ctx</span><span class="tag">MXFP4</span></div><h3>Mistral 5 Flash Preview（NemoChonk Flash）</h3><p>12-17 15:27 UTC（UTC+8 23:27）X 磁力链；HF <code>mistralai/NemoChonk-Flash-422B-A24B-Preview</code> 模型卡 16:29Z（12-18 00:29 UTC+8）；官方新闻页约 18:28Z 上线。从零预训练 30T token（21T+9T，91.31% Mistral / 8.69% NVIDIA，NVIDIA DSX AI Factory + Megatron，Muon + MXFP8），首个/首批 NVIDIA Nemotron Coalition 联合预训练模型。92 子层 = 40 层 GDP 线性注意力 + 12 层 DSA top-2048 稀疏 MQA（1 KV head、NoPE、FP8 KV）；512 路由专家 top-10 + 1 共享、latent 1536、shortcut MoE；3 流 wide residual；MTP depth 3；Pixtral 视觉；262,144 词表 n4-v6。1M 上下文 / 256K 输出；258.33GB（13 分片，~4.8 bpw）；8×H100 或 4×H200 或 2×B200/B300（vLLM 建议 Blackwell TP=4）；修改版 MIT（$1B 营收 / MaaS 需商业协议）；API $0.21/$0.60（发布 50% $0.105/$0.30）。厂商自报 AA II 40.4（DeepSeek 1214 40.6）、Coding Agent 43.1 vs 49.0、Cyber 65.0（初步）；AA 公开页/BenchLeader/LMArena/Vals 截至 12-18 03:40 无条目。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">开放权重</span><span class="tag">95.2B/6.7B</span><span class="tag">63.3GB</span><span class="tag">单 H100/H200</span></div><h3>Mistral 5 Nano Preview（NemoChonk Nano）</h3><p>同日发布，首个 Mistral × NVIDIA Nemotron Coalition 联合预训练模型；从零预训练 21T token（14.7T+6.3T，100% Mistral 数据）；72 子层 = 32 层 GDP + 8 层稀疏 MQA，28 个 MoE 层（512 选 10 + 1 共享，latent 768）；4 分片 63.28GB（58.94GiB，~5.3 bpw）；官方 1×H100/H200（或 1×B200/B300）；API $0.105/$0.30（发布 50% $0.0525/$0.15）；同许可。厂商自报 AA II 35.7（Inkling 2 Small 30.7、Qwen3.8-FN 28.2、Qwen4 35B A3B 24.7）、AutomationBench 70.2、TB4.1 32.8、CritPt 40.0、Omniscience 非幻觉 82.4（准确率 19.7）。社区数小时内出现 GGUF/MLX/NVFP4（GGUF 需 llama.cpp PR #35028，文本-only、2K 上下文、无视觉/MTP）；ds4 PR #1421 报告 H100 Nano Q8_0+MXFP4 decode 109.81→138.74 t/s（MTP accept 65.2%）。</p></article>
+      </div>
+      <div>
+        <div class="col-head">闭源 / 注意力</div>
+        <article class="ev closed"><div class="tags"><span class="tag o">闭源 GA</span><span class="tag">70+ 语言</span><span class="tag">131K/65K</span><span class="tag">AA 89.6 #3</span></div><h3>Google Gemini Live 1</h3><p>官方博客与 DeepMind 模型卡 2026-12-16（美西），HN 12-16T20:07Z = 12-17 04:07 UTC+8（前日报截稿后）。稳定 GA（Free+Paid），<code>gemini-live-1</code>；基于 Gemini 3 Pro + Gemini 4 Hydrogen 扩展能力；70+ 语言、2,000+ 声音；输入文本/图/音/视频，输出音频+转录；131,072 入 / 65,536 出 token；thinking_level minimal（默认）/low/medium/high；异步工具调用 + Search grounding；隐式缓存 95%；知识截止 2025-01；无代码执行/文件搜索/Maps/图像生成/结构化输出/URL context。入口：Gemini App（免费推送）、AI Studio（<code>aistudio.google.com/live?model=gemini-live-1</code>）、Live Interactions API（WebRTC/WebSocket）+ BidiGenerateContent；合作框架 Agora/Fishjam/LiveKit/Pipecat/Stream Agents/Vercel（经 BidiGenerateContent）。付费：文本 $0.75/$4.50、音频 $3.00/$12.00 每 M（≈$0.005/$0.018/min）、视频 ~$0.015/min；free tier 可用（内容可能用于改进）。迁移坑：BidiGenerateContent 移除历史预置、不支持 File API URI、image/video 价格上调。独立：AA S2S 89.6 #3、任务成功率 95.8% 第 1、TTFA 0.55s、$3.59/h；LiveAV 66.6；自报 Tau-Bench 3.0 Voice 88.0%、Hume 4.01。HN 353 分/139 评论：响应快，但三词指令失败、转录滞后、回声消除/429、命名混淆。</p></article>
+        <article class="ev closed"><div class="tags"><span class="tag o">闭源 v1beta</span><span class="tag">全双工</span><span class="tag">AA 90.9 #1</span><span class="tag">LiveAV 72.8</span></div><h3>Google Gemini Live Duplex 1</h3><p>官方 2026-12-16 美西 / 12-17 04:07 UTC+8；<code>gemini-live-duplex-1</code>，实验性 v1beta，仅 Live Interactions API（WebRTC/WebSocket），不在 Gemini App。首款全双工音视频模型：同时看（摄像头/屏幕 1 FPS）、听（16kHz 音频）、说（24kHz 音频+转录），三条连续流合并；支持背衬 “mm-hmm/right”、打断/纠错；64K 入 / 64K 出；英语优先、2,000+ 声音、默认 medium thinking；无自定义 VAD、无 output.interrupted、无跨会话记忆、空闲 60s 关闭；不支持文件/结构化输出/代码执行；知识截止 2025-01；无 T/CCL。价格：$0.09/min 音频、$0.105/min 音视频（按秒、含静音）；thinking $1.50/$7.50 每 M；待机 $0.02/min 预告；免费 1 / 付费最高 50 并发；AI Studio + API（需付费 key）；明确不适用 always-on。独立：AA S2S 90.9 #1（Phonic 1.1 90.2）、任务成功率 94.7%、τ-Voice 2.0 84.7%、TTFA 0.58s、$8.12/h；Google 自建 LiveAV：72.8 vs Live 1 66.6，背衬 97.0 vs 53.6、侧聊 82.8 vs 41.4，但打断响应 1.11s vs 0.24s、让用户说完 62.0 vs GPT-Realtime 91.7、主动视觉 29.3；自报 Full-Duplex-Bench v1.5 88.4%。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">补录 12-16</span><span class="tag">闭源 API</span><span class="tag">1024K ctx</span></div><h3>字节豆包 Seed 2.2 Turbo / Coze 2.2 Turbo</h3><p>12-16 上海火山引擎 FORCE 大会发布（12-16 日报未覆盖，补录）。<code>doubao-seed-2-2-turbo-261215</code> / <code>coze-2-2-turbo-261215</code>：1024K 上下文（前代 4×）、256K 输出/思考预算、30,000 RPM / 5M TPM；文本/图像/视频/音频输入（新增音频）；reasoning low/high/max（默认 high）+ none。价格（元/百万 token）：非音频入 ¥3、音频入 ¥45、出 ¥15；缓存 ¥0.15/¥2.25；低优先/Batch 半价。无公开模型卡/权重/benchmark。同场非 LLM：Seedance 2.6、Seed3D 3.0、Seed-World 1.0 Preview（世界模型，邀测）。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">日期审计</span><span class="tag">echo</span><span class="tag">non-LLM</span></div><h3>回声与非 LLM：Qwen4 / Qwen3.8-Flash-Next / GPT-6.3 Astra / DeepSeek / Hydra / Titanium</h3><p>Qwen4-35B-A3B HF createdAt 12-03T02:45Z（已见 12-04/05 日报）；Qwen3.8-Flash-Next createdAt 2026-08-24（8 月旧权重）；GPT-6.3 Astra 12-11；Gemini 4 Neon 12-02；DeepSeek-V4.1-Flash-1214 12-14；Nemotron 3.5 Decision 12-15；Sakana Code 12-15；Perplexity Hydra 1 Flash / Gemini Decision 2 / Gemini Titanium 12-16 已覆盖。OpenAI Skydive 12-14 产品（GPT-6.1 Terra，非新模型）；Anthropic S-1 / 产品更新非模型。非 LLM：Meta Muse Video 2 / Image 2（12-16）、Seedance 2.6/Seed3D 3.0/Seed-World 1.0、腾讯 Hunyuan Hy Image 3.5（12-17 图像）、Physical Intelligence π1（机器人）、Weight Space Labs Theta（网络基础模型）、Pruna P-Image-2、Lyria 4（12-15/16 音乐）。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">社区反馈</span><span class="tag">HN</span><span class="tag">HF</span><span class="tag y">待独立复现</span></div><h3>HN 与生态：Mistral 磁力链/Nano 规格热，Gemini 语音体验分化</h3><p>Gemini Live HN 50925298 约 353 分 / 139 评论；Mistral 4 帖：50937281 约 116 分（磁力链）、50937919 301 分（huggingnews 域名争议）、50939643 79 分、50940325 约 88–142 分 / 100 评论（官方页；分数随抓取变化）。HF 12-18 03:15 UTC+8：Nano 390 likes / Flash 154；社区 GGUF/MLX/NVFP4/abliterated 数小时出现。Frandroid：63.3GB 权重 58.94GiB，64GB 统一内存设备装不下，需 96–128GB 级或 H100/H200。Mistral 评价：架构与 Nano 规格获赞，历史 benchmark 信誉与 $1B/MaaS 许可受质疑；Gemini 评价：响应极快/便宜，但指令遵循、音频滞后、回声、429 与命名混淆被吐槽。Reddit 未检索到成规模专门帖。</p></article>
       </div>
     </section>
   </main>
@@ -359,7 +376,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
 
   <footer class="footer">
     <div>LLM 雷达 · 公开信息整理，不构成采购/投资建议。</div>
-    <div class="mono">last updated 2026-12-17 03:00 UTC+8 · single-file HTML</div>
+    <div class="mono">last updated 2026-12-18 03:00 UTC+8 · single-file HTML</div>
   </footer>
 </div>
 <script>

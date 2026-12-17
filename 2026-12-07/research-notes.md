@@ -2,7 +2,7 @@
 
 采集截止：2026-12-08 03:20 Asia/Shanghai（2026-12-07 19:20 UTC）
 窗口：2026-12-07 00:00–23:59 Asia/Shanghai；必要处回看 12-01
-方法：官方 blog/模型卡、Hugging Face API/镜像、arXiv、Artificial Analysis、中文/英文日报、Reddit、本地实测。
+方法：官方 blog/模型卡、Hugging Face API/镜像、arXiv、Artificial Analysis、中文/英文日报、Reddit、公开实测与社区复现。
 
 ## 0. 一句话结论
 

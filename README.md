@@ -7,7 +7,8 @@
 ## 在线看
 
 - 首页：https://xingkai98.github.io/llm-radar/
-- 最新（2026-12-16）：https://xingkai98.github.io/llm-radar/2026-12-16/
+- 最新（2026-12-17）：https://xingkai98.github.io/llm-radar/2026-12-17/
+- 2026-12-16：https://xingkai98.github.io/llm-radar/2026-12-16/
 - 2026-12-15：https://xingkai98.github.io/llm-radar/2026-12-15/
 - 2026-12-14：https://xingkai98.github.io/llm-radar/2026-12-14/
 - 时间线：https://xingkai98.github.io/llm-radar/timeline.html
@@ -23,6 +24,7 @@
 
 | 日期 | 主题 | 核心内容 |
 |---|---|---|
+| [2026-12-17](2026-12-17/) | 一边开源 422B，一边让语音学会抢话 | Mistral 5 Flash / Nano Preview（NemoChonk、从零预训练、422.1B/24.1B 与 95.2B/6.7B MoE、512 选 10 + 1 共享、40/32 层 GDP + 12/8 层 DSA top-2048 稀疏 MQA、1M 上下文、MXFP4、3 流 wide residual、MTP3、Pixtral 视觉、与 NVIDIA Nemotron Coalition 联合预训练、修改版 MIT 带 $1B/MaaS 条款；厂商自报 AA 40.4/35.7，独立榜单未上线）与闭源 Google Gemini Live 1（GA、70+ 语言、131K/65K、token 计费、AA S2S 89.6 #3、任务成功率 95.8%）/ Gemini Live Duplex 1（首款全双工音视频、v1beta、英语优先、按分钟计费含静音、AA S2S 90.9 #1、LiveAV 72.8）；补录 12-16 豆包 Seed 2.2 Turbo（闭源 API、1024K、音频输入）；0 新闭源通用基座；混合层、512 选 10 路由、GDP Householder、3 流残差、MTP、全双工三轨时间线、LiveAV/AA 与语音成本计算器动画 |
 | [2026-12-16](2026-12-16/) | 冻结 321B，只训 32 维 LoRA 与一次概率 | Perplexity Hydra 1 Flash（321B MoE、冻结 GLM-5.3-Flash、纯异步多智能体 RL、rank-32 LoRA、MIT、FP8-GPTQ、Rust harness；Vals 法律 v2 55.77% 开源第一、WANDR K=1→K=4 65.5→80.6%、InfoSeek 污染 raw 99.0% / strict 26.7%）与 Base Labs Nibbling（Inkling 2 Small 后训练 594B/17B、3 教师 + MOPD、输出 token 约 −35%、15 项 OOD 5 胜 10 负、非商用 gated）；闭源 Gemini Decision 2（AA 78.63 #2/34、256K 多模态、$0.10/M 输入、$0 输出、123ms，“79 并列第一”是四舍五入）与 Gemini Titanium（网安专用 7 项能力、Fairwind Beacon 受邀、$6/$30、无独立复现）；0 新通用基座，Qwen3.8-Flash-Next 实为 8 月旧模型；多智能体 RL、污染审计、MOPD、决策管线、概率阈值迁移与显存估算动画 |
 | [2026-12-15](2026-12-15/) | 不写答案，只给每个选项的概率 | NVIDIA Nemotron 3.5 Decision 8B（8.49B、34 层双向、128K、BF16 17.00GB / NVFP4 7.09GB、OpenMDW 1.1、accuracy/throughput 两种布局、vLLM/SGLang/llama.cpp/NIM）与 InternLM Sage-Decision-1.5（0.8B–27B、Apache 2.0、16 层双向全注意力 + 48 层因果 Gated DeltaNet、32K 硬上限、1,203 选项、温度校准）；两条均为不调用 generate() 的决策模型；闭源 0 新基座，OpenAI Skydive / Google Gemini Agent / 韩国 Everyone's AI 为产品/服务，DeepSeek 1214 / SenseNova 6.9 / MiniMax M4 Highspeed 为 12-14 回声；AA 66 / BenchLeader #19/33 / HF Full 56.53 与 Sage 自测 73.76；决策管线、mask 布局、64 层混合注意力、评测与显存阶梯动画 |
 | [2026-12-14](2026-12-14/) | 763B 的便宜档，把墙钟时间砍掉 | DeepSeek-V4.1-Flash-1214 开放权重（763B 总参 / 8B prefill / 16B decode、1M ctx、MIT、510.3GB、NVIDIA + 昇腾 950DT 联合训练、并行工具调用、CUA、890 B/token KV、196B Engram、DSpark）；SLM4ALL-v1 135M Apache 2.0 社区小模型；闭源 0 新旗舰，GPT-6.3 Astra 12-11 回声与体验渠道；CED、CSA2 层级索引、Engram、mHC/DSpark、并行工具墙钟、Pareto 与成本计算器动画；全网评测反馈、安全争议与通用部署环境 |
