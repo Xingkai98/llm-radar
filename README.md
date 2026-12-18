@@ -7,7 +7,8 @@
 ## 在线看
 
 - 首页：https://xingkai98.github.io/llm-radar/
-- 最新（2026-12-17）：https://xingkai98.github.io/llm-radar/2026-12-17/
+- 最新（2026-12-18）：https://xingkai98.github.io/llm-radar/2026-12-18/
+- 2026-12-17：https://xingkai98.github.io/llm-radar/2026-12-17/
 - 2026-12-16：https://xingkai98.github.io/llm-radar/2026-12-16/
 - 2026-12-15：https://xingkai98.github.io/llm-radar/2026-12-15/
 - 2026-12-14：https://xingkai98.github.io/llm-radar/2026-12-14/
@@ -24,6 +25,7 @@
 
 | 日期 | 主题 | 核心内容 |
 |---|---|---|
+| [2026-12-18](2026-12-18/) | Helium 接棒 Hydrogen，交互模型学会边聊边干活 | 闭源 Google Gemini Helium（adapted from Gemini 4 Hydrogen、1M 上下文、五档思考 minimal/low/medium/high/xhigh、$1.50/$7.50、AA II 55 xhigh = Claude Opus 5.5、$3.80/任务、幻觉 18%/minimal 59%、AA-Briefcase 1753/Presentation 1884）与 Thinking Machines Inkling Interaction（~410B/11.6B active、Perception Encoder + dMel 10Hz、200ms 微回合、fork 并行解码、美国限定 15×6 分钟 playground、AA S2S 厂商引 86.9/87.4 公开榜显示 87 并列）与 Meta Muse Realtime Voice 1.0（$0.02/min、200+ 音色、11 种验证语言、Fast Thinking + 后台委派、AA S2S 87、任务成功率 82.7%、$1.41/h）；12-18 当日 0 条新开源 LLM 基座，补录 12-17 的 Maincode Matilda Quokka 1（39.1B retrofit、Qwen3.8-27B 44 层 + Relay + Qwen3.6-27B 52 层、Apache 2.0、8,800 MI355X GPU-h、自报均分 88.1/SWE-verified 73.8/SWE-Pro 62.9）与 General Reasoning Relic-Y2K-20B-Chat（1999 知识截止、50 层 40 SWA+10 Full、Apache 2.0、base MMLU 54.5），以及非 LLM 嵌入模型 EmbeddingGemma for Biomedicine；Mistral 5（AA 页 40/36）、Gemini Live 1/Duplex 1、Seed 2.2、MiniMax M4/Hy4-Flash 平台上线、Meta DeFormer 等为回声；含思考档位/token 口径、Fork 并行解码、Muse 委派、Retrofit 拼接、时间锁与开源部署/显存估算动画 |
 | [2026-12-17](2026-12-17/) | 一边开源 422B，一边让语音学会抢话 | Mistral 5 Flash / Nano Preview（NemoChonk、从零预训练、422.1B/24.1B 与 95.2B/6.7B MoE、512 选 10 + 1 共享、40/32 层 GDP + 12/8 层 DSA top-2048 稀疏 MQA、1M 上下文、MXFP4、3 流 wide residual、MTP3、Pixtral 视觉、与 NVIDIA Nemotron Coalition 联合预训练、修改版 MIT 带 $1B/MaaS 条款；厂商自报 AA 40.4/35.7，独立榜单未上线）与闭源 Google Gemini Live 1（GA、70+ 语言、131K/65K、token 计费、AA S2S 89.6 #3、任务成功率 95.8%）/ Gemini Live Duplex 1（首款全双工音视频、v1beta、英语优先、按分钟计费含静音、AA S2S 90.9 #1、LiveAV 72.8）；补录 12-16 豆包 Seed 2.2 Turbo（闭源 API、1024K、音频输入）；0 新闭源通用基座；混合层、512 选 10 路由、GDP Householder、3 流残差、MTP、全双工三轨时间线、LiveAV/AA 与语音成本计算器动画 |
 | [2026-12-16](2026-12-16/) | 冻结 321B，只训 32 维 LoRA 与一次概率 | Perplexity Hydra 1 Flash（321B MoE、冻结 GLM-5.3-Flash、纯异步多智能体 RL、rank-32 LoRA、MIT、FP8-GPTQ、Rust harness；Vals 法律 v2 55.77% 开源第一、WANDR K=1→K=4 65.5→80.6%、InfoSeek 污染 raw 99.0% / strict 26.7%）与 Base Labs Nibbling（Inkling 2 Small 后训练 594B/17B、3 教师 + MOPD、输出 token 约 −35%、15 项 OOD 5 胜 10 负、非商用 gated）；闭源 Gemini Decision 2（AA 78.63 #2/34、256K 多模态、$0.10/M 输入、$0 输出、123ms，“79 并列第一”是四舍五入）与 Gemini Titanium（网安专用 7 项能力、Fairwind Beacon 受邀、$6/$30、无独立复现）；0 新通用基座，Qwen3.8-Flash-Next 实为 8 月旧模型；多智能体 RL、污染审计、MOPD、决策管线、概率阈值迁移与显存估算动画 |
 | [2026-12-15](2026-12-15/) | 不写答案，只给每个选项的概率 | NVIDIA Nemotron 3.5 Decision 8B（8.49B、34 层双向、128K、BF16 17.00GB / NVFP4 7.09GB、OpenMDW 1.1、accuracy/throughput 两种布局、vLLM/SGLang/llama.cpp/NIM）与 InternLM Sage-Decision-1.5（0.8B–27B、Apache 2.0、16 层双向全注意力 + 48 层因果 Gated DeltaNet、32K 硬上限、1,203 选项、温度校准）；两条均为不调用 generate() 的决策模型；闭源 0 新基座，OpenAI Skydive / Google Gemini Agent / 韩国 Everyone's AI 为产品/服务，DeepSeek 1214 / SenseNova 6.9 / MiniMax M4 Highspeed 为 12-14 回声；AA 66 / BenchLeader #19/33 / HF Full 56.53 与 Sage 自测 73.76；决策管线、mask 布局、64 层混合注意力、评测与显存阶梯动画 |

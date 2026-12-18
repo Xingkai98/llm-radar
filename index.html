@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM 雷达 · 每日模型追踪</title>
-<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-17 Mistral 5 Flash Preview 与 Mistral 5 Nano Preview（NemoChonk、从零预训练、422.1B/24.1B 与 95.2B/6.7B MoE、1M 上下文、MXFP4、GDP 线性注意力 + DSA top-2048 稀疏 MQA + shortcut MoE + 3 流 wide residual + MTP3、修改版 MIT、与 NVIDIA Nemotron Coalition 联合预训练）与闭源 Google Gemini Live 1（GA、70+ 语言、128K、AA S2S 89.6 #3）与 Gemini Live Duplex 1（首款全双工音视频、v1beta、AA S2S 90.9 #1、LiveAV 72.8）；补录 12-16 豆包 Seed 2.2 Turbo；0 条新闭源通用基座；含混合层、MoE 路由、GDP、wide residual、MTP、全双工三轨时间线、LiveAV/AA 评测与语音成本计算器动画。">
+<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-18 Gemini Helium（闭源通用，adapted from Gemini 4 Hydrogen，1M 上下文，五档思考，AA II 55 xhigh = Opus 5.5，$3.80/任务，幻觉 18%）、Thinking Machines Inkling Interaction（~410B/11.6B active，10Hz 音频，200ms 微回合，fork 并行解码，美国限定 playground，AA S2S 87 并列）与 Meta Muse Realtime Voice 1.0（$0.02/min，200+ 音色，11 种验证语言，Fast Thinking + 委派，AA S2S 87，任务成功率 82.7%）；12-18 当日 0 条新开源 LLM 基座，补录 12-17 的 Matilda Quokka 1（39.1B retrofit，Qwen 44+52 层 + Relay，Apache 2.0）与 Relic-Y2K-20B-Chat（1999 知识截止，Apache 2.0）及嵌入模型 EmbeddingGemma for Biomedicine；含思考档位、Fork、Retrofit、时间锁与显存估算动画。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -96,10 +96,10 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
     <h1>每天跟进模型，<br><span class="grad">但不止于模型发布</span></h1>
     <p class="lede">跟踪最新开源与闭源 LLM：需要什么环境、哪里能体验、全网评测怎么说、技术报告里的结构创新到底是什么。每份日报都是单文件 HTML，图表、SVG 动画和交互全部自包含。</p>
     <div class="hero-stats">
-      <span><b>14</b> 份日报</span>
-      <span><b>72+</b> 个模型</span>
-      <span><b>75+</b> 个动画</span>
-      <span><b>17</b> 天发布审计</span>
+      <span><b>15</b> 份日报</span>
+      <span><b>78+</b> 个模型</span>
+      <span><b>85+</b> 个动画</span>
+      <span><b>18</b> 天发布审计</span>
       <span><a href="timeline.html">维护中的时间线 →</a></span>
     </div>
   </section>
@@ -110,7 +110,16 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
       <div class="note">latest first · 点击卡片进入</div>
     </div>
     <div class="cards">
-      <a class="day latest" href="2026-12-17/">
+      <a class="day latest" href="2026-12-18/">
+        <div class="date"><b>2026-12-18</b>窗口 24h</div>
+        <div>
+          <h3>Helium 接棒 Hydrogen，交互模型学会边聊边干活</h3>
+          <p>闭源效率 + 实时交互日。Google Gemini Helium：adapted from Gemini 4 Hydrogen，1M 上下文、五档思考 minimal/low/medium/high/xhigh、$1.50/$7.50；AA 智能指数 55（xhigh）追平 Claude Opus 5.5，$3.80/任务约 1/3，但 Omniscience 幻觉率 18%（minimal 59%）。Thinking Machines Inkling Interaction：~410B/11.6B active、10Hz 音频、200ms 微回合、fork 并行解码、美国限定 playground；AA S2S 厂商引 86.9/87.4，公开榜显示 87 并列（Duplex 1 91 #1）。Meta Muse Realtime Voice 1.0：$0.02/min、200+ 音色、11 种验证语言、Fast Thinking + 后台委派，AA S2S 87、任务成功率 82.7%、实测 $1.41/h。12-18 当日 0 条新开源 LLM 基座；补录 12-17 的 Matilda Quokka 1（39.1B retrofit，Qwen 44+52 层 + Relay，Apache 2.0，8,800 MI355X GPU-h）与 Relic-Y2K-20B-Chat（1999 知识截止，50 层 4 SWA+1 全注意力，Apache 2.0），另有非 LLM 嵌入模型 EmbeddingGemma for Biomedicine。含思考档位与 token 口径实验室、Fork 并行解码动画、Muse 委派时间线、Retrofit 拼接与时间锁动画、开源部署/量化/显存估算、AA 评分与全网反馈。</p>
+          <div class="tags"><span class="tag o">Gemini Helium</span><span class="tag">Inkling Interaction</span><span class="tag">Muse Realtime Voice</span><span class="tag g">Matilda Quokka 1</span><span class="tag g">Relic-Y2K</span></div>
+        </div>
+        <span class="open-link">打开日报 →</span>
+      </a>
+      <a class="day" href="2026-12-17/">
         <div class="date"><b>2026-12-17</b>窗口 24h</div>
         <div>
           <h3>一边开源 422B，一边让语音学会抢话</h3>
