@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM 时间线 · 2026-12-01 → 2026-12-18</title>
-<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-18 的开源与闭源模型动态。">
+<title>LLM 时间线 · 2026-12-01 → 2026-12-19</title>
+<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-19 的开源与闭源模型动态。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -57,6 +57,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
     <div class="brand"><span class="mark"></span><span>LLM 雷达 · 时间线</span></div>
     <nav class="nav">
       <a href="./">日报索引</a>
+      <a href="2026-12-19/">12-19 日报</a>
       <a href="2026-12-18/">12-18 日报</a>
       <a href="2026-12-17/">12-17 日报</a>
       <a href="2026-12-16/">12-16 日报</a>
@@ -74,15 +75,15 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
   </header>
 
   <section class="hero">
-    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-18</div>
+    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-19</div>
     <h1>十八天，<span class="grad">闭源效率与交互分叉</span></h1>
-    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-18 是“闭源效率模型 + 实时交互补位”日：Google 闭源 Gemini Helium（adapted from Gemini 4 Hydrogen、1M 上下文、minimal/low/medium/high/xhigh、$1.50/$7.50；AA 智能指数 55 xhigh = Claude Opus 5.5、$3.80/任务、幻觉 18% / minimal 59%）；Thinking Machines Inkling Interaction（~410B/11.6B active、10Hz 音频、200ms 微回合、fork 并行解码、美国限定 playground、厂商引 AA S2S 86.9/87.4、公开榜显示 87 并列）；Meta Muse Realtime Voice 1.0（$0.02/min、200+ 音色、11 种验证语言、Fast Thinking + 后台委派、AA S2S 87、任务成功率 82.7%、$1.41/h）。12-18 当日 0 条新开源 LLM 基座；补录 12-17 的 Maincode Matilda Quokka 1（39.1B retrofit、Qwen 44+52 层 + Relay、Apache 2.0、8,800 MI355X GPU-h）与 General Reasoning Relic-Y2K-20B-Chat（20B、1999 知识截止、50 层 4 SWA + 1 全注意力、Apache 2.0），以及非 LLM 开源嵌入模型 EmbeddingGemma for Biomedicine。Mistral 5（AA 页 12-17 晚已上线 40/36）、Gemini Live 1/Duplex 1、Seed 2.2、MiniMax M4/Hy4-Flash（Fireworks）、Qwen4 coder 剪枝、Meta DeFormer 等为回声/衍生。时间线按 Asia/Shanghai 日期归档并标注跨时区条目，每天 03:00 后更新。</p>
+    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-19 是“单卡 30B 开放权重 + 实时视频语音”日：<strong>4 个新开放权重 LLM</strong>——Meta Muse Glimmer 1.5（29.6B dense 多模态、52 层 [Local×3, Global]、1M ctx、Apache 2.0、NVFP4/INT4 QAD + DFlash-2、AA v5.1 31、24GB→512K/32GB→1M）、Prime Intellect INTELLECT-4（284B/13B MoE、MIT、DeepSeek-V4-Flash-Base 后训练、原生 RLM + Prime Agent、456 B200 9.5 天）、NVIDIA Cascade-3-30B-A3B（31.58B/3B、52 层 23 Mamba+23 MoE+6 Attention、OpenMDW 1.1、TB2.1 85.3、KV 6 KiB/token）与 LoyalAI Pack of Pups（Qwen4-35B-A3B 三元重训 35B/3B、16.05GB 下载、Apache 2.0）；<strong>0 个从零预训练基座</strong>。闭源 1 个：OpenAI GPT-Live-1.2（全双工语音 + 实时视频/屏幕共享，AA S2S 88 #5/29、τ-Voice 89.1 #1、$0.05/$0.07/$0.02 每分钟、Quip 免费版；无独立视频榜）。补录 12-18 日本 Noetra-110B/226B-A20B（从零 14T token，限日本国内法人非商用申请制）。Gemini Helium、Mistral 5、Muse Video 2 等为回声；Anthropic Rattle 与 AI 研发限制为非 LLM/政策。时间线按 Asia/Shanghai 归档并标注跨时区条目，每天 03:00 后更新。</p>
     <div class="stats">
-      <span><b>18</b> 天</span>
-      <span><b>78+</b> 个模型/事件</span>
-      <span><b>39</b> 个开源/开放权重</span>
-      <span><b>25</b> 个闭源/API/产品</span>
-      <span><b>3</b> 个闭源模型（1 通用 + 2 实时交互）+ 2 条 12-17 开源补录</span>
+      <span><b>19</b> 天</span>
+      <span><b>84+</b> 个模型/事件</span>
+      <span><b>43</b> 个开源/开放权重</span>
+      <span><b>26</b> 个闭源/API/产品</span>
+      <span><b>4</b> 个 12-19 开放权重 + 1 个闭源实时 + Noetra 补录</span>
     </div>
   </section>
 
@@ -364,7 +365,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
       </div>
     </section>
 
-    <section class="day today" data-day="12-18">
+    <section class="day" data-day="12-18">
       <div class="date"><b>12-18</b>周五</div>
       <div>
         <div class="col-head">发布 / 可用 · 开源补录</div>
@@ -381,6 +382,24 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
         <article class="ev attn"><div class="tags"><span class="tag v">社区反馈</span><span class="tag">HN</span><span class="tag y">独立评测薄</span></div><h3>HN：Helium 349 分吐槽命名，Relic 128 分玩时间机器，Quokka 静音</h3><p>Helium 主帖 50953587 349 分 / 301 评论，集中在元素命名、成本与“DeepSeek 1/10 价格”；AA 幻觉 18% 与 token 口径被技术帖批评。Relic 50946994 128 分 / 53 评论：ChatY2K 受欢迎，用户发现 Goldbach 年份、Harry Potter 知识、Python list comprehension 等错误/疑点。Inkling 与 Muse HN 仅 2–10 分 / 3 分，覆盖多但无独立实机；AA 公开榜与厂商表冲突被 GPTClub/OrcaRouter 指出。Quokka 无 HN 讨论，Tokenstrom 指出 SWE-bench 提示多一句、Terminal-Bench 少 10 分钟上限、无独立复现。Mistral 5 12-18 为回声。</p></article>
       </div>
     </section>
+
+    <section class="day today" data-day="12-19">
+      <div class="date"><b>12-19</b>周六</div>
+      <div>
+        <div class="col-head">发布 / 可用 · 开放权重</div>
+        <article class="ev open"><div class="tags"><span class="tag g">Apache 2.0</span><span class="tag">29.6B dense</span><span class="tag">1M ctx</span><span class="tag">AA II 31</span></div><h3>Meta Muse Glimmer 1.5</h3><p>官方 12-18 美西 / HF lastModified 12-18T21:19Z = 12-19 05:19 UTC+8；29.6B dense + 约 1.8B Perception Encoder ViT-G/14；52 层 [Local,Local,Local,Global]×13（39 SWA 2,048 + 13 全局 NoPE，GQA 32/2、hidden 6,656、SwiGLU 19,968、词表 202,048）；文本/图/视频入→文本出，1,048,576 ctx，知识截止 2026-02-28，默认 xhigh；BF16 59.6GB / NVFP4 17.4GB / INT4 16.0GB / GGUF Q4_K 15.69GB + DFlash-2 drafter 约 2.8B/5L；QAD 16 项平均掉分 NVFP4 1.3%、INT4 2.0%；权重+1M KV 约 21.8/22.1 GiB（不含 2.5–3.5GiB 缓冲），24GB→512K、32GB→1M；厂商：DeepSWE 74.1、TB4.1 34.9、OSWorld 32.1、AutomationBench 65.0；AA 独立：II v5.1 31（50B 以下开放第一；Meta 表 v5.0.2 34）、AA-Omniscience 准确率 21%/拒答 51%/幻觉 34%（1.0 为 28%/5%/84%）；HN 704 分/207 评论；模板日期在顶部致午夜前缀缓存失效（26K prompt 11.5s→0.19s）。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">MIT</span><span class="tag">284B/13B MoE</span><span class="tag">RLM</span><span class="tag">1M ctx</span></div><h3>Prime Intellect INTELLECT-4</h3><p>博客日期 12-18 美西；X 线程 snowflake 解码 12-19T04:18Z = 12:18 UTC+8；OpenRouter 12-19 上架；HF 非 gated、MIT。DeepSeek-V4-Flash-Base 后训练（非从零），284B/13B MoE、43 层 = 2 SWA(128) + 21 CSA(4×) + 20 HCA(128×)、64 Q/1 KV、head dim 512、256 选 6 + 1 共享、3 层 hash routing、MTP 1、FP8 KV；MXFP8 296.3GB / BF16 568.8GB。SFT 5.2M 序列/136B token；RL 1,130 步、9.5 天、456 B200、>5M rollouts、>20k 并发，3 档 effort 同训；DeepSWE max 38.0→56.6%。原生 RLM：持久 IPython 内核、程序化工具调用（原生仅 ipython/wait）、自压缩、sub-agent；token 级 XML renderer（environment/return/channel/field 标签，注入隔离、append-only）。14 项自报均分 54.3%（coding 43.2、knowledge 62.0），7/14 行第一（1 并列）；对同基座 DeepSeek 13/14 胜；Harness Tax：Prime 71.6%/$0.067 vs Claude Code 66.7%/$0.192（2.87×）vs Pi 63.0%/$0.054；AA/Vals 截至 12-19 15:59 UTC 无条目；OpenRouter $0.10/$0.40，free 端收集轨迹。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">OpenMDW 1.1</span><span class="tag">31.58B/3B</span><span class="tag">23 Mamba</span><span class="tag">6 KiB/token</span></div><h3>NVIDIA Nemotron-Labs Cascade-3-30B-A3B</h3><p>Research 页 12-18；作者 X 帖 snowflake 解码 12-18T23:51Z = 12-19 07:51 UTC+8；HF lastModified 12-19T00:12Z。由 Nemotron-3 Nano-30B-A3B-Base 后训练；52 层 hybrid：23 Mamba + 23 MoE + 6 Attention；128 路由选 6 + 1 共享、hidden 2,688、Mamba state 128/64 头/conv 4/expand 2、Attention 32 Q/2 KV/head dim 128；词表 131,072、1M ctx；BF16 63.2GB；KV 6 KiB/token（1M 6 GiB）。近 100 万 SWE/终端/前端/网安/3D 环境 → Cascade RL + MOPD；无技术报告（“soon”）。自报：TB2.1 85.3（Qwen4 85.7）、SWE Verified 75.7（Inkling2 Mini 79.2）、SWE Pro V1 59.4、CyberGym 74.5、GPQA-D 84.8、HLE 无工具 15.4；DeepSWE 55.4（Qwen4 61.8）、TB4.1 18.5（Qwen4 21.2）；对照表 Muse 列为旧 1.0；无独立评测；社区 Q4_K_M 在 Snapdragon X2 CPU 约 44.8 tok/s。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">Apache 2.0</span><span class="tag">三元衍生</span><span class="tag">35B/3B</span><span class="tag">16.05GB</span></div><h3>LoyalAI Pack of Pups</h3><p>HF createdAt 12-17T08:43Z（预创建）、lastModified 12-19T04:17Z = 12:17 UTC+8；Daily X 12-19 窗口收录。基于 Qwen4-35B-A3B 的三元（−1/0/+1）重训，去掉视觉；40 层 30 线性注意力+10 全注意力、256 选 8 + 1 共享、约 3B 激活；Engram 20.5B 条目三元查表 4.42GB 可放 SSD；下载 16.05GB（专家 8.71 + 注意力/共享 2.92 + Engram 4.42）vs BF16 111.04GB（6.9×）。官方路径：解包 BF16（约 112GB 空闲磁盘）→ vLLM 0.35.0（示例单 H200，--max-model-len 131072）。第一版 checkpoint 自报 vs 16-bit Qwen4：τ² 78.8/79.9（99%）、τ³ 71.9/77.8（92%）、BFCL v4 67.2/70.4（96%）、IFEval 80.0/87.1（92%）、IFBench 41.0/53.0（77%）、MuSR 63.3/66.4（95%）、MBPP+ 65.3/70.9（92%）；7 项平均保留 92%（宣传“96% agent”与表不符）；事实性修订更新 22 个注意力投影但未重跑 benchmark；无独立评测。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">12-18 补录</span><span class="tag">受限权重</span><span class="tag">日本</span><span class="tag">从零 14T</span></div><h3>Noetra-110B / Noetra-226B-A20B</h3><p>12-18 12:13 JST = 11:13 UTC+8 发布，前日报漏收；Noetra（Sony/SoftBank/NEC/Honda 等 44 家企业，METI/NEDO FRONTia）从零训练。110B dense（约 112.02B 含 embedding/LM head，Gemma 3 架构基线；14T token：英 57/日 18/代码 15/其他 10，末段日语约 40%；4K 预训练 + YaRN 扩至 262,144）；226B-A20B MoE（约 20B 激活，推理模型，32,768 ctx；RL 192 B200 约 88.8h）；8 项综合 0.61/0.63 超 gpt-oss-120b 0.60 与 Qwen3-235B-A22B-Thinking-2507 0.59，低于 GLM-5.3 0.71/Kimi-K3 0.75；JFBench 与日语安全 110B 最高；GPQA-D 0.59/0.63（gpt-oss 0.76、Qwen3 0.81）、110B τ²-bench 0.41（226B 0.78）；DFlash2 2.60×/2.15×；226B 部署示例 4×B200 180GB；仅日本国内法人/团体非商用申请制（12-18 起受理，12-25 首轮截止），个人/海外子公司不可申请，非公开开放权重。</p></article>
+      </div>
+      <div>
+        <div class="col-head">闭源 / 注意力</div>
+        <article class="ev closed"><div class="tags"><span class="tag o">闭源实时</span><span class="tag">全双工音视频</span><span class="tag">AA S2S 88 #5</span><span class="tag">$0.07/min</span></div><h3>OpenAI GPT-Live-1.2（+ Quip）</h3><p>官方 12-18 美西；HN 12-18T16:04Z = 12-19 00:04 UTC+8；系统卡 published 12-18。首个 GPT-Live 原生全双工视频：前端同时听/说/看，持续处理语音+摄像头/屏幕帧，决定何时插话或委派后端（评测用 GPT-6.3 Astra）；前端不能直接调工具，只能委派或挂断；新增 speech_eagerness；Quip 为 Free/Go 音频-only（无 API/无视频）。ChatGPT Plus/Pro/Business/Enterprise 默认语音模型（iOS/Android live video+屏幕共享；Codex、Dots），API gpt-live-1.2（v1/live/sessions WebRTC），Microsoft Foundry；41 音色/11 语言（ChatGPT），40 API 音色；$0.05/min 活跃音频、$0.07/min 带视频、$0.02/min 待机（按秒，15s 初始化抵扣，后端另计）。OpenAI 自报：视频 4/5 胜或平（ProactiveVideoQA 52.3、Charades 37.7、RepCount-A 44.7、OmniInteract 61.5 负 Gemini 4 Live 62.0、AV-SpeakerBench 80.0）；语音 4/5 胜（τ-Voice 英文 91.3/多语 88.3、τ-Entity 60.8、背景语音 94.0、打断/背衬 95.5 负 Grok 96.2*）。AA 独立（仅音频）：S2S 88（#5/29）、τ-Voice 89.1 #1、对话动态 93.8、任务成功 91.3%、Arena Elo 995（14–18 名区间）、TTFA 1.40s、$7.50/h 全成本；无独立视频榜。系统卡：首个 GPT-Live bio/chem High（Quip below High；cyber/AI self-improvement below High）；18 岁以下 gore 94.7→91.9 显著回退（1 月初修补）；红队发现占有欲/浪漫角色扮演失败；局限：可能漏快速动作、误读小字、误报步骤完成；上下文/帧率/分辨率/最大会话未公布。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">回声 / 非 LLM / 政策</span><span class="tag">日期审计</span></div><h3>12-19 回声：Gemini Helium、Mistral 5、Muse Video 2、Anthropic Rattle/政策</h3><p>Gemini Helium 为 12-18 已覆盖回声（12-19 Perplexity 接入 Search/Computer、Google 演示 25 个 Helium 子代理自动 QA、Antigravity 机器人插件；均非新模型）；Mistral 5 Nano/Flash 12-17 已覆盖，12-18/19 中文日报以“12-18 发布”转述为日期漂移；Meta Muse Video 2 / Image 2 官方 12-16（视频最长 30 秒、$0.08/秒、$0.01/图，HN 12-19 112 分是回声，非 LLM）；Anthropic Rattle 开源形式化验证语言/编译器（非 LLM，HN 781/430；12-19 独立博客指出解析器 3 bug，HN 546）；Anthropic 12-18 政策：下一代 Opus 起阻止 LLM 预训练研究协助（HN 654/704）；Cuddle 1 12-17 语音研究预览；Loyal 6GB 12-16；jina-decision-v1 12-15；SmolSwarm-9B 12-15/17；MolmoWeb 2 12-02（12-18 Ollama 上架）；chonk.cpp 工具；FlashProve 更新工具；OpenAI×Etched 内核实验（厂商联合自测）；豆包 1.8/Seedance 1.5 pro 为 2025-12-18 旧闻被 CSDN 日报误置；GLM-5.4/MiniMax M4 权重截至快照仍未公开。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">社区反馈</span><span class="tag">HN</span><span class="tag y">独立评测薄</span></div><h3>HN 与实测：Muse 704 分、GPT-Live 465 分；唯一独立指数只覆盖 Muse 与 Live 音频</h3><p>Muse Glimmer 1.5 HN 50957517 704 分/207 评论：4090 用户报告代码生成 159 tok/s/编辑 136/prose 81（开投机解码），也有人称 M1 Max 12–20 tok/s；DevelopersIO DGX Spark 实测 32.57 tok/s（1.32× vs 1.0）、1M prompt 30+ 分钟、图/视频仅 llama.cpp 通过；doug.sh 发现 chat template 顶部日期导致午夜/改 effort 使前缀缓存失效（26K prompt 11.49s→0.19s）；Unsloth 170 tok/s RTX 5090；中文媒体提醒知识弱、31 vs 34 指数版本差异与中文未单列。INTELLECT-4 HN 仅 4 分；PK Sharma 逐行审计 7/14 第一（含 1 并列）、4 行为对手重跑/自有变体、AA/Vals 无条目、安全表 GLM 作 judge；BlockBeats 称“开源样板间”。Cascade-3：Tokenstrom 复核 6 KiB/token、无独立评测、对照旧 Glimmer 1.0、OpenMDW 宽松。Pack of Pups：Daily X 头条但官方路径需解包 BF16；平均保留 92% 与宣传 96% 冲突。GPT-Live-1.2 HN 50953208 465 分/204 评论：讨论 full-duplex video 术语、摄像头隐私与延迟（Amp 短请求确认延迟 1.10→1.44s、委派 28/30→30/30；AA 首音 1.40s）。</p></article>
+      </div>
+    </section>
   </main>
 
   <div class="note">
@@ -395,7 +414,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
 
   <footer class="footer">
     <div>LLM 雷达 · 公开信息整理，不构成采购/投资建议。</div>
-    <div class="mono">last updated 2026-12-19 03:40 UTC+8 · single-file HTML</div>
+    <div class="mono">last updated 2026-12-20 03:55 UTC+8 · single-file HTML</div>
   </footer>
 </div>
 <script>

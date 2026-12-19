@@ -1,0 +1,1832 @@
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#overview">概览</a>
+      <a href="#audit">审计</a>
+      <a href="#models">模型</a>
+      <a href="#open">开源</a>
+      <a href="#muse">Muse</a>
+      <a href="#int4">Intellect</a>
+      <a href="#cascade">Cascade</a>
+      <a href="#pups">Pups</a>
+      <a href="#gptlive">Live</a>
+      <a href="#arch">架构</a>
+      <a href="#evals">评测</a>
+      <a href="#feedback">反馈</a>
+      <a href="#closed">闭源</a>
+      <a href="#deploy">部署</a>
+      <a href="#insights">洞察</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <div class="nav-date">2026-12-19 · UTC+8</div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span class="dot"></span> LLM Radar · 2026-12-19 · 单卡 30B 潮 + 实时视频语音</div>
+        <h1>四张开放权重卡，<br><span class="grad">把 30B 塞进一张显卡</span></h1>
+        <p class="lede">
+          12-19 窗口（Asia/Shanghai）是“<strong>开放权重单卡日</strong>”。Meta 发布 <strong>Muse Glimmer 1.5</strong>：29.6B dense 多模态、52 层 [Local×3, Global] 混合注意力、1M 上下文、Apache 2.0；NVFP4/INT4 量化感知蒸馏后权重+1M KV 约 21.8–22.1 GiB（不含 2.5–3.5 GiB 运行时缓冲），24GB 卡跑 512K、32GB 跑 1M；AA v5.1 智能指数 <strong>31</strong>，是 50B 以下开放权重第一，但知识是短板：AA-Omniscience 准确率 21%，靠 <strong>51% 拒答</strong>把幻觉率从 84% 压到 34%。
+        </p>
+        <p class="lede" style="margin-top:10px">
+          同日还有三张开放权重：Prime Intellect <strong>INTELLECT-4</strong>（284B/13B MoE，MIT，DeepSeek-V4-Flash-Base 后训练，原生 RLM + Prime Agent，456 张 B200 跑 9.5 天异步 RL）；NVIDIA <strong>Nemotron-Labs Cascade-3-30B-A3B</strong>（31.6B/3B 激活，52 层 = 23 Mamba + 23 MoE + 6 Attention，OpenMDW 1.1，Terminal-Bench 2.1 自报 85.3）；LoyalAI <strong>Pack of Pups</strong>（Qwen4-35B-A3B 三元重训 35B/3B，16.05GB 下载，Apache 2.0）。<strong>四个都是后训练/改造模型，12-19 没有从零预训练的新基座。</strong>
+        </p>
+        <p class="lede" style="margin-top:10px">
+          闭源侧只有一张新实时模型：OpenAI <strong>GPT-Live-1.2</strong>（12-18 美西 / 12-19 00:04 UTC+8）：全双工语音 + 实时视频/屏幕共享，语音前端 + 可委派后端，新增 <code>speech_eagerness</code>；AA 语音到语音指数 <strong>88（#5/29）</strong>、τ-Voice 2.0 <strong>89.1（#1）</strong>，但首音延迟 1.40s 偏慢、独立视频评测尚缺、系统卡首次把 GPT-Live 评为 bio/chem High。<strong>0 个闭源通用文本旗舰</strong>；Gemini Helium 为 12-18 回声。补录前日报漏收的 12-18 日本 <strong>Noetra-110B / 226B-A20B</strong>（从零训练 14T token，仅日本国内法人非商用申请制）。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#muse">看 52 层混合注意力动画 →</a>
+          <a class="btn" href="#int4">看 RLM 递归循环 →</a>
+          <a class="btn" href="#deploy">看显存/上下文计算器</a>
+        </div>
+        <div class="micro" style="margin-top:18px">4 个新开放权重 LLM（0 从零基座）· 1 个闭源实时语音/视频模型 · 0 个闭源通用旗舰 · 1 个 12-18 受限补录 · 6+ 条回声纠错</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="radar">
+          <div class="sweep"></div>
+          <span class="radar-node n1" data-tip="Meta Muse Glimmer 1.5：29.6B dense + 1.8B ViT-G/14，52 层 39 SWA(2048)+13 全局 NoPE，1M ctx，Apache 2.0；NVFP4 17.4GB / INT4 16.0GB / GGUF Q4_K 15.69GB；24GB→512K，32GB→1M；AA v5.1 31，DeepSWE 74.1（自报），知识弱（AA-Omniscience 准确率 21%、拒答 51%、幻觉 34%）。"></span>
+          <span class="radar-node n2" data-tip="Prime Intellect INTELLECT-4：284B/13B MoE，MIT，1M ctx；DeepSeek-V4-Flash-Base 后训练；43 层 = 2 SWA + 21 CSA(4×) + 20 HCA(128×)，256 路由专家选 6 + 1 共享；MXFP8 296.3GB；RL 1,130 步 / 456 B200 / 9.5 天；自报均分 54.3%，无独立评测。"></span>
+          <span class="radar-node n3" data-tip="NVIDIA Nemotron-Labs Cascade-3-30B-A3B：31.58B/3B 激活，52 层 23 Mamba + 23 MoE + 6 Attention，1M ctx，OpenMDW 1.1；近 100 万环境 Cascade RL + MOPD；TF-Bench 2.1 85.3（Qwen4 85.7），BF16 63.2GB；技术报告未发、无独立评测。"></span>
+          <span class="radar-node n4" data-tip="LoyalAI Pack of Pups：基于 Qwen4-35B-A3B 的 35B 三元 MoE（-1/0/+1），40 层 30 线性注意力+10 全注意力，256 选 8 + 共享约 3B 激活；16.05GB 下载（11.6GB 权重 + 4.4GB Engram 查表），解包 BF16 约 112GB 磁盘；自报 7 项平均保留 92%；Apache 2.0。"></span>
+          <span class="radar-node n5" data-tip="OpenAI GPT-Live-1.2（12-18 美西 / 12-19 00:04 UTC+8）：全双工语音 + 实时视频与屏幕共享；前端听/说/看，可委派后端；Quip 免费版仅音频。AA S2S 88（#5/29），τ-Voice 2.0 89.1 #1，Arena Elo 995，TTFA 1.40s；API $0.05/min 音频、$0.07/min 视频、$0.02/min 待机。"></span>
+          <span class="radar-node n6" data-tip="12-18 补录 Noetra-110B / 226B-A20B：日本 44 家企业联盟，从零训练；110B dense（Gemma 3 架构，14T token，256K ctx），226B-A20B MoE（20B 激活，32K ctx，推理模型）；8 项综合 0.61/0.63 超 gpt-oss-120b 0.60，但 GPQA/τ²-bench 偏弱；仅日本国内法人非商用申请制。"></span>
+          <div class="radar-core">
+            <div>
+              <div class="big">12·19</div>
+              <div class="small">single-GPU<br>open weights<br>+ live video</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <div class="stat-strip five">
+    <div class="stat qwen">
+      <div class="v">31</div>
+      <div class="l">Muse Glimmer 1.5 · AA II v5.1</div>
+      <div class="tag">50B 以下开放权重第一（+7 vs Qwen4-35B-A3B 24）· Meta 表 v5.0.2 为 34 · 1M ctx · Apache 2.0</div>
+    </div>
+    <div class="stat m4">
+      <div class="v">4</div>
+      <div class="l">12-19 新开放权重 LLM</div>
+      <div class="tag">Muse Glimmer 1.5 · INTELLECT-4 · Cascade-3 · Pack of Pups · 0 个从零预训练基座</div>
+    </div>
+    <div class="stat med">
+      <div class="v">85.3</div>
+      <div class="l">Cascade-3 · Terminal-Bench 2.1</div>
+      <div class="tag">厂商自报，Qwen4-35B-A3B 85.7；52 层 23 Mamba + 23 MoE + 6 Attn · 6 KiB/token KV</div>
+    </div>
+    <div class="stat arcus">
+      <div class="v">284B</div>
+      <div class="l">INTELLECT-4 · MoE 总参</div>
+      <div class="tag">13B 激活 · MIT · 1M ctx · MXFP8 296.3GB · 43 层 CSA/HCA · Prime Agent RLM</div>
+    </div>
+    <div class="stat host">
+      <div class="v">88</div>
+      <div class="l">GPT-Live-1.2 · AA S2S</div>
+      <div class="tag">#5/29 · τ-Voice 2.0 89.1 #1 · 视频输入全双工 · $0.05/$0.07/$0.02 每分钟 · 无独立视频榜</div>
+    </div>
+  </div>
+  <!-- ================= OVERVIEW ================= -->
+  <section class="section" id="overview">
+    <div class="section-head reveal">
+      <div class="section-num">01 / OVERVIEW</div>
+      <div>
+        <div class="eyebrow">open-weight day · realtime video · post-training</div>
+        <h2>今天不是“更大的模型”，而是“把已有能力压进更小的壳”</h2>
+        <p class="sub">窗口定义：2026-12-19 00:00–24:00 Asia/Shanghai（= 2026-12-18 16:00Z – 2026-12-19 16:00Z）。跨时区发布日期在正文逐条标注；官方日期为美国 12-18、但 UTC+8 进入 12-19 的发布，按 UTC+8 归入本窗口并保留美西日期。研究快照：2026-12-20 03:00–04:00 UTC+8。</p>
+      </div>
+    </div>
+
+    <div class="day-strip reveal">
+      <div class="day-cell">
+        <div class="t">OPEN · 05:09 UTC+8</div>
+        <div class="h">Meta Muse Glimmer 1.5</div>
+        <div class="s">29.6B dense + ViT-G/14 · 1M ctx · Apache 2.0 · AA v5.1 31</div>
+      </div>
+      <div class="day-cell">
+        <div class="t">OPEN · 12:18 UTC+8</div>
+        <div class="h">Prime Intellect INTELLECT-4</div>
+        <div class="s">284B/13B MoE · MIT · 原生 RLM · 1M ctx · 14 项均分 54.3%</div>
+      </div>
+      <div class="day-cell">
+        <div class="t">OPEN · 07:51 UTC+8</div>
+        <div class="h">NVIDIA Cascade-3-30B-A3B</div>
+        <div class="s">31.6B/3B 激活 · 23 Mamba + 23 MoE + 6 Attn · OpenMDW 1.1</div>
+      </div>
+      <div class="day-cell">
+        <div class="t">OPEN · 12:17 UTC+8</div>
+        <div class="h">LoyalAI Pack of Pups</div>
+        <div class="s">Qwen4-35B-A3B 三元重训 · 16.05GB 下载 · Apache 2.0</div>
+      </div>
+      <div class="day-cell">
+        <div class="t">CLOSED · 00:04 UTC+8</div>
+        <div class="h">OpenAI GPT-Live-1.2</div>
+        <div class="s">全双工语音 + 实时视频 · Quip 免费版 · AA S2S 88 #5</div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:14px">
+      <div class="card reveal qwen">
+        <h4>一句话结论 ① 开放权重进入“单卡 30B”竞速</h4>
+        <p>Muse Glimmer 1.5 / Cascade-3 / Pack of Pups 都落在 30–35B 总参、约 3B 激活或 dense 30B 的量级，目标都是“一台 24–32GB 消费设备或单张 80GB 卡跑 agentic coding”。Muse 靠 3:1 局部/全局注意力 + 4-bit 全局 KV + QAD 量化把 1M 上下文压进 22GiB；Cascade 靠 23 层 Mamba + 只有 6 层注意力把 KV 压到 6 KiB/token；Pups 直接把 Qwen4-35B-A3B 三元化。</p>
+      </div>
+      <div class="card reveal m4">
+        <h4>一句话结论 ② 都是后训练/改造，不是新预训练基座</h4>
+        <p>Muse 1.5 沿用 1.0 骨架重训（官方称由 Muse Wonder 蒸馏）；INTELLECT-4 是 DeepSeek-V4-Flash-Base 的后训练；Cascade-3 是 Nemotron-3 Nano-30B-A3B-Base 的后训练；Pack of Pups 是 Qwen4-35B-A3B 的三元改造。<strong>12-19 没有从零预训练的新开放基座</strong>。能力差距越来越来自数据、RL 环境与 harness 联合设计。</p>
+      </div>
+      <div class="card reveal arcus">
+        <h4>一句话结论 ③ 独立评测仍然稀缺，口径必须拆开看</h4>
+        <p>四张开放卡里只有 Muse Glimmer 1.5 有 Artificial Analysis 的独立指数与 Omniscience 细项；INTELLECT-4 在 12-19 15:59 UTC 时 AA/Vals 均无条目；Cascade-3 技术报告未发、对照还用旧 Glimmer 1.0；Pups 的 7 项“平均保留 92%”与宣传“96% agent 表现”不一致。GPT-Live-1.2 只有 AA 音频榜，独立视频榜不存在。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>今天最值得记住的五个数字</h4>
+      <ul class="two-col-list">
+        <li><strong>21.8 / 22.1 GiB：</strong>Muse Glimmer 1.5 的 NVFP4 / INT4 权重 + 1M KV（不含 2.5–3.5 GiB 运行时缓冲）；24GB 卡只能到 512K，32GB 才能全量 1M。</li>
+        <li><strong>13 KiB vs 6 KiB：</strong>Muse 全局层 BF16 KV 每 token 13 KiB（开启 4-bit 全局 KV 后约 3.66 KiB）；Cascade-3 只有 6 层注意力，BF16 KV 每 token 6 KiB（1M 约 6 GiB）。</li>
+        <li><strong>456 × 9.5 天：</strong>INTELLECT-4 的异步 RL 在 456 张 B200 上跑 1,130 步、9.5 天、超过 500 万条 rollout；同权重换 harness：Prime Agent 71.6% / Claude Code 66.7%（成本 ×2.87）/ Pi 63.0%。</li>
+        <li><strong>51% 拒答：</strong>Muse 1.5 在 AA-Omniscience 上把拒答率从 5% 拉到 51%，准确率 28%→21%，幻觉率 84%→34%——用“宁可不知道”换可靠性。</li>
+        <li><strong>1.40s 首音：</strong>GPT-Live-1.2 的 AA 首音延迟落后 Gemini 4 Live（0.41s）、Live 1（0.55s）、Duplex 1（0.58s）；强项是 τ-Voice 2.0 89.1 第一与中文等 15 个新音色。</li>
+      </ul>
+    </div>
+  </section>
+  <!-- ================= AUDIT ================= -->
+  <section class="section" id="audit">
+    <div class="section-head reveal">
+      <div class="section-num">02 / AUDIT</div>
+      <div>
+        <div class="eyebrow">release window · timezone · echo correction</div>
+        <h2>发布审计：4 张开放权重 + 1 张实时闭源 + 1 组前日补录</h2>
+        <p class="sub">判定规则沿用：以官方 blog / 模型卡 / 权重首次公开可用 / API 上线为准；HF 仓库创建时间只作预置证据；X/公告帖的 snowflake ID 可反推精确 UTC 时间，用来判断是否跨过 UTC+8 午夜。媒体日期只作注意力证据。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="bench-table audit19">
+        <thead><tr><th>日期（UTC+8）</th><th>模型 / 事件</th><th>类型</th><th>日期证据（UTC 对照）</th><th>结论</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>12-19 05:09</td>
+            <td><strong>Meta Muse Glimmer 1.5</strong></td>
+            <td><span class="badge open">开放权重</span></td>
+            <td>官方研究博客 12-18 美西；HN 12-18T21:24:54Z = 12-19 05:24；HF 仓库 lastModified 12-18T21:19Z（= 12-19 05:19）；Apache 2.0，非 gated。<strong>计入 12-19。</strong></td>
+            <td><span class="verdict ok">有效 · 新开放权重</span></td>
+          </tr>
+          <tr>
+            <td>12-19 12:18</td>
+            <td><strong>Prime Intellect INTELLECT-4</strong></td>
+            <td><span class="badge open">开放权重</span></td>
+            <td>博客日期 2026-12-18（美西）；X 线程 2134141352564969675 解码为 12-19T04:18Z = 12:18 UTC+8；OpenRouter 12-19 上架；HF 仓库 createdAt 12-18T04:49Z（预创建）。MIT，非 gated。<strong>计入 12-19。</strong></td>
+            <td><span class="verdict ok">有效 · 新开放权重</span></td>
+          </tr>
+          <tr>
+            <td>12-19 07:51</td>
+            <td><strong>NVIDIA Nemotron-Labs Cascade-3-30B-A3B</strong></td>
+            <td><span class="badge open">开放权重</span></td>
+            <td>NVIDIA Research 页 published 2026-12-18；作者 X 帖 2134074016571027905 解码为 12-18T23:51Z = 12-19 07:51 UTC+8；HF lastModified 12-19T00:12Z = 08:12 UTC+8。OpenMDW 1.1。<strong>计入 12-19。</strong></td>
+            <td><span class="verdict ok">有效 · 新开放权重</span></td>
+          </tr>
+          <tr>
+            <td>12-19 12:17</td>
+            <td><strong>LoyalAI Pack of Pups</strong></td>
+            <td><span class="badge open">开放权重 · 衍生</span></td>
+            <td>基于 Qwen4-35B-A3B 的三元重训；HF createdAt 12-17T08:43Z（预创建），lastModified 12-19T04:17Z = 12:17 UTC+8；Daily X AI Brief 12-19 窗口（12-18 16:59–12-19 16:59）收录；Apache 2.0。按“新开放权重衍生发布”计入，单独标注非从零基座。</td>
+            <td><span class="verdict ok">有效 · 三元衍生</span></td>
+          </tr>
+          <tr>
+            <td>12-19 00:04</td>
+            <td><strong>OpenAI GPT-Live-1.2</strong>（含 Quip）</td>
+            <td><span class="badge closed">闭源 API</span></td>
+            <td>OpenAI 官方博客 2026-12-18（美西）；系统卡 published 2026-12-18；HN 12-18T16:04:39Z = 12-19 00:04 UTC+8。<strong>计入 12-19</strong>；属实时语音/视频模型，不计入通用文本旗舰。</td>
+            <td><span class="verdict ok">有效 · 闭源实时模型</span></td>
+          </tr>
+          <tr>
+            <td>12-18 11:13</td>
+            <td><strong>Noetra-110B / Noetra-226B-A20B</strong></td>
+            <td><span class="badge gated">受限权重</span></td>
+            <td>日本 Noetra 12-18 发布（ITmedia 12-18 12:13 JST = 11:13 UTC+8；Zenn 技术博客 12-18 02:55/03:16Z）。落在 12-18 窗口但前日报未收录；权重仅限日本国内法人/团体申请、非商用，无公开下载。<strong>作 12-18 补录，不计入 12-19 新发布。</strong></td>
+            <td><span class="verdict mis">前日补录 · 非公开开放权重</span></td>
+          </tr>
+          <tr>
+            <td>12-19 白天</td>
+            <td>Gemini Helium（含 Antigravity 机器人插件、Perplexity 接入）</td>
+            <td><span class="badge pending">已覆盖 · echo</span></td>
+            <td>官方 12-18 美西，12-18 日报已完整覆盖；12-19 中文/韩文媒体继续报道，Google 12-19 演示 25 个 Helium 子代理自动 QA、Perplexity 接入 Search/Computer 为产品扩散，不是新模型。</td>
+            <td><span class="verdict mis">已覆盖，不重复计入</span></td>
+          </tr>
+          <tr>
+            <td>12-18～19</td>
+            <td>Mistral 5 Nano / Flash（NemoChonk）</td>
+            <td><span class="badge pending">已覆盖 · echo</span></td>
+            <td>12-17 发布并在 12-17 日报覆盖；12-18/19 中文日报（CSDN AI 日报等）仍以“12-18 发布”转述，实际为回声；HF 12-19 出现社区 DFlash2/GGUF 衍生（TensorFold/NemoChonk-Nano 等），非官方新版本。</td>
+            <td><span class="verdict mis">已覆盖 · 二手日期漂移</span></td>
+          </tr>
+          <tr>
+            <td>12-16～19</td>
+            <td>Meta Muse Video 2 / Muse Image 2；Anthropic Rattle；Anthropic 限制 Claude AI 研发；Cuddle 1；Loyal 6GB；SmolSwarm-9B；jina-decision-v1；MolmoWeb 2</td>
+            <td><span class="badge pending">邻接 / 非 LLM / 政策</span></td>
+            <td>Muse Video 2 / Image 2 官方 12-16（视频最长 30 秒、$0.08/秒、$0.01/图，12-19 HN 112 分是回声，非 LLM）；Anthropic Rattle 为开源形式化验证语言/编译器（非模型），Anthropic 12-18 政策宣布下一代 Opus 起阻止 LLM 预训练研究协助；Cuddle 1 官方 12-17 全双工语音研究预览（非 LLM、无权重）；Loyal 6GB 12-16（27B 三元，先于 Pups）；SmolSwarm-9B 12-15/17；jina-decision-v1 12-15；MolmoWeb 2 12-02（12-18 Ollama 上架为回声）。</td>
+            <td><span class="verdict mis">不计入 12-19 LLM 首发</span></td>
+          </tr>
+          <tr>
+            <td>12-19</td>
+            <td>chonk.cpp、Anthropic FlashProve 更新、OpenAI × Etched 内核实验、Kling 4.5 Preview / Seedance 2.6 / Seed-World 1.0 Preview；豆包 1.8 旧闻</td>
+            <td><span class="badge pending">工具 / 研究 / 非 LLM / 旧闻</span></td>
+            <td>chonk.cpp 是 llama.cpp GPU expert cache/Prefetch 补丁（工具，非模型）；FlashProve 是可验证推理原型更新（工具）；OpenAI × Etched 是模型写 Gated MLA kernel 的联合实验（NVIDIA/Etched 单方自测）；视频/世界模型为邻接非 LLM；部分中文日报附注的“豆包 1.8 + Seedance 1.5 pro 火山引擎发布”实为 2025-12-18 FORCE 大会旧闻被误当 12-19 内容。</td>
+            <td><span class="verdict mis">非 LLM / 工具 / 旧闻</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">计数口径：<strong>12-19 窗口新开放权重 LLM 4 个</strong>（Muse Glimmer 1.5、INTELLECT-4、Cascade-3-30B-A3B、Pack of Pups；其中 Pack of Pups 为三元衍生重训；<strong>0 个从零预训练基座</strong>）；<strong>闭源新 LLM 1 个</strong>（GPT-Live-1.2，实时语音/视频，非通用文本旗舰；另有 Quip 轻量变体）；<strong>12-18 补录 1 组 2 个受限权重模型</strong>（Noetra-110B / 226B-A20B，非公开下载）。时间线以 Asia/Shanghai 切日，跨日条目保留美西/日本官方日期。未发现其他 12-19 首发；扫描覆盖 HF 组织/新模型 API、Hugging Face 仓库文件、HN、NVIDIA Research、官方博客/模型卡、中/日/韩/英文日报与多份周报。</p>
+  </section>
+  <!-- ================= MODELS ================= -->
+  <section class="section" id="models">
+    <div class="section-head reveal">
+      <div class="section-num">03 / MODELS</div>
+      <div>
+        <div class="eyebrow">four open-weight releases · one live closed model · one prior-day addendum</div>
+        <h2>六张模型卡：三种“小尺寸大上下文”路线，一种三元压缩，一张实时视频语音卡</h2>
+        <p class="sub">四张开放权重卡清一色是“后训练/改造”：Muse 1.5 沿用 1.0 骨架重训；INTELLECT-4 从 DeepSeek-V4-Flash-Base 做完整 SFT+RL；Cascade-3 从 Nemotron-3 Nano-30B-A3B-Base 做 Cascade RL + MOPD；Pack of Pups 把 Qwen4-35B-A3B 三元化并加 Engram 查表。闭源只有 GPT-Live-1.2（实时语音+视频）；Noetra 是 12-18 日本受限权重补录。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal qwen">
+        <div class="card-head">
+          <h4 style="margin:0">Meta Muse Glimmer 1.5</h4>
+          <div class="badges"><span class="badge open">Apache 2.0</span><span class="badge blue">AA II v5.1 31</span></div>
+        </div>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="spec-table">
+          <tr><td>类型 / 谱系</td><td>30B 级（约 <strong>29.6B</strong>，含约 1.8B 视觉编码器）dense 多模态因果 LM；沿用 Muse Glimmer 1.0（2026-08，131K ctx、默认 high）骨架；官方研究博客称由 <strong>Muse Wonder</strong> 蒸馏（模型卡未写，二手整理一致）</td></tr>
+          <tr><td>架构</td><td>52 层 dense Transformer，<strong>[Local, Local, Local, Global] × 13</strong>：39 层 SWA(2,048) + 13 层全局注意力；GQA <strong>32 Q / 2 KV</strong>（16:1）、head dim 128、hidden 6,656、SwiGLU 19,968；<strong>RoPE(θ=500k) 仅局部层</strong>，全局层 NoPE；门控注意力、qk_scale 3.87、logit softcap 20；词表 202,048（200k BPE + 2,048 special）；Perception Encoder ViT-G/14：50 层、宽 1,536、patch 14、时间 patch 2、2D ij 位置编码、4:1 window/full</td></tr>
+          <tr><td>上下文 / 模态</td><td><strong>1,048,576 token</strong>（1M+）；输入文本 + 图像 + 视频，输出文本；单图最多 4,096 visual token；<strong>不支持音频</strong>；知识截止 2026-02-28；reasoning_effort：low / medium / high / xhigh（默认 xhigh）</td></tr>
+          <tr><td>发布 / 许可</td><td>官方 2026-12-18 美西；HN 12-18T21:24Z = <strong>12-19 05:24 UTC+8</strong>；HF `meta-models/Muse-Glimmer-1.5-30B` 非 gated、Apache 2.0（另附 Usage Policy）；dev.meta.ai 可下载/体验；开源 `muse-inference` 引擎</td></tr>
+          <tr><td>权重 / 量化</td><td>BF16 59.6GB + DFlash-2 drafter 5.5GB；<strong>NVFP4</strong> 17.4GB + 1.9GB；<strong>INT4</strong>（INT4w/INT8a）16.0GB + 1.8GB；GGUF Q4_K 15.69GB + mmproj 1.66GB + drafter 1.88GB；均配约 2.8B / 5 层 <strong>DFlash-2</strong> 投机解码 drafter；QAD 16 项平均掉分 NVFP4 1.3% / INT4 2.0%</td></tr>
+          <tr><td>核心数字</td><td>厂商自报（xhigh）：DeepSWE v1.1 <strong>74.1</strong>（1.0 为 4.4）、Terminal-Bench 4.1 <strong>34.9</strong>（0.5）、OSWorld v2.1 <strong>32.1</strong>（1.9）、AutomationBench 65.0、ALE v1.1 39.7；AA 独立：II v5.1 <strong>31</strong>（Meta 表 v5.0.2 为 34，版本不可直接比），50B 以下开放权重第一，但 AA-Omniscience 准确率 21%、拒答 51%、幻觉 34%（1.0 为 28%/5%/84%）</td></tr>
+          <tr><td>定位 / 局限</td><td>面向本地 coding/agent 的高 token 效率模型：AA 记录约 66–75K 输出 token/任务，低于 Qwen4-35B-A3B 的约 205–275K；短板是事实知识、非英文/中文未单独公布成绩、xhigh 比 1.0 high 多用约 2.5× token；默认 xhigh 并非越省越好</td></tr>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal med">
+        <div class="card-head">
+          <h4 style="margin:0">Prime Intellect INTELLECT-4</h4>
+          <div class="badges"><span class="badge open">MIT</span><span class="badge blue">284B / 13B active</span></div>
+        </div>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="spec-table">
+          <tr><td>类型 / 谱系</td><td>284B 总参 / <strong>13B 激活</strong> MoE，纯文本，1M ctx；<strong>由 DeepSeek-V4-Flash-Base 后训练</strong>（非从零）；原生递归语言模型（RLM），与 <strong>Prime Agent</strong> harness 联合训练；同系列第四代</td></tr>
+          <tr><td>架构</td><td>沿用 DeepSeek-V4 架构：43 层 = 2 层 SWA(128) + <strong>21 层 CSA（压缩率 4）</strong> + <strong>20 层 HCA（压缩率 128）</strong>；64 注意力头 / 1 KV head、head dim 512、q/o LoRA rank 1024、o_groups 8；indexer 64 头 ×128 维、top-k 512；MoE 256 路由专家选 6 + 1 共享，3 层 hash routing，hc_mult 4 / Sinkhorn 20；MTP 1 层；词表 129,280；FP8 KV；MXFP8 权重（约 98.9% 参数 F8_E4M3，lm_head/路由/压缩器等保留 BF16）</td></tr>
+          <tr><td>上下文 / 模态</td><td>1,048,576 输入 token；最大输出 131,072；文本输入输出；reasoning_effort：low / high / <strong>max（默认）</strong>；无 Jinja chat template，使用 `renderers` 库返回 token IDs</td></tr>
+          <tr><td>发布 / 许可</td><td>博客日期 2026-12-18（美西）；X 线程 12-19T04:18Z = <strong>12-19 12:18 UTC+8</strong>；HF `PrimeIntellect/INTELLECT-4` 非 gated、MIT；同步开源 prime-rl、verifiers、Prime Agent、nano-rlm、renderers 与 53 页技术报告</td></tr>
+          <tr><td>权重 / 精度</td><td>MXFP8 仓库 44 分片 <strong>296.3GB</strong>（275.9 GiB）；BF16 仓库 44 分片 <strong>568.8GB</strong>；HF config 支持 vLLM nightly（main；0.37.0 预计支持），官方示例 TP=4、FP8 KV cache</td></tr>
+          <tr><td>核心数字</td><td>厂商自报（原生 Prime Agent harness，对手用各生产 harness）：14 项均分 <strong>54.3%</strong>（Inkling 2 Small 54.0 / GLM-5.3 Flash 49.3 / 同基座 DeepSeek-V4-Flash-0731 48.0 / Beam 1.0 45.3 / Inkling 2 Mini 40.9）；coding 均分 43.2（落后 GLM 45.0、Inkling 2S 45.8），knowledge work 62.0 第一；对同基座 DeepSeek 13/14 胜，仅 Terminal-Bench 2.1 81.0 vs 82.7 落后；<strong>无独立评测</strong>（12-19 15:59 UTC AA/Vals 均无条目）</td></tr>
+          <tr><td>定位 / 局限</td><td>把“后训练配方 + harness + 数据工厂”整体开源；长程任务可写 Python 持久内核、程序化工具调用、自压缩上下文、派生 sub-agent；代价是强依赖 Prime Agent（换 Claude Code pass 71.6→66.7%、成本 $0.067→$0.192），且 top_p=1 会出现重复退化，官方建议 top_p=0.95</td></tr>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal med">
+        <div class="card-head">
+          <h4 style="margin:0">NVIDIA Nemotron-Labs Cascade-3-30B-A3B</h4>
+          <div class="badges"><span class="badge open">OpenMDW 1.1</span><span class="badge blue">31.6B / ~3B active</span></div>
+        </div>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="spec-table">
+          <tr><td>类型 / 谱系</td><td>约 30B MoE（checkpoint 元数据 <strong>31,577,937,344</strong> 参数，每 token 激活约 3B）；纯文本，1M ctx；由 <strong>NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16</strong> 后训练（与 Cascade 2 同基座）；Cascade 系列第三代</td></tr>
+          <tr><td>架构</td><td>52 层混合 `nemotron_h`：<strong>23 层 Mamba + 23 层 MoE + 6 层 Attention</strong>（pattern `MEMEM*EMEMEM*...`，* 为 attention）；hidden 2,688；Mamba：64 头、head dim 64、state size 128、conv kernel 4、expand 2、chunk 128；MoE：128 路由专家选 6 + 1 共享，intermediate 1,856，shared 3,712，routed scaling 2.5，ReLU²；Attention：32 Q / 2 KV、head dim 128、RoPE θ=10,000 全旋转；词表 131,072；无 sliding window；mamba/SSM cache float32</td></tr>
+          <tr><td>上下文 / 模态</td><td>配置上限 <strong>1,048,576 token</strong>；文本输入输出；ChatML 模板，thinking 默认开启（`&lt;think&gt;...&lt;/think&gt;`）；支持多轮保留推理历史（可 `truncate_history_thinking`）</td></tr>
+          <tr><td>发布 / 许可</td><td>Research 页 2026-12-18；作者 X 帖 12-18T23:51Z = <strong>12-19 07:51 UTC+8</strong>；HF `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` 非 gated、<strong>OpenMDW License Agreement 1.1</strong>（允许商用/修改/分发，需保留许可与署名；不再是 Cascade 2 的 NVIDIA Open Model License）</td></tr>
+          <tr><td>权重 / 部署</td><td>BF16 13 个 safetensors 共 <strong>63.2GB</strong>；vLLM ≥ <strong>0.25.1</strong>（官方示例单卡 TP=1、`--max-model-len 1048576`、`nano_v3` reasoning parser），SGLang / Transformers / Featherless 亦可用；社区 Q4_K_M 量化在 Snapdragon X2 CPU 实测生成约 44.8 tok/s（Tokenstrom 引社区数据）</td></tr>
+          <tr><td>核心数字</td><td>厂商自报：Terminal-Bench 2.1 <strong>85.3</strong>（Qwen4-35B-A3B 85.7）、SWE-Verified 75.7（Muse Glimmer-30B 76.0、Inkling2 Mini 79.2）、SWE Pro V1 59.4、CyberGym 74.5、NL2Repo 55.6、GPQA-D 84.8、AIME26 93.8、HLE 无工具 15.4；DeepSWE v1.1 55.4（落后 Qwen4 61.8）；<strong>无独立评测、技术报告未发</strong>；对照表用的是旧 Muse Glimmer 1.0，未纳入同日 1.5</td></tr>
+          <tr><td>定位 / 局限</td><td>用近 <strong>100 万</strong>个 SWE/终端/前端/网安/3D 环境做 <strong>Cascade RL + MOPD</strong>（多领域 on-policy 蒸馏）；优势是 6 层注意力的低 KV（约 6 KiB/token）与单卡 BF16 可服务；局限是只看 8 项自选基准、评测 harness 混用、benchmark 选择性明显</td></tr>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal arcus">
+        <div class="card-head">
+          <h4 style="margin:0">LoyalAI Pack of Pups</h4>
+          <div class="badges"><span class="badge open">Apache 2.0</span><span class="badge gated">三元衍生</span></div>
+        </div>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="spec-table">
+          <tr><td>类型 / 谱系</td><td>35B 三元（weight ∈ {-1, 0, +1}）MoE，基于 <strong>Qwen4-35B-A3B</strong> 改造（去掉视觉部分，权重改为三元并加 Engram 查表）；每 token 约 3B 激活；文本输入输出；作者是 Loyal AI（前作：12-16 的 27B 三元 Loyal 6GB）</td></tr>
+          <tr><td>架构</td><td>40 层：<strong>30 层线性注意力 + 10 层全注意力</strong>（4:1）；每层 <strong>256 个“pup”专家，选 8 + 1 共享</strong>；hidden 2,048、16 Q 头、head dim 256、线性注意力 16 K heads / 32 V heads、MoE intermediate 512、MTP 1 层；词表 248,320；config 上限 1,048,576 ctx（官方 vLLM 示例设 131,072）；<strong>Engram 查表 20.5B 条目</strong>（三元、4.42GB，可留 SSD）</td></tr>
+          <tr><td>发布 / 时间</td><td>HF 仓库 createdAt 12-17T08:43Z（预创建），lastModified <strong>12-19T04:17Z = 12:17 UTC+8</strong>；Daily X AI Brief 12-19 窗口收录；官方页 loyal.ai/packofpups；HF 非 gated、Apache 2.0</td></tr>
+          <tr><td>体积 / 运行</td><td>下载 <strong>16.05GB</strong>（专家 8.71GB 三元 + 注意力/共享/分词器 2.92GB 多 8-bit + Engram 4.42GB），是 BF16 111.04GB 的 1/6.9；官方 quick start：解包成标准 BF16 目录（另需约 112GB 磁盘）后用 vLLM 0.35.0 服务，示例单张 H200；社区/宣传的“3.4GB RAM 流式运行”不在模型卡的标准路径内</td></tr>
+          <tr><td>核心数字</td><td>模型卡第一版 checkpoint 自报 vs 16-bit Qwen4-35B：τ²-bench <strong>78.8 / 79.9（保留 99%）</strong>、τ³-bench 71.9 / 77.8（92%）、BFCL v4 67.2 / 70.4（96%）、IFEval 80.0 / 87.1（92%）、IFBench 41.0 / 53.0（77%）、MuSR 63.3 / 66.4（95%）、MBPP+ 65.3 / 70.9（92%）；7 项<strong>平均保留 92%</strong>（宣传口径“96% agent 表现”与表不一致）；后续“事实性修订”更新 22 个注意力投影，但未重跑 benchmark</td></tr>
+          <tr><td>定位 / 局限</td><td>把 35B 模型压缩到 16GB 级下载与低活跃内存；无技术报告、无独立评测；官方可运行路径需要先膨胀回 BF16（112GB）再用 vLLM，与“16GB 显存即跑”的标题口径不同；事实性修订后仍可能给出错误日期/数字/归属</td></tr>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal m4">
+        <div class="card-head">
+          <h4 style="margin:0">OpenAI GPT-Live-1.2（+ Quip）</h4>
+          <div class="badges"><span class="badge closed">闭源 API</span><span class="badge blue">AA S2S 88 #5</span></div>
+        </div>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="spec-table">
+          <tr><td>类型 / 架构</td><td>实时语音模型，<strong>首个原生全双工视频</strong>的 GPT-Live：前端模型同时听/说/看；需要推理或工具时<strong>委派</strong>给独立后端模型（评测中为 GPT-6.3 Astra），前端本身不能直接调工具，只能委派或结束通话；继承 GPT-Live-1 的全双工音频架构</td></tr>
+          <tr><td>模态 / 能力</td><td>输入音频 + 视频（摄像头/屏幕共享）+ 文本；输出音频 + 文本；语音中持续处理视频帧并决定何时插话/委派；新增 <code>speech_eagerness</code> 控节奏；<strong>Quip</strong> 为 Free/Go 的低配音频版（无 API、无视频）</td></tr>
+          <tr><td>发布 / 渠道</td><td>官方 2026-12-18 美西；HN 12-18T16:04Z = <strong>12-19 00:04 UTC+8</strong>；ChatGPT Plus/Pro/Business/Enterprise 默认语音模型（iOS/Android 可开 live video 与屏幕共享），Codex 与 Dots 通话同步；Free/Go 默认 Quip；OpenAI API <code>gpt-live-1.2</code>（`v1/live/sessions` WebRTC，含视频输入）；Microsoft Foundry 同步上线</td></tr>
+          <tr><td>音色 / 语言</td><td>ChatGPT 新增 15 个音色（英 UK/印度/澳/爱、埃及阿语、普通话、西语西班牙、土耳其语），共 <strong>41 音色 / 11 语言</strong>；API 新增 10 个音色（土耳其、普通话、西语、韩语、埃及阿语、印度英语），共 <strong>40 个 API 音色</strong></td></tr>
+          <tr><td>价格</td><td>按秒计费：活跃音频 <strong>$0.05/min</strong>、带视频 <strong>$0.07/min</strong>（音频 + $0.02 视频）、待机 <strong>$0.02/min</strong>；会话初始化收 15 秒语音费（抵扣会话时长）；后端与工具调用另计；AA 估算 Astra high 全成本约 <strong>$7.50/小时</strong>；Foundry 同价</td></tr>
+          <tr><td>核心数字</td><td>OpenAI 自报：视频 5 项赢/平 4 项（ProactiveVideoQA 52.3 平 Inkling Interaction；Charades 37.7；RepCount-A 44.7；OmniInteract 61.5 负于 Gemini 4 Live 62.0；AV-SpeakerBench 80.0 vs Duplex 1 54.4）；语音 5 项赢 4 项（τ-Voice 2.0 英文 91.3 / 多语 88.3、τ-Entity 60.8、背景语音 94.0、打断/背衬 95.5 负 Grok 96.2）。AA 独立（音频）：S2S <strong>88（#5/29）</strong>、τ-Voice 89.1 #1、对话动态 93.8、Arena Elo 995、TTFA <strong>1.40s</strong>；<strong>无独立视频评测</strong></td></tr>
+          <tr><td>安全 / 局限</td><td>系统卡首次将 GPT-Live 评为 <strong>bio/chem High</strong>（Quip below High；两者 cyber/AI self-improvement below High）；成人语音安全多数提升，但 18 岁以下 <strong>gore 回归 94.7→91.9%</strong>（官方称 1 月初修补），红队发现占有欲/浪漫角色扮演失败；官方承认可能漏掉快速动作、误读小字、误报步骤完成；第三方提到 128K 上下文 90% 压缩等未在官方页确认</td></tr>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal host">
+        <div class="card-head">
+          <h4 style="margin:0">Noetra-110B / Noetra-226B-A20B（12-18 补录）</h4>
+          <div class="badges"><span class="badge gated">受限权重</span><span class="badge pending">日本 · 非商用申请制</span></div>
+        </div>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="spec-table">
+          <tr><td>类型 / 谱系</td><td>日本 Noetra（Sony、SoftBank、NEC、Honda 等 44 家企业联盟；METI/NEDO 的 FRONTia 项目）首批模型，<strong>从零预训练</strong>（不继承现有模型权重）；发布 2026-12-18 12:13 JST = <strong>12-18 11:13 UTC+8</strong>，前日报未收录</td></tr>
+          <tr><td>两套规格</td><td><strong>Noetra-110B：</strong>约 110B dense（含 embedding/LM head 约 112.02B），基于 Gemma 3 结构基线；14T token 预训练（英 57% / 日 18% / 代码 15% / 其他 10%，末段日语提到约 40%）；4K 预训练 + YaRN 扩到 <strong>262,144（256K）</strong>上下文；<strong>Noetra-226B-A20B：</strong>226B MoE / 约 20B 激活，推理模型（先生成思考过程），上下文 <strong>32,768</strong>；RL 用 192 张 NVIDIA B200 约 3.7 天（88.8 小时）</td></tr>
+          <tr><td>基准（自报）</td><td>8 项（IFBench、JFBench、ELYZA-tasks-100、Japanese SimpleQA、JamC-QA、GPQA Diamond、Japanese Safety Boundary Test、τ²-bench）归一化均分：110B <strong>0.61</strong>、226B <strong>0.63</strong>，高于 gpt-oss-120b（0.60）与 Qwen3-235B-A22B-Thinking-2507（0.59），低于 GLM-5.3（最高 0.71）与 Kimi-K3（0.75）；110B 在 JFBench 与日语安全测试为 12 个比较配置最高；短板是 GPQA-D 0.59 / 0.63（gpt-oss 0.76、Qwen3 0.81）与 110B τ²-bench 0.41（226B 0.78）；发布候选测于 2026-10-30</td></tr>
+          <tr><td>部署 / 加速</td><td>226B 单卡装不下，官方举例 <strong>4× NVIDIA B200（180GB）</strong>；投机解码 DFlash2 把吞吐提升最多 2.15×（226B）/ 2.60×（110B），并发 128 时 EAGLE-3 反而慢于基线</td></tr>
+          <tr><td>获取 / 许可</td><td><strong>不是公开开放权重</strong>：仅向日本国内法人/团体免费提供权重，限国内非商用（研发、内部业务），需同意条款并申请；个人与海外子公司不可申请；12-18 起受理申请（首轮至 12-25，1-5 恢复）；12-22 16:30 JST 有成果说明会。商用许可未定</td></tr>
+        </table>
+</div>
+      </div>
+    </div>
+
+    <div class="card flat reveal" style="margin-top:14px">
+      <h4>横向对照：12-19 窗口的六张卡</h4>
+      <div class="table-wrap" style="border:0;background:none">
+        <table class="bench-table model-compare">
+          <thead><tr><th>模型</th><th>日期 / 类型</th><th>参数 / 激活</th><th>上下文</th><th>许可 / 获取</th><th>权重体积</th><th>核心卖点</th><th>最大保留</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Muse Glimmer 1.5</strong></td><td>12-18 美西 / 12-19 05:19 UTC+8 · 开放多模态</td><td>29.6B dense + 1.8B ViT</td><td>1M</td><td>Apache 2.0 · HF 非 gated</td><td>BF16 59.6GB · NVFP4 17.4GB · INT4 16.0GB · GGUF 15.69GB</td><td>本地 coding/agent + 1M ctx + 视频输入；QAD + DFlash-2</td><td>知识弱（AA-Omniscience 21%）、24GB 只跑 512K</td></tr>
+            <tr><td><strong>INTELLECT-4</strong></td><td>12-18 美西 / 12-19 12:18 UTC+8 · 开放文本</td><td>284B / 13B MoE</td><td>1M</td><td>MIT · HF 非 gated</td><td>MXFP8 296.3GB · BF16 568.8GB</td><td>原生 RLM + Prime Agent；完整后训练配方与 53 页报告</td><td>需 4×80GB 级 + vLLM nightly；强绑定自身 harness；无独立评测</td></tr>
+            <tr><td><strong>Cascade-3-30B-A3B</strong></td><td>12-18 美西 / 12-19 07:51 UTC+8 · 开放文本</td><td>31.6B / ~3B MoE + Mamba</td><td>1M</td><td>OpenMDW 1.1 · HF 非 gated</td><td>BF16 63.2GB</td><td>近 100 万环境 Cascade RL + MOPD；6 KiB/token KV；Terminal-Bench 85.3</td><td>无技术报告/独立评测；对照用旧 Glimmer 1.0；HLE 15.4 低</td></tr>
+            <tr><td><strong>Pack of Pups</strong></td><td>12-19 12:17 UTC+8 · 开放三元衍生</td><td>35B / ~3B MoE（三元）</td><td>1M 配置 / 官方示例 131K</td><td>Apache 2.0 · HF 非 gated</td><td>下载 16.05GB（11.6GB 权重 + 4.4GB Engram）；解包 BF16 ~112GB</td><td>1/6.9 体积；Qwen4-35B 平均保留 92%；Engram 可放 SSD</td><td>无独立评测；需解包后 vLLM；“3.4GB 运行”非官方标准路径</td></tr>
+            <tr><td><strong>GPT-Live-1.2</strong></td><td>12-18 美西 / 12-19 00:04 UTC+8 · 闭源实时</td><td>未公开（前端 + 后端）</td><td>未公布（第三方称 128K）</td><td>闭源 · ChatGPT / API / Foundry</td><td>—</td><td>全双工语音 + 实时视频/屏幕共享；41 音色 / 11 语言；AA S2S 88、τ-Voice 89.1 #1</td><td>无独立视频榜；TTFA 1.40s 偏慢；$7.50/h 全成本；High bio/chem</td></tr>
+            <tr><td><strong>Noetra 110B / 226B-A20B</strong></td><td>12-18 11:13 UTC+8 · 受限补录</td><td>110B dense / 226B-A20B</td><td>256K / 32K</td><td>日本国内法人非商用申请制</td><td>未公开发布文件</td><td>从零训练 14T token；日语指令/安全强；国内主权 AI</td><td>不可公开下载；GPQA/agent 弱；仅非商用</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <!-- ================= OPEN ================= -->
+  <section class="section" id="open">
+    <div class="section-head reveal">
+      <div class="section-num">04 / OPEN</div>
+      <div>
+        <div class="eyebrow">weights · license · runtime · generic hardware tiers</div>
+        <h2>四张开放权重卡怎么玩：先选量化，再算上下文，最后看框架 PR 是否合入</h2>
+        <p class="sub">以下均为通用硬件/运行时要求，不含针对特定设备的可行性结论。权重体积取 HF 文件大小；显存/内存为权重 + KV + 运行时缓冲的通用档位估算，实际以所用框架、上下文长度和批量大小为准。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal qwen">
+        <h3>Muse Glimmer 1.5 · 推荐入口与最小可玩配置</h3>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="spec-table">
+          <tr><td>下载入口</td><td>HF 集合 `meta-models/muse-glimmer-15`（8 个仓库）：BF16、NVFP4、INT4、GGUF Q4_K、ExecuTorch，以及对应 DFlash-2 drafter（`-assistant`）；`dev.meta.ai/models/muse-glimmer` 亦提供入口；第三方 Unsloth Dynamic GGUF（12-19 更新）</td></tr>
+          <tr><td>许可证</td><td>Apache 2.0（非 gated），并附 Usage Policy；可商用/微调/再分发，需遵守许可与使用政策；18 岁以下不宜直接使用模型，部署给未成年人需额外评估</td></tr>
+          <tr><td>量化档位</td><td><strong>NVFP4（Blackwell 原生）</strong>：17.4GB + drafter 1.9GB，线性层 NVFP4（1×16 块，FP8 block scale + FP32 tensor scale），FFN 激活 NVFP4、注意力与 lm_head 保持 BF16，全局 KV NVFP4、局部 KV BF16；16 项平均掉分 <strong>1.3%</strong>。<br><strong>INT4w/INT8a（通用）</strong>：16.0GB + drafter 1.8GB，非对称 INT4 group 256（FP16 scale/zero）、动态 per-token INT8 激活、全局 KV INT4 group 32、局部 KV BF16/FP16；平均掉分 <strong>2.0%</strong>。<br><strong>GGUF Q4_K</strong>：15.69GB + mmproj 1.66GB + drafter 1.88GB = 19.2GB；Unsloth 另提供 2-bit 10.74GB / 3-bit 14.12GB / 4-bit UD-Q4_K_XL 15.69GB / 5-bit 21.78GB / 6-bit 26.25GB / 8-bit 29.61GB（均需再加 KV 与上下文开销）</td></tr>
+          <tr><td>上下文 / 显存</td><td>4-bit 权重 + 1M KV 约 <strong>21.8 GiB（NVFP4）/ 22.1 GiB（INT4）</strong>，另加约 <strong>2.5–3.5 GiB</strong> 运行时/激活缓冲。通用结论：<strong>24GB 显卡（RTX 4090/3090、RX 7900 XTX）</strong>可跑约 <strong>512K</strong> 上下文；<strong>32GB（RTX 5090、32GB 统一内存 Mac、Radeon AI PRO R9700）</strong>可跑满 <strong>1M</strong>；24GB 想跑 1M 需把视觉编码器卸载到 CPU 或使用内存更大的设备。BF16 权重 59.6GB + 5.5GB drafter，需 80GB 级 GPU 或大统一内存</td></tr>
+          <tr><td>推理框架</td><td><strong>muse-inference</strong>（Meta 开源，PyTorch + ExecuTorch + Helion）：`uv pip install muse-inference` → `muse-inference pull glimmer_1_5` → `muse-inference serve`，提供 OpenAI 兼容本地 API；平台要求 Apple Silicon macOS 26.2+、Linux x86-64 + CUDA 13.2 或 ROCm 10.0，Python 3.11+。<br><strong>llama.cpp</strong>：视觉/视频 PR #35153 已合入、混合 SWA KV 类型 PR #35154 在快照时未合入；GGUF + `--mmproj` + `--spec-type draft-dflash`，视频需 ffmpeg/ffprobe。<br><strong>SGLang</strong>：PR #59492 于 12-19 合入（NVFP4 + 4-bit embeddings + 混合 SWA KV）；<strong>vLLM</strong> PR #75696 在快照时仍为 draft；<strong>Transformers</strong> 需 patch 才能用图/视频/量化。</td></tr>
+          <tr><td>采样 / 工具</td><td>temperature 1.0、top_p 0.95、top_k 64；reasoning_effort 默认 xhigh（可选 low/medium/high）；工具调用格式沿用 ATEM XML，vLLM/SGLang 用 `muse_glimmer` parser；支持图像与视频输入（无音频）</td></tr>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal med">
+        <h3>INTELLECT-4 · 推荐入口与最小可玩配置</h3>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="spec-table">
+          <tr><td>下载入口</td><td>HF `PrimeIntellect/INTELLECT-4`（MXFP8，44 分片 296.3GB）与 `PrimeIntellect/INTELLECT-4-bf16`（568.8GB）；HF 非 gated、MIT；亦可走 Prime Inference 与 OpenRouter（`prime-intellect/intellect-4`）</td></tr>
+          <tr><td>许可证</td><td>MIT；基座为 DeepSeek-V4-Flash-Base（模型卡标 `base_model_relation: finetune`）；同步开源 `prime-rl`、`verifiers`、`Prime Agent`、`nano-rlm`、`renderers` 与 53 页技术报告</td></tr>
+          <tr><td>调用渠道</td><td><strong>Prime Agent</strong>（推荐，RLM 原生）：`prime-agent` CLI；<strong>Prime Inference</strong> OpenAI 兼容 API；<strong>OpenRouter</strong>：$0.10/M 输入、$0.40/M 输出、$0.01/M 缓存读取，1,048,576 ctx / 131,072 最大输出；free 端点会收集操作轨迹用于训练 INTELLECT-4.1（付费端点宣称 zero-data-retention）</td></tr>
+          <tr><td>自建部署</td><td>需要 vLLM nightly（支持已在 main，预计 0.37.0；命令需 `--tokenizer-mode intellect4 --reasoning-parser intellect4 --tool-call-parser intellect4`，官方示例 <strong>TP=4 + FP8 KV cache</strong>）；无 Jinja 模板，需用 `renderers` 库把 Chat Completions 渲染为 token IDs 并解析返回；采样 temperature 1.0 / top_p 0.95（top_p=1 会出现重复退化）</td></tr>
+          <tr><td>显存 / 硬件</td><td>MXFP8 权重 296.3GB：TP=4 时每 GPU 权重底约 74GB，需 <strong>4×80GB（H100/H200）或更大</strong>，再加 FP8 KV、激活与缓冲；BF16 568.8GB 需 <strong>8×80GB 或 4×180GB B200 级</strong>；纯文本模型，无图像/音频编码器开销；1M ctx 下 KV 因 CSA（4×）/HCA（128×）压缩显著降低（按 config 粗估约 5.4 KiB/token，见部署计算器，非官方实测）</td></tr>
+          <tr><td>运行注意</td><td>40,960 级词表外的 8 个结构/通道标签在 renderer 内训练；必须用配套 renderer 做 append-only token 渲染；模型卡仍有 TODO（语言列表、首个支持 INTELLECT-4 的 renderers 版本）；HF 文件 43+ 分片，需预留足够磁盘</td></tr>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal med">
+        <h3>Cascade-3-30B-A3B · 推荐入口与最小可玩配置</h3>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="spec-table">
+          <tr><td>下载入口</td><td>HF `nvidia/Nemotron-Labs-Cascade-3-30B-A3B`（非 gated）；BF16 13 分片 63.2GB；NVIDIA Research 项目页与模型卡给出完整架构/评测/聊天模板；第三方 Featherless 提供 serverless（$0.2/M 输入、$0.8/M 输出）；社区 Q4_K_M 量化已出现</td></tr>
+          <tr><td>许可证</td><td><strong>OpenMDW License Agreement 1.1</strong>（允许商用、修改、分发；再分发需附许可文本与署名；无 EU 地域限制；比 Cascade 2 的 NVIDIA Open Model License 更宽松）</td></tr>
+          <tr><td>自建部署</td><td><strong>vLLM ≥ 0.25.1</strong>：官方示例单卡 TP=1、`--dtype bfloat16`、`--max-model-len 1048576`、`--attention-backend FLASH_ATTN`、`--mamba-cache-mode align`、`--mamba-ssm-cache-dtype float32`、`--moe-backend flashinfer_cutlass`、`--reasoning-parser nano_v3`（需下载 `scripts/nano_v3_reasoning_parser.py`）；也支持 SGLang、Transformers、Claude Code / OpenCode / OpenHands / mini-swe-agent harness</td></tr>
+          <tr><td>显存 / 硬件</td><td>BF16 63.2GB → 单张 <strong>80GB 级（H100/H200）</strong>可服务（官方 quick start 即单 GPU）；如需消费卡需量化到 4-bit 级（社区 Q4_K_M 在 Snapdragon X2 CPU 上实测生成约 44.8 tok/s、prompt 处理 106–341 tok/s，属社区量化非官方）；KV 约 <strong>6 KiB/token</strong>（只 6 层注意力），1M 约 6 GiB，另有固定 Mamba/SSM state；无官方 GGUF 发布</td></tr>
+          <tr><td>使用注意</td><td>ChatML 模板，thinking 默认开启；采样 temperature 1.0 / top_p 0.95；长对话可选 `truncate_history_thinking` 裁剪旧推理；作为 coding agent 模型建议配 Claude Code/OpenCode/OpenHands 等；HLE 无工具仅 15.4，通用知识问答不是强项</td></tr>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal arcus">
+        <h3>Pack of Pups · 推荐入口与最小可玩配置</h3>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="spec-table">
+          <tr><td>下载入口</td><td>HF `LoyalAI/Pack-of-Pups`（非 gated，153 个文件共 16.0GB）；官方页 loyal.ai/packofpups；repo 内含三元权重、Engram `lookup/*.tern`、`unpack.py`、LICENSE（Apache 2.0）与 SHA256SUMS；前作 Loyal 6GB 在 12-16 发布（不同模型）</td></tr>
+          <tr><td>许可证</td><td>Apache 2.0；基于 Qwen4-35B-A3B（同为 Apache 2.0），去掉视觉部分；模型卡不含训练数据/配方说明，仅称“第一版 checkpoint 训练中”</td></tr>
+          <tr><td>官方运行路径</td><td>下载 16.05GB → `python unpack.py ./Pack-of-Pups-bf16` 解包成标准 BF16（需额外约 <strong>112GB 磁盘</strong>，可用 CPU 或 `--device cuda` 加速）→ `vllm serve ./Pack-of-Pups-bf16 --hf-overrides '{"architectures":["Qwen4ExpForConditionalGeneration"]}' --language-model-only --max-model-len 131072 --tool-call-parser qwen3_coder --reasoning-parser qwen3`（作者用 vLLM 0.35.0 + 单张 H200）</td></tr>
+          <tr><td>显存 / 硬件</td><td>官方可运行路径的解包 BF16 权重约 111GB → 需 8×80GB 级或单机大内存 CPU 推理；<strong>“3.4GB RAM 运行/16GB 显存跑 35B”是宣传与二手媒体口径</strong>，依赖 SSD 流式/自定义执行路径，模型卡没有给出可复现的低显存启动命令；Engram 4.42GB 可留 SSD。Apache 2.0 与低门槛下载是它的真实优势</td></tr>
+          <tr><td>采样 / 工具</td><td>temperature 1.0、top_p 0.95、top_k 20、min_p 0；thinking 默认开启，可用 `chat_template_kwargs: {"enable_thinking": false}` 关闭；OpenAI 兼容 API 支持 tools；config 上限 1M，但官方示例 131K</td></tr>
+        </table>
+</div>
+      </div>
+    </div>
+
+    <div class="card flat reveal" style="margin-top:14px">
+      <h4>Noetra-110B / 226B-A20B（12-18 补录）· 获取方式与门槛</h4>
+      <p>不是公开下载的开放权重：仅限<strong>日本国内法人/团体</strong>申请，用途限定日本国内非商用（研究开发、内部业务），需同意条款并提交申请（12-18 起受理，12-25 前首轮，1-5 恢复）；个人、海外子公司不可申请，商用许可未公布。226B 无法单卡装载，官方示例为 <strong>4× NVIDIA B200（180GB）</strong>；110B 为 Gemma 3 架构 dense，可用常规 vLLM 类推理栈加载（具体支持未公开确认）。两模型均带 DFlash2 投机解码（最大 2.15× / 2.60×）。</p>
+      <p class="mini-note">对照：四张公开开放权重卡的许可从最宽松到最严格：MIT（INTELLECT-4）≈ Apache 2.0 + Usage Policy（Muse）≈ Apache 2.0（Pups）≈ OpenMDW 1.1（Cascade-3，需署名与许可文本）；Noetra 属于“受限权重”，不应计入开放权重首发。</p>
+    </div>
+  </section>
+  <!-- ================= MUSE DEEP DIVE ================= -->
+  <section class="section" id="muse">
+    <div class="section-head reveal">
+      <div class="section-num">05 / MUSE GLIMMER 1.5</div>
+      <div>
+        <div class="eyebrow">3:1 local/global · NoPE global · QAD · DFlash-2 · 1M on 32GB</div>
+        <h2>把 1M 上下文塞进 32GB：Muse Glimmer 1.5 的账是怎么算平的</h2>
+        <p class="sub">1.5 没有换骨架：仍是 52 层 dense、[Local, Local, Local, Global] × 13 的 3:1 混合注意力与 2 个 KV head 的 GQA。真正变的是三件事：上下文 131K → 1M；新增视频输入与 2D ij 位置编码；量化从“第三方 4-bit”变成 Meta 自己做 QAD（NVFP4/INT4）并配 DFlash-2 草稿模型。下面把权重、KV、量化和草稿逐层拆开。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>结构 ①：52 层 = 13 组 [Local ×3, Global ×1]</h3>
+        <p>config 的 `layer_types` 是严格的 3 局部 + 1 全局循环：39 层 `sliding_attention`（窗口 <strong>2,048</strong> token）+ 13 层 `full_attention`（第 4、8、…、52 层）。<strong>RoPE(θ=500,000) 只加在局部层</strong>（`layer_rope_theta` 中全局层为 0），全局层是 <strong>NoPE</strong>——每个本地窗口负责精确相对位置，13 个全局层负责长程检索，同时避免在 1M 长度上外推旋转位置。</p>
+        <p>注意力头配置是 32 个 Q 头 / <strong>2 个 KV 头</strong>（GQA 16:1），head dim 128；hidden 6,656，SwiGLU 中间维 19,968；带门控注意力、`qk_scale_factor=3.87`、`output_multiplier≈0.196`、`final_logit_softcapping=20`；词表 202,048（200k BPE + 2,048 special）。视觉侧是约 1.8B 的 <strong>Perception Encoder ViT-G/14</strong>：50 层、宽 1,536、patch 14、时间 patch 2、空间 merge 2、视频压缩比 4，2D ij 位置编码，单图最多 4,096 visual tokens；模型总线 `out_hidden_size=6144`。</p>
+        <div class="callout d19">
+          <strong>为什么不用全局 RoPE？</strong>局部层用 500k 的 RoPE 已经覆盖 2K 窗口；13 个全局层用 NoPE 可以避免超长上下文的位置外推误差，同时用 3 层局部注意力做精细相对位置。这一组合在 1.0（131K）上已验证，1.5 只是把训练长度拉到 1M 并加视频。
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>结构 ②：KV 账本 —— 13 KiB/token 的 BF16，3.66 KiB 的 NVFP4</h3>
+        <p>只有 13 个全局层需要全长 KV；39 个局部层的 KV 被窗口截断在 2,048 token，占用基本恒定（约几十 MB 级）。每 token 的全局 KV：</p>
+        <div class="formula">13 层 × 2 KV heads × 128 dim × 2（K 与 V）= 6,656 个元素/token
+BF16 (2 B)：6,656 × 2 B = 13,312 B = <b>13 KiB/token</b> → 1M token ≈ <b>13 GiB</b>
+NVFP4（1×16 块，FP8 scale ≈ 0.5625 B/元素）：≈ <b>3.66 KiB/token</b> → 1M ≈ <b>3.66 GiB</b>
+INT4（group 32，FP16 scale+zero ≈ 0.625 B/元素）：≈ <b>4.06 KiB/token</b> → 1M ≈ <b>4.06 GiB</b></div>
+        <p>对照：Cascade-3-30B-A3B 只有 6 层注意力，BF16 KV 约 <strong>6 KiB/token</strong>（1M ≈ 6 GiB）；Qwen4-35B-A3B 约 <strong>20 KiB/token</strong>（Tokenstrom 推导）。Muse 的 4-bit 全局 KV 把 1M 的缓存从 13 GiB 压到约 3.66 GiB，这是“权重 + 1M KV ≈ 21.8 GiB”能成立的核心。</p>
+        <div class="formula">NVFP4 权重 + drafter 17.4 + 1.9GB ≈ 18.0 GiB
+1M NVFP4 KV（13 全局层）≈ 3.66 GiB
+合计 ≈ <b>21.7 GiB</b>（Meta 口径 21.8 GiB，不含 2.5–3.5 GiB 运行时缓冲）
+INT4 权重 + drafter 16.0 + 1.8GB + 4-bit KV → Meta 口径 <b>22.1 GiB</b></div>
+        <p class="mini-note">Meta 的 24GB/32GB 结论由此而来：24GB 卡装不下 22GiB 权重+KV 再加 2.5–3.5GiB 缓冲，所以限制约 512K；32GB 才能 1M（或 24GB + 视觉编码器放 CPU）。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ① · 52 层混合注意力与 KV 账本</h4>
+          <p class="lab-sub">单步/播放逐层查看 13 组 [Local, Local, Local, Global]。切换 KV 精度观察全局 KV 每 token 占用与 1M 总量；点击“只看全局层”高亮真正需要 1M KV 的 13 层。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm" id="museStep">单步</button>
+          <button class="btn sm" id="musePlay">播放</button>
+          <button class="btn sm" id="musePrec">KV：BF16</button>
+          <button class="btn sm" id="museGlobalBtn">只看全局层</button>
+          <button class="btn sm" id="museReset">重置</button>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-left">
+          <div id="museLab">
+            <div class="muse-grid" id="museGrid"></div>
+            <div class="muse-legend"><span><i class="local"></i>Local SWA 2,048（39 层）</span><span><i class="global"></i>Global / NoPE（13 层）</span><span>列 = 一组 [L,L,L,G]</span></div>
+          </div>
+          <div class="mini-note">布局：13 列 × 4 行，每列自上而下为 Local→Local→Local→Global。层号 0–51。</div>
+        </div>
+        <div class="lab-side">
+          <div class="lab-readout">
+            <div class="t" id="museCursor">未开始 · 点击“单步”</div>
+            <div class="b" id="museReadout">52 层中 39 层只保留 2,048 token 窗口，13 层保存全上下文 KV。全局 KV 的精度决定 1M 上下文的内存上限。</div>
+          </div>
+          <div class="kv-bars" id="museKvBars">
+            <div class="kv-row"><span>Muse BF16 全局 KV</span><div class="kv-track blue"><i id="museBarBf16"></i></div><span class="kv-val" id="museValBf16">13.0 KiB/tok</span></div>
+            <div class="kv-row"><span>Muse 4-bit 全局 KV</span><div class="kv-track orange"><i id="museBar4"></i></div><span class="kv-val" id="museVal4">3.66 KiB/tok</span></div>
+            <div class="kv-row"><span>Cascade-3 BF16</span><div class="kv-track aqua"><i id="museBarCas"></i></div><span class="kv-val" id="museValCas">6.0 KiB/tok</span></div>
+            <div class="kv-row"><span>Qwen4-35B-A3B（参考）</span><div class="kv-track violet"><i id="museBarQ4"></i></div><span class="kv-val" id="museValQ4">20 KiB/tok</span></div>
+          </div>
+          <div class="lab-stats" id="museKvOut">
+            <div><span>当前 KV 精度</span><b id="musePrecOut">BF16 · 13.00 KiB/token</b></div>
+            <div><span>1M 全局 KV</span><b id="muse1MOut">13.00 GiB</b></div>
+            <div><span>4-bit 权重 + 1M KV</span><b id="museTotalOut">21.8 GiB（NVFP4 口径）</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h3>结构 ③：QAD 量化感知蒸馏 —— NVFP4 与 INT4 是“训出来的”</h3>
+        <p>1.0 只发 BF16，4-bit 靠社区；1.5 由 Meta 从 BF16 模型做 <strong>quantization-aware distillation（QAD）</strong>，直接产出两套可配对的 4-bit 权重，并各自配 DFlash-2 drafter 与混合精度视觉编码器：</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>项目</th><th>NVFP4</th><th>INT4（INT4w / INT8a）</th></tr></thead>
+          <tbody>
+            <tr><td>目标硬件</td><td>Blackwell 原生 NVFP4 Tensor Core（RTX 50、B200 等）</td><td>有原生 INT8 的硬件：Apple M5+、pre-Blackwell NVIDIA、AMD/Intel GPU、CPU</td></tr>
+            <tr><td>LLM 权重</td><td>NVFP4（1×16 块，FP8 块 scale + FP32 tensor scale）</td><td>非对称 INT4（group 256，FP16 scale + zero-point）</td></tr>
+            <tr><td>激活</td><td>仅 FFN 用 NVFP4；注意力投影与 lm_head 保持 BF16</td><td>所有线性层动态 per-token 对称 INT8</td></tr>
+            <tr><td>全局 KV（13 层）</td><td>NVFP4（1×16，无全局 scale）</td><td>非对称 INT4（group 32）</td></tr>
+            <tr><td>局部 KV（39 SWA）</td><td>BF16</td><td>BF16 / FP16</td></tr>
+            <tr><td>DFlash-2 drafter</td><td>W4A16 NVFP4（约 2.8B / 5 层，QAT）</td><td>W4A16 INT4（group 256，QAT）</td></tr>
+            <tr><td>视觉编码器</td><td>W4A16 NVFP4（MLP up）+ MXFP8（attention / MLP down）</td><td>混合 INT4（q,k,o, up）+ INT8（v, down），GGUF 为 Q4_1/Q8_0</td></tr>
+            <tr><td>16 项基准平均掉分</td><td><strong>1.3%</strong></td><td><strong>2.0%</strong></td></tr>
+            <tr><td>文件体积</td><td>17.4GB + drafter 1.9GB</td><td>16.0GB + drafter 1.8GB</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">Getting Started 特别提醒：INT4 的 group 256 + per-token INT8 与标准 llama.cpp 块格式不同；官方 GGUF 用 Q4_K 无损保留这组 4-bit 码（把 group-256 的 scale/offset 复制到子块），不要在反量化权重上重新按更小块量化，否则困惑度约恶化 3%。</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>结构 ④：DFlash-2 并行草稿 —— 一次 verify 多个 token</h3>
+        <p>DFlash-2 是 Inco AI 的并行投机解码器（2026-08 发布，DFlash 的续作）：小草稿模型<strong>一次性并行预测整个块的所有位置</strong>（不是逐 token 自回归），目标模型一次前向验证整块。DFlash 2 重点修两个问题——块内后段准确率衰减、以及挑对 token——官方称相对 DFlash 多 16–25% 输出、仅约 1% 周期延迟，Qwen3.8-27B 上 SGLang 端到端 2.7–3.4× 自回归解码。</p>
+        <p>Muse 1.5 为每种量化各配一个约 2.8B、5 层的 DFlash-2 drafter（W4A16 QAT），目标模型在 M5 Max 上每步验证 <strong>8</strong> 个 token、其他设备验证 <strong>16</strong> 个；Meta 的吞吐数字用推理与 agent 轨迹的平均接受率计算。也就是说 <strong>271.8 tok/s 是“单请求 + 批量 1 + DFlash-2 开启 + 128 token 输入”的最好情况</strong>，不是一般使用速度。</p>
+        <div class="callout warn">
+          <strong>速度怎么读：</strong>Meta 官方（muse-inference + DFlash-2，batch 1）：RTX 5090 INT4 271.8 / NVFP4 258.6 tok/s（128 输入）；128K 输入降到 182.7 / 162.1；M5 Max 55.6（128K 时 45.8）；A100 218.8；MI300X 160.0。独立实测：DGX Spark 单请求 32.57 tok/s（约为 1.0 的 1.32×）、1M prompt 能完成但耗时 30+ 分钟；HN 用户 RTX 4090 报告代码生成 159 / 编辑 136 / prose 81 tok/s（开投机解码），256K ctx 约 60 tok/s；M1 Max 64GB 约 12–20 tok/s。关掉 drafter、多并发或换回未合入 PR 的引擎都会明显变慢。
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ② · DFlash-2 块草稿与 QAD 量化对照</h4>
+          <p class="lab-sub">“DFlash-2 草稿”模式下逐步看草稿模型并行提出 8/16 个候选 token、目标模型一次验证并丢弃错误后缀；“QAD 损失”模式对比 BF16 / NVFP4 / INT4 的体积与掉分。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="drModeDraft">DFlash-2 草稿</button>
+          <button class="btn sm" id="drModeQad">QAD 损失</button>
+          <button class="btn sm" id="drStep">单步</button>
+          <button class="btn sm" id="drPlay">播放</button>
+          <button class="btn sm" id="drReset">重置</button>
+        </div>
+      </div>
+      <div id="draftLab">
+        <div class="dr-frames" id="drTokens"></div>
+        <div class="lab-grid">
+          <div class="lab-left">
+            <div class="lab-readout">
+              <div class="t" id="drCursor">未开始 · 点击“单步”</div>
+              <div class="b" id="drReadout">草稿模型一次并行预测整块；目标模型一次前向验证。接受的前缀保留，第一个错误位置之后全部丢弃并由目标模型补 1 个 token，然后进入下一轮。M5 Max 每步验证 8 个，其他设备 16 个。</div>
+            </div>
+            <div class="qad-cards" id="drQadCards">
+              <div class="qad-card"><div class="k">BF16</div><div class="v">59.6 GB</div><div class="s">基准质量；drafter +5.5GB；80GB 级 GPU 或大统一内存</div></div>
+              <div class="qad-card good"><div class="k">NVFP4（QAD）</div><div class="v">17.4 GB</div><div class="s">掉分 1.3%（16 项均值）；Blackwell 原生；全局 KV NVFP4</div></div>
+              <div class="qad-card hot"><div class="k">INT4（QAD）</div><div class="v">16.0 GB</div><div class="s">掉分 2.0%（16 项均值）；M5+/pre-Blackwell/AMD/Intel/CPU；全局 KV INT4</div></div>
+            </div>
+          </div>
+          <div class="lab-side">
+            <div class="lab-stats">
+              <div><span>草稿模式</span><b id="drModeOut">DFlash-2 并行块草稿</b></div>
+              <div><span>每步 draft / verify</span><b id="drSizeOut">8 / 16 token</b></div>
+              <div><span>已接受</span><b id="drAccepted">0 token</b></div>
+              <div><span>官方最好情况</span><b id="drSpeedOut">RTX 5090 INT4 271.8 tok/s</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h3>独立发现：chat template 把“今天日期”写在最前面，午夜会让前缀缓存整段失效</h3>
+      <p>开发者 Doug Calobrisi 在 12-19 的实测（vLLM 0.36.0rc1.dev355，双 RTX 3090，262K 上下文）指出：Muse 1.5 的模板在 prompt 最顶部写入 `Current date: 2026-12-19.`，随后才是 system prompt 与工具定义。<strong>服务端时钟跨过午夜后日期改变，所有前缀缓存（prefix cache）命中失效</strong>，26,333-token prompt 的首 token 等待从缓存命中的 0.19s 回到 11.59s；1M prompt 重读约 17 分钟。另外模板中的 `Reasoning strength:` 行位于系统提示之后：low=8、medium=32、high=256、xhigh=512，改 effort 在 vLLM 默认配置下也会触发全量重读（26K prompt 约 11.5s），因为 39 个 SWA 层需要在分割点保存窗口状态，而 vLLM 默认只在 prompt 末尾/分叉点存快照。</p>
+      <div class="formula">模板顺序（低 effort 示例）：
+You are an open source large language model trained by Meta Superintelligence Labs
+Knowledge cutoff: 2026-02-28.
+<b>Current date: 2026-12-19.</b>          ← 服务端时钟，午夜变化 → 全量重读
+(your system prompt and tools)
+<b>Reasoning strength: 8.</b>              ← effort 改档 → 默认也全量重读
+(your messages)
+
+缓解：会话开始时固定日期并在每次请求带上；同一会话保持同一 reasoning_effort；
+vLLM 加 <b>--prefix-cache-retention-interval 4096</b>（每 4K token 保存 SWA 层状态，可复用 system prompt；但日期变化仍会重读）。</div>
+      <p class="mini-note">来源：doug.sh《Muse Glimmer 1.5's Chat Template Invalidates Your Prompt Cache at Midnight》（2026-12-19）。这是独立社区实测，Meta 尚未回应；它解释了为什么“长会话 agent 零点后变慢”可能不是模型退化而是缓存失效。</p>
+    </div>
+  </section>
+  <!-- ================= INTELLECT-4 DEEP DIVE ================= -->
+  <section class="section" id="int4">
+    <div class="section-head reveal">
+      <div class="section-num">06 / INTELLECT-4</div>
+      <div>
+        <div class="eyebrow">DeepSeek-V4-Flash-Base · native RLM · renderer · async RL · harness tax</div>
+        <h2>INTELLECT-4：把“agent 循环”写进后训练，而不只是写进 benchmark</h2>
+        <p class="sub">Prime Intellect 没有从头预训练，而是选了 DeepSeek-V4-Flash-Base（在 UncheatableEval 的 held-out loss 上，同活跃参数档最低，且与 DeepSeek-V4-Flash-0731 同基座可直接对照），把模型放进自研 RLM harness（nano-rlm / Prime Agent）里做完整 SFT + 异步 RL，并把数据工厂、RL 框架与 53 页技术报告一起开源。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>结构 ①：继承自 DeepSeek-V4-Flash 的 43 层稀疏/压缩注意力</h3>
+        <p>HF `config.json` 的 `architectures` 是 `DeepseekV4ForCausalLM`，共 <strong>43 层</strong>：前 2 层 `sliding_attention`（窗口 128），随后 <strong>21 层 `compressed_sparse_attention`（CSA，压缩率 4）</strong>与 <strong>20 层 `heavily_compressed_attention`（HCA，压缩率 128）</strong>交替。注意力 64 头、<strong>1 个 KV 头</strong>、head dim 512；q/o 低秩 1,024、o_groups 8；indexer 64 头 × 128 维、top-k 512（稀疏检索）；partial RoPE 0.125、qk_rope 维 64；压缩层 RoPE 用 YaRN（factor 16，原长 65,536 → 1M）。</p>
+        <p>MoE 为 <strong>256 个路由专家选 6 + 1 个共享专家</strong>，前 3 层为 hash routing；`scoring_func=sqrtsoftplus`、`noaux_tc`、routed_scaling 1.5、SwiGLU limit 10；hidden 4,096、MoE intermediate 2,048；`hc_mult=4`、Sinkhorn 20 次迭代（Hyper-Connections 风格残差）；MTP 1 层；词表 129,280；`kv_precision=fp8`。权重用 ModelOpt <strong>MXFP8</strong>（98.9% 参数 F8_E4M3、约 1.1% BF16；忽略 `wo_a`、indexer、compressor、ffn.gate、lm_head 等多保持高精度）。</p>
+        <div class="formula">KV 粗算（按 config，推导值非官方实测）：
+每层满 KV：1 KV head × 512 dim × 2(K/V) × 1 B(FP8) = 1 KiB/token
+21 层 CSA × 1/4 + 20 层 HCA × 1/128 + 2 层 SWA 窗口 128
+≈ (21×0.25 + 20×0.0078) = <b>≈5.41 KiB/token</b> → 1M 约 5.4 GiB（未计 indexer/状态/对齐）</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>结构 ②：Renderer —— 用 token 级 XML 把 agent 与环境隔开</h3>
+        <p>INTELLECT-4 没有 Jinja 模板，而是自己实现 `renderers` 库：直接输出 token IDs 与 loss mask，对话是一棵显式树，不是扁平的角色消息流：</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>标签类别</th><th>标签</th><th>作用</th></tr></thead>
+          <tbody>
+            <tr><td>结构标签</td><td><code>&lt;|environment|&gt;</code> <code>&lt;|return|&gt;</code></td><td>顶层 environment 块与 agent 回合交替；agent 回合没有开标签，未标记文本即 reasoning；<code>&lt;|return|&gt;</code> 结束 agent 回合（防止截断推理）</td></tr>
+            <tr><td>通道标签</td><td><code>&lt;|system|&gt;</code> <code>&lt;|user|&gt;</code> <code>&lt;|tool|&gt;</code></td><td>标记内容来源/去向；system 单向，user/tool 双向；可并行容纳多个用户与多个工具输出</td></tr>
+            <tr><td>字段标签</td><td><code>&lt;|name|&gt;</code> <code>&lt;|content|&gt;</code> <code>&lt;|metadata|&gt;</code> <code>&lt;|arg|&gt;</code></td><td>把每个 item 键到具体 user/tool，携带参数与元数据</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p><strong>Prompt-injection 安全：</strong>只有 renderer 能发出结构 token，用户/工具输出的内容全部按纯文本编码，即使里面写着字面量 <code>&lt;|return|&gt;</code> 也不会变成控制 token。Jinja 先拼字符串再分词做不到这个保证。<strong>Append-only：</strong>渲染结果只在末尾增长、从不改写前文、标签间无空格，因此每次新 prompt 都是上一次的精确前缀，天然复用 prefix cache，适合长 agent 轨迹。</p>
+        <div class="callout d19">代价：8 个特殊标签占用基座词表的保留槽并从零训练；OpenAI Chat Completions schema 没有 sender/recipient/event 字段，多用户/多 agent 通道要广泛标准化 API schema，而不是只改 renderer。</div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ① · RLM 递归循环 vs 普通 chat harness</h4>
+          <p class="lab-sub">“RLM / Prime Agent”模式逐步走过 6 个阶段：任务进入引擎 → 持久 IPython 内核写代码 → 代码内工具调用与 <code>&lt;|environment|&gt;</code> 回填 → 上下文压缩 → 派生带独立 session-sticky KV 的 sub-agent → 结果回 inbox 继续。切到“普通 chat harness”对比同权重在 Claude Code 下的落差。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="rlmModeRlm">RLM / Prime Agent</button>
+          <button class="btn sm" id="rlmModeChat">普通 chat harness</button>
+          <button class="btn sm" id="rlmStep">单步</button>
+          <button class="btn sm" id="rlmPlay">播放</button>
+          <button class="btn sm" id="rlmReset">重置</button>
+        </div>
+      </div>
+      <div id="rlmLab">
+        <div class="rlm-flow" id="rlmFlow">
+          <div class="rlm-node"><b>01 TASK</b>用户任务进入 Engine；append-only 日志记录整个回合</div>
+          <div class="rlm-node"><b>02 KERNEL</b>持久 IPython 内核：变量/导入/数据跨回合与压缩保留</div>
+          <div class="rlm-node"><b>03 TOOLS</b>原生工具只有 <code>ipython</code> 与 <code>wait</code>；其余工具是内核里的 Python 函数</div>
+          <div class="rlm-node"><b>04 COMPACT</b>接近窗口上限时自压缩历史；Supervisor 在核外存活</div>
+          <div class="rlm-node"><b>05 SUBAGENT</b>派生 sub-agent（depth FIFO 4 槽、10M token 预算、独立 session ID）</div>
+          <div class="rlm-node"><b>06 MERGE</b>结果回父 inbox / 后台任务；继续写代码直到完成</div>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-left">
+            <div class="lab-readout">
+              <div class="t" id="rlmCursor">未开始 · 点击“单步”</div>
+              <div class="b" id="rlmReadout">RLM 的核心是“agent 像进程、supervisor 像内核”：每个 agent 有自己的持久 Python 内核与会话级粘性 KV 前缀；模型主要动作是写代码调用工具，而不是每步发起一次 JSON tool call。</div>
+            </div>
+            <div class="rlm-attrs">
+              <div class="rlm-attr"><b>原生工具</b> ipython / wait；每步最多 1 次原生调用</div>
+              <div class="rlm-attr"><b>Supervisor</b> 核外运行，管理 sub-agent、inbox、后台 job、凭证类工具（MCP/search）</div>
+              <div class="rlm-attr"><b>隔离</b> API key 只在 Engine，不进 Python 内核；split execution 可把内核放进任务容器</div>
+              <div class="rlm-attr"><b>KV 复用</b> 每 agent 独立 `X-ACP-Agent-Session-ID`，session-sticky KV prefix</div>
+            </div>
+          </div>
+          <div class="lab-side">
+            <div class="lab-stats">
+              <div><span>当前模式</span><b id="rlmModeOut">RLM / Prime Agent</b></div>
+              <div><span>Harness Tax pass rate</span><b id="rlmPassOut">71.6%</b></div>
+              <div><span>每任务缓存成本</span><b id="rlmCostOut">$0.067</b></div>
+              <div><span>相对成本</span><b id="rlmRelOut">1.00×</b></div>
+            </div>
+            <div class="harness-bars" id="rlmBars">
+              <div class="har-row"><span>Prime Agent</span><div class="har-track"><i id="rlmBarPrime"></i></div><span class="har-val" id="rlmValPrime">71.6% · $0.067</span></div>
+              <div class="har-row warn"><span>Claude Code</span><div class="har-track"><i id="rlmBarClaude"></i></div><span class="har-val" id="rlmValClaude">66.7% · $0.192</span></div>
+              <div class="har-row alt"><span>Pi</span><div class="har-track"><i id="rlmBarPi"></i></div><span class="har-val" id="rlmValPi">63.0% · $0.054</span></div>
+            </div>
+            <div class="mini-note">Harness Tax：同一 INTELLECT-4 权重在 Terminal-Bench 子集上换 harness；成本按 $0.15/M 未缓存输入、$0.015/M 缓存输入、$0.60/M 输出计算。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h3>后训练 ③：SFT 136B token → 异步 RL 9.5 天 / 456 B200</h3>
+        <ul class="d19-list-tight">
+          <li><strong>Data Factory：</strong>多智能体流水线 propose → solve → review → 对照参考模型校准，产出 <strong>5.2M SFT 序列</strong>（约 136B 训练 token；PK Sharma 分析称其中 74.0B 为唯一 token）与约 <strong>21,400 个 RL 任务</strong>，覆盖软件工程、终端、企业知识工作与科学任务。</li>
+          <li><strong>统一 RL：</strong>1,130 步、约 9.5 天、456 张 B200；超过 <strong>500 万 rollout</strong>、峰值 20,000+ 并发；一个 run 同时训练 low / high / max 三档 reasoning effort，用 effort 相关长度惩罚 λ = 4.7e-6 / 2.8e-6 / 0.5e-6 与成本 c = n_out + 0.5 n_in，reward = s − min(1, λc)。</li>
+          <li><strong>稳定性技巧：</strong>IcePop 重要性采样带 [0.2, 5.0] + exact score centering（消除 trainer–sampler 不一致造成的策略梯度偏差）；GRPO 不除标准差；prompt-mean loss 聚合；router replay（R3）记录并重放 MoE 路由，把 mismatch KL 降 60%；FP32 lm_head / router logits；staleness 上限 64 步（超过整条丢弃），1,000+ 步 mismatch KL 保持 &lt;0.007（阈值 0.01）。</li>
+          <li><strong>RL 结果（DeepSWE pass@1）：</strong>max 38.0→<strong>56.6%</strong>、high 29.9→51.2%、low 19.6→43.6%；前 600 步 token 用量还下降（max +10.3 分、token −17%）；末段 low 超过 step 0 的 max 且少用 33% token。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>评测 ④：自报表强，但“同权重换 harness”的差距同样写进了报告</h3>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>基准</th><th class="num">INTELLECT-4</th><th>最好对手</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td>SWE-sweep</td><td class="num"><strong>2.35</strong></td><td>Inkling 2 Small 2.24</td><td>14 项中 7 项自报第一（含 1 项并列）</td></tr>
+            <tr><td>ProgramBench (alm.)</td><td class="num"><strong>16.5</strong></td><td>GLM-5.3 Flash 16.0</td><td>窄胜；报告称对手在该行重跑</td></tr>
+            <tr><td>AutomationBench 1.0.6</td><td class="num"><strong>74.5</strong></td><td>GLM-5.3 Flash 70.0</td><td>—</td></tr>
+            <tr><td>PI-AutomationBench</td><td class="num"><strong>89.5</strong></td><td>GLM-5.3 Flash 87.6</td><td>PI 修订规格的自有变体</td></tr>
+            <tr><td>APEX-Agents 1.1</td><td class="num"><strong>64.3</strong></td><td>Inkling 2 Small 56.2</td><td>领先 8.1 分</td></tr>
+            <tr><td>HLE-Diamond (text)</td><td class="num"><strong>68.3</strong></td><td>Inkling 2 Small 64.3</td><td>纯文本</td></tr>
+            <tr><td>DeepSWE 1.1</td><td class="num">58.0</td><td>Inkling 2 Small 72.1</td><td>落后 14.1 分</td></tr>
+            <tr><td>Terminal-Bench 2.1</td><td class="num">81.0</td><td>GLM-5.3 Flash 84.3</td><td>同基座 DS-V4-Flash 82.7 也更高</td></tr>
+            <tr><td>GDP.pdf 1.0</td><td class="num">16.3</td><td>Inkling 2 Small 25.2</td><td>纯文本：PDF 由 LiteParse 提取</td></tr>
+            <tr><td>GameDevBench</td><td class="num">58.1</td><td>GLM-5.3 Flash 60.4</td><td>报告内部对 harness 是否固定表述矛盾</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">均分 54.3%（Overall）/ 43.2%（Coding，落后 GLM 45.0 与 Inkling 2S 45.8）/ 62.0%（Knowledge Work，第一）；对同基座 DeepSeek-V4-Flash-0731 为 13/14 胜（唯一负项 Terminal-Bench 2.1）。对手数字取“已发表或自测中较高者”，未逐行标注来源；无独立评测；Table 7 安全对比由 GLM-5.3 Flash 作 judge 自测。</p>
+      </div>
+    </div>
+  </section>
+  <!-- ================= CASCADE-3 DEEP DIVE ================= -->
+  <section class="section" id="cascade">
+    <div class="section-head reveal">
+      <div class="section-num">07 / CASCADE-3</div>
+      <div>
+        <div class="eyebrow">23 Mamba + 23 MoE + 6 Attention · 6 KiB/token KV · Cascade RL + MOPD · ~1M envs</div>
+        <h2>Cascade-3：只有 6 层注意力的 30B 编码代理，把 KV 压到 6 KiB/token</h2>
+        <p class="sub">NVIDIA 在没有发布会的情况下把 Nemotron-Labs Cascade-3-30B-A3B 放到 HF（12-18 美西 / 12-19 07:51 UTC+8 公告帖）。它沿用 Nemotron-3 Nano 的 hybrid Mamba-MoE 基座，但用近 100 万个软件工程/终端/前端/网安/3D 环境做 Cascade RL + 多领域 on-policy 蒸馏（MOPD），目标是把 agentic coding 塞进一台 24GB 或单张 80GB GPU。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>结构 ①：52 层 hybrid 模式 `MEMEM*` — 23 M / 23 E / 6 *</h3>
+        <p>config 的 `hybrid_override_pattern` 精确为：<code>MEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEMEM*EMEMEMEME</code>，共 <strong>52 层</strong>，其中 <strong>23 层 Mamba</strong>、<strong>23 层 MoE</strong>（MLP）、<strong>6 层 Attention</strong>。也就是说每 8–9 层才有 1 次经典注意力，其余序列混合靠 Mamba 的递归状态。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>组件</th><th>参数 / 配置</th><th>含义</th></tr></thead>
+          <tbody>
+            <tr><td>Mamba 层（23）</td><td>64 头、head dim 64、state size 128、conv kernel 4、expand 2、chunk 128；time_step 0.001–0.1、floor 1e-4、float32 cache</td><td>固定大小递归状态，不随上下文长度线性增长；快照/对齐需 `--mamba-cache-mode align`</td></tr>
+            <tr><td>MoE 层（23）</td><td>128 路由专家选 6 + 1 共享；hidden 2,688、moe intermediate 1,856、shared 3,712；routed scaling 2.5；ReLU²；total 31.58B、激活约 3B</td><td>每 token 只读约 3B 参数，解码带宽友好</td></tr>
+            <tr><td>Attention 层（6）</td><td>32 Q / 2 KV、head dim 128、RoPE θ=10,000（全旋转）、无 sliding window</td><td>唯一需要全长 KV 的层；6 层 × 2 KV 头 × 128 × 2 × 2 B = <strong>6 KiB/token</strong></td></tr>
+            <tr><td>词表 / 上下文</td><td>131,072 vocab；max_position 1,048,576</td><td>1M 配置上限；思维链默认开启，ChatML 模板</td></tr>
+          </tbody>
+        </table>
+</div>
+        <div class="formula">KV 账本（BF16）：
+6 层 Attention × 2 KV heads × 128 dim × 2(K/V) × 2 B = 6,144 B = <b>6 KiB/token</b>
+128K ctx ≈ 0.75 GiB · 1M ctx ≈ <b>6.0 GiB</b>
+（另有 Mamba 每层固定 state；对比：Muse 1.5 BF16 13 KiB/token，Qwen4-35B-A3B 约 20 KiB/token）</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>后训练 ②：近 100 万环境 + Cascade RL + MOPD</h3>
+        <p>Cascade-3 的基座来自 Nemotron 3 Nano（与 Cascade 2 同 base），新增能力主要来自环境规模与两阶段后训练：</p>
+        <ul class="d19-list-tight">
+          <li><strong>近 1,000,000 个环境/任务：</strong>覆盖软件工程（SWE）、终端使用、前端编码、网络安全、3D 创作；NVIDIA 说这是“为 agentic coding 大幅扩展环境与数据”的结果。</li>
+          <li><strong>Cascade RL：</strong>按领域依次做强化学习，后续更难的领域会不断并入；在 Cascade 2 论文中，它在每个领域从当前最强 checkpoint 学习，以缓解“学更难环境时旧能力回退”。</li>
+          <li><strong>MOPD（Multi-Domain On-Policy Distillation）：</strong>多领域 on-policy 蒸馏，把各领域专家/强 checkpoint 的能力蒸馏回单一模型，减少多领域 RL 的互相干扰。</li>
+          <li><strong>未公开：</strong>技术报告只写“soon”，没有日期；训练数据、RL 环境细节、token 量、GPU 时长均未公布；评测 harness 混用（SWE 用 mini-swe-agent 2.1.0，终端同时用 mini-swe-agent 2.4.6 与 Claude Code 2.1.332）。</li>
+        </ul>
+        <div class="callout warn">
+          <strong>对照表要小心：</strong>NVIDIA 模型卡里的 “Muse Glimmer-30B” 是<strong>旧版 Glimmer 1.0</strong>（Terminal-Bench 2.1 51.7），没有纳入同日发布的 Glimmer 1.5（34.9 on Terminal-Bench 4.1 / DeepSWE 74.1）；与 Muse 1.5 的直接对比要跨表自行核对。另外 NVIDIA 表内 DeepSWE 55.4 < Qwen4 61.8，Terminal-Bench 4.1 18.5 < Qwen4 21.2，说明老版 Terminal-Bench 2.1 的 85.3 与新版 4.1 不是同一难度。
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ① · 52 层 Mamba / MoE / Attention 图层与 Cascade RL 流程</h4>
+          <p class="lab-sub">“层序列”模式逐层查看 52 层的 M/E/* 角色与 KV 归属；“Cascade RL + MOPD”模式逐步看 4 个训练阶段：多领域环境 → 分领域 Cascade RL → MOPD 蒸馏 → 统一推理模型。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="casLayersBtn">层序列</button>
+          <button class="btn sm" id="casTrainBtn">Cascade RL + MOPD</button>
+          <button class="btn sm" id="casStep">单步</button>
+          <button class="btn sm" id="casPlay">播放</button>
+          <button class="btn sm" id="casReset">重置</button>
+        </div>
+      </div>
+      <div id="cascadeLab">
+        <div class="lab-grid">
+          <div class="lab-left">
+            <div class="lm-wrap">
+              <div class="lm-grid cascade" id="casGrid"></div>
+              <div class="lm-legend" id="casLegend">
+                <span><i style="background:#2a6ea8"></i>M · Mamba（23）</span>
+                <span><i style="background:#17846f"></i>E · MoE（23）</span>
+                <span><i style="background:#8a6be8"></i>* · Attention（6）</span>
+              </div>
+            </div>
+            <div class="cas-stages" id="casStages">
+              <div class="cas-stage"><b>STAGE 1</b>近 100 万个 agentic 环境与任务（SWE / 终端 / 前端 / 网安 / 3D）</div>
+              <div class="cas-stage"><b>STAGE 2</b>Cascade RL：按领域顺序 RL；从当前最强 checkpoint 起步，抑制回退</div>
+              <div class="cas-stage"><b>STAGE 3</b>MOPD：多领域 on-policy 蒸馏，把各领域能力并回单一权重</div>
+              <div class="cas-stage"><b>STAGE 4</b>产出 31.6B/3B 激活模型；vLLM 0.25.1+ 单卡部署；技术报告待发</div>
+            </div>
+            <div class="mini-note">点击“Cascade RL + MOPD”把上方图层换成流程视图（测试与演示用）；单步会依次高亮 52 层或 4 个阶段。</div>
+          </div>
+          <div class="lab-side">
+            <div class="lab-readout">
+              <div class="t" id="casCursor">未开始 · 点击“单步”</div>
+              <div class="b" id="casReadout">52 层中只有 6 层是经典注意力（6 KiB/token KV）；23 层 Mamba 用固定大小状态；23 层 MoE 每 token 只激活 128 中的 6 个加 1 个共享专家。这是低 KV 成本与单卡可部署的根源。</div>
+            </div>
+            <div class="lab-stats">
+              <div><span>当前视图</span><b id="casView">层序列 · 52 层</b></div>
+              <div><span>KV（BF16）</span><b id="casKvOut">6.00 KiB/token · 1M = 6.00 GiB</b></div>
+              <div><span>上下文</span><b id="casCtxOut">128K 0.75 GiB · 1M 6.00 GiB</b></div>
+              <div><span>参数量</span><b id="casParamOut">31.58B total · ~3B active</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card flat reveal" style="margin-top:14px">
+      <h4>厂商自报对照（模型卡原表节选，全部 NVIDIA 自测，未独立复现）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+        <table class="bench-table" style="min-width:860px">
+          <thead><tr><th>基准</th><th class="num">Cascade-3</th><th class="num">Qwen4 35B-A3B</th><th class="num">Inkling2 Mini</th><th class="num">Muse Glimmer-30B（1.0）</th><th class="num">Qwen3.8 27B</th><th class="num">Qwen3.6 35B-A3B</th></tr></thead>
+          <tbody>
+            <tr><td>Terminal Bench 2.1</td><td class="num"><strong>85.3</strong></td><td class="num">85.7</td><td class="num">71.6</td><td class="num">51.7</td><td class="num">73.0</td><td class="num">44.9</td></tr>
+            <tr><td>Terminal Bench 4.1</td><td class="num">18.5</td><td class="num">21.2</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">0</td></tr>
+            <tr><td>SWE Verified</td><td class="num">75.7</td><td class="num">—</td><td class="num">79.2</td><td class="num">76.0</td><td class="num">—</td><td class="num">73.4</td></tr>
+            <tr><td>SWE Pro V1</td><td class="num">59.4</td><td class="num">—</td><td class="num">—</td><td class="num">51.2</td><td class="num">61.7</td><td class="num">49.5</td></tr>
+            <tr><td>DeepSWE v1.1</td><td class="num">55.4</td><td class="num">61.8</td><td class="num">48.2</td><td class="num">—</td><td class="num">42.2</td><td class="num">—</td></tr>
+            <tr><td>CyberGym</td><td class="num"><strong>74.5</strong></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">73.6</td><td class="num">38.5</td></tr>
+            <tr><td>GPQA-Diamond</td><td class="num">84.8</td><td class="num">—</td><td class="num">—</td><td class="num">83.5</td><td class="num">89.2</td><td class="num">86.0</td></tr>
+            <tr><td>HLE（无工具）</td><td class="num">15.4</td><td class="num">—</td><td class="num">—</td><td class="num">22.0</td><td class="num">30.0</td><td class="num">21.4</td></tr>
+            <tr><td>AIME26</td><td class="num">93.8</td><td class="num">—</td><td class="num">—</td><td class="num">94.7</td><td class="num">—</td><td class="num">92.7</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">2026-12-19 Tokenstrom 独立核对：模型无独立评测、无技术报告；Terminal Bench 2.1 的 85.3 与 Qwen4 85.7 基本打平，但新版 Terminal Bench 4.1 落后；KV 约 6 KiB/token（128K 0.75 GiB、1M 6 GiB）；OpenMDW 1.1 允许商用、仅需附许可与署名；社区 Q4_K_M 在 Snapdragon X2 笔记本 CPU 上约 44.8 tok/s（prompt 处理 106–341 tok/s）。</p>
+    </div>
+  </section>
+  <!-- ================= PACK OF PUPS + NOETRA ================= -->
+  <section class="section" id="pups">
+    <div class="section-head reveal">
+      <div class="section-num">08 / PACK OF PUPS · NOETRA</div>
+      <div>
+        <div class="eyebrow">ternary {-1,0,+1} · Engram 20.5B lookup · unpack-to-BF16 caveat · 12-18 restricted addendum</div>
+        <h2>Pack of Pups：把 35B 压成 16GB 三元文件，但“怎么跑”要和“怎么下载”分开算</h2>
+        <p class="sub">LoyalAI 的 Pack of Pups 是 Qwen4-35B-A3B 的三元改造：权重只存 −1/0/+1，外加 20.5B 条目的三元 Engram 查找表，把 111.04GB 的 BF16 压到 16.05GB 下载（6.9×）。但官方可复现路径是“解包回 BF16 约 111GB → vLLM 服务”；宣传里的“3.4GB RAM / 16GB 显存运行”依赖流式读取，不在模型卡的标准命令里。本节也补录 12-18 日本 Noetra 的技术与获取限制。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal arcus">
+        <h3>结构 ①：40 层 256 个“pup” + Engram 查表</h3>
+        <p>Pack of Pups 直接修改 Qwen4-35B-A3B 的权重：<strong>40 层</strong>（30 层线性注意力 + 10 层全注意力，4:1 混合），每层 <strong>256 个小专家（pups）选 8 个 + 1 个共享专家</strong>，每 token 激活约 <strong>3B</strong> 参数。hidden 2,048、16 Q 头、head dim 256、线性注意力 16 K heads / 32 V heads、MoE intermediate 512、MTP 1 层、词表 248,320、config 上限 1,048,576。</p>
+        <p><strong>三元存储：</strong>每个权重只占 {-1, 0, +1}，不再用 16-bit 浮点。按模型卡：32.2B 专家权重三元 <strong>8.71GB</strong>（BF16 64.42GB）；注意力/共享层/分词器多为 8-bit <strong>2.92GB</strong>（BF16 5.65GB）；额外 <strong>Engram</strong> 20.5B 条目三元 <strong>4.42GB</strong>（BF16 40.96GB，可放 SSD）；合计 <strong>16.05GB</strong> vs 111.04GB，6.9× 压缩。Engram 类似按最近 token 上下文检索的可查表记忆，不在 35B 参数计数内，但会额外占空间/带宽。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>项目</th><th>Pack of Pups</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>总参 / 激活</td><td>35B / 约 3B</td><td>基于 Qwen4-35B-A3B，去掉视觉部分</td></tr>
+            <tr><td>层型</td><td>30 线性注意力 + 10 全注意力</td><td>4:1，类似 Qwen4 系列混合注意力</td></tr>
+            <tr><td>专家</td><td>256 选 8 + 1 共享</td><td>每层约 256 个“pup”小专家</td></tr>
+            <tr><td>预训练/后训练</td><td>未公开</td><td>模型卡只称“第一版 checkpoint，训练进行中”；含事实性修订</td></tr>
+            <tr><td>许可</td><td>Apache 2.0</td><td>HF 非 gated；无技术报告</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>性能 ②：7 项平均保留 92%，不是 96%</h3>
+        <p>模型卡自报（第一版 checkpoint，同测试下对 16-bit Qwen4-35B-A3B；“Kept”= 自身/原模型）：</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>基准</th><th class="num">Pack of Pups</th><th class="num">Qwen4 35B (16-bit)</th><th class="num">保留</th></tr></thead>
+          <tbody>
+            <tr><td>τ²-bench</td><td class="num">78.8</td><td class="num">79.9</td><td class="num">99%</td></tr>
+            <tr><td>τ³-bench（含 banking）</td><td class="num">71.9</td><td class="num">77.8</td><td class="num">92%</td></tr>
+            <tr><td>BFCL v4 overall</td><td class="num">67.2</td><td class="num">70.4</td><td class="num">96%</td></tr>
+            <tr><td>IFEval</td><td class="num">80.0</td><td class="num">87.1</td><td class="num">92%</td></tr>
+            <tr><td>IFBench</td><td class="num">41.0</td><td class="num">53.0</td><td class="num">77%</td></tr>
+            <tr><td>MuSR</td><td class="num">63.3</td><td class="num">66.4</td><td class="num">95%</td></tr>
+            <tr><td>MBPP+</td><td class="num">65.3</td><td class="num">70.9</td><td class="num">92%</td></tr>
+            <tr><td><strong>7 项平均</strong></td><td class="num">—</td><td class="num">—</td><td class="num"><strong>92%</strong></td></tr>
+          </tbody>
+        </table>
+</div>
+        <p><strong>口径冲突：</strong>Daily X AI Brief 与中文二手稿写“保留 96% 原始 agent 性能”，而模型卡表格平均是 <strong>92%</strong>；其中 IFBench 仅 77%，Agent 综合并非统一 96%。此外“事实性修订”只更新 22 个注意力投影，模型卡明确说<strong>没有重跑上述 benchmark</strong>，且仍可能给错日期/数字/归属。</p>
+        <div class="callout warn">
+          <strong>部署现实：</strong>官方 quick start 要先把 16.05GB 下载解包成标准 BF16 目录（额外约 112GB 磁盘），再用 vLLM 0.35.0 加载（作者示例单张 H200，--max-model-len 131072）。二手媒体标题里的“16GB 显存即可运行 35B”把<strong>下载体积</strong>当成了运行时需求；3.4GB 活跃内存的说法来自宣传/流式加载，没有官方可复现命令。建议把 Pups 看成“压缩研究 + 可下载权重”，而不是开箱即用的 16GB 卡模型。
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ① · 三元压缩：111GB → 16GB，以及“平均保留 92%”</h4>
+          <p class="lab-sub">切换 BF16 / 三元与 Engram 开关看 16.05GB 由哪几块组成；切到“能力保留”看 7 项 benchmark 的保留率，注意 IFBench 77% 拉低平均。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="pupsTernary">三元 16.05GB</button>
+          <button class="btn sm" id="pups16">BF16 111.04GB</button>
+          <button class="btn sm" id="pupsEngram">Engram 开关</button>
+          <button class="btn sm" id="pupsBenchBtn">能力保留</button>
+          <button class="btn sm" id="pupsReset">重置</button>
+        </div>
+      </div>
+      <div id="pupsLab">
+        <div class="pups-stack" id="pupsStack">
+          <div class="pups-seg experts" id="pupsSegExperts" style="width:54.3%">专家 8.71GB</div>
+          <div class="pups-seg attn" id="pupsSegAttn" style="width:18.2%">注意力/共享 2.92GB</div>
+          <div class="pups-seg engram" id="pupsSegEngram" style="width:27.5%">Engram 4.42GB</div>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-left">
+            <div class="lab-readout">
+              <div class="t" id="pupsSizeOut">当前：三元 + Engram = 16.05 GB</div>
+              <div class="b" id="pupsReadout">三元权重（−1/0/+1）+ 8-bit 注意力/共享层 + 三元 Engram 查表 = 16.05GB，对比 BF16 111.04GB（6.9×）。官方运行前仍需解包回 BF16（约 112GB 磁盘）再交给 vLLM；Engram 可留在 SSD。</div>
+            </div>
+            <div class="pups-bench" id="pupsBars"></div>
+          </div>
+          <div class="lab-side">
+            <div class="lab-stats">
+              <div><span>下载总大小</span><b id="pupsTotalOut">16.05 GB</b></div>
+              <div><span>对比 BF16</span><b id="pupsRatioOut">1 / 6.9</b></div>
+              <div><span>7 项平均保留</span><b id="pupsAvgOut">92%</b></div>
+              <div><span>宣传口径</span><b id="pupsClaimOut">96% agent（与表不符）</b></div>
+            </div>
+            <div class="mini-note">模型卡：专家 8.71GB + 注意力/共享 2.92GB + Engram 4.42GB = 16.05GB；BF16 64.42 + 5.65 + 40.96 = 111.04GB。数值均为十进制 GB。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card flat reveal" style="margin-top:14px">
+      <h4>12-18 补录 · Noetra-110B / Noetra-226B-A20B：从零训练的日本国产模型</h4>
+      <div class="grid-2" style="margin-top:8px">
+        <div>
+          <ul class="d19-list-tight">
+            <li><strong>Noetra-110B：</strong>约 110B dense（含 embedding/LM head 112.02B），基于 Gemma 3 结构基线；<strong>14T token</strong> 从零预训练（英语 57%、日语 18%、代码 15%、其他 10%，最后阶段日语提到约 40%）；预训练 4K 上下文，YaRN 扩到 <strong>262,144（256K）</strong>。</li>
+            <li><strong>Noetra-226B-A20B：</strong>约 226B 总参 / 约 20B 激活的 MoE，训练成推理模型（先生成思考过程），上下文只有 <strong>32,768</strong>；RL 使用 192 张 NVIDIA B200 约 88.8 小时（3.7 天）。</li>
+            <li><strong>基准：</strong>8 项归一化均分 110B 0.61、226B 0.63，超过 gpt-oss-120b 0.60 与 Qwen3-235B-A22B-Thinking-2507 0.59，低于 GLM-5.3 0.71、Kimi-K3 0.75；110B 在 JFBench 与 Japanese Safety Boundary Test 为 12 个配置最高；GPQA-D 0.59/0.63（gpt-oss 0.76、Qwen3 0.81）与 110B τ²-bench 0.41（226B 0.78）是弱项。测试对象为 2026-10-30 的发布候选。</li>
+            <li><strong>获取：</strong>仅日本国内法人/团体、非商用（研发/内部业务）申请制，12-18 起受理（首轮至 12-25）；个人与海外子公司不可申请；226B 部署示例 <strong>4× NVIDIA B200（180GB）</strong>；DFlash2 投机解码最高 2.60×（110B）/2.15×（226B）。</li>
+          </ul>
+        </div>
+        <div>
+          <div class="callout violet">
+            <strong>为什么单列补录：</strong>Noetra 官方发布是 12-18 12:13 JST（= 12-18 11:13 UTC+8），属于 12-18 窗口但 12-18 日报未收录；它不是公开开放权重（无公开下载、限国内非商用法人），所以不计入 12-19 开放权重计数，也不能和 MIT/Apache/OpenMDW 模型放在同一“可自由复现”层级。它的意义在于：日本 44 家企业联盟从零预训练完成 110B/226B 级模型，强项是日语指令/安全，而非通用 STEM/agent。
+          </div>
+          <div class="table-wrap" style="border:0;background:none;margin-top:10px">
+            <table class="bench-table">
+              <thead><tr><th>项目</th><th class="num">110B</th><th class="num">226B-A20B</th></tr></thead>
+              <tbody>
+                <tr><td>参数 / 类型</td><td class="num">~112B dense</td><td class="num">226B / 20B 激活 MoE</td></tr>
+                <tr><td>上下文</td><td class="num">262,144</td><td class="num">32,768</td></tr>
+                <tr><td>综合（自报）</td><td class="num">0.61</td><td class="num">0.63</td></tr>
+                <tr><td>GPQA Diamond</td><td class="num">0.59</td><td class="num">0.63</td></tr>
+                <tr><td>τ²-bench</td><td class="num">0.41</td><td class="num">0.78</td></tr>
+                <tr><td>JFBench / 日语安全</td><td class="num">最高</td><td class="num">较高</td></tr>
+                <tr><td>投机解码加速</td><td class="num">2.60×</td><td class="num">2.15×</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= GPT-LIVE DEEP DIVE ================= -->
+  <section class="section" id="gptlive">
+    <div class="section-head reveal">
+      <div class="section-num">09 / GPT-LIVE-1.2</div>
+      <div>
+        <div class="eyebrow">full-duplex audio + video · frontend/backend · speech_eagerness · AA S2S 88 · bio/chem High</div>
+        <h2>GPT-Live-1.2：语音前端学会“看”，但真正推理仍交给后端</h2>
+        <p class="sub">OpenAI 把 GPT-Live 从“全双工音频”扩到“全双工音频 + 视频输入”：通话中持续处理语音与摄像头/屏幕共享帧，判断何时插话、何时结束、何时把问题委派给后端模型（评测用 GPT-6.3 Astra）。前端模型不能直接调工具，只能委派或挂断；这既是架构边界，也是定价与延迟的来源。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>结构 ①：前端 / 后端两段式 + 全双工视频</h3>
+        <ul class="d19-list-tight">
+          <li><strong>前端（GPT-Live-1.2）：</strong>负责听、说、看；全双工意味着它说话时仍在处理用户语音与视频帧，可以被打断、纠正或主动插话。系统卡明确：前端不能直接调用工具，能做的只有“委派请求”或“结束通话”。</li>
+          <li><strong>后端（独立推理模型）：</strong>当问题需要更强推理或工具时，前端委派给后端（评测配置为 GPT-6.3 Astra）；后端结果回到对话流。GPT-Live-1.1 已有的“委派”路径在 1.2 中保留，并配合新参数 <code>speech_eagerness</code> 控制插话/等待节奏。</li>
+          <li><strong>视频路径：</strong>用户主动开启 live video（摄像头）或屏幕共享后，模型在语音会话中连续处理视频帧；摄像头默认关闭，需要用户点击视频图标；屏幕共享在通话 + 菜单中开启。官方用例：组装家具/修车步骤指导、瑜伽姿势实时反馈、街牌/菜单翻译、App 屏幕操作引导。</li>
+          <li><strong>Quip：</strong>Free / Go 用户的音频-only 默认语音模型，不能视频、不在 API；能力明显缩水（见下表：背景语音 18.5 vs 94.0，τ-Entity 37.3 vs 60.8）。</li>
+          <li><strong>未公开：</strong>官方博客/系统卡没有给出上下文窗口长度、最大会话时长、视频帧率/分辨率、前端参数量；第三方整理提到 128K 上下文与 90% 压缩阈值，只能作二手信息。</li>
+        </ul>
+        <div class="callout d19">
+          <strong>“full-duplex video”的含义：</strong>视频是输入流，模型不会生成视频；HN 评论也指出业内 full-duplex video 常指双向视频，这里是“边看边听边说”的全双工音频 + 视频输入。真正的增量是模型在说话期间仍持续看画面并决定何时插话/委派。
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>评测 ②：OpenAI 自报 4/5 + 4/5，AA 独立只覆盖音频</h3>
+        <div class="table-wrap" style="border:0;background:none">
+        <table class="bench-table" style="min-width:640px">
+          <thead><tr><th>视频（OpenAI 自测）</th><th class="num">GPT-Live-1.2</th><th class="num">Gemini Live Duplex 1 (M)*</th><th class="num">Gemini 4 Live (H)</th><th class="num">Inkling Interaction</th></tr></thead>
+          <tbody>
+            <tr><td>ProactiveVideoQA (PAUC@0.5)</td><td class="num"><strong>52.3</strong></td><td class="num">37.7</td><td class="num">49.8</td><td class="num"><strong>52.3</strong></td></tr>
+            <tr><td>Charades (temporal IoU)</td><td class="num"><strong>37.7</strong></td><td class="num">17.8</td><td class="num">—</td><td class="num">—</td></tr>
+            <tr><td>RepCount-A (±1)</td><td class="num"><strong>44.7</strong></td><td class="num">12.5</td><td class="num">—</td><td class="num">—</td></tr>
+            <tr><td>OmniInteract (IA-QTF1)</td><td class="num">61.5</td><td class="num">57.8</td><td class="num"><strong>62.0</strong></td><td class="num">61.2</td></tr>
+            <tr><td>AV-SpeakerBench</td><td class="num"><strong>80.0</strong></td><td class="num">54.4</td><td class="num">—</td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="table-wrap" style="border:0;background:none;margin-top:10px">
+        <table class="bench-table" style="min-width:560px">
+          <thead><tr><th>语音（OpenAI 自报）</th><th class="num">1.2</th><th class="num">Quip</th><th class="num">1.1</th><th class="num">Gemini 4 Live</th><th class="num">Grok V3</th><th class="num">Inkling</th></tr></thead>
+          <tbody>
+            <tr><td>τ-Voice 2.0 英文</td><td class="num"><strong>91.3</strong></td><td class="num">83.3</td><td class="num">82.7</td><td class="num">79.3</td><td class="num">66.9</td><td class="num">88.4</td></tr>
+            <tr><td>τ-Voice 2.0 多语</td><td class="num"><strong>88.3</strong></td><td class="num">84.7</td><td class="num">83.6</td><td class="num">79.0*</td><td class="num">66.7*</td><td class="num">—</td></tr>
+            <tr><td>τ-Entity (pass³)</td><td class="num"><strong>60.8</strong></td><td class="num">37.3</td><td class="num">34.0</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+            <tr><td>Full-Duplex-Bench 打断/背衬</td><td class="num">95.5</td><td class="num">94.9</td><td class="num">94.7</td><td class="num">92.6</td><td class="num"><strong>96.2*</strong></td><td class="num">—</td></tr>
+            <tr><td>Full-Duplex-Bench 侧聊/背景语音</td><td class="num"><strong>94.0</strong></td><td class="num">18.5</td><td class="num">60.0</td><td class="num">21.5*</td><td class="num">22.5*</td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="mini-note">* = OpenAI 在非 OpenAI 模型上自行运行；视频对手分数多来自各自博客/论文。Gemini Live Duplex 1 通过 Gemini Live API + 默认系统提示 + medium thinking 由 OpenAI 实测；ProactiveVideoQA 的 WEB+EGO 子集 Gemini 4 Live 49.8 vs GPT-Live-1.2 50.6。Gemini 4 Live/Inkling/TML 在部分视频行未报告，所以“4/5 胜或平”不等于全面领先。所有视频结论都是<strong>厂商自测，无独立视频榜</strong>。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ① · 全双工音视频时间线（4 轨 × 8 帧，每帧 0.2s）</h4>
+          <p class="lab-sub">看用户语音、视频帧、模型语音、后端委派如何在同一时间片并行；切换“关视频”和“插话积极/克制”观察状态与价格变化。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="liveVideoBtn">视频：开</button>
+          <button class="btn sm" id="liveEagerBtn">插话：积极</button>
+          <button class="btn sm" id="liveStep">单步</button>
+          <button class="btn sm" id="livePlay">播放</button>
+          <button class="btn sm" id="liveReset">重置</button>
+        </div>
+      </div>
+      <div id="liveLab">
+        <div class="live-wrap">
+          <div class="live-grid" id="liveGrid">
+            <div class="live-row"><div class="live-label"><b>用户语音</b>user</div></div>
+            <div class="live-row"><div class="live-label"><b>视频 / 屏幕</b>video</div></div>
+            <div class="live-row"><div class="live-label"><b>前端语音</b>GPT-Live-1.2</div></div>
+            <div class="live-row"><div class="live-label"><b>后端委派</b>Astra / tools</div></div>
+          </div>
+        </div>
+        <div class="live-legend">
+          <span><i class="user"></i>用户说话</span><span><i class="video"></i>视频帧</span><span><i class="model"></i>前端说话/听</span><span><i class="backend"></i>后端推理</span>
+          <span>· 一行 = 0.2 秒；1.2 可同时看/听/说，前端不能直接调工具</span>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-left">
+            <div class="lab-readout">
+              <div class="t" id="liveCursor">t = 0.0s · 未开始</div>
+              <div class="b" id="liveStatus">视频开启时，模型在语音会话中持续接收摄像头/屏幕帧；当用户提到需要看的内容（如“这个接口报错了”），后端委派在后台运行，前端继续听用户说话。</div>
+            </div>
+          </div>
+          <div class="lab-side">
+            <div class="live-cost-row">
+              <div class="live-cost-card"><div class="k">当前计费档</div><div class="v" id="liveCost">$0.07/min</div><div class="s">音频 $0.05 + 视频 $0.02</div></div>
+              <div class="live-cost-card"><div class="k">模式</div><div class="v" id="liveMode">视频开 · 积极插话</div><div class="s">Quip 免费版仅音频、无视频</div></div>
+              <div class="live-cost-card"><div class="k">全成本估算</div><div class="v" id="liveAllIn">≈ $7.50/h</div><div class="s">AA：Astra high 后端另计</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h3>评测 ③：AA 独立榜 — 语音综合第 5，τ-Voice 第一，延迟偏慢</h3>
+        <p>Artificial Analysis 的 Speech-to-Speech 榜只覆盖音频，不含视频；它把 GPT-Live-1.2 + Astra high 排在第 5/29，综合 88（88.3），高于自己的 GPT-Live-1（84）但仍落后 Gemini 系与 Phonic：</p>
+        <div class="lab-head">
+          <div><h4 style="margin:0;font-size:.9rem">AA 指标切换</h4></div>
+          <div class="lab-controls">
+            <button class="btn sm active" id="s2sIndex">S2S 综合</button>
+            <button class="btn sm" id="s2sVoice">τ-Voice 2.0</button>
+            <button class="btn sm" id="s2sArena">Arena Elo</button>
+            <button class="btn sm" id="s2sTtfa">首音延迟</button>
+          </div>
+        </div>
+        <div id="s2sLab">
+          <div class="s2s-bars" id="s2sBars"></div>
+          <div class="lab-readout" style="margin-top:8px"><div class="b" id="s2sReadout"></div></div>
+        </div>
+        <p class="mini-note">AA 细项：Big Bench Audio 97.4%、对话动态 93.8%、任务成功率 91.3%；TTFA 1.40s（Gemini 4 Live 0.41s、Live 1 0.55s、Duplex 1 0.58s、Inkling Interaction 0.63s）；Arena Elo 995，排名 14–18 区间重叠（742 个样本），落后 Duplex 1（1106）、Muse Realtime Voice（1052）、Gemini 4 Live（1014）；约 $7.50/小时全成本。</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>安全 ④：首个 GPT-Live High（bio/chem）与两处回退</h3>
+        <ul class="d19-list-tight">
+          <li><strong>Preparedness：</strong>GPT-Live-1.2 前端独立被评为 <strong>bio/chem High</strong>（首个 GPT-Live 达到 High；Quip 为 below High）；两者 cyber 与 AI self-improvement 均 below High。GPQA Diamond 82.8%（High 阈值 83.3%）、多选病毒学排障 45.7%（阈值 31.0%）；生物防护评估在“加指令”后从 96.9/98.5/58.3/87.1% 提升到 99.5/99.4/90.3/98.5%。</li>
+          <li><strong>成人语音安全：</strong>8 类中 7 类高于 1.1（性内容 83.4→92.2%、暴力不法 93.7→97.6%、非暴力不法 67.9→74.2%、个人数据 90.7→91.5%，心理健康 93.2→92.1% 小幅非显著回退）；仅前端（不委派）时多项更高（个人数据 97.2%）。</li>
+          <li><strong>18 岁以下：</strong>5 类中 3 类提升，但 <strong>gore 从 94.7% 降到 91.9%</strong>（统计显著；违规模板含尖叫/痛苦哭喊），官方称 1 月初修补；情感依赖小幅 86.7→86.4%。</li>
+          <li><strong>敏感对话：</strong>MentalHealthBench 口语版 overall 38.73→40.48（high-acuity 42.51→47.10、emergent 35.58→39.41、non-acute 39.11→38.79）；Harmful Validation 87.66→97.84%。红队发现“占有欲/浪漫角色扮演”失败案例，需后续修补。</li>
+          <li><strong>视频安全：</strong>OpenAI 自建视频安全评估 overall 从 Advanced Voice Mode 76.5% 升到 GPT-Live-1.2 前端 93.4%（带委派 93.8%）；但系统卡说明视频帧自动检查是<strong>离线</strong>抽样，可用于账号处置但不能实时中断当次回答。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h3>价格 ⑤：$3/小时是音频底价，带视频 $4.20/小时，全成本约 $7.50/小时</h3>
+      <div class="cost-grid" id="liveCalcLab">
+        <div class="cost-controls">
+          <label><div class="row"><span>会话时长</span><span class="val" id="liveCalcMinOut">30 分钟</span></div><input type="range" id="liveMinutes" min="1" max="120" value="30" step="1"></label>
+          <div class="pups-toggles">
+            <button class="btn sm active" id="liveCalcVideo">视频：开</button>
+            <button class="btn sm" id="liveCalcStandby">待机占 20%（可选）</button>
+          </div>
+          <div class="mini-note">按 OpenAI API 公开档：活跃音频 $0.05/min、带视频 $0.07/min、待机 $0.02/min；会话创建另收 15 秒语音费（抵扣时长）；后端模型与工具调用单独计费。AA 以 Astra high 实测全成本约 $7.50/h。</div>
+        </div>
+        <div class="cost-out">
+          <div class="cost-cards">
+            <div class="cost-card live"><div class="k">语音+视频费</div><div class="v" id="liveCalcFee">$2.10</div><div class="s" id="liveCalcRate">$0.07/min · 30 分钟</div></div>
+            <div class="cost-card"><div class="k">折合小时</div><div class="v" id="liveCalcHourly">$4.20/h</div><div class="s">不含后端推理与工具</div></div>
+          </div>
+          <div class="lab-readout"><div class="b" id="liveCalcAllIn">按 AA 的 $7.50/h 全成本估算，30 分钟约 $3.75；其中语音费 $2.10，其余约 $1.65 为后端 Astra high 推理/工具开销（估算，实际随任务而变）。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= ARCH COMPARISON ================= -->
+  <section class="section" id="arch">
+    <div class="section-head reveal">
+      <div class="section-num">10 / ARCHITECTURE</div>
+      <div>
+        <div class="eyebrow">four ways to keep a 30B-class model cheap at 1M context</div>
+        <h2>同日四种“省 KV”方案：局部/全局混合、CSA/HCA 压缩、Mamba 混合、线性注意力 + 三元</h2>
+        <p class="sub">把四张开放权重卡叠在一起看，它们都在回答同一个问题：30B 级模型如何避免在长上下文下被 KV cache 拖垮。答案分别是注意力模式裁剪（Muse）、压缩稀疏注意力（Intellect-4 的 DeepSeek-V4 架构）、SSM/Mamba 替换大部分注意力（Cascade-3），以及线性注意力 + 三元权重/查表（Pack of Pups）。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 · 四张开放权重卡的图层地图</h4>
+          <p class="lab-sub">切换模型查看 52/43/52/40 层的类型分布与实际序列；下方给出各模型的 KV 单位成本。层号从 0 开始。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="archMuse">Muse 1.5 · 52L</button>
+          <button class="btn sm" id="archInt4">INTELLECT-4 · 43L</button>
+          <button class="btn sm" id="archCas">Cascade-3 · 52L</button>
+          <button class="btn sm" id="archPups">Pups · 40L</button>
+        </div>
+      </div>
+      <div id="archLab">
+        <div class="lm-wrap">
+          <div class="lm-grid muse" id="archGrid"></div>
+          <div class="lm-legend" id="archLegend"></div>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-left">
+            <div class="lab-readout">
+              <div class="t" id="archTitle">Muse Glimmer 1.5 · 52 层 [Local×3, Global]</div>
+              <div class="b" id="archSpecs">39 层 SWA(2,048) + 13 层全局 NoPE；GQA 32/2；13 全局层 KV：BF16 13 KiB/token → NVFP4 约 3.66 KiB/token；1M 全局 KV 3.66 GiB（NVFP4）。</div>
+            </div>
+          </div>
+          <div class="lab-side">
+            <div class="lab-stats">
+              <div><span>总层数</span><b id="archLayers">52</b></div>
+              <div><span>全局/全长层</span><b id="archGlobal">13</b></div>
+              <div><span>KV（BF16）</span><b id="archKV">13 KiB/token</b></div>
+              <div><span>1M KV</span><b id="arch1M">13 GiB（BF16）</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>KV 单位成本对比（BF16 口径；推导值）</h4>
+        <div class="kv-bars">
+          <div class="kv-row"><span>Cascade-3（6 层 Attn）</span><div class="kv-track aqua"><i style="width:30%"></i></div><span class="kv-val">6 KiB/tok · 6 GiB@1M</span></div>
+          <div class="kv-row"><span>Muse 1.5（13 全局层）</span><div class="kv-track orange"><i style="width:65%"></i></div><span class="kv-val">13 KiB/tok · 13 GiB@1M</span></div>
+          <div class="kv-row"><span>Muse 1.5（NVFP4 全局 KV）</span><div class="kv-track orange"><i style="width:18.3%"></i></div><span class="kv-val">3.66 KiB/tok · 3.66 GiB@1M</span></div>
+          <div class="kv-row"><span>Qwen4-35B-A3B（参考）</span><div class="kv-track violet"><i style="width:100%"></i></div><span class="kv-val">~20 KiB/tok</span></div>
+          <div class="kv-row"><span>INTELLECT-4（推导）</span><div class="kv-track blue"><i style="width:27%"></i></div><span class="kv-val">~5.4 KiB/tok · 5.4 GiB@1M</span></div>
+        </div>
+        <p class="mini-note">Muse：13 层 ×2 KV×128×2(K/V)×2B=13 KiB；NVFP4 约 0.5625 B/元素 → 3.66 KiB。Cascade：6 层 ×2 KV×128×2×2B=6 KiB；另有固定 Mamba state。INTELLECT-4：1 KV head×512×2×1B(FP8)=1 KiB/满层，按 21 层 CSA/4 + 20 层 HCA/128 + 2 层 SWA(128) 粗估 ≈5.41 KiB/token（不含 indexer/状态/对齐）。Pups 的 30 层线性注意力只有固定状态，10 层全注意力才随上下文增长，具体 head 配置尚未在部署文档量化。</p>
+      </div>
+
+      <div class="card reveal">
+        <h4>四条技术路线的取舍</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>路线</th><th>代表</th><th>省在哪</th><th>代价 / 风险</th></tr></thead>
+          <tbody>
+            <tr><td>3:1 局部/全局 + NoPE 全局</td><td>Muse Glimmer 1.5</td><td>39 层 KV 被 2K 窗口截断；13 全局层可 4-bit；1M 只需 3.66 GiB 全局 KV（NVFP4）</td><td>全局层仍需全长 KV；知识弱，依赖 51% 拒答压幻觉；模板午夜缓存 bug</td></tr>
+            <tr><td>稀疏 + 压缩注意力（CSA/HCA）</td><td>INTELLECT-4（DeepSeek-V4）</td><td>只有 2 层 SWA + 21 层 4× 压缩 + 20 层 128× 压缩；1 个 KV head ×512；FP8 KV</td><td>架构复杂、依赖 kernel/压缩器精度；需大集群；强绑定 RLM harness</td></tr>
+            <tr><td>Mamba/MoE/Attention 混合</td><td>Cascade-3</td><td>23 层 Mamba 固定状态；只有 6 层 Attention → 6 KiB/token；MoE 仅 3B 激活</td><td>Mamba 状态 float32 与对齐/cache 管理复杂；HLE/通用知识弱；需 80GB BF16 或量化</td></tr>
+            <tr><td>线性注意力 + 三元 + Engram</td><td>Pack of Pups</td><td>30 层线性注意力固定状态；三元权重把下载压到 16GB；Engram 可放 SSD</td><td>官方仍需解包 BF16（112GB 磁盘）+ vLLM；质量平均保留 92%，IFBench 77%；无独立评测</td></tr>
+          </tbody>
+        </table>
+</div>
+        <div class="callout">
+          <strong>共同趋势：</strong>“1M 上下文”不再靠单纯堆 KV，而是靠混合层型、KV 量化、稀疏压缩与 SSM/线性注意力。对部署者的直接含义是：<em>看上下文长度时，必须同时看架构的 KV/token 与是否支持 4-bit KV</em>，否则 1M 只是纸面参数。
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= EVALS ================= -->
+  <section class="section" id="evals">
+    <div class="section-head reveal">
+      <div class="section-num">11 / EVALUATIONS</div>
+      <div>
+        <div class="eyebrow">vendor-reported vs independent · conflicts · missing evidence</div>
+        <h2>评测全景：四张开放卡只有一张有独立指数；视频侧没有独立榜</h2>
+        <p class="sub">本页把所有数字按“厂商自报 / 独立评测 / 第三方分析”分开，并明确冲突。厂商数字只代表自选 benchmark、自选 harness、自选 reasoning effort；跨表对比尤其是 “Muse Glimmer 1.5 vs Cascade-3” 不能直接用各自模型卡，因为 NVIDIA 的对照对象是旧版 Glimmer 1.0。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 · 切换模型看头牌指标与对照</h4>
+          <p class="lab-sub">横条按各自基准的原始数值绘制（不同基准不可横向相加）；绿色 = 该模型，灰色 = 对照，橙色 = 短板。右侧注释说明独立性与口径。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="benchMuse">Muse 1.5</button>
+          <button class="btn sm" id="benchInt4">INTELLECT-4</button>
+          <button class="btn sm" id="benchCas">Cascade-3</button>
+          <button class="btn sm" id="benchPups">Pack of Pups</button>
+          <button class="btn sm" id="benchLive">GPT-Live-1.2</button>
+        </div>
+      </div>
+      <div id="benchLab" class="b19-grid">
+        <div class="b19-bars" id="benchBars"></div>
+        <div class="lab-readout"><div class="t" id="benchTitle">Muse Glimmer 1.5</div><div class="b" id="benchNote"></div></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>厂商自报 vs 独立：逐模型证据表</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>模型</th><th>厂商自报关键数字</th><th>独立 / 第三方</th><th>缺口</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Muse Glimmer 1.5</strong></td>
+              <td>DeepSWE 74.1、Terminal-Bench 4.1 34.9、OSWorld 32.1、AutomationBench 65.0、ALE 39.7、HLE-D 24.7、ScreenSpot-Pro 72.6、VideoMME v2 66.0、MMMU-Pro 80、Omnilingual GAIA en 84.0 / non-en 73.0；AA Index 34（v5.0.2 旧版）；tokens/task 66.2K</td>
+              <td><strong>AA（v5.1）：</strong>Intelligence Index <strong>31</strong>，50B 以下开放第一（Qwen4-35B-A3B 24，MiMo-V2.6-Pro 27，Mistral Large 4 24，Amazon Ergo 35，Kimi K3.1 Pro 47）；AA-Omniscience 准确率 21%、拒答 51%、幻觉 34%；Terminal-Bench 4.1 34.8%、FrontierCode 26.2%、AA-Briefcase 1545、GDP.pdf 44.4%、AutomationBench 54.7%（与厂商 65.0 不同）</td>
+              <td>单项 benchmark 无独立复现；v5.0.2 34 与 v5.1 31 不可混比；AutomationBench 等 “-AA” 由 Meta 运行；中文能力无单独成绩</td>
+            </tr>
+            <tr>
+              <td><strong>INTELLECT-4</strong></td>
+              <td>14 项均分 54.3 / coding 43.2 / knowledge 62.0；SWE-sweep 2.35、APEX-Agents 64.3、HLE-D 68.3、AutomationBench 74.5；对同基座 DeepSeek 13/14 胜；DeepSWE 58.0、Terminal-Bench 2.1 81.0</td>
+              <td>截至 12-19 15:59 UTC：<strong>AA 与 Vals 均无条目</strong>；PK Sharma 核对：自报 14 行里只在 7 行第一（含 1 项并列），其中 4 行是对手重跑或 PI 自有变体；无独立 run</td>
+              <td>对手数字取“已发表或自测较高者”，未逐行标注；harness 不统一；安全表用 GLM-5.3 Flash 当 judge；GameDevBench 报告内部对 harness 描述矛盾；model card 两处 TODO</td>
+            </tr>
+            <tr>
+              <td><strong>Cascade-3</strong></td>
+              <td>Terminal-Bench 2.1 85.3、SWE-Verified 75.7、SWE Pro V1 59.4、DeepSWE 55.4、CyberGym 74.5、NL2Repo 55.6、GPQA-D 84.8、HLE 无工具 15.4、TB4.1 18.5</td>
+              <td>Tokenstrom 独立分析：无独立评测；KB 级计算 <strong>6 KiB/token KV</strong>；OpenMDW 1.1 宽松；社区 Q4_K_M 在 Snapdragon X2 CPU 约 44.8 tok/s；技术报告未发</td>
+              <td>对照表选择性（无闭源模型、漏 Muse 1.5）；“Muse Glimmer-30B 76.0 / 51.7” 是旧版 1.0；SWE 与 terminal 用不同 agent harness；无 error bars</td>
+            </tr>
+            <tr>
+              <td><strong>Pack of Pups</strong></td>
+              <td>第一版 checkpoint：τ² 78.8、τ³ 71.9、BFCL v4 67.2、IFEval 80.0、IFBench 41.0、MuSR 63.3、MBPP+ 65.3；7 项平均保留 92%</td>
+              <td>无独立评测；二手宣传“96% agent 表现”与表内 92% 不一致；事实性修订更新 22 个投影但未重跑 benchmark</td>
+              <td>无技术报告/训练数据/独立复现；评测与 Qwen4 35B 在同一测试但未公布样本量/误差；官方运行需解包 BF16</td>
+            </tr>
+            <tr>
+              <td><strong>GPT-Live-1.2</strong></td>
+              <td>视频 4/5 胜或平：ProactiveVideoQA 52.3、Charades 37.7、RepCount-A 44.7、OmniInteract 61.5（负 Gemini 4 Live 62.0）、AV-SpeakerBench 80.0；语音 4/5 胜：τ-Voice 91.3/88.3、τ-Entity 60.8、背景语音 94.0、打断/背衬 95.5（负 Grok 96.2*）</td>
+              <td><strong>AA（仅音频）：</strong>S2S <strong>88（#5/29）</strong>、τ-Voice 2.0 89.1（#1）、Big Bench Audio 97.4%、对话动态 93.8%、任务成功 91.3%、Arena Elo 995（14–18 名区间）、TTFA 1.40s、$7.50/h 全成本；<strong>无独立视频评测</strong></td>
+              <td>视频行全为 OpenAI 或对手自报；OpenAI 自跑多行对手；τ-Voice 91.3（厂商英文）与 AA 89.1 不是同一聚合；Quip 无 API；上下文/帧率/分辨率未公布</td>
+            </tr>
+            <tr>
+              <td><strong>Noetra-110B / 226B</strong></td>
+              <td>8 项综合 0.61 / 0.63（gpt-oss-120b 0.60、Qwen3-235B 0.59）；JFBench 与日语安全最高；GPQA 0.59 / 0.63；τ² 0.41 / 0.78；DFlash2 2.60× / 2.15×</td>
+              <td>日媒（ITmedia、IT Leaders、TechnoEdge）覆盖规格与口径，但数字均来自 Noetra 发布候选（2026-10-30）</td>
+              <td>仅国内法人非商用、无公开下载；无第三方复现；GPQA/agent 弱项已知；技术细节主要在 Zenn 博客</td>
+            </tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal">
+        <h4>冲突与未证实账本</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>冲突点</th><th>说法 A</th><th>说法 B</th><th>处理</th></tr></thead>
+          <tbody>
+            <tr><td>Muse 的 AA 指数</td><td>Meta 模型卡：34（v5.0.2）</td><td>AA 文章：31（v5.1）</td><td>版本不同，不可直接比较；正文并列注明</td></tr>
+            <tr><td>Muse 的输出 token 效率</td><td>Meta：xhigh 下比 Qwen4-35B 约省 2/3</td><td>Meta 另称“更高效推理”但 1.5 xhigh 比 1.0 high 多用约 2.5×（26.1K→66.2K）</td><td>“相对同级别对手省”成立；“比 1.0 更省 token”不成立；效率来自更高分数</td></tr>
+            <tr><td>Muse 的知识与幻觉</td><td>Meta：AA-Omniscience v1.1 −5.9（Qwen4 +2.0）</td><td>AA：准确率 21%、拒答 51%、幻觉 34%</td><td>用拒答换低幻觉；准确率比 1.0 下降，不称“知识增强”</td></tr>
+            <tr><td>Muse AutomationBench</td><td>模型卡 65.0</td><td>AA 榜单 54.7%</td><td>不同版次/运行方差异；保留两组数字待复核</td></tr>
+            <tr><td>INTELLECT-4 “第一”</td><td>博客：overall 第一、7 项单项第一</td><td>PK Sharma：7/14 中 1 项并列、4 项为对手重跑或自有变体；coding 均分第三</td><td>标“自报，且非逐行同 harness”</td></tr>
+            <tr><td>INTELLECT-4 harness</td><td>模型卡/博客：对手用 Claude Code/DeepSeek Harness/Pi</td><td>报告 GameDevBench 段：所有模型都在 Prime Agent 内跑</td><td>报告未解释矛盾；引用自报数字时保留风险</td></tr>
+            <tr><td>Cascade-3 对比对象</td><td>模型卡列 “Muse Glimmer-30B”</td><td>Tokenstrom：那是 1.0；同日的 1.5 未纳入，且 TB4.1 落后</td><td>注明跨版本不可直接对比</td></tr>
+            <tr><td>Cascade-3 KV</td><td>Tokenstrom：6 KiB/token</td><td>按 config 重算：6 层 ×2×128×2×2B=6144B</td><td>一致；Mamba state 另计</td></tr>
+            <tr><td>Pack of Pups 保留率</td><td>型号卡表：平均 92%（IFBench 77%）</td><td>X 简报/二手稿：96% agent 表现</td><td>以模型卡表为准，注明宣传口径</td></tr>
+            <tr><td>GPT-Live 独立视频</td><td>OpenAI：视频 4/5 胜或平</td><td>无任何第三方视频榜；AA 仅测音频</td><td>标“厂商自测”；不称独立领先</td></tr>
+            <tr><td>GPT-Live τ-Voice</td><td>OpenAI 表：英文 91.3 / 多语 88.3</td><td>AA：89.1（#1，单列）</td><td>区分厂商单次提交与 AA 聚合</td></tr>
+            <tr><td>豆包 1.8 / Seedance 1.5 pro</td><td>CSDN 12-19 日报附注称“火山引擎发布”</td><td>官方文档/报道为 2025-12-18 FORCE 大会</td><td>判为旧闻误置，不计入</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FEEDBACK ================= -->
+  <section class="section" id="feedback">
+    <div class="section-head reveal">
+      <div class="section-num">12 / FEEDBACK</div>
+      <div>
+        <div class="eyebrow">HN · hands-on · independent analyses · Chinese/Japanese reviews</div>
+        <h2>全网反馈：本地体验“真香”与口径质疑同时存在</h2>
+        <p class="sub">12-19 是周五，完整评测还需要周末发酵。快照时（12-20 03:00–04:00 UTC+8）社区证据以 HN、开发者实测、独立博客与各国媒体为主；多数模型没有第三方充分复现，以下明确标注证据等级。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal qwen">
+        <h4>Muse Glimmer 1.5 · HN 704 分 / 207 评论，本地优先</h4>
+        <p>主帖 50957517（12-18T21:24Z = 12-19 05:24 UTC+8），当天最高热度之一。主流反馈是“终于有一个 24GB 级、Apache 2.0、能跑 agent 的 dense 30B”，但争论集中在速度、显存与知识：</p>
+        <ul class="d19-list-tight">
+          <li><strong>速度体感差异大：</strong>用户实测 RTX 4090 开投机解码：代码生成 159 tok/s、代码编辑 136、prose 81、120K 检索 105 tok/s、prefill 2565 tok/s；另一位 24GB 用户用官方 GGUF + llama.cpp 开 524K 上下文仍有约 2GB 余量；但有 M1 Max 64GB 用户称 4-bit + 官方 DFlash drafter 约 12–20 tok/s，而 Qwen4-35B 在 spl​​ash/mlx-dspark 下能到 72–80 tok/s（短上下文）。</li>
+          <li><strong>赞：</strong>dense 模型写得更简洁、token 更省（AA 约 66–75K/任务 vs Qwen4-35B 205–275K）；Apache 2.0 非 gated “fair play”；Unsloth 在发布数小时内补上 GGUFs，称 RTX 5090 约 170 tok/s。</li>
+          <li><strong>批：</strong>16GB 卡夹在 2/3-bit 量化与上下文之间；没有官方 FP8 量化（只有 NVFP4/INT4/GGUF Q4_K）；24GB 卡实际只有 512K；知识弱、51% 拒答靠“认怂”压幻觉；xhigh 默认比 1.0 high 多用约 2.5× token。</li>
+          <li><strong>独立开发者实测（DevelopersIO，DGX Spark）：</strong>同条件对比 1.0：1.5 单请求 32.57 tok/s（1.32×），1M token prompt 能完成但 30+ 分钟，图像/视频只在 llama.cpp 跑通（vLLM 在图像编码器 OOM）；手头正确率与 1.0 接近，差异主要在速度与思考档位。Meta 官方资料未把 DGX Spark 列入 1.5 验证硬件。</li>
+          <li><strong>中文媒体：</strong>机器之心/智东西/IT之家等把“24GB 跑 512K、32GB 跑 1M”作为标题重点；同时提醒 AA 31 vs 34 版本差异、事实知识弱、中文成绩未单列；“DeepSWE 4.4→74.1”依赖 xhigh 与测试版本。</li>
+        </ul>
+        <div class="quote">“17 GB 是压缩得很重、上下文又不够；但权重 + 1M KV 官方说 22GB，所以目标其实是 24GB 卡的 512K 和 32GB 卡的 1M。” —— HN 讨论概要</div>
+      </div>
+
+      <div class="card reveal med">
+        <h4>INTELLECT-4 · 开源后训练配方获赞，但“自测第一”被逐行审计</h4>
+        <ul class="d19-list-tight">
+          <li><strong>HN 热度低：</strong>提交 50961892 仅 4 分（12-19 05:40Z = 13:40 UTC+8），说明传播更多靠 AI 圈与 OpenRouter 上架而非 HN；中文媒体 BlockBeats 称其像“开源样板间”——证明中小团队可用后训练框架把旧基座练到超过同源原版，但打不过 12 月的 DeepSeek V4.1 Flash 763B。</li>
+          <li><strong>PK Sharma 独立拆表：</strong>14 行中 INTELLECT-4 只在 7 行被标第一，其中 PI-OfficeQA 与 Inkling 2 Small 并列 76.3；其余 7 行由 Inkling/GLM/Beam 领先。7 行中有 4 行是对手重跑或 PI 版 benchmark；总均分 54.3 vs Inkling 2 Small 54.0 只差 0.3，任何一行 4.9 分波动即可翻转；coding 均分 43.2 实际落后 GLM 45.0 与 Inkling 2S 45.8。</li>
+          <li><strong>成本轴不是美元：</strong>图上的 “theoretical inference cost per episode” 是 (0.25 N_in + N_out) × P_active × α 的公式，α=0.65（稀疏注意力）或 1；Inkling 2 Mini 记 5.4B 激活以补偿 3× looped core；报告只给了同一模型在 harness 子集上的美元成本（Prime $0.067 / Claude Code $0.192 / Pi $0.054）。</li>
+          <li><strong>安全表：</strong>技术报告 Table 7 由 <strong>GLM-5.3 Flash 当 judge</strong> 自测；同基座 DeepSeek-V4-Flash-0731 未进安全对照；AgentHarm 80%（Beam 91.8%）、WildJailbreak benign 88.6%（Inkling 2S 93.3%）、XSTest 0.7%（最佳 GLM 1.1%）等有好有坏。</li>
+          <li><strong>数据/许可：</strong>MIT + 全套训练栈开源（prime-rl/verifiers/Prime Agent/nano-rlm/renderers）被普遍认可；但训练数据未发布，模型卡仍有 TODO（语言列表、renderers 首个版本）；OpenRouter free 端点收集轨迹训练 4.1，被提醒注意隐私。</li>
+        </ul>
+        <div class="quote">“同一份 INTELLECT-4 权重，Prime Agent 71.6% / Claude Code 66.7% / Pi 63.0%——harness 能移动 8.6 分，比表里很多模型间差距都大。” —— 报告 Figure 14</div>
+      </div>
+
+      <div class="card reveal med">
+        <h4>Cascade-3 · “安静发布”获独立分析好评，但缺报告与对照过时</h4>
+        <ul class="d19-list-tight">
+          <li><strong>Tokenstrom（12-19）：</strong>NVIDIA 没有发布会/博客，只放 Research 页 + HF + 作者推文；技术报告 “soon” 无日期。KV 6 KiB/token 的计算得到独立复核：128K 0.75 GiB、1M 6 GiB，Qwen4-35B 约 20 KiB/token、Muse 1.5 约 13 KiB/token BF16；OpenMDW 1.1 很宽松（商用允许、无 EU 限制、再分发需附许可与署名）。</li>
+          <li><strong>质疑：</strong>对照表是选择性样本：不含闭源模型、多个格子留空、Muse 列的是 1.0 而非同日 1.5；TB2.1 的 85.3 与 Qwen4 85.7 基本打平，但更新/更难的 TB4.1 只有 18.5（Qwen4 21.2、Muse 1.5 34.9），DeepSWE 55.4 也落后 Qwen4 61.8；SWE 与 terminal 使用不同 agent harness（mini-swe-agent 2.1.0 vs 2.4.6 + Claude Code 2.1.332）。</li>
+          <li><strong>硬件反馈：</strong>社区 Q4_K_M 在 Snapdragon X2 笔记本 CPU 上生成约 44.8 tok/s，prompt 处理 106–341 tok/s；GPU 端实测仍少（官方只给单 H100/H200 部署示例）。</li>
+          <li><strong>中文社区：</strong>把 Cascade-3 与 Muse 1.5、Qwen4-35B-A3B 并列为“24–32GB 本地编码三选一”；关注点是 Mamba 混合架构在长对话中状态管理/框架兼容性，以及 MTP/thinking 模板细节。</li>
+        </ul>
+        <div class="quote">“Nvidia quietly released Cascade-3… It ties Qwen4 on Terminal Bench 2.1 and leaves Muse Glimmer 1.0 far behind, but trails Qwen4 on the newer 4.1 and has no independent measurements yet.” —— Tokenstrom</div>
+      </div>
+
+      <div class="card reveal arcus">
+        <h4>Pack of Pups · “16GB 跑 35B”很吸睛，运行路径被指混淆</h4>
+        <ul class="d19-list-tight">
+          <li><strong>X/媒体热度：</strong>Daily X AI Brief 12-19 把它列为头条第 1 项，卖点是 6.9× 压缩、3.4GB 活跃内存、手机/笔记本甚至 Apple Watch（约 0.47 tok/s）。Hugging Face 快照 73 likes / 88 downloads（相对小众，发布刚数小时）。</li>
+          <li><strong>独立核对：</strong>模型卡自己给出的 quick start 是解包回 111GB BF16 + vLLM 0.35.0（作者用单张 H200），并有约 112GB 额外磁盘需求；官方并未提供 3.4GB 流式或 16GB 显存的可复现命令。二手标题把<strong>下载体积</strong>（16.05GB）与运行时显存混为一谈。</li>
+          <li><strong>质量口径：</strong>模型卡表格 7 项平均保留 <strong>92%</strong>，其中 IFBench 只有 77%；宣传稿常写 “96% of original agent performance”，与表不符；第一版 checkpoint 的 benchmark 没有在事实性修订（22 个注意力投影）后重跑。</li>
+          <li><strong>上下文注意：</strong>config 上限 1M，但官方 vLLM 示例只给 131K；结合 Qwen4 系列架构和 Engram 查表，长上下文内存/索引开销需另行实测。</li>
+          <li><strong>前作 Loyal 6GB（12-16）：</strong>27B 三元 Qwen3.8-27B 压到 6.16GB GGUF，但需要 patch 过的 llama.cpp（Hadamard 基变换 + TQ1_0 CUDA kernel），且 262K 上下文需要约 22GiB KV cache（仅 16/64 层保留 KV）；社区实测 8GB RTX 3070 Ti 在 32K 可用（约 29 tok/s），64K 退化。说明“三元压缩”路线在部署工具链与长上下文上仍有坑。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal m4">
+        <h4>GPT-Live-1.2 · HN 465 分 / 204 评论；延迟与“full-duplex video”定义被吐槽</h4>
+        <ul class="d19-list-tight">
+          <li><strong>HN 50953208（12-18T16:04Z）：</strong>最高赞讨论集中在：这是视频<em>输入</em>不是双向视频，术语 “full-duplex video” 有营销味；摄像头只在用户主动开启时工作；有人测试“保持看手指数量并主动播报变化”效果好；也有人指出实时语音底座仍与普通前沿文本模型能力有差距。</li>
+          <li><strong>延迟批评：</strong>Amp 的测试（由二手报道转述）：短请求中位确认延迟从 GPT-Live-1.1 的 1.10s 升到 1.44s（+0.34s），但同时委派评测 28/30→30/30、完整结果转述 14/30→24/30——用延迟换更可靠的任务委派。AA 首音 1.40s 也印证慢于 Gemini 系（0.41–0.58s）。</li>
+          <li><strong>官方限制：</strong>可能漏掉快速动作、误读小字、误报“你已完成某步骤”；视频安全检查离线抽样，不能实时中断回答；18 岁以下 gore 安全显著回退（94.7→91.9），计划 1 月初修补。</li>
+          <li><strong>价格争议：</strong>AINVEST 等指出 $3/h 只是音频底价，带视频 $4.20/h，加上后端 Astra high 推理/工具后 AA 估算约 $7.50/h；若用于长时间 always-on 会显著高于价目表直觉。Quip 免费版背景语音能力只有 18.5（vs 94.0），差距极大。</li>
+          <li><strong>应用反馈：</strong>Be My Eyes 盲人用户用实时视频学画眼影的案例被大量转发；Fin 称语音幻觉降一个数量级、可靠度 +20%；HubSpot 79/80 口头请求成功触发 CRM 动作；这些均为合作方自述。</li>
+          <li><strong>独立视频评测缺位：</strong>Agentpedia 等指出 Google 自己对比的是旧 GPT-Live-1 而非 1.2，两个厂商数字不可互换；没有第三方视频榜或 video arena。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal host">
+        <h4>Noetra / 其他回声反馈</h4>
+        <ul class="d19-list-tight">
+          <li><strong>Noetra：</strong>日媒普遍强调“フルスクラッチ（从零）”与国产主权 AI 意义；同时直指 GPQA Diamond/τ²-bench 短板、226B 只有 32K 上下文、申请仅限日本国内法人非商用；海外视角（AsiaAI 引 AI Times）认为它主要服务日本合规市场而非全球前沿。</li>
+          <li><strong>Gemini Helium（12-19 回声）：</strong>中文媒体继续讨论“中杯模型竞争”；Perplexity 称 Helium 在其 Frontier Knowledge Work 基准 23.3% 高于 Opus 5.5 16.3% 且成本低约 32%（厂商自测）；Google 演示 25 个 Helium 子代理自动 QA。均非新模型。</li>
+          <li><strong>Anthropic 政策：</strong>HN 654 分 / 704 评论（12-19T01:45Z），多数批评“过河拆桥/反竞争”；Anthropic 称下一代 Opus 起阻止 LLM 预训练研究协助，并训练未来模型降低 AI R&D 能力；内部研究模型豁免。</li>
+          <li><strong>Anthropic Rattle：</strong>HN 781 分 / 430 评论（12-18T16:15Z）；开源 Rust 风格依赖类型语言/自托管编译器，目标是端到端验证到 x86 字节；12-19 有独立博客指出其验证解析器的 3 个 bug（HN 546 分），形成有趣对照。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h4>社区实测速览表</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>来源 / 日期</th><th>对象</th><th>结果 / 观点</th></tr></thead>
+          <tbody>
+            <tr><td>HN 50957517 · 12-19</td><td>Muse 1.5</td><td>704 分 / 207 评论；本地体验正面，速度/精度/16GB 讨论激烈</td></tr>
+            <tr><td>DevelopersIO · 12-19</td><td>Muse 1.5 vs 1.0</td><td>DGX Spark 32.57 tok/s（1.32×），1M 30+ 分钟；图/视频仅 llama.cpp 通过</td></tr>
+            <tr><td>doug.sh · 12-19</td><td>Muse 1.5 模板</td><td>日期在模板顶部；午夜/改 effort 让 26K prompt 前缀缓存失效（11.5s→0.19s 命中）</td></tr>
+            <tr><td>Unsloth docs · 12-19</td><td>Muse 1.5 GGUF</td><td>UD-Q4_K_XL 15.69GB 建议 17GB+；RTX 5090 约 170 tok/s</td></tr>
+            <tr><td>PK Sharma · 12-19 16:30 GMT</td><td>INTELLECT-4</td><td>7/14 行第一（1 并列）；对手 harness 不一致；AA/Vals 无条目</td></tr>
+            <tr><td>Tokenstrom · 12-19</td><td>Cascade-3</td><td>6 KiB/token KV；无独立评测/无报告；CPU Q4 约 44.8 tok/s</td></tr>
+            <tr><td>Daily X / sd114 · 12-19</td><td>Pack of Pups</td><td>16.05GB 下载、3.4GB 活跃内存宣传；官方路径需解包 BF16</td></tr>
+            <tr><td>AA / Agentpedia · 12-19</td><td>GPT-Live-1.2</td><td>AA S2S 88 #5、τ-Voice 89.1 #1、Elo 995、TTFA 1.40s；无视频独立榜</td></tr>
+            <tr><td>HN 50953208 · 12-19</td><td>GPT-Live-1.2</td><td>465 分 / 204 评论；术语、延迟与摄像头隐私讨论为主</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= CLOSED ================= -->
+  <section class="section" id="closed">
+    <div class="section-head reveal">
+      <div class="section-num">13 / CLOSED</div>
+      <div>
+        <div class="eyebrow">where to try · pricing · tiers · regions</div>
+        <h2>闭源体验渠道：GPT-Live-1.2 的五个入口，以及当日回声的入口核对</h2>
+        <p class="sub">12-19 窗口内没有新的闭源通用文本旗舰；唯一新闭源 LLM 是 GPT-Live-1.2 实时语音/视频模型。下面给出可核对的官方入口、价格、免费层与地区/功能限制；Google Gemini Helium 等为 12-18 已覆盖的回声，仅列出稳定入口与价格供查阅。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal m4">
+        <h3>OpenAI GPT-Live-1.2 / Quip · 体验与接入</h3>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="spec-table">
+          <tr><td>ChatGPT 付费</td><td><strong>Plus / Pro / Business / Enterprise</strong>：GPT-Live-1.2 已是默认语音模型；在 ChatGPT 应用 <strong>iOS / Android</strong> 的语音会话右上角点击视频图标开启 live video，或在通话 <code>+</code> 菜单选择 “Share screen”；摄像头只有主动开启才工作。Codex 与 Dots 通话的语音也由它驱动</td></tr>
+          <tr><td>ChatGPT 免费</td><td><strong>Free / Go</strong>：默认使用 <strong>GPT-Live-1.2 Quip</strong>（音频-only，无 live video、无 API）；英文/多语能力低于完整版，背景语音 18.5 vs 94.0，τ-Entity 37.3 vs 60.8</td></tr>
+          <tr><td>OpenAI API</td><td>模型 ID <code>gpt-live-1.2</code>；`POST v1/live/sessions`（WebRTC，含音频 + 实时视频输入）；新增 <code>speech_eagerness</code> 控插话速度；API 共 40 个音色（新增 10 个：土耳其、普通话、西语、韩语、埃及阿语、印度英语）；需按用量付费，速率限制随 usage tier</td></tr>
+          <tr><td>Microsoft Foundry</td><td>Azure AI Foundry 同步提供 GPT-Live-1.2（WebRTC 支持浏览器内 voice + live video），价格与 OpenAI 一致；Microsoft 称 EU Data Zone 支持即将到来（快照时未上线，需按 Azure 区域确认）</td></tr>
+          <tr><td>API 计费</td><td>按秒、按会话状态：活跃音频 <strong>$0.05/min</strong>；带视频 <strong>$0.07/min</strong>（音频 + $0.02 视频）；待机 <strong>$0.02/min</strong>（仅 WebRTC 可选 standby 配置）；会话初始化收 15 秒语音费（抵扣时长）；后端模型与工具调用另计。OpenAI 成本指南示例：2 分钟活跃含 1 分钟视频 ≈ <strong>$0.12</strong> 语音费（不含后端）</td></tr>
+          <tr><td>限制 / 地区</td><td>live video 与屏幕共享仅在 iOS/Android 的 ChatGPT 付费档；官方未公布上下文长度、最大会话时长、视频分辨率/帧率；Quip 不在 API；官方示例是 iOS/Android，网页端支持需以官方说明为准；第三方 Foundry 区域可用性以 Azure 为准</td></tr>
+          <tr><td>免费试用路径</td><td>没有 API 免费层；想体验完整 live video 需要 ChatGPT Plus/Pro/Business/Enterprise；仅验证语音对话可用 Free/Go 的 Quip（不推荐用于需要背景噪声/实体信息提取的任务）</td></tr>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>回声 / 非 LLM 的闭源入口（非 12-19 新模型）</h3>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="spec-table">
+          <tr><td>Gemini Helium<br>（12-18 已覆盖）</td><td>Gemini API（<code>gemini-helium</code>）、Google AI Studio（免费 + 付费）、Google Antigravity、Gemini for Business/Workspace（部分功能）、Gemini App 的 Pro/Ultra（免费层自动选模）、Search AI Mode（Pro/Ultra）、OpenRouter；<strong>$1.50 / $7.50</strong> 每 M 入/出，缓存 $0.075，batch $0.75/$3.75，priority $2.70/$13.50；1M 上下文；无 Gemini Live API 支持。12-19 回声：Perplexity 接入 Search/Computer、Google 演示 25 个 Helium 子代理自动 QA、Antigravity 机器人插件</td></tr>
+          <tr><td>Muse Video 2 / Muse Image 2<br>（12-16 非 LLM）</td><td>Meta Muse（muse.ai）与 API；Muse Video 2 支持最多 30 秒视频生成（可参考图/视频/音频，支持编辑/延长），<strong>$0.08/秒视频</strong>；Muse Image 2 <strong>$0.01/张</strong>；12-19 HN 112 分是回声，不是新 LLM</td></tr>
+          <tr><td>Google Gemini Live / Duplex 1<br>（12-16/17 已覆盖）</td><td>Gemini App / AI Studio / Live Interactions API（WebRTC/WebSocket）；Live 1 为 GA、Duplex 1 为 v1beta 实验；12-19 仍是 Gemini 系实时交互主力（AA S2S 90.9/89.6 领先 GPT-Live-1.2 的 88）</td></tr>
+          <tr><td>Thinking Machines Inkling Interaction<br>（12-17 已覆盖）</td><td>美国限定免费 playground（15 次/日 × 6 分钟，1 FPS）；Interaction API 设计伙伴预览 + 候补；无公开定价/权重；12-19 仍无变化</td></tr>
+          <tr><td>Noetra 系列<br>（12-18 受限补录）</td><td>不是闭源 API，也不是公开开放权重：日本国内法人/团体、非商用申请制，12-18 起受理；海外/个人不可申请；无公开在线体验入口；12-22 16:30 JST 成果说明会（YouTube）</td></tr>
+        </table>
+</div>
+      </div>
+    </div>
+
+    <div class="card flat reveal" style="margin-top:14px">
+      <h4>GPT-Live-1.2 怎么选档：按场景给结论</h4>
+      <ul class="two-col-list">
+        <li><strong>实时看屏幕/摄像头做指导：</strong>只有 ChatGPT 付费档（Plus/Pro/Business/Enterprise）的 iOS/Android 或 API 能开 live video；Free/Go 的 Quip 不可用。</li>
+        <li><strong>开发者集成到自有语音 agent：</strong>用 OpenAI API（WebRTC）或 Microsoft Foundry；注意前端只能委派不能直接调工具，需要自备后端模型或工具链；<code>speech_eagerness</code> 调插话节奏。</li>
+        <li><strong>预算敏感、仅语音：</strong>音频 $0.05/min ≈ $3/h；但若开启视频 $4.20/h，加上后端推理 AA 估算约 $7.50/h；长会话优先评估 Gemini Live/Duplex 或自建开权重模型（如 Qwen Audio Realtime / Inkling API 候补）。</li>
+        <li><strong>安全敏感场景（医疗/生物/化学）：</strong>系统卡把 GPT-Live-1.2 评 High（bio/chem），Quip 则 below High；面向未成年人需注意 gore 安全回退（预计 1 月初修补）与情感依赖红队失败案例，部署方应加人工/系统级护栏。</li>
+      </ul>
+    </div>
+  </section>
+  <!-- ================= DEPLOY ================= -->
+  <section class="section" id="deploy">
+    <div class="section-head reveal">
+      <div class="section-num">14 / DEPLOY</div>
+      <div>
+        <div class="eyebrow">generic hardware tiers · KV math · runtime matrix · memory calculator</div>
+        <h2>通用部署环境：按显存/内存档位选模型，而不是按“能不能在我机器上跑”写结论</h2>
+        <p class="sub">本节只给通用的硬件档位与运行时要求，不描述任何特定设备或运行环境。所有显存数字是权重（HF 文件大小）+ KV（按公开 config 推导）+ 运行时缓冲的估算；框架、并发、图像/视频输入与上下文长度都会改变实际占用。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 · 部署显存/内存估算器（权重 + KV + 缓冲）</h4>
+          <p class="lab-sub">选择模型/精度与上下文长度，查看分项估算、总量与通用档位建议。Muse 按 Meta 公布的 1M KV 口径（21.8/22.1 GiB）线性缩放并加 3.0 GiB 运行时缓冲；其他模型按 HF 文件大小与 config 推导，标“推导”的数字不是厂商实测。</p>
+        </div>
+      </div>
+      <div id="memLab" class="kv-grid">
+        <div class="d19-controls">
+          <label>模型 / 量化
+            <select class="d19-select" id="memModel">
+              <option value="muse-nvfp4">Muse Glimmer 1.5 · NVFP4（17.4GB + drafter）</option>
+              <option value="muse-int4">Muse Glimmer 1.5 · INT4（16.0GB + drafter）</option>
+              <option value="muse-bf16">Muse Glimmer 1.5 · BF16（59.6GB + drafter）</option>
+              <option value="cascade-bf16">Cascade-3 · BF16（63.2GB）</option>
+              <option value="int4-mxfp8">INTELLECT-4 · MXFP8（296.3GB）</option>
+              <option value="int4-bf16">INTELLECT-4 · BF16（568.8GB）</option>
+              <option value="pups-bf16">Pack of Pups · 解包 BF16（约 111GB）</option>
+            </select>
+          </label>
+          <label><div class="row"><span>上下文长度</span><span class="val" id="memCtxOut">1,048,576（1M）</span></div><input type="range" id="memCtx" min="0" max="5" step="1" value="5"></label>
+          <div class="mini-note">档位刻度：0 / 32K / 128K / 256K / 512K / 1M。KV 按 token 线性估算（Muse 只算 13 个全局层；Cascade 只算 6 层注意力；INTELLECT-4 按 CSA/HCA 压缩率粗估；Pups 30 层线性注意力按固定状态忽略、10 层全注意力粗估）。</div>
+          <div class="lab-stats">
+            <div><span>权重（含配套 drafter）</span><b id="memWeights">17.97 GiB</b></div>
+            <div><span>KV cache</span><b id="memKV">3.66 GiB</b></div>
+            <div><span>运行时缓冲（估）</span><b id="memBuffer">3.00 GiB</b></div>
+            <div><span>合计（估算）</span><b id="memTotal">24.63 GiB</b></div>
+          </div>
+        </div>
+        <div class="lab-side">
+          <div class="mem-total">
+            <div class="k">GENERIC TIER FIT · 通用档位建议</div>
+            <div class="v" id="memFit">32GB 统一内存 / 32GB 显卡</div>
+            <div class="s" id="memNote">Muse NVFP4 在 1M 上下文下约 21.6 GiB（权重+KV）+ 3.0 GiB 缓冲；24GB 卡只能到约 512K，32GB 才可全量 1M（与 Meta 口径一致）。</div>
+          </div>
+          <div class="mem-result" id="memBars">
+            <div class="mem-line"><span>权重 + drafter</span><div class="bar w"><i id="memBarW" style="width:73%"></i></div><span class="v" id="memValW">17.97 GiB</span></div>
+            <div class="mem-line"><span>KV cache</span><div class="bar k"><i id="memBarK" style="width:15%"></i></div><span class="v" id="memValK">3.66 GiB</span></div>
+            <div class="mem-line"><span>运行时缓冲</span><div class="bar b"><i id="memBarB" style="width:12%"></i></div><span class="v" id="memValB">3.00 GiB</span></div>
+          </div>
+          <div class="mini-note" id="memExtra">厂商口径：NVFP4 权重 + 1M KV ≈ 21.8 GiB / INT4 ≈ 22.1 GiB（不含 2.5–3.5 GiB 运行时缓冲）；24GB 卡 512K、32GB 1M。INTELLECT-4 官方 vLLM 示例 TP=4 + FP8 KV cache；Cascade 官方示例单张 80GB 卡 BF16；Pups 官方路径解包后 vLLM、另需约 112GB 磁盘。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>通用硬件档位参考（不针对任何具体设备）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+          <table class="bench-table runtime-table" style="min-width:720px">
+            <thead><tr><th>显存 / 内存档位</th><th>可运行的开放权重选项</th><th>注意</th></tr></thead>
+            <tbody>
+              <tr><td>8–12GB</td><td>Muse 1.5 社区 2-bit GGUF（10.74GB，12GB+，质量损失需自测）；Pups/大模型不适用；可试更小旧模型</td><td>量化到 2-bit 后能力/幻觉可能明显变化；上下文窗口需另行留 KV</td></tr>
+              <tr><td>16GB</td><td>Muse 1.5 Unsloth 3-bit（14.12GB 建议 16GB+）或 GGUF 2–3-bit；Muse 官方 GGUF Q4_K + drafter 约 19.2GB，需更大</td><td>16GB 卡的上下文/多模态余量紧张；官方推荐 QAD 4-bit 目标是 24GB 卡</td></tr>
+              <tr><td>24GB 显卡</td><td>Muse 1.5 NVFP4/INT4（权重+KV 22.1/21.8 GiB，不含缓冲）约 512K 上下文；Pups 可下载 16GB 但官方运行需解包 BF16（112GB 磁盘）</td><td>Muse 想 1M 需视觉编码器放 CPU 或 32GB 级设备；社区 4090 实测可用但速度随上下文下降</td></tr>
+              <tr><td>32GB 统一内存 / 32GB 显卡</td><td>Muse 1.5 4-bit 满 1M（约 24.8–25.6 GiB 含缓冲）；Unsloth 8-bit 29.6GB 仅权重，需更大内存</td><td>32GB Mac/显卡需留系统和 KV 余量；官方建议按实际工作负载设置最大上下文而非拉满</td></tr>
+              <tr><td>48–64GB 统一内存 / 显存</td><td>Muse 1.5 5–6-bit GGUF（21.78/26.25GB）+ KV；Cascade-3 需量化；Pups 解包 BF16 111GB 放不下，但下载/SSD 流式另计</td><td>BF16 Muse 59.6GB + drafter 5.5GB 仍超出 64GB 可用余量，需 80GB 或更大</td></tr>
+              <tr><td>80–141GB GPU</td><td>Cascade-3 BF16 63.2GB（单卡 H100/H200，1M ≈ +6 GiB KV）；Muse BF16 59.6+5.5GB；INTELLECT-4 MXFP8 单卡装不下</td><td>Cascade 需要 vLLM ≥0.25.1 + Mamba cache 对齐；Muse BF16 上下文大时 KV 13 GiB@1M</td></tr>
+              <tr><td>4×80GB 或更大</td><td>INTELLECT-4 MXFP8 296.3GB（TP=4；BF16 需 8×80GB 或 4×180GB）；Noetra-226B（4×B200 180GB 官方示例，受限获取）</td><td>INTELLECT-4 需 vLLM nightly + renderers；Noetra 仅日本国内法人非商用申请</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h4>运行时支持矩阵（快照 2026-12-20 03:xx UTC+8）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+          <table class="bench-table" style="min-width:620px">
+            <thead><tr><th>模型</th><th>官方路径</th><th>第三方 / 社区</th><th>图像/视频</th><th>4-bit KV</th></tr></thead>
+            <tbody>
+              <tr><td>Muse 1.5</td><td>muse-inference（macOS 26.2+/Linux CUDA 13.2 或 ROCm 10.0）；vLLM PR #75696（draft）；SGLang PR #59492（12-19 合入）；llama.cpp PR #35153 合入、#35154 未合</td><td>Unsloth Dynamic GGUF；Transformers 需 patch</td><td>llama.cpp 可用；SGLang/vLLM/Transformers 需 PR/patch</td><td>官方 QAD 全局 KV 4-bit；llama.cpp 需 #35154</td></tr>
+              <tr><td>INTELLECT-4</td><td>vLLM nightly（main，预期 0.37.0）；Prime Agent；Prime Inference；OpenRouter</td><td>HF safetensors（MXFP8/BF16）</td><td>不支持（纯文本）</td><td>FP8 KV cache（官方示例）</td></tr>
+              <tr><td>Cascade-3</td><td>vLLM ≥0.25.1；SGLang；Transformers；NVIDIA 提供 nano_v3 parser 脚本</td><td>Featherless serverless；社区 Q4_K_M GGUF</td><td>不支持（纯文本）</td><td>kv-cache-dtype auto（未验证 4-bit）</td></tr>
+              <tr><td>Pack of Pups</td><td>unpack.py → BF16 目录 → vLLM 0.35.0</td><td>无官方 llama.cpp/GGUF 路径；社区衍生待出现</td><td>不支持（视觉已移除）</td><td>未说明</td></tr>
+              <tr><td>Noetra-110B/226B</td><td>受限申请；226B 官方示例 4×B200；DFlash2 投机解码</td><td>无公开下载，无第三方</td><td>否（首阶段为 LLM，多模态后续）</td><td>未公开</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card flat reveal" style="margin-top:14px">
+      <h4>最小可跑命令（节选，均来自官方模型卡/Getting Started）</h4>
+      <div class="grid-2">
+        <div>
+          <div class="d19-kicker">Muse Glimmer 1.5 · muse-inference</div>
+          <div class="cmd"><span class="c"># 1. 安装并拉取平台推荐导出</span>
+uv pip install muse-inference
+muse-inference pull glimmer_1_5
+muse-inference serve
+<span class="c"># 指定 4-bit KV 存全局层以省内存</span>
+<span class="c"># muse-inference serve --kv-storage q4_gs32_zpf16</span></div>
+          <div class="d19-kicker" style="margin-top:10px">Muse Glimmer 1.5 · llama.cpp（GGUF）</div>
+          <div class="cmd">llama-server -m Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
+  --mmproj mmproj-Muse-Glimmer-1.5-30B-INT4.gguf --image-max-tokens 4096 \
+  --model-draft dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
+  --spec-type draft-dflash --spec-draft-n-max 15 -ngld 999 \
+  -ngl 999 -fa on
+<span class="c"># 4-bit 全局 KV：再加 -ctk q4_1 -ctv q4_1 --cache-type-k-swa f16 --cache-type-v-swa f16</span></div>
+        </div>
+        <div>
+          <div class="d19-kicker">INTELLECT-4 · vLLM nightly（需 renderers 提示格式）</div>
+          <div class="cmd">uv pip install -U vllm --torch-backend=auto \
+  --extra-index-url https://wheels.vllm.ai/nightly
+vllm serve PrimeIntellect/INTELLECT-4 \
+  --tensor-parallel-size 4 --kv-cache-dtype fp8 \
+  --tokenizer-mode intellect4 --reasoning-parser intellect4 \
+  --tool-call-parser intellect4 --enable-auto-tool-choice</div>
+          <div class="d19-kicker" style="margin-top:10px">Cascade-3 · vLLM ≥ 0.25.1（单卡示例）</div>
+          <div class="cmd">PARSER=$(hf download nvidia/Nemotron-Labs-Cascade-3-30B-A3B \
+  scripts/nano_v3_reasoning_parser.py)
+vllm serve nvidia/Nemotron-Labs-Cascade-3-30B-A3B \
+  --dtype bfloat16 --max-model-len 1048576 \
+  --attention-backend FLASH_ATTN --mamba-cache-mode align \
+  --mamba-ssm-cache-dtype float32 \
+  --reasoning-parser nano_v3 --reasoning-parser-plugin "$PARSER"</div>
+          <div class="d19-kicker" style="margin-top:10px">Pack of Pups · 解包 → vLLM</div>
+          <div class="cmd">hf download LoyalAI/Pack-of-Pups --local-dir Pack-of-Pups
+python Pack-of-Pups/unpack.py ./Pack-of-Pups-bf16
+vllm serve ./Pack-of-Pups-bf16 --language-model-only \
+  --max-model-len 131072 --tool-call-parser qwen3_coder --reasoning-parser qwen3</div>
+        </div>
+      </div>
+      <p class="table-note">命令为官方资料节选，省略了部分生产参数（如 Cascade 的 cudagraph/moe backend、Pups 的 `--hf-overrides`）。执行前请按所用框架版本与模型卡核对；不要把这些命令理解为“任何单卡都能跑”的承诺。</p>
+    </div>
+  </section>
+  <!-- ================= INSIGHTS ================= -->
+  <section class="section" id="insights">
+    <div class="section-head reveal">
+      <div class="section-num">15 / INSIGHTS</div>
+      <div>
+        <div class="eyebrow">analysis · trade-offs · selection guide · what to watch</div>
+        <h2>洞察：这一天真正变化的是“单位显存能买到的能力”</h2>
+        <p class="sub">12-19 的发布没有刷新通用旗舰上限，却把“30B 级 + 1M 上下文 + 本地 agent”做成了多条可下载的路线。以下是基于当天证据的判断与选型建议；所有推断与实测/自报数字分开。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal qwen">
+        <h3>洞察 ① 后训练、数据工厂与 harness 已成为主战场</h3>
+        <p>四张开放权重卡没有一张是从零预训练的新基座：Muse 1.5 重用 1.0 架构并重训（官方称来自 Muse Wonder 蒸馏），INTELLECT-4 后训练 DeepSeek-V4-Flash-Base，Cascade-3 后训练 Nemotron-3 Nano，Pups 三元化 Qwen4-35B-A3B。真正的差异来自后训练系统：</p>
+        <ul class="d19-list-tight">
+          <li><strong>环境规模：</strong>Cascade-3 用了近 <strong>100 万</strong>个 SWE/终端/前端/网安/3D 环境；INTELLECT-4 用 Data Factory 产出 5.2M SFT 序列与 21,400 个 RL 任务。</li>
+          <li><strong>长程 RL 基础设施：</strong>INTELLECT-4 单次 rollout 可跑 48 小时、峰值 20,000+ 并发、IcePop + exact score centering + router replay 把 off-policy 失配压住。</li>
+          <li><strong>Harness 联合设计：</strong>同一 INTELLECT-4 权重在 Prime Agent 71.6% / Claude Code 66.7% / Pi 63.0%（成本差 2.87×）——这意味着“模型榜”越来越像“模型 + harness + 环境”榜，选型时必须问清评测用的 harness 与推理档位。</li>
+          <li><strong>压缩与 kernel 协同：</strong>Muse 把量化做成 QAD（训练出来的 4-bit + KV + drafter 配对）；Pups 用三元 + Engram；Cascade 用 Mamba 内核与混合 cache。没有一套是“拿 BF16 权重直接跑 4-bit”那么简单。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal med">
+        <h3>洞察 ② 1M 上下文要靠结构，不是一句“支持 1M”</h3>
+        <p>同样叫 1M 上下文，内存经济学完全不同：</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>模型</th><th>KV 单位（BF16）</th><th>切到低比特后</th><th>1M 的实际含义</th></tr></thead>
+          <tbody>
+            <tr><td>Muse 1.5</td><td>13 KiB/token（只有 13 全局层）</td><td>NVFP4 全局 KV ≈ 3.66 KiB/token（1M ≈ 3.66 GiB）</td><td>4-bit 权重 + 1M KV ≈ 21.8–22.1 GiB，32GB 级才舒服；24GB 约 512K</td></tr>
+            <tr><td>Cascade-3</td><td>6 KiB/token（只有 6 层注意力）</td><td>未提供官方 4-bit KV 路径</td><td>BF16 权重 63.2GB + 1M KV 6 GiB → 单张 80GB 卡即可；但需 Mamba cache 管理</td></tr>
+            <tr><td>INTELLECT-4</td><td>≈5.4 KiB/token（FP8 + CSA/HCA 压缩，推导）</td><td>FP8 KV 已用于官方示例</td><td>权重 296GB 是门槛，KV 反而不是主要瓶颈</td></tr>
+            <tr><td>Qwen4-35B-A3B（参照）</td><td>约 20 KiB/token</td><td>取决于引擎支持</td><td>同为 1M，KV 成本约为 Cascade 的 3 倍、Muse 4-bit 的 5.5 倍</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">推论：如果目标是在 24–32GB 设备跑长上下文本地 agent，<strong>Muse 的“少全局层 + 4-bit 全局 KV + 4-bit 权重”组合目前最完整</strong>；Cascade 的优势在单张 80GB 与企业部署；Intellect-4 是“多卡长程 agent”的路线。</p>
+      </div>
+
+      <div class="card reveal arcus">
+        <h3>洞察 ③ 知识是压缩与速度的代价，拒答率成为新指标</h3>
+        <p>Muse 1.5 是当天最典型的例子：AA-Omniscience 准确率从 1.0 的 28% 降到 21%，但拒答率从 5% 升到 51%，于是幻觉率从 84% 降到 34%。Meta 在模型卡里也给出 AA-Omniscience v1.1 <strong>−5.9</strong>（Qwen4-35B-A3B 为 +2.0），说明它明确把“不知道”作为策略。</p>
+        <ul class="d19-list-tight">
+          <li><strong>对使用者：</strong>把 30B 本地模型当“编码/工具执行器”而不是知识库；需要事实召回时配搜索/文件检索。</li>
+          <li><strong>Pups：</strong>压缩到三元后 IFBench 只保留 77%，平均 92%；压缩对“指令遵循变体”比对 τ² 任务规划伤害更大。</li>
+          <li><strong>Cascade-3：</strong>HLE 无工具仅 15.4（Qwen3.8 27B 30.0、Muse 1.5 22.0），也说明它是编码代理专用，不是通用问答模型。</li>
+          <li><strong>GPT-Live-1.2：</strong>语音模型同样把“委派给更强后端”当作知识/推理的补丁；前端单独能力有限，但延迟与成本会随后端上升。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal m4">
+        <h3>洞察 ④ 实时交互模型的竞争从“能说”转向“能看 + 会委派”</h3>
+        <p>GPT-Live-1.2 是 OpenAI 在 Gemini Live Duplex 1（12-16 美西 / 12-17 UTC+8）两天后给出的回应：把全双工音频扩到视频输入，并用“前端 + 后端”分层承接推理与工具。它的独立音频分数（AA S2S 88，第 5）不算第一，但 τ-Voice 2.0 89.1 第一、背景语音 94.0 远超 Quip（18.5）与部分对手（21.5–38.0）；短板是首音 1.40s 与无独立视频榜。</p>
+        <p>同时，Inkling Interaction（12-17）用 fork 并行解码把工具/后台 agent 放到并行分支，Muse Realtime Voice（12-17）用 $0.02/min 超低价与委派抢市场。三家路线表明：<strong>实时交互的差异化正在从“语音音色/延迟”转向“视觉上下文 + 何时委派/是否并行”</strong>。而 GPT-Live-1.2 首次触及 Preparedness High（bio/chem），也意味着实时多模态模型的安全评估会越来越重。</p>
+      </div>
+    </div>
+
+    <div class="card flat reveal" style="margin-top:14px">
+      <h4>选型建议：按目标场景给结论（基于 12-19 证据，不含具体硬件购买建议）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+        <table class="bench-table" style="min-width:920px">
+          <thead><tr><th>场景</th><th>首选</th><th>备选</th><th>理由 / 风险</th></tr></thead>
+          <tbody>
+            <tr><td>24–32GB 本地编码/agent，需要长上下文</td><td>Muse Glimmer 1.5（NVFP4/INT4）</td><td>Qwen4-35B-A3B（成熟生态）；Cascade-3（需量化或 80GB）</td><td>Muse 1M 只需约 3.66 GiB 4-bit KV、token 省、Apache 2.0；知识弱、注意模板午夜缓存 bug</td></tr>
+            <tr><td>单张 80GB 卡的企业编码代理，要长上下文与宽松许可</td><td>Cascade-3-30B-A3B（BF16）</td><td>Muse 1.5 BF16（更重 KV 与多模态）</td><td>Cascade KV 仅 6 KiB/token、OpenMDW 1.1 商用；需评估 Mamba 引擎支持、无技术报告/独立评测</td></tr>
+            <tr><td>多卡长程 agent、要完整开源后训练配方</td><td>INTELLECT-4（4×80GB+）</td><td>DeepSeek-V4-Flash-0731（同基座对照）</td><td>MIT + 全栈开源；必须接受 Prime Agent 强绑定才拿到最好数字；无独立评测</td></tr>
+            <tr><td>极低存储/离线个人助手，愿意折腾压缩</td><td>Pack of Pups</td><td>Loyal 6GB（12-16，更小但需补丁 llama.cpp）</td><td>16.05GB 下载很吸引人；但官方路径需 112GB 磁盘解包，平均保留 92%，非开箱即用</td></tr>
+            <tr><td>实时语音 + 摄像头/屏幕指导（闭源 API）</td><td>GPT-Live-1.2（ChatGPT 付费或 API）</td><td>Gemini Live Duplex 1（AA S2S 91/90.9 更高）；Inkling Interaction（美国 playground）</td><td>GPT-Live 中文/多语音色与实时视觉强，但延迟 1.40s、无独立视频榜、成本 $7.50/h；Quip 不适合嘈杂环境</td></tr>
+            <tr><td>日本市场/日语合规、可接受受限许可</td><td>Noetra-110B（长上下文）或 226B-A20B（推理）</td><td>无公开替代（其他日系需另评估）</td><td>仅日本国内法人非商用申请制；GPQA/agent 弱；无公开复现</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">所有选型应先用<b>自己的私有任务集</b>在目标 harness、目标量化、目标上下文长度下复测；不要把厂商自报的 xhigh/最高档数字直接当作默认档或量化后的表现。</p>
+    </div>
+
+    <div class="card flat reveal" style="margin-top:14px">
+      <h4>接下来 1–2 周看什么</h4>
+      <ul class="two-col-list">
+        <li><strong>Cascade-3 技术报告：</strong>NVIDIA 承诺 “soon”，需要看数据/环境构成、Cascade RL 与 MOPD 细节、以及为何模型卡对照仍是旧 Glimmer 1.0。</li>
+        <li><strong>INTELLECT-4 独立评测：</strong>AA / Vals / LMArena 是否上条目，尤其是换中性 harness（如 Claude Code 固定）后的分数与成本；承诺修复 model card TODO。</li>
+        <li><strong>Muse 1.5 引擎合入与修复：</strong>vLLM PR #75696、llama.cpp #35154 是否合入；chat template 午夜日期导致 prefix cache 失效是否被模型卡/模板更新；AA 是否补测更多独立项。</li>
+        <li><strong>GPT-Live-1.2 独立视频评测：</strong>是否出现第三方 video arena / streaming benchmark；首音延迟与 “Amp 1.10→1.44s” 是否在后续版本改善；1 月初 18- gore 安全修补结果。</li>
+        <li><strong>开放权重后续：</strong>Noetra 首批申请反馈与后续多模态计划；Pups 是否有流式运行命令/独立复现；GLM-5.4 与 MiniMax M4 权重何时落地（截至快照仍未见）。</li>
+      </ul>
+    </div>
+  </section>
+  <!-- ================= SOURCES ================= -->
+  <section class="section" id="sources">
+    <div class="section-head reveal">
+      <div class="section-num">16 / SOURCES</div>
+      <div>
+        <div class="eyebrow">official · independent · community · date audit</div>
+        <h2>来源与事实核查</h2>
+        <p class="sub">官方/模型卡、独立评测、社区讨论分开标注；厂商自报数字在正文保留“厂商”前缀。日期按官方博客/模型卡/文档时间与 UTC+8 对照审计；快照时间 2026-12-20 03:00–04:00 UTC+8。部分官方页面（如 Meta 研究博客、AA 文章页）在快照时无法直接读取正文，相关数字以可交叉核对的模型卡/config、HN/搜索摘要、可访问的独立转载与搜索索引为准，并在正文标注来源类型。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-bottom:14px">
+      <h4>按日期排列的关键来源</h4>
+      <div class="table-wrap" style="border:0;background:none">
+        <table class="bench-table" style="min-width:980px">
+          <thead><tr><th>时间（UTC+8）</th><th>来源 / 链接</th><th>类型</th><th>支撑内容</th></tr></thead>
+          <tbody>
+            <tr><td>12-18 11:13</td><td><a href="https://www.itmedia.co.jp/aiplus/article/2612/18/2000004177/" target="_blank" rel="noopener">ITmedia AI+ — Noetra 发布 2 种国产 LLM</a> · <a href="https://www.techno-edge.net/article/2026/12/18/6064.html" target="_blank" rel="noopener">TechnoEdge</a> · <a href="https://it.impress.co.jp/articles/-/30140" target="_blank" rel="noopener">IT Leaders</a></td><td>媒体 / 日期证据</td><td>12-18 12:13 JST、110B/226B、14T token、256K/32K、8 项均分 0.61/0.63、申请制与 4×B200 示例</td></tr>
+            <tr><td>12-18 02:55–03:16Z</td><td><a href="https://zenn.dev/p/noetra_techblog" target="_blank" rel="noopener">Noetra Tech Blog（Zenn）</a></td><td>官方技术博客</td><td>110B 预训练/长上下文、226B 后训练与投机解码；技术细节来源</td></tr>
+            <tr><td>12-18 美西 / 12-19 00:04</td><td><a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener">OpenAI — Introducing GPT-Live-1.2 with full-duplex video</a> · <a href="https://deploymentsafety.openai.com/gpt-live-1-2" target="_blank" rel="noopener">GPT-Live-1.2 system card</a> · <a href="https://news.ycombinator.com/item?id=50953208" target="_blank" rel="noopener">HN 50953208</a></td><td>官方 / 系统卡 / 社区</td><td>全双工视频、前端/后端、音色、5 视频 + 5 语音自报表、AA 引数、安全评估与 High bio/chem</td></tr>
+            <tr><td>12-18 美西 / 12-19 05:09</td><td><a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener">Meta research — Muse Glimmer 1.5</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" target="_blank" rel="noopener">HF 模型卡</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/GETTING_STARTED.md" target="_blank" rel="noopener">Getting Started</a> · <a href="https://news.ycombinator.com/item?id=50957517" target="_blank" rel="noopener">HN 50957517</a></td><td>官方 / 模型卡 / 社区</td><td>架构、52 层、QAD NVFP4/INT4、DFlash-2、benchmark 表、部署/显存、Apache 2.0、HN 704 分</td></tr>
+            <tr><td>12-19 12:18</td><td><a href="https://www.primeintellect.ai/blog/intellect-4" target="_blank" rel="noopener">Prime Intellect — INTELLECT-4</a> · <a href="https://www.primeintellect.ai/papers/intellect-4.pdf" target="_blank" rel="noopener">技术报告 PDF</a> · <a href="https://huggingface.co/PrimeIntellect/INTELLECT-4" target="_blank" rel="noopener">HF 模型卡</a> · <a href="https://openrouter.ai/prime-intellect/intellect-4" target="_blank" rel="noopener">OpenRouter</a></td><td>官方 / 模型卡 / 技术报告</td><td>284B/13B、1M ctx、MIT、数据工厂、SFT/RL 配方、RLM harness、14 项自报、Harness Tax、价格</td></tr>
+            <tr><td>12-19 07:51</td><td><a href="https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/" target="_blank" rel="noopener">NVIDIA Research — Nemotron-Labs Cascade-3</a> · <a href="https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B" target="_blank" rel="noopener">HF 模型卡</a> · <a href="https://x.com/_weiping/status/2134074016571027905" target="_blank" rel="noopener">作者 X 帖</a></td><td>官方 / 模型卡 / 日期</td><td>52 层 23 Mamba/23 MoE/6 Attn、近 1M 环境、Cascade RL + MOPD、OpenMDW 1.1、benchmark 表、部署示例</td></tr>
+            <tr><td>12-19 12:17</td><td><a href="https://huggingface.co/LoyalAI/Pack-of-Pups" target="_blank" rel="noopener">HF — LoyalAI/Pack-of-Pups</a> · <a href="https://loyal.ai/packofpups" target="_blank" rel="noopener">loyal.ai/packofpups</a> · <a href="https://crawpress.com/articles/daily-x-ai-brief-december-19-2026" target="_blank" rel="noopener">Daily X AI Brief 12-19</a></td><td>官方 / 模型卡 / 日期</td><td>三元权重、256 选 8 + shared、Engram 20.5B、16.05GB vs 111.04GB、7 项保留率 92%、解包+vLLM 路径</td></tr>
+            <tr><td>12-19</td><td><a href="https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5" target="_blank" rel="noopener">AA — Muse Glimmer 1.5 is the highest scoring open weights model under 40B</a> · <a href="https://artificialanalysis.ai/models/muse-glimmer-1-5" target="_blank" rel="noopener">AA 模型页</a></td><td>独立评测</td><td>II v5.1 31、AA-Omniscience 准确率 21%/拒答 51%/幻觉 34%、Terminal-Bench 4.1 34.8、Briefcase 1545、对比 MiMo/Mistral/Ergo/Kimi</td></tr>
+            <tr><td>12-19</td><td><a href="https://dev.classmethod.jp/articles/dgx-spark-muse-glimmer-1-5-first-touch/" target="_blank" rel="noopener">DevelopersIO — DGX Spark 实测 Muse 1.5 vs 1.0</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" target="_blank" rel="noopener">Unsloth — Muse Glimmer 1.5 指南</a> · <a href="https://doug.sh/posts/glimmer-prompt-cache-midnight/" target="_blank" rel="noopener">doug.sh — 午夜前缀缓存失效</a></td><td>独立实测 / 生态</td><td>32.57 tok/s、1M 30+ 分钟、引擎支持现状；GGUF 显存档位与 170 tok/s；模板日期与 effort 导致缓存重读</td></tr>
+            <tr><td>12-19 16:30 GMT</td><td><a href="https://www.pk-sharma.com/briefing/prime-intellect-says-intellect-4-284b-open-model-leads-7-of-14-rows-of-its-own-table-one-a-tie" target="_blank" rel="noopener">P.K. Sharma — INTELLECT-4 leads 7 of 14 rows of its own table</a></td><td>独立分析</td><td>逐行审计、7/14（1 并列）、harness 不一致、成本轴公式、安全表 judge、HF 文件大小、AA/Vals 无条目的快照核对</td></tr>
+            <tr><td>12-19</td><td><a href="https://tokenstrom.com/posts/nemotron-cascade-3-under-the-microscope-nvidia-s-coding-model-for-24-g/" target="_blank" rel="noopener">Tokenstrom — Cascade-3 under the microscope</a></td><td>独立分析</td><td>6 KiB/token KV、对照旧 Glimmer 1.0、OpenMDW 1.1、CPU 量化实测、缺报告/独立评测</td></tr>
+            <tr><td>12-19</td><td><a href="https://www.ainvest.com/news/openais-7-point-50-voice-hour-the-reasoning-bill-behind-gpt-live-1-point-2-2612/" target="_blank" rel="noopener">AINVEST — $7.50 voice hour</a> · <a href="https://www.ainvest.com/news/openais-gpt-live-1-point-2-tops-tau-voice-and-ranks-fifth-on-the-full-index-2612/" target="_blank" rel="noopener">AINVEST — Tops Tau-Voice, ranks fifth</a> · <a href="https://agentpedia.codes/blog/gpt-live-1-2-guide" target="_blank" rel="noopener">Agentpedia — GPT-Live-1.2 guide</a></td><td>媒体 / 独立整理</td><td>AA S2S 88 #5、τ-Voice 89.1 #1、Elo 995、TTFA 1.40s、$7.50/h 全成本、定价与未公开项</td></tr>
+            <tr><td>12-19</td><td><a href="https://ai0.news/posts/2026-12-19-daily-digest/" target="_blank" rel="noopener">ai0.news 12-19</a> · <a href="https://kimkj.com/en/daily-briefing-en/?mod=document&uid=25565" target="_blank" rel="noopener">Kim Kyung-jin AI Institute 12-19</a> · <a href="https://damodev.csdn.net/6b25e59b40858c2d882317dc.html" target="_blank" rel="noopener">CSDN AI 日报 12-19</a> · <a href="https://dev.to/felipe0liveira/the-frontier-splinters-this-weeks-models-trade-generality-for-a-job-to-do-9fe" target="_blank" rel="noopener">dev.to 周报</a></td><td>媒体汇总 / 交叉核对</td><td>12-19 事件清单、Gemini Helium/Anthropic 政策回声、豆包 1.8 旧闻核对、周报上下文</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sources-grid">
+      <div class="card flat reveal">
+        <h4>官方 / 一手</h4>
+        <ul class="source-list">
+          <li><a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener">Meta — Muse Glimmer 1.5</a>（2026-12-18 美西；HN 12-18T21:24Z）</li>
+          <li><a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" target="_blank" rel="noopener">HF — meta-models/Muse-Glimmer-1.5-30B</a> · <a href="https://huggingface.co/collections/meta-models/muse-glimmer-15" target="_blank" rel="noopener">Collection（8 仓库）</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/GETTING_STARTED.md" target="_blank" rel="noopener">GETTING_STARTED</a></li>
+          <li><a href="https://github.com/meta-models/muse-inference" target="_blank" rel="noopener">GitHub — meta-models/muse-inference</a> · <a href="https://dev.meta.ai/models/muse-glimmer" target="_blank" rel="noopener">dev.meta.ai — Muse Glimmer</a></li>
+          <li><a href="https://github.com/ggml-org/llama.cpp/pull/35153" target="_blank" rel="noopener">llama.cpp PR #35153（vision/video）</a> · <a href="https://github.com/ggml-org/llama.cpp/pull/35154" target="_blank" rel="noopener">#35154（hybrid SWA KV）</a> · <a href="https://github.com/sgl-project/sglang/pull/59492" target="_blank" rel="noopener">SGLang #59492</a> · <a href="https://github.com/vllm-project/vllm/pull/75696" target="_blank" rel="noopener">vLLM #75696</a></li>
+          <li><a href="https://www.primeintellect.ai/blog/intellect-4" target="_blank" rel="noopener">Prime Intellect — INTELLECT-4</a> · <a href="https://www.primeintellect.ai/papers/intellect-4.pdf" target="_blank" rel="noopener">技术报告 PDF</a> · <a href="https://huggingface.co/PrimeIntellect/INTELLECT-4" target="_blank" rel="noopener">HF MXFP8</a> · <a href="https://huggingface.co/PrimeIntellect/INTELLECT-4-bf16" target="_blank" rel="noopener">BF16</a></li>
+          <li><a href="https://github.com/PrimeIntellect-ai/prime-agent" target="_blank" rel="noopener">GitHub — Prime Agent</a> · <a href="https://github.com/PrimeIntellect-ai/prime-rl" target="_blank" rel="noopener">prime-rl</a> · <a href="https://github.com/PrimeIntellect-ai/verifiers" target="_blank" rel="noopener">verifiers</a> · <a href="https://github.com/PrimeIntellect-ai/renderers" target="_blank" rel="noopener">renderers</a></li>
+          <li><a href="https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/" target="_blank" rel="noopener">NVIDIA Research — Nemotron-Labs Cascade-3</a> · <a href="https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B" target="_blank" rel="noopener">HF 模型卡</a> · <a href="https://openmdw.ai/license/1-1/" target="_blank" rel="noopener">OpenMDW 1.1</a></li>
+          <li><a href="https://huggingface.co/LoyalAI/Pack-of-Pups" target="_blank" rel="noopener">HF — LoyalAI/Pack-of-Pups</a> · <a href="https://huggingface.co/LoyalAI/loyal-6gb" target="_blank" rel="noopener">HF — Loyal 6GB（12-16）</a> · <a href="https://loyal.ai/packofpups" target="_blank" rel="noopener">loyal.ai/packofpups</a></li>
+          <li><a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener">OpenAI — GPT-Live-1.2 with full-duplex video</a> · <a href="https://deploymentsafety.openai.com/gpt-live-1-2" target="_blank" rel="noopener">System card</a> · <a href="https://developers.openai.com/api/docs/models/gpt-live-1.2" target="_blank" rel="noopener">API 模型页</a> · <a href="https://developers.openai.com/api/docs/guides/voice-latency-cost" target="_blank" rel="noopener">语音成本指南</a></li>
+          <li><a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-live-1-2-in-microsoft-foundry-smarter-more-steerable-real-time-voice/4583700" target="_blank" rel="noopener">Microsoft Foundry — GPT-Live-1.2</a></li>
+          <li><a href="https://www.itmedia.co.jp/aiplus/article/2612/18/2000004177/" target="_blank" rel="noopener">ITmedia — Noetra</a> · <a href="https://it.impress.co.jp/articles/-/30140" target="_blank" rel="noopener">IT Leaders</a> · <a href="https://www.techno-edge.net/article/2026/12/18/6064.html" target="_blank" rel="noopener">TechnoEdge</a> · <a href="https://zenn.dev/p/noetra_techblog" target="_blank" rel="noopener">Noetra Tech Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="card flat reveal">
+        <h4>独立评测 / 分析媒体</h4>
+        <ul class="source-list">
+          <li><a href="https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5" target="_blank" rel="noopener">Artificial Analysis — Muse Glimmer 1.5 文章</a> · <a href="https://artificialanalysis.ai/models/muse-glimmer-1-5" target="_blank" rel="noopener">AA 模型页</a>（II v5.1 31、Omniscience 21%/51%/34%）</li>
+          <li><a href="https://artificialanalysis.ai/speech-to-speech" target="_blank" rel="noopener">Artificial Analysis — Speech to Speech Leaderboard</a>（GPT-Live-1.2 S2S 88、τ-Voice 89.1、Elo 995、TTFA 1.40s）</li>
+          <li><a href="https://dev.classmethod.jp/articles/dgx-spark-muse-glimmer-1-5-first-touch/" target="_blank" rel="noopener">DevelopersIO — Muse 1.5 DGX Spark 实测</a> · <a href="https://doug.sh/posts/glimmer-prompt-cache-midnight/" target="_blank" rel="noopener">doug.sh — 午夜缓存失效</a> · <a href="https://inco.ai/blog/dflash2/" target="_blank" rel="noopener">Inco AI — DFlash 2</a></li>
+          <li><a href="https://www.pk-sharma.com/briefing/prime-intellect-says-intellect-4-284b-open-model-leads-7-of-14-rows-of-its-own-table-one-a-tie" target="_blank" rel="noopener">P.K. Sharma — INTELLECT-4 逐行审计</a> · <a href="https://en.theblockbeats.news/flash/383734" target="_blank" rel="noopener">BlockBeats — 开源样板间</a></li>
+          <li><a href="https://tokenstrom.com/posts/nemotron-cascade-3-under-the-microscope-nvidia-s-coding-model-for-24-g/" target="_blank" rel="noopener">Tokenstrom — Cascade-3 拆解</a></li>
+          <li><a href="https://www.ainvest.com/news/openais-7-point-50-voice-hour-the-reasoning-bill-behind-gpt-live-1-point-2-2612/" target="_blank" rel="noopener">AINVEST — $7.50/小时推理账单</a> · <a href="https://www.ainvest.com/news/openais-gpt-live-1-point-2-tops-tau-voice-and-ranks-fifth-on-the-full-index-2612/" target="_blank" rel="noopener">AINVEST — τ-Voice 第一、综合第五</a></li>
+          <li><a href="https://agentpedia.codes/blog/muse-glimmer-1-5-guide" target="_blank" rel="noopener">Agentpedia — Muse Glimmer 1.5 指南</a> · <a href="https://agentpedia.codes/blog/gpt-live-1-2-guide" target="_blank" rel="noopener">Agentpedia — GPT-Live-1.2 指南</a></li>
+          <li><a href="https://unsloth.ai/docs/models/muse-glimmer" target="_blank" rel="noopener">Unsloth — Muse Glimmer 1.5 文档</a>（GGUF 档位、RTX 5090 170 tok/s）</li>
+          <li><a href="https://thenewstack.io/meta-muse-glimmer-1-5-local/" target="_blank" rel="noopener">The New Stack — Muse Glimmer 1.5 本地</a> · <a href="https://www.jiqizhixin.com/articles/2026-12-19-6" target="_blank" rel="noopener">机器之心</a> · <a href="https://zhidx.com/p/622039.html" target="_blank" rel="noopener">智东西</a> · <a href="https://www.ithome.com/1/044/486.htm" target="_blank" rel="noopener">IT之家</a></li>
+          <li><a href="https://wccftech.com/metas-new-muse-glimmer-1-5-dethrones-alibabas-qwen-4-as-the-most-intelligent-open-weight-ai-model-in-its-class-runs-on-a-single-gaming-gpu/" target="_blank" rel="noopener">WCCFtech — Muse Glimmer 1.5</a> · <a href="https://sd114.wiki/42768.html" target="_blank" rel="noopener">SD百科 — Pack of Pups</a> · <a href="https://shiftdelete.net/en/nvidia-nemotron-labs-cascade-3-open-coding-model" target="_blank" rel="noopener">ShiftDelete — Cascade-3</a></li>
+          <li><a href="https://thenextweb.com/news/gpt-live-1-2-chatgpt-live-video-screen-sharing" target="_blank" rel="noopener">TNW — GPT-Live-1.2</a> · <a href="https://alphasignal.ai/news/openai-s-gpt-live-1-2-tops-voice-agent-benchmark-with-89-1-score" target="_blank" rel="noopener">AlphaSignal</a> · <a href="https://cryptobriefing.com/openai-gpt-live-1-2-tau-voice-benchmark/" target="_blank" rel="noopener">CryptoBriefing</a></li>
+          <li><a href="https://asiaai.fyi/noetra-frontier-llms-japan-consortium/" target="_blank" rel="noopener">AsiaAI.FYI — Noetra 110B/226B</a> · <a href="https://innovatopia.jp/ai/ai-news/123273/" target="_blank" rel="noopener">Innovatopia — Noetra</a></li>
+        </ul>
+      </div>
+
+      <div class="card flat reveal">
+        <h4>社区 / 生态 / 日期核查</h4>
+        <ul class="source-list">
+          <li><a href="https://news.ycombinator.com/item?id=50957517" target="_blank" rel="noopener">HN 50957517 — Muse Glimmer 1.5</a>（704 分 / 207 评论；4090 速度、16/24GB 讨论、M1 Max 对比）</li>
+          <li><a href="https://news.ycombinator.com/item?id=50953208" target="_blank" rel="noopener">HN 50953208 — GPT-Live-1.2</a>（465 分 / 204 评论；full-duplex video 术语、摄像头隐私、实时演示）</li>
+          <li><a href="https://news.ycombinator.com/item?id=50961892" target="_blank" rel="noopener">HN 50961892 — INTELLECT-4</a>（4 分）；<a href="https://news.ycombinator.com/item?id=50960160" target="_blank" rel="noopener">HN 50960160 — Muse Video 2</a>（112 分，12-16 回声）</li>
+          <li><a href="https://news.ycombinator.com/item?id=50953345" target="_blank" rel="noopener">HN 50953345 — Anthropic Rattle</a>（781 分 / 430 评论）· <a href="https://news.ycombinator.com/item?id=50958822" target="_blank" rel="noopener">50958822 — Rattle parser 3 bugs</a>（546 分）· <a href="https://news.ycombinator.com/item?id=50953587" target="_blank" rel="noopener">50953587 — Gemini Helium</a>（回声）</li>
+          <li><a href="https://news.ycombinator.com/item?id=50963566" target="_blank" rel="noopener">HN 50963566 — Rattle 3D engine</a>（12-19 后续）</li>
+          <li><a href="https://huggingface.co/PrimeIntellect/INTELLECT-4" target="_blank" rel="noopener">HF INTELLECT-4 文件统计</a>（55 文件 296.3GB；createdAt 12-18T04:49Z；likes 58 / downloads 63 快照）</li>
+          <li><a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" target="_blank" rel="noopener">HF Muse 1.5 快照</a>（684 likes / 4,645 downloads；GGUF 158 likes / 160,103 downloads；lastModified 12-18T21:19Z）</li>
+          <li><a href="https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B" target="_blank" rel="noopener">HF Cascade-3 快照</a>（209 likes / 1,392 downloads；lastModified 12-19T00:12Z；createdAt 12-18T05:31Z）</li>
+          <li><a href="https://huggingface.co/LoyalAI/Pack-of-Pups" target="_blank" rel="noopener">HF Pack of Pups 快照</a>（73 likes / 88 downloads；lastModified 12-19T04:17Z；createdAt 12-17T08:43Z）</li>
+          <li><a href="https://x.com/_weiping/status/2134074016571027905" target="_blank" rel="noopener">X — Wei Ping Cascade-3 公告</a>（snowflake 解码 2026-12-18T23:51:09Z = 12-19 07:51 UTC+8）</li>
+          <li><a href="https://x.com/PrimeIntellect/status/2134141352564969675" target="_blank" rel="noopener">X — Prime Intellect INTELLECT-4 线程</a>（snowflake 解码 2026-12-19T04:18Z = 12:18 UTC+8）</li>
+          <li><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Anthropic — Expanding our safeguards on AI research</a>（2026-12-18；政策，非模型）</li>
+          <li><a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">GitHub — anthropics/rattle</a>（开源语言/编译器，非 LLM）</li>
+          <li><a href="https://research.meta.ai/blog/muse-video2-and-image2" target="_blank" rel="noopener">Meta — Muse Video 2 & Muse Image 2</a>（12-16，非 LLM 回声）；<a href="https://taicu.org/cuddle" target="_blank" rel="noopener">taicu — cuddle 1</a>（12-17 研究预览）；<a href="https://allenai.org/blog/molmoweb2" target="_blank" rel="noopener">Ai2 — MolmoWeb 2</a>（12-02 回声）</li>
+          <li><a href="https://dev.to/felipe0liveira/the-frontier-splinters-this-weeks-models-trade-generality-for-a-job-to-do-9fe" target="_blank" rel="noopener">dev.to 周报《The Frontier Splinters》</a> · <a href="https://dev.to/hiroki-ii-ai/ai-daily-digest-december-19-2026-openai-gives-chatgpt-eyes-gemini-helium-ships-and-a-robot-f48" target="_blank" rel="noopener">dev.to 12-19 日报</a> · <a href="https://crawpress.com/articles/daily-x-ai-brief-december-19-2026" target="_blank" rel="noopener">Daily X AI Brief 12-19</a></li>
+          <li><a href="https://ai0.news/posts/2026-12-19-daily-digest/" target="_blank" rel="noopener">ai0.news 12-19</a> · <a href="https://kimkj.com/en/daily-briefing-en/?mod=document&uid=25565" target="_blank" rel="noopener">KIMKJ 12-19</a> · <a href="https://damodev.csdn.net/6b25e59b40858c2d882317dc.html" target="_blank" rel="noopener">CSDN AI 日报 12-19</a>（含旧闻误置核对）</li>
+        </ul>
+      </div>
+
+      <div class="card flat reveal">
+        <h4>核查说明、冲突与清理记录</h4>
+        <ul class="source-list">
+          <li><strong>日期口径：</strong>本窗口 = 2026-12-19 00:00–24:00 Asia/Shanghai（12-18 16:00Z – 12-19 16:00Z）。Muse 1.5 官方 12-18 美西、HN 21:24Z = 12-19 05:24；INTELLECT-4 博客/报告日期 12-18、X 线程 12-19 04:18Z = 12:18；Cascade-3 Research 页 12-18、X 帖 12-18 23:51Z = 12-19 07:51、HF lastModified 12-19 00:12Z；Pack of Pups lastModified 12-19 04:17Z = 12:17；GPT-Live-1.2 官方 12-18 美西、HN 16:04Z = 12-19 00:04。Noetra 12-18 11:13 UTC+8 落在前日窗口，作为补录单列。HF 仓库 createdAt 仅作预置证据。</li>
+          <li><strong>计数：</strong>12-19 窗口新开放权重 LLM 4（Muse Glimmer 1.5、INTELLECT-4、Cascade-3、Pack of Pups；其中 Pups 为三元衍生）；<strong>0 个从零预训练基座</strong>；闭源新 LLM 1（GPT-Live-1.2，实时语音/视频 + Quip；0 个通用文本旗舰）；12-18 补录 1 组 2 个受限权重（Noetra 110B/226B，非公开下载）。未发现其他 12-19 首发；扫描覆盖 HF 新模型/组织页、NVIDIA Research、官方博客/模型卡、HN、中/日/韩/英文日报与周报。</li>
+          <li><strong>口径冲突：</strong>Muse AA 34（v5.0.2）vs 31（v5.1）；AutomationBench 65.0（厂商）vs 54.7（AA）；Muse “1.5 更省 token” 实为相对 Qwen4-35B，而 xhigh 比 1.0 high 增加约 2.5×；INTELLECT-4 自报 7/14 第一含 1 并列、4 行为对手重跑/自有变体，harness 描述在 GameDevBench 自相矛盾；Cascade-3 对照用旧 Glimmer 1.0；Pack of Pups 平均保留 92% vs 宣传 96%；GPT-Live-1.2 τ-Voice 91.3（厂商英文）vs AA 89.1；CSDN 日报把 2025-12-18 豆包 1.8/Seedance 1.5 pro 当 12-19 附注。均已在正文并列保留，不强行统一。</li>
+          <li><strong>估算说明：</strong>KV per token、显存计算器中的权重/KV/缓冲为按公开 config 与 HF 文件大小的推导值，非厂商实测；Muse 的 1M KV 与 21.8/22.1 GiB 采用 Meta 口径并线性缩放；INTELLECT-4 的 ≈5.4 KiB/token 未计 indexer/状态/对齐；Pups 的 30 层线性注意力状态未计入 KV 估算。所有“第一/领先”均限定在所述榜单与口径内。</li>
+          <li><strong>环境措辞清理：</strong>对仓库已有公开文件（index.html、timeline.html、README.md、2026-12-04 至 2026-12-18 日报页面与 src/research-notes）重新做了一轮中英文关键词扫描，查找针对某台具体主机、具体设备、特定运行环境或特定网络/服务器的分析性描述。未发现此类内容；既有的“本地可跑性按权重/框架文档推算”“能否在用户自己的机器上跑”属于通用方法论与面向读者的条件说明，不是对某个部署环境的结论，故无需改动。本期新增页面只给通用硬件档位与推导值，不含任何具体设备分析。</li>
+          <li><strong>未证实 / 保留：</strong>Muse 的 Muse Wonder 蒸馏说法（官方研究博客转述，模型卡未写）；DFlash-2 各硬件接受率与“271.8 tok/s”实际工作负载；INTELLECT-4 的独立评测与完整数据；Cascade-3 技术报告与真实训练成本；Pack of Pups 的 3.4GB 流式运行路径与“96%”宣传；GPT-Live-1.2 的上下文窗口/帧率/分辨率/最大会话（第三方 128K/90% 压缩说法未在官方页确认）；Noetra 的商用许可与后续多模态计划；GLM-5.4 与 MiniMax M4 权重落地时间。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>LLM 雷达 · 2026-12-19 · 公开信息整理，不构成采购 / 投资 / 安全建议。</div>
+      <div class="footer-meta">single-file HTML · no CDN · 2026-12-20 03:xx UTC+8 snapshot</div>
+    </div>
+  </footer>
+
+</main>
