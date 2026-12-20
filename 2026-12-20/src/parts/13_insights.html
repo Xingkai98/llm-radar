@@ -1,0 +1,67 @@
+  <!-- ================= INSIGHTS ================= -->
+  <section class="section" id="insights">
+    <div class="section-head reveal">
+      <div class="section-num">13 / INSIGHTS & SELECTION</div>
+      <div>
+        <div class="eyebrow">what a zero-release Sunday tells us · practical choices · watchlist</div>
+        <h2>Insight：没有旗舰的一天，反而看清了三条正在分叉的路线</h2>
+        <p class="sub">12-20 提供的不是新能力上限，而是三个更诚实的观察面：小模型如何做结构实验并公开失败；高风险领域如何把“不许乱说”做成检索/抽取管线；以及开源生态如何在缺少独立评测时用自建任务和量化竞赛填充注意力。</p>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="card qwen">
+        <h4>① MoreL：诚实是优点，但“线性注意力已超越 Transformer”并不成立</h4>
+        <p class="small muted">MoreL Flash 0.3B 把 alpha floor 0.9、delta 残差写入、3-tap 局部卷积做成 157MiB 可跑包，并公开了负结果与失败模式（真实文本只打平、短序列落后、未见算术错、英文漂中文、代码不断句）。它的主要贡献是“可复现的小规模实验 + 不依赖大厂栈的 int4 CPU 引擎”，不是新 SOTA。</p>
+        <p class="small muted">最需要记住的坑：官方文案仍写 sliding-window，但源码实际是 full causal attention，因此“没有 KV cache”只在 delta 层成立，总缓存仍线性增长；0.3B 的真实文本只与同规格 Transformer 打平，不能外推到 30B。适合读论文/跑实验/做端侧推理研究，不适合当生产助手。</p>
+      </div>
+      <div class="card med">
+        <h4>② Ember：把“不知道”作为默认输出，是医疗 LLM 更现实的起点</h4>
+        <p class="small muted">自由写作 61.5% 错误/误导、引文模式仍约一半答非所问——这两个数字同时出现，恰好说明医疗 AI 的瓶颈不只是“幻觉”，还有检索覆盖、问题理解与临床判断。Ember 4 用 2B + 本地公共领域库 + 抽取式选句 + 强制 guard 把输出限制在可溯源片段，并把 AUP 绑定到分发义务，是一种“流程级安全”的极端样本。</p>
+        <p class="small muted">但它不是医疗产品：gated、无独立评测、不能用于任何人的医疗决策。对开发者的启示是：在受监管场景，宁可让模型“拒答/转人工”，也不要用流畅的自由文本掩盖不确定性；同时必须用覆盖度和答非所问率评估，而不只看错误率。</p>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>③ 量化生态：自研格式与自报指标正在碎片化</h4>
+        <p class="small muted">同一天出现 MFQI v2、honey-e8xe8-v1、ORRL-1.0、自定义 SYCL/awzeal 运行时，以及 Bittensor 的 KL 量化竞赛。好处是探索多、低比特体积惊人（Honey 12.5GiB、AitherCore 8B 2.99GiB）；风险是“下载即用”变难、独立评测缺位、上游许可叠加。下载前先看格式、运行时与许可证，再谈性能。</p>
+      </div>
+      <div class="card reveal">
+        <h4>④ 评测：AA 仍是稀缺参照，但新模型常缺席</h4>
+        <p class="small muted">12-20 的 MoreL/Ember/全部衍生模型在 AA、LMArena、Vals 上都没有条目；AA 的最新模型仍是 12-18 的 Muse/Helium。跨 v5.0.2/v5.1、跨 effort、跨 harness 的数字不能直接拼表；HITL 的 34× host 成本差与 24/103 端点低于 lab 设置，说明“在哪跑/用什么 harness”常常比模型差异更大。</p>
+      </div>
+      <div class="card reveal">
+        <h4>⑤ 注意力从“发布”转向“单位任务成本与政策”</h4>
+        <p class="small muted">12-20 HN 的最高热度是第三方 $0.0094/M、812 tok/s 的 abliterated DeepSeek 托管（且几乎全是风险质疑），以及 Claude API 成本/任务分析（944 分）。Anthropic 预训练限制引发 MITNC-1.0 抗议。没有新模型时，生态在争论“怎么计价、怎么托管、谁可以拿模型做什么”。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>按目标给选择（12-20 快照）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th>你的目标</th><th>首选 / 可试</th><th>理由与前置条件</th><th>不要选 / 注意</th></tr></thead>
+        <tbody>
+          <tr><td>研究 delta-rule / 线性注意力，想在 CPU 上跑</td><td><strong>MoreL Flash 0.3B int4 + MoreLFlow</strong></td><td>157MiB 权重、Rust 无第三方依赖、有源码/论文/负结果；Apache 风格框架 + MOL 权重许可（需署名）</td><td>别指望 100 tok/s 或生产质量；注意 sliding-window 文案与 full causal 源码不一致；无 GGUF/llama.cpp</td></tr>
+          <tr><td>研究医疗 QA 安全 / 抽取式回答</td><td><strong>Ember 4-2B Research Preview</strong>（申请 gate）</td><td>默认引文+guard+拒答；仓库含 held-out eval 与代码，适合做安全/评测研究</td><td>不是医疗器械、不可用于临床/个人决策；gated + 必须保留 guard；自由写作 61.5% 错误率</td></tr>
+          <tr><td>24GB 档跑开源 coding/agent 模型</td><td>IteraCoder-27B-v2 GGUF Q4（15.84GiB）或 Helix-Chimera-29B-A3B（作者称 18.24GiB）</td><td>前者 Apache 2.0、Ollama/LM Studio/llama.cpp 兼容；后者裁剪 Qwen4，注意需自研引擎达最佳</td><td>IteraCoder-27B 自测与基座 0.00pp：别为“后训练”多付预期；Helix 自报基准未独立验证</td></tr>
+          <tr><td>极限压缩实验（30B→12GB）</td><td>Honey 30B E8（12.50GiB 打包）</td><td>Hadamard + E8×E8、417/417 bit-exact、文本化 Muse Glimmer 1.5；适合研究格点量化</td><td>自定义 codec、非 GGUF；自报 ppl 改善未独立复现；解包后 28.84GiB</td></tr>
+          <tr><td>闭环、可验证的量化竞赛</td><td>Ingot-LXIII-27B（Bittensor）</td><td>KL(teacher‖model) 指标明确、快照下载高；适合观察去中心化评测机制</td><td>无 license 声明；只在教师分布上优化，不代表通用能力</td></tr>
+          <tr><td>今天就要体验闭源强模型</td><td>Gemini Helium（AI Studio / Gemini App）· GPT-Live-1.2（ChatGPT 付费 / API）</td><td>Helium：$1.50/$7.50、1M ctx、AA 55；GPT-Live：实时音视频，AA S2S 88</td><td>都不是 12-20 新模型；注意地区限制、价格与系统卡安全评级；Helium 免费层入口随 Google 策略变化</td></tr>
+        </tbody>
+      </table>
+</div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>接下来 24–72 小时看什么</h4>
+      <ul class="small muted" style="margin-bottom:0">
+        <li><strong>MoreL 的独立复现：</strong>是否有社区跑通 int4/训练代码、复现合成 recall 与 seq4096 loss；HF/GitHub 是否修正“sliding-window”文案与过时的 README。</li>
+        <li><strong>Ember 4 的 gate 后细节：</strong>MODEL_CARD.md / SAFETY.md / eval/report.md 是否公开训练数据、上下文、guard 覆盖率与 held-out 结果；是否有第三方红队。</li>
+        <li><strong>12-19 大模型的独立评测：</strong>INTELLECT-4、Cascade-3、Pack of Pups 是否进入 AA / LMArena / Vals；Muse Glimmer 1.5 与 Mistral 5 Flash 的 AA 分数是否随 effort/版本稳定。</li>
+        <li><strong>政策与渠道：</strong>Anthropic 下一代 Opus 的预训练限制如何落地、MITNC-1.0 是否扩散；OpenAI Skydive 促销 2027-01-02 结束后的付费档变化；Kimi K3.2 Flash 是否从灰度转为正式发布。</li>
+        <li><strong>衍生/量化热度回落：</strong>Honey E8、AitherCore、Ingot 等是否出现独立复现或 llama.cpp 适配；低可信自报仓库是否被 HF 清理/降权。</li>
+      </ul>
+    </div>
+  </section>

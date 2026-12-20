@@ -1,0 +1,97 @@
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#overview">概览</a>
+      <a href="#audit">审计</a>
+      <a href="#models">模型</a>
+      <a href="#open">开源</a>
+      <a href="#morel">MoreL</a>
+      <a href="#ember">Ember</a>
+      <a href="#derivatives">衍生</a>
+      <a href="#arch">架构</a>
+      <a href="#evals">评测</a>
+      <a href="#feedback">反馈</a>
+      <a href="#closed">闭源</a>
+      <a href="#deploy">部署</a>
+      <a href="#insights">洞察</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <div class="nav-date">2026-12-20 · UTC+8</div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span class="dot"></span> LLM Radar · 2026-12-20 · 周日零旗舰 + 小模型研究日</div>
+        <h1>零旗舰的周日：<br><span class="grad">0.3B 线性记忆与 2B 引文守卫</span></h1>
+        <p class="lede">
+          12-20 窗口（Asia/Shanghai）是<strong>没有前沿模型发布的周日</strong>：0 个开放权重前沿基座、0 个闭源新 LLM。大厂节奏停在前两天的 Gemini Helium（12-18）、GPT-Live-1.2（12-18）、Muse Glimmer 1.5 / INTELLECT-4 / Cascade-3 / Pack of Pups（12-19），当天中文与英文媒体仍在二次报道，不计入首发。
+        </p>
+        <p class="lede" style="margin-top:10px">
+          真正发生在 12-20 的是两件小而具体的事：MoreL AI 把 <strong>MoreL Flash 0.3B</strong> 放上 Hugging Face 与网页聊天（290,743,296 参数，20 层 = 10 层 delta-rule 线性记忆 + 10 层注意力，alpha floor 0.9，自报合成召回 93% 且 T16→T128 基本不降；真实文本 4096 序列 loss 6.4046 对同规格 Transformer 6.4029，作者明确说“打平而非超越”）；Nox AI 上传了 <strong>Ember 4-2B Research Preview</strong>（gated 的 2B 从零医疗 QA 模型，默认不写医疗散文，只引用本地公共领域健康库并强制保留 guard——其独立评审发现自由写作时 61.5% 的回答含错误或误导）。两者都不是 frontier，也不应被写成 frontier。
+        </p>
+        <p class="lede" style="margin-top:10px">
+          同一天还有一波<strong>社区微调/量化/压缩</strong>：Helix-Chimera-29B-A3B（Qwen4-35B-A3B 裁专家）、IteraCoder v2 家族（Qwen3.8-27B / Qwen3.5-4B / Qwen3.6-35B-A3B 后训练）、Honey 30B E8（Muse Glimmer 1.5 文本压缩到 12.50GiB）、AitherCore、Bittensor 的 Ingot LXIII 等；它们的评测均为自报，没有独立复现。<strong>闭源侧 0 新模型</strong>，只有 OpenAI Skydive 登陆 Windows、Anthropic Quick Write 与预训练限制争议、Google SpannerCG 代码图谱工具等产品/政策事件。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#deltaLab">看 delta-rule 记忆矩阵动画 →</a>
+          <a class="btn" href="#emberLab">看 Ember 引文守卫流程 →</a>
+          <a class="btn" href="#deployLab">看通用部署计算器</a>
+        </div>
+        <div class="micro" style="margin-top:18px">0 前沿首发 · 2 个可核查新开放研究模型（1 gated） · ≥10 个社区衍生/量化发布 · 0 闭源新模型 · 10+ 条回声/传闻纠错 · 清理 3 处旧绝对路径</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="radar">
+          <div class="sweep"></div>
+          <span class="radar-node n1" data-tip="MoreL Flash 0.3B：HF createdAt 2026-12-20 06:10Z = 14:10 UTC+8；290,743,296 参数，20 层 = 10 delta-rule 线性记忆 + 10 注意力；d 1024、16 heads、FFN 2816、vocab 32,768、训练上下文 2048；4.54B token / 约 70 GPU 小时；fp16 555MiB、int4 MFQI 157MiB；MoreLFlow Rust 引擎；MOL v1（非 MIT）；自报合成召回 93.3/93.3/92.9%，真实文本 seq4096 loss 6.4046 vs Transformer 6.4029（打平）。"></span>
+          <span class="radar-node n2" data-tip="Ember 4-2B Research Preview（Nox AI）：HF createdAt 2026-12-20 01:53Z = 09:53 UTC+8；2B 从零训练、gated auto + Ember 4 Community License/AUP；仓库含 weights_bf16.pt 约 3.96GB、BM25 索引与公共领域健康库约 280MB、ember4 Python 包（extractive/guard/retrieval/rerank）；默认只引用本地库句子，库无答案就说不知道；自由写作时独立评审发现 61.5% 错误/误导。"></span>
+          <span class="radar-node n3" data-tip="12-20 社区衍生/压缩：Helix-Chimera-29B-A3B（Qwen4-35B-A3B 裁到 192 experts，自报 43/44）、IteraCoder-27B-v2（Qwen3.8-27B 后训练，36 项自测与基座同为 66.67%）、Honey 30B E8（Muse Glimmer 1.5 文本压缩 12.50GiB）、AitherCore-8B（Ministral 3 压缩 2.99GiB）、Ingot LXIII（Bittensor 量化赛冠军）、StarBurst-1220（DeepSeek-V4.1-Flash 763B 微调，约 1.5TB fp16）。"></span>
+          <span class="radar-node n4" data-tip="闭源 0 新 LLM：OpenRouter 在 12-19 02:07Z 后无新模型，AA 无 12-19/20 release。12-20 只有产品/政策：OpenAI Skydive 登陆 Windows + 假期每周 1 小时免费（至 2027-01-02）、Anthropic Claude Quick Write beta、Anthropic 预训练研究限制引发 MITNC-1.0 抗议、Google SpannerCG 开源代码图谱（自报省 50% token/65% 工具调用）。"></span>
+          <span class="radar-node n5" data-tip="独立评测快照（AA v5.1，2026-12-20）：Kimi K3.1 Pro 43 开放第一；DeepSeek V4.1 Flash 1214 38；Mistral 5 Flash (Max) 37（厂商曾自报 40.4）；Muse Glimmer 1.5 (xhigh) 31；Gemini Helium (xhigh) 55；GPT-6.3 Astra (Max) 61.46。AA 共 94 个模型、22 个开放权重；INTELLECT-4 / Cascade-3 / Pack of Pups / MoreL / Ember 均尚无 AA 条目。"></span>
+          <span class="radar-node n6" data-tip="社区与争议：HN 12-20 焦点是 compute.cheap 的 abliterated DeepSeek V4.1 Flash（$0.0094/M、812 tok/s，466 分/221 评论，质疑 honeypot）、'Don't pay Claude API rates' 成本/任务分析（944 分/422 评论）、Q4_0 量化误差帖、Strata 作者称 Claude 删除功能（35 分，无硬证据）。"></span>
+          <div class="radar-core">
+            <div>
+              <div class="big">12·20</div>
+              <div class="small">zero flagship<br>small research<br>+ derivatives</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <div class="stat-strip five">
+    <div class="stat qwen">
+      <div class="v">0</div>
+      <div class="l">前沿开放/闭源 LLM 首发</div>
+      <div class="tag">周日无 labs 发布；OpenRouter / AA 无 12-20 新条目；Helium、GPT-Live-1.2、Muse、Mistral 5 等均为回声</div>
+    </div>
+    <div class="stat med">
+      <div class="v">2</div>
+      <div class="l">可核查的新开放研究模型</div>
+      <div class="tag">MoreL Flash 0.3B（14:10 UTC+8，权重+MOL）· Nox Ember 4-2B Research Preview（09:53 UTC+8，gated）</div>
+    </div>
+    <div class="stat arcus">
+      <div class="v">93%</div>
+      <div class="l">MoreL Flash 0.3B · 合成召回</div>
+      <div class="tag">T16/T64/T128 = 93.3/93.3/92.9%（8 seeds，自报）；真实文本 seq4096 loss 6.4046 vs Transformer 6.4029·打平</div>
+    </div>
+    <div class="stat host">
+      <div class="v">61.5%</div>
+      <div class="l">Ember 4 自由写作错误/误导率</div>
+      <div class="tag">独立评审结果（gating 元数据）；默认改为引文模式；即便引文约一半答非所问；库无答案就拒答</div>
+    </div>
+    <div class="stat m4">
+      <div class="v">157 MiB</div>
+      <div class="l">MoreL 0.3B · int4 权重</div>
+      <div class="tag">fp16 555MiB → int4 157MiB（group 64，4.5 bpw）；自写 Rust CPU 引擎；无 GGUF / 无 llama.cpp</div>
+    </div>
+  </div>

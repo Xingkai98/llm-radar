@@ -1,0 +1,68 @@
+  <!-- ================= DERIVATIVES ================= -->
+  <section class="section" id="derivatives">
+    <div class="section-head reveal">
+      <div class="section-num">07 / DERIVATIVE & COMPRESSION WAVE</div>
+      <div>
+        <div class="eyebrow">pruning · ablation · lattice quant · decentralized quant · format fragmentation</div>
+        <h2>没有新基座的周日，社区把前三天的模型拆成十几种“更小/更专/更省的形状”</h2>
+        <p class="sub">12-20 的 HF 新建仓库里，真正从零的机构模型只有 2 个；更多的是对已发布权重的二次加工。它们不是“新模型首发”，但能看出开源生态在关心什么：裁剪 MoE 专家、发布诚实消融基线、把 30B 压到 12.5GiB、把量化做成竞赛、以及把 763B 微调成 1.5TB fp16。所有自报数字都需打折看。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ④ · 压缩/量化体积账本（选择发布条目）</h4>
+          <p class="lab-sub">对比同一模型的不同格式体积或量化误差指标。条长按各自条目归一化；不同条目的指标不可横向比较。数字来自模型卡/README 自报或 HF 文件大小。</p>
+        </div>
+      </div>
+      <div class="comp-select">
+        <button class="btn sm active" id="compMorel">MoreL 0.3B · int4</button>
+        <button class="btn sm" id="compHoney">Honey 30B · E8</button>
+        <button class="btn sm" id="compAither">AitherCore 14B</button>
+        <button class="btn sm" id="compItera">IteraCoder 27B</button>
+        <button class="btn sm" id="compIngot">Ingot LXIII · KL</button>
+      </div>
+      <div class="comp-stage">
+        <div class="lab-readout">
+          <div class="t" id="compTitle">MoreL Flash 0.3B · fp16 vs int4 MFQI</div>
+          <div class="b" id="compNote">int4 为 group-64、4.5 bpw，门控小张量保持 f32；自定义 MFQI 格式，无 GGUF。</div>
+        </div>
+        <div class="comp-bars" id="compBars"></div>
+        <div class="lab-stats" id="compStats" style="margin-top:8px">
+          <div><span>体积 / 指标对比</span><b id="compRatio">555 MiB → 157 MiB（3.5×）</b></div>
+          <div><span>格式</span><b id="compFormat">MFQI v2（自定义）</b></div>
+          <div><span>运行时</span><b id="compRuntime">MoreLFlow Rust CPU</b></div>
+          <div><span>许可 / 基座</span><b id="compLicense">MOL v1 · MoreL 自研</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>五条不同的“二次加工”路线</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>路线</th><th>12-20 代表</th><th>做法</th><th>自报结果 / 风险</th></tr></thead>
+          <tbody>
+            <tr><td>专家裁剪</td><td>Helix-Chimera-29B-A3B；AETHOS Shogun-20B v2.0</td><td>把 Qwen4-35B-A3B 的 256 experts 裁到 192 / 144，保留路由与其余结构</td><td>Helix 自报 43/44、126 tok/s、18.24GiB VRAM；AETHOS 自报循环修复 0/4→4/4；均无独立复现，且 Helix 需要自研引擎才达最佳</td></tr>
+            <tr><td>后训练消融</td><td>IteraCoder-27B-v2 / 4B-v2 / 35B-A3B</td><td>rsLoRA+ SFT → ORPO → GRPO-RLVR；27B-v2 定位为“更新阈值消融基线”</td><td>27B 自报 36 项得分与基座同为 66.67%（0.00pp），think tokens −3.69%；4B/35B 乐观数字来自同一套自家 36 任务，无第三方验证</td></tr>
+            <tr><td>格点/变换量化</td><td>Honey 30B E8；AitherCore 8B/14B</td><td>Hadamard 随机旋转 + E8×E8 16 维格点编码 / PTQ2_A32 压缩；配套自定义 codec/运行时</td><td>Honey 12.50GiB vs 28.84GiB、417/417 矩阵 bit-exact、自报困惑度 −8.74%；AitherCore 14B 27.89GB→4.57GiB；格式均非 GGUF，生态兼容性弱</td></tr>
+            <tr><td>去中心化量化竞赛</td><td>Ingot-LXIII-27B（Bittensor Ingot 子网）</td><td>矿工对固定教师（Ternary Bonsai 2 27B）做 q2 量化，验证者按 KL(teacher‖model) 选王者</td><td>KL 0.03209 略优于前任 0.03259；快照 8,640 downloads，但模型卡无 license，质量只对“教师分布”负责</td></tr>
+            <tr><td>全量微调 / 合并</td><td>StarBurst-1220</td><td>DeepSeek-V4.1-Flash 763.2B，LoRA rank-32 合并进 fp16 权重</td><td>48 shards 约 1.5TB；自报 Blender bench 15.6% vs 基座 3.3%；仓库创建早于窗口，体量不适合常规部署</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal">
+        <h4>从这波衍生里能读出的四件事</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>格式在分裂，不是收敛：</strong>同一天出现 MFQI v2、honey-e8xe8-v1、ORRL-1.0、自定义终端聊天权重…… 每个压缩方法都自带 codec/运行时，意味着“下载即用”变难，llama.cpp/Ollama 不再是默认入口。</li>
+          <li><strong>“自报基准”通胀严重：</strong>12-20 的衍生模型几乎都用 36 任务/44 任务/自建 Blender bench，样本小、可针对；IteraCoder-27B 的 0.00pp 是少见的诚实锚点——同一套 36 任务下后训练并没有提升。</li>
+          <li><strong>许可层叠：</strong>上游 Apache/MIT 的模型被二次打包后，常叠上自定义许可（MOL、ORRL-1.0、StarBurst Open License、Ember Community License）；商用前必须逐层核对。</li>
+          <li><strong>低可信仓库混杂：</strong>同窗口存在卡片浮夸、缺少可核验基座/评测数据的仓库（例如自称 7.2B 但只给模糊 Baseline-A/B 对比表、无实际模型说明的 <code>SOTAagi2030/lumen-7b-instruct-release</code>），本报告不将其计入模型数量。</li>
+        </ul>
+      </div>
+    </div>
+  </section>

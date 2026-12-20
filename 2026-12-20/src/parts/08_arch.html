@@ -1,0 +1,95 @@
+  <!-- ================= ARCHITECTURE COMPARISON ================= -->
+  <section class="section" id="arch">
+    <div class="section-head reveal">
+      <div class="section-num">08 / ARCHITECTURE</div>
+      <div>
+        <div class="eyebrow">delta memory vs hybrid attention · what actually grows with context</div>
+        <h2>把 0.3B 的“线性记忆”放到本周 30B 级混合架构旁边看：省的是权重，不是每 token KV</h2>
+        <p class="sub">MoreL 的卖点容易被误读成“没有 KV cache”。准确说法是：delta 层的记忆是常数状态，但当前实现还保留了 10 层 full causal attention，且 KV 用 f32、16 个 head 无 GQA 压缩——所以每 token KV 反而比 30B 级混合模型更大。下面把 12-20 的 MoreL 与本周已覆盖的几种长上下文方案放在同一张账本里。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h4>长上下文结构对照（数字来自各自模型卡 / config / 源码；标注推导）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th>模型（日期）</th><th>总参 / 激活</th><th>层型与混合</th><th>位置编码</th><th>KV / 状态（BF16/f32 口径）</th><th>关键取舍</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>MoreL Flash 0.3B</strong><br>12-20 · MOL</td>
+            <td>290.7M dense</td>
+            <td>20L = 10 delta-rule（常数矩阵状态 64×64/head）+ 10 full causal attention（源码事实；官方文案写 SWA 但未实现）</td>
+            <td>delta 层无位置编码；注意力层 RoPE θ=10000</td>
+            <td>delta：2.58MiB 固定；注意力：8KiB/token/层 ×10 = <strong>80KiB/token</strong>（f32）→ int8 40KiB/token</td>
+            <td>权重 555MiB fp16 / 157MiB int4；但 8K 上下文 KV 642MiB，超过权重；无 GGUF；训练上下文 2K</td>
+          </tr>
+          <tr>
+            <td><strong>Muse Glimmer 1.5</strong><br>12-18 · Apache 2.0</td>
+            <td>29.6B dense + 1.8B ViT</td>
+            <td>52L = 39 SWA(2,048) + 13 global（3:1），GQA 32Q/2KV，head dim 128</td>
+            <td>局部层 RoPE θ=500k；全局层 NoPE</td>
+            <td>只有全局层全长：<strong>13KiB/token</strong> BF16 → 4-bit 约 3.66KiB/token</td>
+            <td>1M ctx 权重+KV 22GiB 级；QAD 4-bit 权重；知识弱、拒答 51% 压幻觉</td>
+          </tr>
+          <tr>
+            <td><strong>INTELLECT-4</strong><br>12-19 · MIT</td>
+            <td>284B / 13B MoE</td>
+            <td>43L = 2 SWA(128) + 21 CSA(4× 压缩) + 20 HCA(128× 压缩)，64 Q / 1 KV，head dim 512</td>
+            <td>partial RoPE 0.125 + qk_rope 64</td>
+            <td>FP8 KV；按 config 粗估约 <strong>5.4KiB/token</strong>（不含 indexer/state）</td>
+            <td>1M ctx；MXFP8 296.3GB；强绑定 RLM/Prime Agent；无独立评测</td>
+          </tr>
+          <tr>
+            <td><strong>Cascade-3-30B-A3B</strong><br>12-19 · OpenMDW 1.1</td>
+            <td>31.58B / 3B MoE</td>
+            <td>52L = 23 Mamba + 23 MoE + 6 Attention；Attention 32Q/2KV</td>
+            <td>Attention 全 RoPE θ=10000</td>
+            <td>6 层注意力 <strong>6KiB/token</strong> BF16；Mamba 状态固定</td>
+            <td>BF16 63.2GB；近 100 万环境 Cascade RL + MOPD；无报告/独立评测</td>
+          </tr>
+          <tr>
+            <td><strong>Mistral 5 Flash</strong><br>12-17 · 自定义开放许可</td>
+            <td>422.1B / 24.1B MoE</td>
+            <td>GDP 线性注意力 + DSA top-2048 稀疏 MQA（1 KV head）</td>
+            <td>NoPE</td>
+            <td>稀疏 MQA + DSA；未在模型卡给出统一 KV/token 数字</td>
+            <td>1M ctx；MXFP4 路由专家；258.33GB；AA 37（12-20 快照）</td>
+          </tr>
+          <tr>
+            <td><strong>Pack of Pups</strong><br>12-19 · Apache 2.0</td>
+            <td>35B / ~3B MoE（三维重训）</td>
+            <td>40L = 30 线性注意力 + 10 全注意力；16Q/2KV</td>
+            <td>未在模型卡明确</td>
+            <td>10 层全注意力随上下文增长；具体 KV/token 未给出</td>
+            <td>16.05GB 下载（三元 + Engram）；官方仍需解包 BF16 ~111GB + vLLM；质量保留 ~92%</td>
+          </tr>
+        </tbody>
+      </table>
+</div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>KV / 状态单位成本（示意条长；口径不同，非直接对比质量）</h4>
+        <div class="kv-bars">
+          <div class="kv-row"><span>MoreL 0.3B · f32</span><div class="kv-track orange"><i style="width:100%"></i></div><span class="kv-val">80 KiB/tok</span></div>
+          <div class="kv-row"><span>MoreL 0.3B · int8 KV</span><div class="kv-track orange"><i style="width:50%"></i></div><span class="kv-val">40 KiB/tok</span></div>
+          <div class="kv-row"><span>Qwen4-35B-A3B（参考）</span><div class="kv-track violet"><i style="width:25%"></i></div><span class="kv-val">~20 KiB/tok</span></div>
+          <div class="kv-row"><span>Muse 1.5 · 全局 BF16</span><div class="kv-track blue"><i style="width:16.25%"></i></div><span class="kv-val">13 KiB/tok</span></div>
+          <div class="kv-row"><span>Muse 1.5 · 全局 NVFP4</span><div class="kv-track aqua"><i style="width:4.6%"></i></div><span class="kv-val">3.66 KiB/tok</span></div>
+          <div class="kv-row"><span>Cascade-3 · 6 层 Attn</span><div class="kv-track aqua"><i style="width:7.5%"></i></div><span class="kv-val">6 KiB/tok</span></div>
+          <div class="kv-row"><span>INTELLECT-4（粗估）</span><div class="kv-track blue"><i style="width:6.8%"></i></div><span class="kv-val">~5.4 KiB/tok</span></div>
+        </div>
+        <p class="mini-note">MoreL：10 层 attention × 2(K/V) × 1024 × 4B = 80KiB/token；INTELLECT-4：按 1 KV head ×512×2×1B(FP8) 与 CSA/HCA 压缩率粗估，不含 indexer/state；Muse/Cascade 数字来自 12-18、12-19 日报的 config 推导。条长按 80KiB 归一化，仅示意每 token 增量。</p>
+      </div>
+
+      <div class="card reveal">
+        <h4>三个容易混淆的结论</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>“线性复杂度”说的是序列长度，不是所有维度：</strong>MoreL 作者自己在 paper/docs 里提醒：delta 矩阵更新是 O(d²/H)（这里 1024²/16），并且注意力层仍是 full causal，所以总 KV 与时间仍随 T 线性增长；只有 <code>transformer_every=0</code> 的纯 delta 配置才真正常数状态。</li>
+          <li><strong>小模型不等于小缓存：</strong>MoreL 缓存每 token 比 30B 级混合模型还高，是因为它用 f32 KV、16 个独立 head（无 GQA/MQA 压缩）、10 层全注意力；把 KV 换 int8 只有 2× 收益，真正的数量级改善要靠滑窗（未实现）或纯 delta。</li>
+          <li><strong>长上下文路线的共同方向：</strong>Muse 用 SWA/global + NoPE + 4-bit 全局 KV；INTELLECT-4 用 CSA/HCA 压缩 + 1 KV head；Cascade 用 Mamba 替换大部分注意力；MoreL/Pups 用线性记忆或三元/查表。没有一条路线“免费”：各自都要在精度、状态复杂度、kernel 生态或知识能力上付账。</li>
+        </ul>
+      </div>
+    </div>
+  </section>

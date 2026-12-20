@@ -1,0 +1,77 @@
+  <!-- ================= CLOSED MODELS ================= -->
+  <section class="section" id="closed">
+    <div class="section-head reveal">
+      <div class="section-num">11 / CLOSED MODELS & CHANNELS</div>
+      <div>
+        <div class="eyebrow">zero new closed LLM · product updates · verified entry points for this week's closed models</div>
+        <h2>闭源模型：12-20 没有新模型，只有产品扩展、政策与工具</h2>
+        <p class="sub">OpenRouter 模型列表自 12-19 02:07Z 的 INTELLECT-4（开源）后无新增；AA 无 12-19/20 新 closed release；各家官方博客在周日静默。因此本节先说明“0 新闭源模型”的证据，再给出本周（12-15～12-18）已发布闭源模型的<strong>当前可体验渠道/价格/限制</strong>，方便对照，不重复计作 12-20 首发。</p>
+      </div>
+    </div>
+
+    <div class="callout warn reveal">
+      <strong>结论：0 个新的闭源 LLM / 0 个新闭源旗舰。</strong>本周闭源发布集中在 12-15（Gemini Decision 2）、12-16/17（Gemini Live 1 / Live Duplex 1）、12-17（Nox Orion 5）与 12-18 美西（Gemini Helium、OpenAI GPT-Live-1.2）；12-20 只是报道与产品更新日。Gemini Helium 等的中文/英文二次报道不要写成 12-20 发布。
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>本周已发布闭源模型：当前渠道 / 价格 / 免费层 / 限制（截至 2026-12-20 快照）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th style="width:150px">模型</th><th>官方 / 第三方入口</th><th>价格 / 额度</th><th>限制与备注</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Google Gemini Helium</strong><br>12-18 美西 · 闭源</td>
+            <td><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">Google 博客</a> · <a href="https://aistudio.google.com/docs/whats-new-gemini-helium" target="_blank" rel="noopener">AI Studio 更新页</a> · Gemini API（<code>gemini-helium</code>）· Google AI Studio（免费+付费）· Google Antigravity · Gemini for Business/Workspace（部分功能）· Gemini App（Pro/Ultra；免费层自动选模）· Search AI Mode（Pro/Ultra）· GitHub Copilot（Pro/Pro+/Max/Business/Enterprise，按量付费）· OpenRouter</td>
+            <td>输入 <strong>$1.50 / M</strong>，输出 <strong>$7.50 / M</strong>；缓存读 $0.075/M；Batch $0.75 / $3.75；Priority $2.70 / $13.50（每 M）</td>
+            <td>1,048,576 ctx；五档思考 minimal/low/medium/high/xhigh，默认 high；无 Live API；AA v5.1 xhigh 54.76（≈55），output speed 244.8 tok/s；12-20 无新变化</td>
+          </tr>
+          <tr>
+            <td><strong>OpenAI GPT-Live-1.2（+ Quip）</strong><br>12-18 美西 / 12-19 00:04 UTC+8</td>
+            <td><a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener">OpenAI 发布页</a> · <a href="https://deploymentsafety.openai.com/gpt-live-1-2" target="_blank" rel="noopener">系统卡</a> · <a href="https://developers.openai.com/api/docs/models/gpt-live-1.2" target="_blank" rel="noopener">API 文档</a> · ChatGPT 付费语音（Plus/Pro/Business/Enterprise 默认；iOS/Android 开 live video 与屏幕共享）· Free/Go 使用 Quip（仅音频、无 API）· <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-live-1-2-in-microsoft-foundry-smarter-more-steerable-real-time-voice/4583700" target="_blank" rel="noopener">Microsoft Foundry</a></td>
+            <td>按秒计费：活跃音频 <strong>$0.05/min</strong>；带视频 <strong>$0.07/min</strong>（音频 + $0.02 视频）；待机 <strong>$0.02/min</strong>；15 秒初始化语音费抵扣；后端模型/工具另计</td>
+            <td>前端听/说/看并委派后端，不能直接调工具；新增 <code>speech_eagerness</code>；41 音色/11 语言（ChatGPT）/40 API 音色；AA 音频 S2S 88（#5/29）、τ-Voice 89.1 #1、TTFA 1.40s；无独立视频榜；上下文/帧率/最大会话未公布；系统卡首评 bio/chem High</td>
+          </tr>
+          <tr>
+            <td><strong>Google Gemini Decision 2</strong><br>12-15 · 闭源</td>
+            <td>Gemini API / Google AI Studio（以 Google 模型文档为准）；12-16 日报有详细入口记录</td>
+            <td>约 <strong>$0.10/M 输入、$0 输出</strong>（12-16 记录口径）</td>
+            <td>决策/分类用途（每选项概率，不生成文本）；256K ctx 多模态；AA 指数 78.63（#2/34）；延迟 120–170ms；12-20 无变化</td>
+          </tr>
+          <tr>
+            <td><strong>Gemini Live 1 / Live Duplex 1</strong><br>12-16/17 · 闭源</td>
+            <td>Gemini App · AI Studio · Live Interactions API（WebRTC / WebSocket）</td>
+            <td>按分钟/ token 计费（Duplex 1 按分钟，含静音；细节见 12-17 日报）</td>
+            <td>Live 1 已 GA、70+ 语言；Duplex 1 v1beta 全双工音视频、英语优先；AA S2S 90.9（Duplex 1 #1）/ 89.6（Live 1 #3）；12-20 无变化</td>
+          </tr>
+          <tr>
+            <td><strong>Nox Orion 5</strong><br>12-17 · 闭源医疗 AI</td>
+            <td><a href="https://www.getnox.ai/news/orion-5" target="_blank" rel="noopener">Nox 发布页</a> · Nox app / Web（Pro/MAX 的 Task mode）· iPhone/iPad/Android app</td>
+            <td>订阅制（Pro/MAX）；具体价格以 Nox 页面为准</td>
+            <td>医疗计算器作为工具、视频输入（网站）、生成文件/图表/代码/图像；与 Ember 4（gated 研究预览）同属 Nox-AI-health 组织但为不同产品线；12-20 无更新</td>
+          </tr>
+        </tbody>
+      </table>
+</div>
+      <p class="mini-note">价格与可用性会随地区/套餐/时间变化，以官方页面为准；Claude / GPT / Gemini 在部分地区的可用性受地区限制。表中 12-15～12-18 模型只作本周渠道对照，不计入 12-20 发布数。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>12-20 实际发生的闭源侧产品 / 政策事件</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>OpenAI Skydive 登陆 Windows（+ 假期促销）：</strong>既有电脑操作功能从 macOS 扩展到 Windows；符合条件的 ChatGPT Plus（EEA/UK/CH 以外）与 Business Standard 席位每周最多 60 分钟免费（Default 速度）至 <strong>2027-01-02 10:00 PT</strong>，首次使用起每 7 天重置；促销后不升级将失去访问。<a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" target="_blank" rel="noopener">使用说明</a> · <a href="https://help.openai.com/en/articles/20001753-skydive-holiday-promo" target="_blank" rel="noopener">促销说明</a>。这是产品功能，不是新模型。</li>
+          <li><strong>Anthropic Claude Quick Write beta：</strong>桌面端快捷键跨应用语音听写/起草（Windows/Mac/Linux）；产品功能，非新模型。<a href="https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation" target="_blank" rel="noopener">The Verge</a></li>
+          <li><strong>Anthropic 预训练研究限制争议：</strong>12-18 政策（下一代 Opus 阻止 LLM 预训练研究协助，内部研究模型不受限）在 12-19/20 引发抗议、取消订阅与 MITNC-1.0 许可变体。<a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Anthropic 公告</a> · <a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">MITNC</a></li>
+          <li><strong>Google SpannerCG：</strong>12-19 Google Cloud 博客 + MIT 许可仓库（<code>cloudspannerecosystem/spannercg</code>）；把代码符号/调用路径/跨仓库依赖索引进 Spanner，给 agent 提供 MCP 图查询工具。Google 自报内部 A/B 可少 50% token / 65% 工具调用（未披露完整基准）；需要付费 Spanner 实例，个人使用可关注本地 SQLite 路线。<a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">Google Cloud 博客</a> · <a href="https://github.com/cloudspannerecosystem/spannercg" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h4>为什么没有新闭源模型，以及何时看下一波</h4>
+        <p class="small muted">时间上是周日，且 12-17～12-19 是本周密集发布段：Google 一周连发 Helium、Gemini Live Duplex 1、Titanium 等；OpenAI 在 12-18 推 GPT-Live-1.2；Meta 开源 Muse Glimmer 1.5；Mistral 5 与 Prime Intellect/NVIDIA 也都在 12-17～19 落子。厂商博客进入假期静默，12-20 的新闻生产主要靠媒体回顾、社区对政策/价格的讨论，以及工具/产品更新。</p>
+        <p class="small muted">下一波观察点：Anthropic 下一代 Opus（政策落地与预训练限制生效）、Google 是否把 Helium 能力下放到更多免费入口、OpenAI GPT-Live / Skydive 与旗舰更新节奏、以及 Kimi K3.2 Flash 等中国闭源/开放模型的正式发布（目前仅灰度传闻，无官方模型卡/API）。</p>
+        <div class="callout">
+          <strong>体验渠道速记：</strong>只想要“今天就能试”的闭源模型——Gemini Helium 走 <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a>（免费层）或 Gemini App；实时语音/视频走 ChatGPT 付费档或 OpenAI API；医疗场景的 Nox Orion 5 走 Nox 订阅；Google 的 agent/coding 工作流可试 SpannerCG（需 Spanner 计费）。</div>
+      </div>
+    </div>
+  </section>

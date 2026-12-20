@@ -1,0 +1,69 @@
+  <!-- ================= SOURCES ================= -->
+  <section class="section" id="sources">
+    <div class="section-head reveal">
+      <div class="section-num">14 / SOURCES & FACT CHECK</div>
+      <div>
+        <div class="eyebrow">dated sources · evidence type · uncertainty · cleanup audit</div>
+        <h2>来源与事实核查：官方、独立、社区、媒体分层列出</h2>
+        <p class="sub">研究快照时间：2026-12-21 03:00–04:00 UTC+8（12-20 19:00–20:00 UTC）。HF 数据通过镜像 API 读取；AA 模型页抓取于 2026-12-20；无法访问的站点（如 X、部分媒体）只通过搜索摘要/二次转述引用，并明确标注。所有厂商/作者自报数字未经独立复现。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h4>来源表（按类型）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th style="width:86px">日期</th><th style="width:180px">来源 / 链接</th><th style="width:104px">类型</th><th>用于核对的要点</th></tr></thead>
+        <tbody>
+          <tr><td>2026-12-20</td><td><a href="https://huggingface.co/morel-ai/morel-flash-0.3b" target="_blank" rel="noopener">morel-ai/morel-flash-0.3b</a>（HF 模型卡；createdAt 06:10:51Z）</td><td>官方模型卡</td><td>参数 290.7M、20 层、10 delta/10 attention、d 1024、16 heads、FFN 2816、ctx 2048、文件大小 555MiB/157MiB、MOL v1、自报 93% 召回/6.4046 vs 6.4029、诚实状态</td></tr>
+          <tr><td>2026-12-20</td><td><a href="https://morel.run/blog/morel-flash-03-preview-pretraining" target="_blank" rel="noopener">MoreL — MoreL Flash 0.3 Preview: A 4.54B-Token Pretraining Log</a>（同 <a href="https://morel.run/api/posts/morel-flash-03-preview-pretraining" target="_blank" rel="noopener">API</a>）</td><td>官方博客</td><td>4.54B token、95.7%、step 17380、loss ~2.88、约 70 GPU 小时、2.38B 语料、SFT 2/12→~10/12、DSKI 46/48、弱点</td></tr>
+          <tr><td>12-15～12-20</td><td><a href="https://github.com/morel-ai-lab/morel-flash" target="_blank" rel="noopener">morel-ai-lab/morel-flash</a> · <a href="https://github.com/morel-ai-lab/morelflow" target="_blank" rel="noopener">morelflow</a>（源码/文档/许可）</td><td>官方代码</td><td>架构源码（full causal、alpha/beta 公式、taps、chunkwise delta）、MFQI v2 格式、int4/int8 账本、CPU 引擎自报 36.4 tok/s、ROCm 未端到端验证、MOL/MIT 许可</td></tr>
+          <tr><td>2026-12-20</td><td><a href="https://huggingface.co/Nox-AI-health/Ember-4-2B-Research-Preview" target="_blank" rel="noopener">Nox-AI-health/Ember-4-2B-Research-Preview</a>（HF API 元数据/文件清单；createdAt 01:53:29Z）</td><td>官方仓库（gated）</td><td>2B from-scratch、gated auto、Ember 4 Community License/AUP、weights_bf16.pt 约 3.96GB、kb 语料+索引约 280MB、ember4 模块清单、61.5% 自由写作错误/误导、默认引文+guard</td></tr>
+          <tr><td>12-20</td><td><a href="https://www.getnox.ai/lab" target="_blank" rel="noopener">Nox Lab</a> · <a href="https://www.getnox.ai/models" target="_blank" rel="noopener">Nox Models</a> · <a href="https://www.getnox.ai/news" target="_blank" rel="noopener">Nox News</a></td><td>官方（对照）</td><td>Nox 商业线 Orion 5（12-17）等；未列出 Ember 4，说明 Ember 仅见 HF 预览仓库</td></tr>
+          <tr><td>12-20</td><td>HF 模型页：<a href="https://huggingface.co/Wan0play/Helix-Chimera-29B-A3B" target="_blank" rel="noopener">Helix-Chimera</a> · <a href="https://huggingface.co/IteraCompute/IteraCoder-27B-v2" target="_blank" rel="noopener">IteraCoder-27B-v2</a> · <a href="https://huggingface.co/milk-labs/Honey-30B-Muse-Glimmer-1.5-E8" target="_blank" rel="noopener">Honey E8</a> · <a href="https://huggingface.co/Aitherium/AitherCore-8B-Hadamard-PTQ2_A32" target="_blank" rel="noopener">AitherCore</a> · <a href="https://huggingface.co/dendriteholdings/Ingot-LXIII-27B" target="_blank" rel="noopener">Ingot LXIII</a> · <a href="https://huggingface.co/Smilyai-labs/StarBurst-1220" target="_blank" rel="noopener">StarBurst-1220</a> · <a href="https://huggingface.co/Meridian21Lab/concept-tree-140m-66.1bt" target="_blank" rel="noopener">concept-tree</a> · <a href="https://huggingface.co/Curbaza/MIND-1.0" target="_blank" rel="noopener">MIND-1.0</a> · <a href="https://huggingface.co/KawiLM/kawi-100m-instruct" target="_blank" rel="noopener">Kawi-100M</a></td><td>社区/小实验室模型卡</td><td>衍生关系、体积、自报指标、许可、创建时间（HF 镜像 API createdAt）</td></tr>
+          <tr><td>12-18</td><td><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">Google — Introducing Gemini Helium</a> · <a href="https://aistudio.google.com/docs/whats-new-gemini-helium" target="_blank" rel="noopener">AI Studio 更新页</a></td><td>官方</td><td>Helium 发布日期、价格、1M ctx、五档思考、入口（12-20 仅作渠道对照）</td></tr>
+          <tr><td>12-18</td><td><a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener">OpenAI — GPT-Live-1.2</a> · <a href="https://deploymentsafety.openai.com/gpt-live-1-2" target="_blank" rel="noopener">系统卡</a> · <a href="https://developers.openai.com/api/docs/models/gpt-live-1.2" target="_blank" rel="noopener">API 文档</a> · <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-live-1-2-in-microsoft-foundry-smarter-more-steerable-real-time-voice/4583700" target="_blank" rel="noopener">Microsoft Foundry</a></td><td>官方</td><td>GPT-Live 入口、计费、系统卡；12-20 无新模型</td></tr>
+          <tr><td>12-19/20</td><td><a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" target="_blank" rel="noopener">OpenAI Help — Skydive on Mac and Windows</a> · <a href="https://help.openai.com/en/articles/20001753-skydive-holiday-promo" target="_blank" rel="noopener">Skydive holiday promo</a></td><td>官方帮助</td><td>Skydive Windows、免费小时、地区/日期限制</td></tr>
+          <tr><td>12-18～20</td><td><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Anthropic — Expanding safeguards</a> · <a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">MITNC</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation" target="_blank" rel="noopener">The Verge — Quick Write</a></td><td>官方/媒体</td><td>预训练限制政策、争议、MITNC 许可、Quick Write 功能（非模型）</td></tr>
+          <tr><td>12-19</td><td><a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">Google Cloud — Cut AI coding agent token costs with code graphs on Spanner</a> · <a href="https://github.com/cloudspannerecosystem/spannercg" target="_blank" rel="noopener">SpannerCG GitHub</a></td><td>官方/开源工具</td><td>SpannerCG 功能、自报 50% token/65% 工具调用、付费 Spanner 依赖（非 LLM）</td></tr>
+          <tr><td>12-20 快照</td><td><a href="https://artificialanalysis.ai/models" target="_blank" rel="noopener">Artificial Analysis — Models</a>（v5.1）</td><td>独立评测</td><td>Helium 54.76、Glimmer 30.96、Mistral 5 Flash 36.67、DeepSeek 37.67、Kimi 43、Qwen4 23.92、Astra 61.46；22 开放 / 94 总；v5.0.2→v5.1 不可直接混比</td></tr>
+          <tr><td>12-19</td><td><a href="https://hitl.systems/articles/open-weight-llm-gap-december-2026/" target="_blank" rel="noopener">HITL Systems — Open-Weight LLMs in December 2026</a>（HN 50975651）</td><td>第三方分析</td><td>开放-闭源差 ~4 月/19 点；DeepSeek vs Kimi token/成本；host 成本差 34×；24/103 端点低于 lab</td></tr>
+          <tr><td>12-20</td><td>HN：<a href="https://news.ycombinator.com/item?id=50972876" target="_blank" rel="noopener">50972876</a>（compute.cheap 466/221）· <a href="https://news.ycombinator.com/item?id=50970379" target="_blank" rel="noopener">50970379</a>（Claude API 成本 944/422）· <a href="https://news.ycombinator.com/item?id=50966693" target="_blank" rel="noopener">50966693</a>（Q4_0）· <a href="https://news.ycombinator.com/item?id=50973966" target="_blank" rel="noopener">50973966</a>（Strata 传闻）</td><td>社区</td><td>12-20 讨论热度、观点与质疑；Strata 为未证实传闻</td></tr>
+          <tr><td>12-20</td><td>日报/媒体交叉：<a href="https://ai0.news/posts/2026-12-20-daily-digest/" target="_blank" rel="noopener">ai0.news</a> · <a href="https://fervorai.dev/briefings/2026-12-20-0709/" target="_blank" rel="noopener">Fervor AI</a> · <a href="https://aitoolsrecap.com/Blog/ai-news-december-20-2026" target="_blank" rel="noopener">AIToolsRecap</a> · <a href="https://5min-ai.com/daily/2026-12-20" target="_blank" rel="noopener">5min AI</a> · <a href="https://pondero.ai/news/2026-12-20-daily-brief/" target="_blank" rel="noopener">Pondero</a></td><td>二手汇总</td><td>12-20 无新模型/厂商博客静默、产品与政策事件、回声列表；用于交叉而非唯一依据</td></tr>
+          <tr><td>12-19/20</td><td>OpenRouter Models API（<code>openrouter.ai/api/v1/models</code>）· HF 镜像 API（<code>hf-mirror.com/api/models</code>）</td><td>平台数据</td><td>OpenRouter 最新 created 为 12-19 02:07Z INTELLECT-4；HF 窗口内 createdAt 扫描与 org 定向检查</td></tr>
+          <tr><td>12-20</td><td>MoreL RSS/API（<code>morel.run/api/rss.xml</code>、<code>/api/posts</code>）</td><td>官方</td><td>12-20 博客发布日期、训练日志正文</td></tr>
+        </tbody>
+      </table>
+</div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>部署措辞与路径清理审计（本次执行）</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li>扫描仓库全部 105 个 HTML / MD / PY / CSS / JS / JSON 文本文件（排除临时测试脚本），检查用户目录绝对路径与指向特定主机/设备/运行环境的中英文关键词。</li>
+          <li><strong>发现并修复 3 处：</strong><code>2026-12-04/README.md</code>、<code>2026-12-05/README.md</code>、<code>2026-12-06/README.md</code> 的“打开方式”里含有指向撰写环境用户目录的绝对路径（xdg-open 与 http.server -d 命令），属于特定环境路径。已改为仓库内相对用法：<code>xdg-open index.html</code> 与在报告目录内 <code>python3 -m http.server 8000</code>。</li>
+          <li><strong>未发现其他违规：</strong>index.html、timeline.html、README.md 与各历史日报正文没有针对任何特定主机或运行环境的分析；既有的“本地部署/本地可跑性”是面向读者的通用部署讨论，不是针对某个部署环境的结论；12-17/12-19 的清理记录属于历史审计说明，保留。</li>
+          <li>本期新页面只包含通用硬件档位、文件体积与推导估算，不描述任何特定设备或部署环境；<code>tests/test_page.py</code> 增加禁用词与绝对路径断言。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h4>方法与不确定性声明</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>证据等级：</strong>“官方”= 作者/厂商模型卡、博客、源码；“独立”= AA 等第三方评测；“社区”= HN/论坛/个人仓库；“二手”= 日报与媒体转述。自报数字一律不当独立事实。</li>
+          <li><strong>未下载/运行权重：</strong>MoreL 555MiB fp16 与 157MiB int4 仅核对文件元数据，未在报告环境下载或推理；Ember 4 因 gated 未读取完整模型卡/评测；所有“速度/内存”均为作者/厂商或文档估算。</li>
+          <li><strong>时间戳来源：</strong>HF createdAt 来自镜像 API；可能与 hf.co 存在分钟级差异；OpenRouter created 与 AA releaseDate 按 UTC/页面日期读取。跨时区（美西/JST/CST）条目已在正文标注。</li>
+          <li><strong>可能遗漏：</strong>未覆盖 X/Twitter 实时帖、私域 Discord、部分受地区限制的媒体；HF 镜像可能漏少量仓库；社区小模型数量只统计到快照可见范围。</li>
+          <li><strong>非建议：</strong>本报告是公开信息整理与技术分析，不构成采购、投资、医疗或安全建议；模型许可、价格、地区可用性以官方页面为准。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer-inner">
+    <div>LLM 雷达 · 2026-12-20 窗口 · 公开信息整理，不构成采购/投资/医疗建议。</div>
+    <div class="mono">single-file HTML · snapshot 2026-12-21 03:xx UTC+8 · <a href="../">首页</a> · <a href="../timeline.html">时间线</a></div>
+  </div>
+</footer>

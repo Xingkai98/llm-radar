@@ -1,0 +1,82 @@
+  <!-- ================= OPEN SOURCE PLAYABILITY ================= -->
+  <section class="section" id="open">
+    <div class="section-head reveal">
+      <div class="section-num">04 / OPEN-WEIGHT PLAYABILITY</div>
+      <div>
+        <div class="eyebrow">generic hardware tiers · runtimes · license/access · no host-specific claims</div>
+        <h2>开源可玩性：0.3B 在 CPU 上能跑，2B 要先过 gate 且必须带 guard</h2>
+        <p class="sub">本节只给通用的硬件/运行时要求与由权重文件、config、官方文档推导的档位；不针对任何具体设备或运行环境。实际内存/速度受上下文、线程数、量化实现与实现版本影响。</p>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="card qwen">
+        <h3>MoreL Flash 0.3B：最小可玩路径</h3>
+        <p>官方推荐路径是 <strong>MoreLFlow int4</strong>（Rust，MIT 框架），不是 transformers / llama.cpp。原因很直接：<code>morel_flash</code> 是自定义架构（delta2-hybrid2-decayaf），llama.cpp 没有对应的 delta-rule/decay 图与 kernel，官方明确不提供“改后缀的假 GGUF”。</p>
+        <div class="cmd"><span class="c"># 1) 构建 MoreLFlow 推理子库（Rust，无第三方依赖）</span>
+git clone https://github.com/morel-ai-lab/morelflow
+cd morelflow
+cargo build --release -p morel-flow-infer
+<span class="c"># 2) 下载 HF 仓库中的 int4 与 tokenizer，启动 OpenAI 兼容服务</span>
+./target/release/morel-infer serve \
+  --quantized morel-flash-0.3b-int4.mfqi \
+  --tokenizer tokenizer.json \
+  --host 127.0.0.1 --port 8080 --threads 4
+<span class="c"># POST http://127.0.0.1:8080/v1/chat/completions</span></div>
+        <div class="table-wrap" style="border:0;background:none;margin-top:8px">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>权重文件</td><td>fp16 safetensors 555MiB（202 tensors）；int4 MFQI 157MiB（group 64，约 4.5 bpw）；tokenizer 2.36MB；无 GGUF</td></tr>
+            <tr><td>通用硬件档位</td><td>CPU-only：int4 权重 157MiB + 运行时，官方作者报告引擎常驻约 177MB、峰值 RSS 约 186MiB；fp32 源模型约 1.16GB。不需要 GPU；作者目标机为 4 核 / 4GB 档，但 100 tok/s 目标尚未达成</td></tr>
+            <tr><td>实测（作者自报）</td><td>共享 4 核环境 decode 约 36.4 tok/s（权重流约 5.7GB/s，受共享带宽/调度影响）；加载约 144ms；投机解码、int4/int8、KV int8 在子库中有实现，但作者未对外声称 GPU 数字</td></tr>
+            <tr><td>上下文 / 内存</td><td>训练上下文 2,048；代码默认 max_pos 8192。混合缓存：10 层 delta 状态固定约 2.5MiB（f32）+ tap 历史 80KiB；10 层注意力 KV 随 T 线性增长（f32 约 80KiB/token，int8 约 40KiB/token）——见 <a href="#morelLab">缓存实验</a></td></tr>
+            <tr><td>运行时支持</td><td>官方：MoreLFlow CPU（推荐）/ ROCm 训练（GPU 内核编译过但作者称未端到端验证）；无 vLLM/SGLang/llama.cpp/Ollama/MLX 官方支持；Hugging Face safetensors 需用仓库/MoreLFlow 模型定义加载</td></tr>
+            <tr><td>许可</td><td>权重 MOL v1：允许使用/修改/分发/商用，但衍生需注明 “Built with MoreL” 并链接 morel.run，且不得用 MoreL 名称背书；框架 MoreLFlow 为 MIT</td></tr>
+          </tbody>
+        </table>
+</div>
+        <div class="callout d19">
+          <strong>先知道两个坑：</strong>① 官方模型卡/博客写 “half sliding-window attention”，但 MoreLFlow 源码注释明确说明 <code>delta2-hybrid2-decayaf</code> 不在 sliding-window 架构列表里，TransformerBlock 跑的是 <strong>full causal attention + RoPE</strong>，滑窗未实现；② GitHub 文档停在 12-18（称“尚无权重/35% 预训练”），HF 权重与博客是 12-20 才出现，二者状态不一致——以 HF 文件与博客为准，并保留这一矛盾记录。
+        </div>
+      </div>
+
+      <div class="card med">
+        <h3>Ember 4-2B Research Preview：访问与运行门槛</h3>
+        <p>这是 <strong>gated open-weight research preview</strong>，不是 OSI 开源：权重可下载，但需要 HF 登录、填写用途并接受 Ember 4 Community License 与 AUP；AUP 明确要求任何面向他人的分发/运营都必须保留随模型提供的 safety guard，并确认它“不是医疗器械、经常出错、不能用于任何人的医疗决策”。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>仓库规模</td><td>67 个文件：<code>weights_bf16.pt</code> 约 3.96GB（2B BF16）；<code>kb/</code> 公共领域健康库（约 228MB）与 BM25 索引（约 56MB），合计约 284MB；<code>ember4/</code> Python 包（bm25、retrieval、rerank、relevance、rewrite、extractive、generate、pipeline、guard/*）；<code>eval/</code> 含 held-out 集与报告；<code>tests/</code>；<code>requirements.txt</code>、<code>examples/demo.py</code></td></tr>
+            <tr><td>默认推理流程</td><td>问题 → guard（语言/归一化/规则）→ 本地检索（BM25 索引）→ 抽取式选句 → guard 输出检查 → 带出处句子或“库中无答案”。不是自由文本生成路径；模型卡提示可写路径存在安全风险</td></tr>
+            <tr><td>通用硬件档位</td><td>权重约 4GB BF16，加上库与索引约 0.23GB，磁盘准备约 5GB；CPU 推理在内存上可行但速度取决于实现，GPU 可加速；官方包不依赖 transformers 标准 pipeline，按仓库 <code>ember4</code> 代码与 requirements 安装</td></tr>
+            <tr><td>许可 / 义务</td><td>Ember 4 Community License；gated auto；必须保留 guard；禁止医疗决策用途；完整条款在仓库 LICENSE / USE_POLICY.md（需接受 gate）</td></tr>
+            <tr><td>缺失信息</td><td>训练 token、上下文长度、tokenizer 细节、具体基座（无 base_model 标签，tag 为 from-scratch）、完整评测数据在 gated 文档内，快照未读取；仅 gating 元数据与文件清单可核对</td></tr>
+          </tbody>
+        </table>
+</div>
+        <div class="callout warn">
+          <strong>为什么它不是“更安全的医疗 AI”宣传：</strong>gating 文本自己写明：即便采用引文模式，回答仍有约一半答非所问；自由写作时独立评审发现 61.5% 含错误/误导。它更像一个“把失败边界公开、把输出限制在可溯源句子”的研究探针。任何临床/个人健康用途都不应使用。
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>衍生波的最小运行环境（通用档位；均为社区/自报）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th>模型</th><th>格式 / 最小体积</th><th>常用运行时</th><th>通用显存/内存档位</th><th>许可 / 备注</th></tr></thead>
+        <tbody>
+          <tr><td>Helix-Chimera-29B-A3B</td><td>GGUF / safetensors；作者称 18.24GiB VRAM</td><td>GGUF：llama.cpp/LM Studio 等；最佳速度需作者 Helix-Omega SYCL 引擎</td><td>24GB GPU 档（作者示例）；通用 GGUF 量化更省</td><td>Apache 2.0；自研引擎与自报基准需谨慎</td></tr>
+          <tr><td>IteraCoder-27B-v2</td><td>BF16 51.75GiB；FP8 29.10GiB；GGUF Q4_K_M 15.84GiB / Q6_K 20.89GiB</td><td>vLLM / SGLang / Transformers；GGUF：Ollama / LM Studio / llama.cpp</td><td>BF16：1×80GB GPU；FP8：1×32–48GB GPU；Q4：1×24GB GPU 或 32GB 统一内存档</td><td>Apache 2.0；基座 Qwen3.8-27B</td></tr>
+          <tr><td>IteraCoder-4B-v2</td><td>GGUF 2.62GiB；BF16/FP8 同日</td><td>llama.cpp / Ollama / vLLM</td><td>4GB GPU 档可用 GGUF</td><td>Apache 2.0；基座 Qwen3.5-4B</td></tr>
+          <tr><td>Honey 30B E8</td><td>打包 12.50GiB（12 shards）；自定义 honey-e8xe8-v1 格式</td><td>需配套 E8×E8 codec/解包；不是标准 GGUF</td><td>解包后体积约 28.84GiB（E8 artifact）；文本 27.9B 参数</td><td>Apache 2.0；基座 Muse Glimmer 1.5（文本化）</td></tr>
+          <tr><td>AitherCore 8B / 14B</td><td>8B 2.99GiB；14B 4.57GiB</td><td>作者 awzeal/awsh/AitherOS；非 PyTorch 路线</td><td>低显存档（8B 约 3GiB 权重 + 激活）</td><td>ORRL-1.0；基座 Ministral 3</td></tr>
+          <tr><td>Ingot-LXIII-27B</td><td>GGUF q2 级（与 Ternary Bonsai 2 27B 同布局）</td><td>llama.cpp 生态；Ingot validator 评测</td><td>27B q2 级约 7–10GB 量级（具体以文件为准）</td><td>未列 license；Bittensor 子网竞赛作品</td></tr>
+          <tr><td>StarBurst-1220</td><td>48 shards 约 1.5TB fp16</td><td>标准 safetensors loader（需多节点/大内存分片）</td><td>非单机档；需要多卡/主机集群级存储与内存</td><td>MIT 基础 + StarBurst Open License 1.0</td></tr>
+          <tr><td>MIND-1.0 / Kawi-100M / concept-tree-140m</td><td>1.04GB FP32 / 约 0.2–0.6GB / 140M 权重</td><td>各自自定义代码（MIND 自带终端聊天；Kawi ONNX/GGUF/safetensors；concept-tree 自定义）</td><td>CPU 即可冒烟；GPU 加速可选</td><td>MIND 未声明许可；Kawi/concept-tree Apache 2.0</td></tr>
+        </tbody>
+      </table>
+</div>
+      <p class="mini-note">所有“最小体积/档位”为通用估算：权重文件大小 + 大致运行余量，不是实测下限；量化位宽、上下文长度、batch 与后端都会改变需求。不含具体运行环境判断。</p>
+    </div>
+  </section>

@@ -13,9 +13,9 @@
 直接用浏览器打开 `index.html` 即可。页面是单文件、自包含的：CSS、SVG 图表和动画都在文件内，不依赖 CDN 或外部图片。
 
 ```bash
-xdg-open /root/code/llm-radar-2026-12-04/index.html
-# 或者起一个本地静态服务器
-python3 -m http.server 8000 -d /root/code/llm-radar-2026-12-04
+xdg-open index.html
+# 或者在报告目录内起一个静态服务器
+python3 -m http.server 8000
 ```
 
 ## 报告里有什么

@@ -1,0 +1,79 @@
+  <!-- ================= MODEL MATRIX ================= -->
+  <section class="section" id="models">
+    <div class="section-head reveal">
+      <div class="section-num">03 / MODEL MATRIX</div>
+      <div>
+        <div class="eyebrow">two primary releases · long tail of derivatives · zero closed model</div>
+        <h2>模型矩阵：一个 0.3B 线性记忆实验，一个 2B 引文守卫预览，外加一整排社区改造</h2>
+        <p class="sub">严格窗口内没有 frontier 级新模型。下面把 12-20 的条目按“新研究模型 / 社区从零小模型 / 衍生与量化 / 闭源”分层，链接都可直达原始仓库或页面；评测证据等级单独标注。</p>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="card qwen">
+        <div class="d19-kicker">PRIMARY · OPEN RESEARCH · 14:10 UTC+8</div>
+        <h3>MoreL Flash 0.3B（morel-ai/morel-flash-0.3b）</h3>
+        <p>MoreL AI / 墨理AI 的 0.3B 线性复杂度语言模型预览。核心卖点是 <strong>delta-rule 矩阵记忆 + 学习式衰减门控</strong>，与一半层数的注意力混合；现已在 HF 发布 fp16 与自研 int4 权重，并配 MIT 许可的 Rust 推理框架 MoreLFlow（模型权重本身是 MOL v1，不是 MIT）。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>参数 / 结构</td><td>290,743,296 参数（含已定义但前向不用的 wa）；20 层 = 10 delta + 10 attention；d 1024；16 heads（head dim 64）；SwiGLU FFN 2816；tied embeddings；vocab 32,768（SporePiece v1 32K）</td></tr>
+            <tr><td>上下文 / 位置</td><td>训练上下文 2,048；模型卡 summary 写 2,048；源码默认 <code>max_pos=8192</code>；delta 层无位置编码，注意力层用 RoPE（θ=10000）</td></tr>
+            <tr><td>权重 / 文件</td><td>fp16 safetensors 581,505,472 B（555MiB，202 tensors）；int4 MFQI 164,558,532 B（157MiB，group 64，约 4.5 bpw）；tokenizer.json 2.36MB；无 GGUF</td></tr>
+            <tr><td>训练</td><td>2.38B token 语料（英文 1.92B / 中文 0.48B），计划 2 epochs 4.76B；12-20 13:19 提前在 ~95.7% 停止（4.54B token、step 17380、loss ~2.88）；约 70 GPU 小时（AMD W7900D / ROCm，作者自述）；随后 gen2→gen4c SFT</td></tr>
+            <tr><td>许可 / 获取</td><td>权重：MoreL Open License v1（MIT 基础 + 署名 “Built with MoreL” + 名称限制）；框架 MoreLFlow：MIT；HF 非 gated；在线聊天 chat.morel.run（Flash 0.3 Preview）</td></tr>
+            <tr><td>证据等级</td><td>官方模型卡 / 论文 / 博客 / 源码；<strong>无独立评测</strong>；HF 快照仅 1 like / 5 downloads（刚发布）；GitHub README 仍停留在 12-18 “无权重”状态</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">链接：<a href="https://huggingface.co/morel-ai/morel-flash-0.3b" target="_blank" rel="noopener">HF 模型卡</a> · <a href="https://morel.run/blog/morel-flash-03-preview-pretraining" target="_blank" rel="noopener">12-20 训练日志</a> · <a href="https://github.com/morel-ai-lab/morel-flash" target="_blank" rel="noopener">morel-flash</a> · <a href="https://github.com/morel-ai-lab/morelflow" target="_blank" rel="noopener">morelflow</a> · <a href="https://morel.run" target="_blank" rel="noopener">morel.run</a></p>
+      </div>
+
+      <div class="card med">
+        <div class="d19-kicker">PRIMARY · OPEN WEIGHT (GATED) · 09:53 UTC+8</div>
+        <h3>Ember 4-2B Research Preview（Nox-AI-health）</h3>
+        <p>Nox AI 的健康方向 2B 从零研究预览。它的与众不同不在参数，而在<strong>默认拒绝自由写作</strong>：模型卡元数据说明，默认模式下模型不写医疗散文，而是从本地公共领域健康页面库里引用句子，并在库里没有答案时明确说不知道；发布方要求任何分发/运营都必须保留随模型提供的 safety guard。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>参数 / 类型</td><td>2B（2-billion-parameter），从零训练（from-scratch）；文本生成；library_name <code>ember4</code>；tokenizer_e4.json 2.28MB</td></tr>
+            <tr><td>仓库内容</td><td>67 文件：<code>weights_bf16.pt</code> 约 3.96GB；<code>kb/consumer_chunks.jsonl</code> 54.5MB、<code>kb/consumer_sents.jsonl</code> 170MB、head/sents（约 3.3MB）与 BM25 索引（docs/ptr/dl/tfs/vocab）约 56MB，kb 合计约 284MB；<code>ember4/</code>（bm25、retrieval、rerank、relevance、rewrite、extractive、generate、guard/*、pipeline）；eval 集与 report；tests</td></tr>
+            <tr><td>默认行为</td><td>不自由生成医疗建议；从本地公共领域健康库抽取句子并标注来源；库无答案时明说不知道；guard 模块含 normalize/lang/rules/output/replies/terms</td></tr>
+            <tr><td>安全关键数字</td><td>发布方称独立评审发现：允许自由写作时，对日常健康问题的回答有 <strong>61.5%</strong> 含错误或误导性表述；即便改为引文模式，回答仍有约一半偏离问题（“off the point about half the time”）</td></tr>
+            <tr><td>许可 / 获取</td><td>Ember 4 Community License + Acceptable Use Policy；<strong>gated=auto</strong>：需 HF 登录并填写姓名/机构/用途、勾选“非医疗器械/可能经常出错/不用于个人医疗决策/保留 guard/接受 AUP”等</td></tr>
+            <tr><td>证据等级</td><td>仅 HF 仓库与 gating 元数据（完整 model card / SAFETY.md 受限）；未检索到独立评测或官方新闻稿；快照 1 like / 0 downloads</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">链接：<a href="https://huggingface.co/Nox-AI-health/Ember-4-2B-Research-Preview" target="_blank" rel="noopener">HF 仓库（gated）</a> · <a href="https://huggingface.co/Nox-AI-health" target="_blank" rel="noopener">Nox HF 组织</a> · <a href="https://www.getnox.ai/lab" target="_blank" rel="noopener">Nox Lab</a>（Orion 5 等商业模型，未见 Ember 4 公告）</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>12-20 同窗口社区衍生 / 量化 / 压缩一览（非新基座）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table model-matrix20">
+        <thead><tr><th>模型</th><th>窗口时间 / 建仓</th><th>基座 / 方法</th><th>体积 / 运行</th><th>许可</th><th>自报 / 状态</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://huggingface.co/Wan0play/Helix-Chimera-29B-A3B" target="_blank" rel="noopener">Helix-Chimera-29B-A3B</a></td><td>12-20 01:16（release notes 12-20）</td><td>Qwen4-35B-A3B，256→192 experts 裁剪（原 Qwen-4-Helix-35B / C2）</td><td>约 29B/3B；GGUF + safetensors；自研 SYCL 引擎 Helix-Omega</td><td>Apache 2.0</td><td>自报 v2_44tasks 43/44、v3_24hard 20/24、126 tok/s、18.24GiB VRAM（作者硬件）；无独立复现</td></tr>
+          <tr><td><a href="https://huggingface.co/IteraCompute/IteraCoder-27B-v2" target="_blank" rel="noopener">IteraCoder-27B-v2</a></td><td>12-20 22:44</td><td>Qwen3.8-27B 后训练，rsLoRA+ SFT / ORPO / RLVR“更新阈值消融”</td><td>BF16 51.75GiB；FP8 29.10GiB；GGUF Q4_K_M 15.84GiB / Q6_K 20.89GiB；vLLM/SGLang/Ollama</td><td>Apache 2.0</td><td>36 项自测 Pass@1 66.67% = 基座 66.67%（0.00pp）；think tokens −3.69%；明确以“诚实基线”发布</td></tr>
+          <tr><td><a href="https://huggingface.co/IteraCompute/IteraCoder-35B-A3B-Adaptive" target="_blank" rel="noopener">IteraCoder-35B-A3B-Adaptive</a></td><td>12-20 14:46</td><td>Qwen3.6-35B-A3B 后训练（rsLoRA+/ORPO/GRPO-RLVR）</td><td>BF16 66.97GiB；FP8/GGUF 版本同日</td><td>Apache 2.0</td><td>自报 +16.7pp → 52.8%（自家 36 任务）；无独立评测</td></tr>
+          <tr><td><a href="https://huggingface.co/IteraCompute/IteraCoder-4B-v2" target="_blank" rel="noopener">IteraCoder-4B-v2</a></td><td>12-20 20:31</td><td>Qwen3.5-4B 后训练</td><td>GGUF 2.62GiB；可运行于 4GB GPU 档</td><td>Apache 2.0</td><td>自报 69.4%（+13.9pp）、2.58× 更快、think tokens −73.5%；自家 36 任务</td></tr>
+          <tr><td><a href="https://huggingface.co/milk-labs/Honey-30B-Muse-Glimmer-1.5-E8" target="_blank" rel="noopener">Honey 30B · Muse-Glimmer-1.5-E8</a></td><td>12-20 04:39</td><td>Muse Glimmer 1.5 文本版；RHT-512 Hadamard + 16D E8×E8 格量化 + Swarm LoRA</td><td>打包 12.50GiB（vs E8 artifact 28.84GiB）；12 shards；自定义 honey-e8xe8-v1 codec</td><td>Apache 2.0</td><td>417/417 矩阵打包/解包 bit-exact；FineSwarms-Math 困惑度 1.5912→1.4521（−8.74%，自报）</td></tr>
+          <tr><td><a href="https://huggingface.co/Aitherium/AitherCore-8B-Hadamard-PTQ2_A32" target="_blank" rel="noopener">AitherCore-8B / 3B / 14B</a></td><td>12-20 01:00–01:11</td><td>Ministral 3 8B（及 3B/14B 档）Hadamard PTQ2_A32 压缩</td><td>8B 2.99GiB；14B 4.57GiB；自定义运行时 awzeal/awsh</td><td>自定义 ORRL-1.0（上游 Apache 2.0）</td><td>自报 8B 765 tok/s prefill / 51–52 tok/s decode；无独立评测</td></tr>
+          <tr><td><a href="https://huggingface.co/dendriteholdings/Ingot-LXIII-27B" target="_blank" rel="noopener">Ingot-LXIII-27B</a></td><td>12-20 01:51</td><td>Bittensor Ingot 子网量化赛冠军；基座 prism-ml/Ternary-Bonsai-2-27B-gguf</td><td>GGUF q2 级；文件 5 个；快照 8,640 downloads</td><td>模型卡未列 license</td><td>KL(teacher‖model) 0.03209（前任 king 0.03259，同一评测）；速度表随卡；去中心化竞赛结果</td></tr>
+          <tr><td><a href="https://huggingface.co/Luminia-productions/AETHOS-Shogun-20B-Apex-GGUF" target="_blank" rel="noopener">AETHOS Shogun-20B-Apex v2.0</a></td><td>12-20 00:34（v2.0 tag 12-20）</td><td>Qwen4-35B-A3B-OBLITERATED 裁剪（144 experts，约 21B GPU 参数）</td><td>Q6_K 16.05GiB；1M 上下文；中文/英文</td><td>Apache 2.0</td><td>自报 Pass-3 SFT/ORPO 修复长对话循环（0/4→4/4）、68–70 tok/s；社区/未独立验证</td></tr>
+          <tr><td><a href="https://huggingface.co/Smilyai-labs/StarBurst-1220" target="_blank" rel="noopener">StarBurst-1220</a></td><td>建仓 12-18 18:30；宣称 12-20</td><td>DeepSeek-V4.1-Flash 763.2B 全量 LoRA rank-32 合并为 fp16</td><td>48 shards 约 1.5TB fp16；文本+视觉；1M 上下文</td><td>MIT 基础 + StarBurst Open License 1.0</td><td>Blender bench 15.6% vs 基座 3.3%（自报未验证）；仓库创建在窗口外</td></tr>
+          <tr><td><a href="https://huggingface.co/Meridian21Lab/concept-tree-140m-66.1bt" target="_blank" rel="noopener">concept-tree-140m-66.1bt</a></td><td>12-20 01:56</td><td>140M 从零 base；66.1B token 预算；长上下文研究</td><td>自定义代码（mrcogito/concept-tree）；Apache 2.0</td><td>Apache 2.0</td><td>RULER 56.3%（8k）、BLiMP 80.47%、WikiText-2 byte ppl 1.894；自报“能读出 4M token 前埋入的事实”</td></tr>
+          <tr><td><a href="https://huggingface.co/Curbaza/MIND-1.0" target="_blank" rel="noopener">MIND-1.0</a></td><td>12-20 23:12</td><td>239.1M 俄/英从零；Mind1ForCausalLM（RMSNorm+交错 RoPE+SwiGLU）</td><td>16 层/1024d/16 heads/FFN 2816/上下文 1024；FP32 约 1.04GB；自带终端聊天</td><td>模型卡未声明</td><td>5B token 预训练 + 对话 SFT；无独立评测；个人/小团队项目</td></tr>
+          <tr><td><a href="https://huggingface.co/KawiLM/kawi-100m-instruct" target="_blank" rel="noopener">Kawi-100M Instruct</a></td><td>12-20 17:24</td><td>100.1M 印尼语/英语代码模型，从零；Llama 风格 12 层/768d/GQA/上下文 1024</td><td>ONNX / GGUF / safetensors；100M</td><td>Apache 2.0</td><td>val loss 2.2085 / ppl 9.1；模型卡诚实标注指令跟随仍弱、常重复；实验/演示用</td></tr>
+        </tbody>
+      </table>
+</div>
+      <p class="mini-note">时间均为 UTC+8；建仓时间来自 HF 镜像 API 快照（2026-12-21 03:xx UTC+8）。表中自报分数均未经独立复现；StarBurst、MIND、Kawi、concept-tree 等社区项目不计入“机构新模型”数量。另存在若干 <code>SOTAagi2030/*</code> 等命名浮夸、缺少可核验基座/数据的仓库，本报告不将其作为模型收录。</p>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:14px">
+      <strong>闭源模型：今天 0 个新发布。</strong>没有新闭源 LLM，也没有新闭源旗舰的 API/价格变化；12-20 的闭源动作是产品功能扩展（OpenAI Skydive Windows、Anthropic Quick Write）、政策与生态争议（Anthropic 预训练研究限制、MITNC-1.0 许可）、以及工具开源（Google SpannerCG）。具体入口与本周仍可用的闭源模型渠道见 <a href="#closed">闭源章节</a>。
+    </div>
+  </section>

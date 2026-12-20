@@ -1,0 +1,183 @@
+  <!-- ================= MOREL DEEP DIVE ================= -->
+  <section class="section" id="morel">
+    <div class="section-head reveal">
+      <div class="section-num">05 / MOREL FLASH 0.3B</div>
+      <div>
+        <div class="eyebrow">delta-rule matrix memory · alpha floor 0.9 · 3-tap local conv · custom MFQI int4 · honest negatives</div>
+        <h2>0.3B 的线性记忆实验：把“写入修正”做成一个可以跑、也可以失败的公开样本</h2>
+        <p class="sub">MoreL Flash 0.3B 的价值不在榜单，而在它把一个相对少见的架构（delta-rule gated linear attention 与全注意力 1:1 混合）压缩到 0.3B，并公开训练日志、负结果、失败边界与自写 CPU 引擎。下面按实际源码拆分：层序、delta 写入公式、衰减门控、局部卷积、缓存、训练与引擎；最后专门列出“官方文案 vs 源码事实”的差异。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>结构 ①：20 层 = 10 层 delta 记忆 + 10 层注意力</h3>
+        <p>源码 <code>MoreLFlashConfig</code> 默认：<code>vocab=32768, d=1024, layers=20, heads=16, ffn=2816, chunk=128, max_pos=8192, transformer_every=2, alpha_floor=0.9, beta_scale=0.95</code>。层类型由 <code>i % transformer_every == transformer_every - 1</code> 决定：<strong>奇数层（1,3,…,19）是 TransformerBlock，偶数层（0,2,…,18）是 MoreLBlock</strong>，即 10 层 delta 记忆 + 10 层注意力，head dim = 1024/16 = 64，tied embedding/head。</p>
+        <div class="callout warn">
+          <strong>关键勘误：没有实现 sliding window。</strong>模型卡、博客与 <code>docs/architecture.md</code> 都写“delta 层与 sliding-window attention 各半”；但 MoreLFlow 源码 <code>src/models.rs</code> 明确说明：<code>model.py</code> 的 sliding-window(512) 架构列表<strong>不包含</strong> <code>delta2-hybrid2-decayaf</code>，所以 decayaf 的 TransformerBlock 跑的是 <code>is_causal=True</code> 的 <strong>full causal attention</strong>，并注释 “the sliding window is not silently added”。因此缓存里的注意力 KV 仍随序列长度线性增长；我们下面的缓存账本按源码事实计算。
+        </div>
+        <p>注意力层本身是标准 pre-norm Transformer 块：独立 Wq/Wk/Wv/Wo、RoPE（even/odd 配对，频率 <code>10000^(-2i/64)</code>）、post-norm、SwiGLU 独立 gate/up，再残差相加。Delta 层没有位置编码，位置信息只通过递推状态与注意力层的 RoPE 进入模型。</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>结构 ②：delta-rule 写入的是“残差”，不是原始 value</h3>
+        <p>每个 head 维护一个固定大小的矩阵状态 <code>S ∈ R^{64×64}</code>（16 heads → 每层 16×64×64×4B = 256KiB，f32）。设 key 经 per-head L2 归一化为 <code>u</code>，读出现值 <code>S u</code>，目标 value 为 <code>v</code>：</p>
+        <div class="formula">S ← α · S
+e = (v − u S) / 1.0001          # 1.0001 是 chunkwise 三角求解的对角
+S ← S + β · uᵀ e                 # rank-1 修正写入
+mem = q @ S                      # write 之后读（read-after-write）
+local = taps[0]·v + taps[1]·vₜ₋₁ + taps[2]·vₜ₋₂</div>
+        <p>也就是说：若 key 已绑定旧值，<code>e</code> 是“新值减旧读值”的残差，写入只补差值；重复写同一 key 不会像 <code>S += v kᵀ</code> 那样把两个 value 混在一起。<code>local</code> 是 3-tap 因果短卷积（初始 1/3），弥补 delta 状态对极局部 token 变化的不敏感。随后：</p>
+        <div class="formula">r = x + Wo(local + mem)
+u' = RMSNorm(r)                  # post norm
+gate = sigmoid(Wg u')            # Wg 零初始化
+out = r + gate · SwiGLU(u')</div>
+        <p>门控参数化（源码逐字）：<code>β = sigmoid(Ww h[..., :1] + 2) × 0.95</code>（Ww 零初始化），<code>α = 0.9 + 0.099 × sigmoid(Walpha h + 5)</code>（Walpha 零初始化）——<strong>alpha 下限 0.9</strong> 是长预算训练不出现 NaN 的关键：作者试过给 beta 加 cap，只会推迟 NaN；把 α 限制在 [0.9, 0.999) 后，230/360 步训练 0 次 NaN 警告。</p>
+        <p class="mini-note">q/k 都过 tanh 后再分头，v 不过 tanh；<code>wa</code> 参数仍在 state dict 中（<code>Linear d→2</code>，零初始化）但 decayaf 前向不读取它，仅用于与 PyTorch 原实现参数计数/命名对齐。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>结构 ③：训练与 SFT（作者自述，未独立复现）</h4>
+      <div class="grid-2">
+        <div>
+          <ul class="small muted" style="margin-bottom:0">
+            <li><strong>预训练：</strong>2.38B token 语料（英文 1.92B / 中文 0.48B，约 80/20），SporePiece v1 32K 分词器；计划 2 epochs / 4.76B token，余弦学习率，序列 2,048；AMD Radeon Cloud W7900D（ROCm），约 18k tok/s，分段训练（16h + 两天 + 收尾段），约 70 GPU 小时。</li>
+            <li><strong>提前停止：</strong>12-20 13:19 在约 <strong>95.7%</strong>（约 4.54B token、step 17380、loss 约 2.88）停止，保存 <code>morel-flash-03b-1220-base</code> 后直接进 SFT；作者强调“不是完成 2 epochs，不把 95.7% 四舍五入成 100%”。</li>
+            <li><strong>SFT：</strong>SporeChat Simple（1,200 行）+ Logic（576 行）+ 199 行知识包，再经 gen2→gen4c 多轮，混入 permissive 公开对话数据、GSM8K、CommonsenseQA、smol-smoltalk 及合成身份/算术/代码数据；固定 12-prompt 自测从 2/12 提到约 10/12。</li>
+            <li><strong>DSKI 小实验：</strong>把知识编译成 ΔS 注入 delta 状态，48 条事实 greedy 下 46/48；随后在 SFT 中把事实直接写进权重，不再依赖临时注入。</li>
+          </ul>
+        </div>
+        <div>
+          <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+            <thead><tr><th>指标（作者自报）</th><th>MoreL Flash</th><th>对照 / 说明</th></tr></thead>
+            <tbody>
+              <tr><td>合成关键值召回（all-correct，8 seeds）</td><td>93.3 / 93.3 / 92.9%（T16 / T64 / T128）</td><td>Transformer 未在此合成任务上测；无“胜出”声明</td></tr>
+              <tr><td>缺失 key 误答率（合成）</td><td>约 2.9–3.6%</td><td>问一个从未写入的 key</td></tr>
+              <tr><td>真实文本 val loss @ seq4096</td><td>6.4046</td><td>同规格 Transformer 6.4029（差 +0.0017，打平）</td></tr>
+              <tr><td>真实文本 @ seq2048</td><td>落后约 0.09</td><td>短序列仍不如 Transformer</td></tr>
+              <tr><td>长预算稳定性</td><td>230 步 val 5.4489；360 步 val 4.8326；0 NaN</td><td>同预算 230 步 Transformer 5.3499（仍落后约 0.10）</td></tr>
+              <tr><td>负结果</td><td>Class-MoE 5.4867 vs 5.4489；chunk256 无加速；beta cap 只延迟 NaN</td><td>卷积、output norm、per-head β、32 heads、QK-norm、Muon、β₂=0.98 等均无增益</td></tr>
+              <tr><td>已知弱点</td><td>未见算术仍错；英文对话会漂回中文；代码续写不总能停；长答案漂移/编造；英文多轮记忆弱</td><td>作者模型卡“Honest status”原文列出；预训练 greedy 还会循环，采样需温度 0.7 + 重复惩罚 1.2</td></tr>
+            </tbody>
+          </table>
+</div>
+        </div>
+      </div>
+      <p class="mini-note">以上全部是作者自测（自有 bake-off harness、自有 12-prompt 基准），没有 MMLU / GSM8K / HumanEval 等公开标准分数，也没有独立机构复现。作者把“真实文本 loss 超过 Transformer”设为预先登记的验收线，并明确写“尚未达到”。</p>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ① · MoreL 20 层混合栈与缓存账本</h4>
+          <p class="lab-sub">单步/播放走过 layer 0→19：偶数层是 delta 记忆（固定状态），奇数层是因果注意力（KV 随上下文增长）。拖动上下文滑块观察 f32 / int8 缓存总量；切换 KV 精度。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm" id="morelStep">单步</button>
+          <button class="btn sm" id="morelPlay">播放</button>
+          <button class="btn sm" id="morelKvBtn">KV：f32</button>
+          <button class="btn sm" id="morelReset">重置</button>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-left">
+          <div id="morelLab">
+            <div class="morel-grid" id="morelGrid"></div>
+            <div class="ml-legend"><span><i class="delta"></i>Delta 记忆层（偶数层 · 10 层）</span><span><i class="attn"></i>注意力层（奇数层 · 10 层，源码为 full causal）</span></div>
+            <div class="slider-row">
+              <div class="row"><span>上下文长度 T</span><span class="val" id="morelCtxOut">2,048</span></div>
+              <input type="range" id="morelCtx" min="0" max="5" step="1" value="3" aria-label="上下文长度">
+            </div>
+            <div class="mini-note">刻度：128 / 512 / 1,024 / 2,048 / 4,096 / 8,192。缓存估算基于源码默认 f32 状态与 KV（10 层 × 2 × 1024 × 4B = 80KiB/token）；int8 KV 减半。delta 状态固定 10 层 × 256KiB + taps 80KiB ≈ 2.58MiB。</div>
+          </div>
+        </div>
+        <div class="lab-side">
+          <div class="lab-readout">
+            <div class="t" id="morelCursor">未开始 · 点击“单步”</div>
+            <div class="b" id="morelReadout">20 层中 10 层 delta 记忆的状态不随上下文增长；但另外 10 层是 full causal attention，总缓存仍随 T 线性增长，只是斜率约为纯 Transformer 的一半。</div>
+          </div>
+          <div class="cache-bars" id="morelCacheBars">
+            <div class="cache-row"><span>Delta 状态 + taps</span><div class="cache-track delta"><i id="morelBarDelta" style="width:1%"></i></div><span class="cache-val" id="morelDeltaMem">2.58 MiB</span></div>
+            <div class="cache-row"><span>Attention KV</span><div class="cache-track attn"><i id="morelBarAttn" style="width:50%"></i></div><span class="cache-val" id="morelAttnMem">160.00 MiB</span></div>
+            <div class="cache-row"><span>合计 / 序列</span><div class="cache-track total"><i id="morelBarTotal" style="width:51%"></i></div><span class="cache-val" id="morelTotalMem">162.58 MiB</span></div>
+          </div>
+          <div class="lab-stats">
+            <div><span>当前层</span><b id="morelLayerOut">— / 20</b></div>
+            <div><span>层类型</span><b id="morelTypeOut">等待开始</b></div>
+            <div><span>该层状态 / KV</span><b id="morelStateOut">—</b></div>
+            <div><span>KV 精度</span><b id="morelKvOut">f32 · 80 KiB/token</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 02 · Delta 规则 vs 普通累加：一次“重绑定”的数学演示</h4>
+          <p class="lab-sub">用 4 维示意向量精确演示：k₁=[1,0,0,0]，v₁=[1,0,0,0]，随后同一 key 写入 v₂=[0,1,0,0]，β=0.95、α=0.9（模型实际 β 为 sigmoid 输出、α≥0.9）。切换模式对比 “Delta 残差写入” 与 “普通 S+=vkᵀ”。这是公式示意，不是模型权重推理结果。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm" id="deltaStep">单步</button>
+          <button class="btn sm" id="deltaPlay">播放</button>
+          <button class="btn sm" id="deltaReset">重置</button>
+        </div>
+      </div>
+      <div class="delta-grid" id="deltaLab">
+        <div class="delta-stage">
+          <div class="mode-tabs">
+            <button class="btn sm active" id="deltaModeDelta">Delta 残差写入</button>
+            <button class="btn sm" id="deltaModeNaive">普通累加 S+=vkᵀ</button>
+          </div>
+          <div class="mini-note" id="deltaModeOut">当前：Delta 规则 · S ← αS + β(v − uS) uᵀ</div>
+          <div class="delta-matrix" id="deltaMat"></div>
+          <div class="mini-note" style="text-align:center">状态矩阵 S（4×4，行=value 维，列=key 维）</div>
+          <div class="delta-vecs">
+            <div class="delta-vec"><b>k₁（key）</b>[1, 0, 0, 0]</div>
+            <div class="delta-vec"><b>v₁ / v₂（value）</b>v₁=[1,0,0,0]<br>v₂=[0,1,0,0]</div>
+            <div class="delta-vec"><b>读出 = S·k</b><span id="deltaReadVec">[0, 0, 0, 0]</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="lab-readout">
+            <div class="t" id="deltaCursor">未开始 · 点击“单步”</div>
+            <div class="b" id="deltaFormula">S = 0；等待第一条记录。</div>
+          </div>
+          <div class="delta-result">
+            <div class="t">查询 / 写入结果</div>
+            <div class="v" id="deltaResultVal">—</div>
+            <div class="s" id="deltaResultNote">按顺序执行：写入 v₁ → 查询 k₁ → 同 key 写入 v₂ → 再查询 → 衰减 → 查询缺失 key。</div>
+          </div>
+          <div class="lab-stats">
+            <div><span>步骤</span><b id="deltaStepOut">0 / 6</b></div>
+            <div><span>最近 λ / β</span><b id="deltaParamOut">β=0.95 · α=0.9</b></div>
+            <div><span>写入 / 残差范数</span><b id="deltaNormOut">—</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h3>引擎与量化：MFQI int4 + 手写 Rust CPU 路径</h3>
+        <p>MoreLFlow 是作者手写的 Rust 框架（零第三方 Rust 依赖）；推理子库 <code>morel-flow-infer</code> 提供 int8/int4 分组量化、KV int8、SporePiece BPE、beam/连续批处理、投机解码、OpenAI 兼容 HTTP 服务与 MFQI 权重格式。MFQI v2 是自描述二进制：magic “MFQI” + 架构配置（vocab/d/layers/heads/ffn/chunk/max_pos/transformer_every、alpha_floor/beta_scale）+ 量化类型/group size + 每张量元数据 + f32 scales + 数据 + CRC32。</p>
+        <div class="formula">0.3B 权重账（group=64）
+f32：≈1,162.97 MB (1.16 GB)
+Q8：权重 290.74 MB + scales 18.17 MB + 小参数 1.15 MB ≈ 309.8 MB
+Q4：权重 145.37 MB + scales 18.17 MB + 小参数 1.15 MB ≈ 164.5 MB (157 MiB)</div>
+        <p>设计选择：RMSNorm、taps、ww/wg/walpha 等影响递推门控的小张量保持 f32（合计约 1.15MB，“under 1% of the bytes”）；大投影矩阵用 group-64 int4（4.5 bpw，与 llama.cpp Q4_0 的 4 bit + f16 scale/32 同档）；tied embedding/lm_head 占 33.55M 参数（11.5%），必须一起量化，否则每 token logits GEMV 要多读约 115MB。</p>
+        <p>作者实测（共享 4 核 VM，非目标机）：int4 文件加载约 144ms，生成后峰值 RSS 约 186MiB，0.3B decode 约 36.4 tok/s；4 核/4GB 上 ≥100 tok/s 仍是未达成目标。ROCm 内核可编译，但作者明确“尚未在 GPU 上端到端运行”，不声称 GPU 吞吐。</p>
+      </div>
+      <div class="card reveal">
+        <h3>怎么评价这项工作的“创新度”</h3>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>不是新数学：</strong>delta rule / gated delta net 是已有路线（DeltaNet、Gated DeltaNet 等）；MoreL 的增量是工程化的 0.3B 混合堆叠、alpha floor 0.9 的稳定性经验、3-tap 局部卷积、以及一个不靠第三方推理栈的 157MiB 可跑包。</li>
+          <li><strong>“no KV cache” 说法需要限定：</strong>delta 层确实常数状态，但当前实现的 10 层注意力仍是 full causal KV，总缓存线性增长；只有把 <code>transformer_every=0</code> 做纯 delta 模型才完全与 T 无关（作者文档给出该配置，但不声称质量）。</li>
+          <li><strong>召回实验的边界：</strong>合成 recall 93% 是受控任务、8 seeds、作者自建 harness；它不是 needle-in-a-haystack 或 RULER/MMLU；Transformer 未在该合成任务对照，真实文本仅打平，不能读成“线性注意力已超越 Transformer”。</li>
+          <li><strong>可复现性优点：</strong>论文/文档公开了负结果、失败模式、仓库和 int4/引擎代码；缺点也明确：训练代码/权重 SFT 细节与 GitHub 文档更新不一致，未提供标准 benchmark，模型许可证是自定义 MOL 而非 MIT。</li>
+        </ul>
+      </div>
+    </div>
+  </section>

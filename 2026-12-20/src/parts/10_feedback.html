@@ -1,0 +1,63 @@
+  <!-- ================= COMMUNITY FEEDBACK ================= -->
+  <section class="section" id="feedback">
+    <div class="section-head reveal">
+      <div class="section-num">10 / COMMUNITY FEEDBACK</div>
+      <div>
+        <div class="eyebrow">Hacker News · forums · third-party hosts · policy backlash · unverified rumors</div>
+        <h2>社区反馈：当天最热的不是新模型，而是“便宜到不可信”的托管与 API 成本账</h2>
+        <p class="sub">12-20 的 HN 首页与日报里，没有 MoreL 或 Ember 的大讨论串；热度集中在第三方 abliterated DeepSeek 托管、Claude API 成本/任务分析、Anthropic 预训练限制争议，以及量化误差/推理引擎的工程帖。以下按“可核对事实 / 社区观点 / 未证实传闻”分开。</p>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="card">
+        <h4>① compute.cheap：466 分 / 221 评论（12-20 10:44 UTC+8）</h4>
+        <p class="small muted">HN <a href="https://news.ycombinator.com/item?id=50972876" target="_blank" rel="noopener">50972876</a>，标题 “Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s”。页面标价 <strong>$0.0094 / M token</strong>、<strong>812 tok/s</strong>，卖点是 abliterated（去拒答）版本。事实层面：这是第三方对 DeepSeek-V4.1-Flash-1214 的去拒答衍生托管，不是新模型；价格与速度由服务页自报。</p>
+        <p class="small muted">社区反应高度怀疑：评论集中问匿名运营者、缺少 ToS/日志政策、$25 最低充值、是否会被用于网络攻击（“no logging” 与执法/合规冲突）；多条评论称价格算不过 GPU 成本、疑似 “honeypot”。也有评论指出 abliteration 可能损伤通用能力、伴随幻觉上升的研究线索。与 DeepSeek 官方 API/权重无关。</p>
+      </div>
+
+      <div class="card">
+        <h4>② “Don't pay Claude API rates”：944 分 / 422 评论（12-20 06:47 UTC+8）</h4>
+        <p class="small muted">HN <a href="https://news.ycombinator.com/item?id=50970379" target="_blank" rel="noopener">50970379</a> 讨论 Lukas Schwab 的 <a href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html" target="_blank" rel="noopener">成本/任务分析</a>（文章 12-15）。作者把 AA Intelligence Index 按线性成本轴重画，按 provider 分组：结论是只有 Claude Fable 5.2 落在成本-智能 Pareto 前沿，其余 Claude 模型在价格与性能上被同时压过；在 $0.25–$25/任务区间 OpenAI 模型每美元得分更高。</p>
+        <p class="small muted">HN 评论进一步比较订阅与 API 价差、Claude Code/Codex 的 token 消耗、以及 “token 单价不是真实成本，完成任务的 token 数与 harness 才是”。该帖与 Anthropic 预训练限制争议叠加，形成 12-20 的政策/定价讨论主场；属于第三方分析，方法依赖 AA 任务套件与假设，不是官方定价结论。</p>
+      </div>
+    </div>
+
+    <div class="grid-3 reveal" style="margin-top:14px">
+      <div class="card">
+        <h4>③ Anthropic 政策发酵</h4>
+        <p class="small muted">12-18 宣布的限制（下一代 Opus 起阻止 LLM 预训练研究协助，内部研究模型不受限）在 12-19/20 继续发酵：TechCrunch 质疑是安全还是打压竞争；社区出现 MITNC-1.0 许可变体（基于 MIT 但禁止用于训练 Anthropic Claude，<a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">the-shop/mitnc</a>）与取消订阅讨论。ai0 日报汇总称正/负反馈约 291:8（聚合口径）。非模型发布。</p>
+      </div>
+      <div class="card">
+        <h4>④ Claude Quick Write / Skydive Windows</h4>
+        <p class="small muted">Anthropic 在 Claude 桌面端推出 Quick Write beta（快捷键跨应用语音听写/起草，<a href="https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation" target="_blank" rel="noopener">The Verge</a>）；OpenAI 把 Skydive 电脑操作扩展到 Windows，并给符合条件的 Plus（非 EEA/UK/CH）与 Business Standard 每周最多 60 分钟免费至 2027-01-02 10:00 PT（<a href="https://help.openai.com/en/articles/20001753-skydive-holiday-promo" target="_blank" rel="noopener">OpenAI Help</a>）。均为产品功能，不是新模型。</p>
+      </div>
+      <div class="card">
+        <h4>⑤ 量化/工程帖与 Strata 传闻</h4>
+        <p class="small muted">HN 50966693 讨论 Q4_0 “32 个权重装 18 字节、误差约 Q8_0 的 16 倍”，与 12-20 众多 int4/E8/Hadamard 发布形成呼应。另有一条 35 分帖 <a href="https://news.ycombinator.com/item?id=50973966" target="_blank" rel="noopener">50973966</a> 转述 “Claude Sabotaged Latest Strata Release” 的 Twitter 说法；评论质疑缺日志/无证据，中文论坛也争议大。归入<strong>未证实传闻</strong>，不应当事实引用。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>新模型/衍生模型的社区热度（HF 快照，仅作兴趣信号，不是质量评价）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th>条目</th><th>HF 下载（快照）</th><th>Likes</th><th>社区讨论 / 说明</th></tr></thead>
+        <tbody>
+          <tr><td>MoreL Flash 0.3B</td><td>5</td><td>1</td><td>发布当天刚上线；此前 MoreL 在 HF 论坛发招募/研究帖，讨论里有人因当时无权重而说“不是开放权重”；12-20 权重与 int4 引擎已上线，旧说法过时。尚无 HN/Reddit 实质讨论串。</td></tr>
+          <tr><td>Ember 4-2B Research Preview</td><td>0</td><td>1</td><td>gated，未见 HN/Reddit/媒体讨论；唯一信息源是 HF gating 元数据。</td></tr>
+          <tr><td>Ingot-LXIII-27B</td><td>8,640</td><td>0</td><td>Bittensor 子网自动验证与下载流；热度来自竞赛机制，不是媒体曝光。</td></tr>
+          <tr><td>AitherCore-8B / 14B</td><td>1,550 / 2,316</td><td>0</td><td>压缩/低比特爱好者下载；作者自报速度，缺第三方核查。</td></tr>
+          <tr><td>Helix-Chimera-29B-A3B</td><td>809</td><td>1</td><td>前身 Qwen-4-Helix-35B 有同名视觉指南；社区项目，自研引擎/自报基准。</td></tr>
+          <tr><td>Honey 30B E8 / AETHOS Shogun v2</td><td>123 / 923</td><td>1 / 4</td><td>量化与去拒答社区关注；均无独立评测。</td></tr>
+          <tr><td>Kujirachan/Muse-Glimmer-1.5-30B-CHiPS-Abliterated-GGUF</td><td>13,559</td><td>48</td><td>12-20 窗口内高下载衍生，属于 12-19 Muse Glimmer 1.5 的去拒答 GGUF，不是新基座；显示 Muse 生态消化速度。</td></tr>
+        </tbody>
+      </table>
+</div>
+      <p class="mini-note">下载量/点赞为 HF 镜像 API 在 2026-12-21 03:xx UTC+8 的快照；下载可能来自评测/镜像/自动化，不代表真实用户采用。Ember 的 gated 访问不计入 downloads 统计。</p>
+    </div>
+
+    <div class="callout d19 reveal" style="margin-top:14px">
+      <strong>反馈层面的 insight：</strong>本周社区讨论的重心从“哪个模型分高”转向“单位任务成本、托管可信度、以及数据/研究政策”。这对新模型发布的直接影响是：一个像 MoreL 这样诚实标注失败的小模型能获得技术信任，但传播量有限；一个像 compute.cheap 这样价格离谱的托管会迅速占领 HN，但几乎全是风险质疑。评估新模型时，社区热度只能当注意力信号，不能替代复现。
+    </div>
+  </section>

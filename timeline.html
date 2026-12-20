@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM 时间线 · 2026-12-01 → 2026-12-19</title>
-<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-19 的开源与闭源模型动态。">
+<title>LLM 时间线 · 2026-12-01 → 2026-12-20</title>
+<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-20 的开源与闭源模型动态。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -57,6 +57,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
     <div class="brand"><span class="mark"></span><span>LLM 雷达 · 时间线</span></div>
     <nav class="nav">
       <a href="./">日报索引</a>
+      <a href="2026-12-20/">12-20 日报</a>
       <a href="2026-12-19/">12-19 日报</a>
       <a href="2026-12-18/">12-18 日报</a>
       <a href="2026-12-17/">12-17 日报</a>
@@ -75,15 +76,15 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
   </header>
 
   <section class="hero">
-    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-19</div>
-    <h1>十八天，<span class="grad">闭源效率与交互分叉</span></h1>
-    <p class="lede">左轨是“真正可用的发布”（权重/API 首次可用），右轨是“注意力事件”（媒体/社区集中报道）。12-19 是“单卡 30B 开放权重 + 实时视频语音”日：<strong>4 个新开放权重 LLM</strong>——Meta Muse Glimmer 1.5（29.6B dense 多模态、52 层 [Local×3, Global]、1M ctx、Apache 2.0、NVFP4/INT4 QAD + DFlash-2、AA v5.1 31、24GB→512K/32GB→1M）、Prime Intellect INTELLECT-4（284B/13B MoE、MIT、DeepSeek-V4-Flash-Base 后训练、原生 RLM + Prime Agent、456 B200 9.5 天）、NVIDIA Cascade-3-30B-A3B（31.58B/3B、52 层 23 Mamba+23 MoE+6 Attention、OpenMDW 1.1、TB2.1 85.3、KV 6 KiB/token）与 LoyalAI Pack of Pups（Qwen4-35B-A3B 三元重训 35B/3B、16.05GB 下载、Apache 2.0）；<strong>0 个从零预训练基座</strong>。闭源 1 个：OpenAI GPT-Live-1.2（全双工语音 + 实时视频/屏幕共享，AA S2S 88 #5/29、τ-Voice 89.1 #1、$0.05/$0.07/$0.02 每分钟、Quip 免费版；无独立视频榜）。补录 12-18 日本 Noetra-110B/226B-A20B（从零 14T token，限日本国内法人非商用申请制）。Gemini Helium、Mistral 5、Muse Video 2 等为回声；Anthropic Rattle 与 AI 研发限制为非 LLM/政策。时间线按 Asia/Shanghai 归档并标注跨时区条目，每天 03:00 后更新。</p>
+    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-20</div>
+    <h1>二十天，<span class="grad">从单卡 30B 到零旗舰周日</span></h1>
+    <p class="lede">12-20 是<strong>周日零旗舰日</strong>：0 个前沿开放/闭源 LLM 首发；可核查的新开放研究模型 2 个——<strong>MoreL Flash 0.3B</strong>（290,743,296 参数，20 层 = 10 delta-rule + 10 注意力；alpha floor 0.9；int4 157MiB；自报合成召回 93% 且 T16→T128 基本不降，真实文本 seq4096 loss 6.4046 vs Transformer 6.4029 打平未超越；MOL v1；官方文案写 sliding-window 但源码实际为 full causal attention）与 <strong>Nox Ember 4-2B Research Preview</strong>（gated，2B 从零医疗 QA，默认只引本地公共领域健康库+强制 guard；发布方称自由写作 61.5% 含错误/误导）。同日社区衍生/量化 ≥10 个（Helix-Chimera-29B-A3B、IteraCoder v2 家族、Honey 30B E8、AitherCore、Ingot LXIII、StarBurst-1220 等）与 ≥4 个社区从零小模型；<strong>闭源 0 新模型</strong>，仅 OpenAI Skydive Windows、Anthropic Quick Write 与预训练限制争议、Google SpannerCG 等产品/政策/工具事件。12-19 为 Muse Glimmer 1.5 / INTELLECT-4 / Cascade-3 / Pack of Pups + GPT-Live-1.2 发布日（详见 <a href="2026-12-19/">12-19 日报</a>）。时间线按 Asia/Shanghai 归档并标注跨时区条目，每天 03:00 后更新。</p>
     <div class="stats">
-      <span><b>19</b> 天</span>
-      <span><b>84+</b> 个模型/事件</span>
-      <span><b>43</b> 个开源/开放权重</span>
+      <span><b>20</b> 天</span>
+      <span><b>87+</b> 个模型/事件</span>
+      <span><b>45</b> 个开源/开放权重</span>
       <span><b>26</b> 个闭源/API/产品</span>
-      <span><b>4</b> 个 12-19 开放权重 + 1 个闭源实时 + Noetra 补录</span>
+      <span><b>2</b> 个 12-20 研究模型（1 gated）+ 0 闭源 + ≥10 衍生</span>
     </div>
   </section>
 
@@ -383,7 +384,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
       </div>
     </section>
 
-    <section class="day today" data-day="12-19">
+    <section class="day" data-day="12-19">
       <div class="date"><b>12-19</b>周六</div>
       <div>
         <div class="col-head">发布 / 可用 · 开放权重</div>
@@ -400,6 +401,23 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
         <article class="ev attn"><div class="tags"><span class="tag v">社区反馈</span><span class="tag">HN</span><span class="tag y">独立评测薄</span></div><h3>HN 与实测：Muse 704 分、GPT-Live 465 分；唯一独立指数只覆盖 Muse 与 Live 音频</h3><p>Muse Glimmer 1.5 HN 50957517 704 分/207 评论：4090 用户报告代码生成 159 tok/s/编辑 136/prose 81（开投机解码），也有人称 M1 Max 12–20 tok/s；DevelopersIO DGX Spark 实测 32.57 tok/s（1.32× vs 1.0）、1M prompt 30+ 分钟、图/视频仅 llama.cpp 通过；doug.sh 发现 chat template 顶部日期导致午夜/改 effort 使前缀缓存失效（26K prompt 11.49s→0.19s）；Unsloth 170 tok/s RTX 5090；中文媒体提醒知识弱、31 vs 34 指数版本差异与中文未单列。INTELLECT-4 HN 仅 4 分；PK Sharma 逐行审计 7/14 第一（含 1 并列）、4 行为对手重跑/自有变体、AA/Vals 无条目、安全表 GLM 作 judge；BlockBeats 称“开源样板间”。Cascade-3：Tokenstrom 复核 6 KiB/token、无独立评测、对照旧 Glimmer 1.0、OpenMDW 宽松。Pack of Pups：Daily X 头条但官方路径需解包 BF16；平均保留 92% 与宣传 96% 冲突。GPT-Live-1.2 HN 50953208 465 分/204 评论：讨论 full-duplex video 术语、摄像头隐私与延迟（Amp 短请求确认延迟 1.10→1.44s、委派 28/30→30/30；AA 首音 1.40s）。</p></article>
       </div>
     </section>
+
+    <section class="day today" data-day="12-20">
+      <div class="date"><b>12-20</b>周日</div>
+      <div>
+        <div class="col-head">发布 / 可用 · 开放权重</div>
+        <article class="ev open"><div class="tags"><span class="tag g">研究模型</span><span class="tag">290.7M</span><span class="tag">delta-rule</span><span class="tag">MOL v1</span></div><h3>MoreL Flash 0.3B</h3><p>HF createdAt 12-20T06:10:51Z = 14:10 UTC+8；同窗口 MoreLFlow 仓库创建 05:03Z；博客 12-20 发布。290,743,296 参数；20 层 = 10 delta-rule + 10 full causal attention（官方文案写 sliding-window，但源码注释明确 decayaf 不在 SWA 架构列表、未启用滑窗）；d 1024 / 16 heads / head dim 64 / FFN 2816 / vocab 32,768 / 训练 ctx 2048 / 源码 max_pos 8192；α=0.9+0.099·sigmoid(...) floor 0.9，β=sigmoid(...)·0.95，3-tap 局部卷积；fp16 555MiB、int4 MFQI 157MiB（group64 4.5bpw）；4.54B token / 约 95.7% / step 17380 / loss ~2.88 / 约 70 GPU 小时（AMD W7900D ROCm，作者自述）；SFT gen2→gen4c，固定 12-prompt 2/12→~10/12；自报合成召回 93.3/93.3/92.9%（T16/64/128，8 seeds）、缺失 key 误答 2.9–3.6%、真实文本 seq4096 loss 6.4046 vs Transformer 6.4029（打平未超越）；无标准 benchmark / 无独立评测；MoreLFlow Rust CPU 引擎自报共享 4 核 36.4 tok/s、峰值 RSS 186MiB；权重 MOL v1（非 MIT）、框架 MIT；GitHub 文档停留 12-18（当时称无权重），与 HF 12-20 发布不一致。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">OPEN·GATED</span><span class="tag">2B from scratch</span><span class="tag">医疗引文</span><span class="tag">AUP</span></div><h3>Nox Ember 4-2B Research Preview</h3><p>HF createdAt 12-20T01:53:29Z = 09:53 UTC+8；gated=auto；Ember 4 Community License + AUP；2B from-scratch 医疗 QA 研究预览；仓库 67 文件含 weights_bf16.pt 约 3.96GB、公共领域健康库与 BM25 索引约 280MB、ember4 包（bm25/retrieval/rerank/relevance/rewrite/extractive/generate/pipeline/guard/*）、eval/held-out 集、tests。gating 元数据：自由写作回答日常健康问题 61.5% 含错误/误导（发布方称独立评审）；默认不写医疗散文，只从本地公共领域健康库引句并标注来源，库无答案就说不知道；即便引文仍有约一半答非所问；不得用作医疗器械/个人医疗决策，分发必须保留 safety guard。未检索到官方新闻稿/独立评测；Nox 商业线仍为 Orion 5（12-17）。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag">衍生</span><span class="tag">量化/压缩</span><span class="tag">≥10</span></div><h3>社区衍生/量化波：Helix-Chimera、IteraCoder v2、Honey E8、AitherCore、Ingot…</h3><p>Helix-Chimera-29B-A3B（12-20 01:16；Qwen4-35B-A3B 256→192 experts 裁剪，原名 Qwen-4-Helix-35B/C2，Apache 2.0；自报 v2_44tasks 43/44、v3_24hard 20/24、126 tok/s、18.24GiB VRAM，需自研 SYCL 引擎最佳）；IteraCoder-27B-v2 / 4B-v2 / 35B-A3B-Adaptive（12-20 14:46–22:44；Qwen3.8-27B/Qwen3.5-4B/Qwen3.6-35B-A3B 后训练，Apache 2.0；27B-v2 自报 36 项 66.67% = 基座 66.67% 0.00pp 的诚实消融，4B/35B 自报 69.4%/52.8%）；Honey 30B E8（12-20 04:39；Muse Glimmer 1.5 文本化 + RHT-512/E8×E8 压缩到 12.50GiB vs 28.84GiB，417/417 bit-exact，自报 ppl −8.74%，自定义 codec）；AitherCore 8B/14B（12-20 01:00；Ministral 3 压缩 8B 2.99GiB/14B 4.57GiB，ORRL-1.0，自研运行时）；Ingot-LXIII-27B（12-20 01:51；Bittensor 量化赛冠军，KL 0.03209，快照 8,640 dl，无 license）；AETHOS Shogun-20B-Apex v2.0（12-20 00:34；Qwen4 裁剪/去拒答，Q6_K 16.05GiB）；StarBurst-1220（建仓 12-18 18:30，宣称 12-20；DeepSeek-V4.1-Flash 763.2B LoRA 合并 fp16 ~1.5TB，自报 Blender bench 15.6% vs 3.3%，仓库早于窗口）；社区从零小模型 MIND-1.0（239.1M，12-20 23:12，无 license）、Kawi-100M（17:24，Apache 2.0）、concept-tree-140m（01:56，Apache 2.0）、Wizard 17M 等。全部自报/无独立评测。</p></article>
+      </div>
+      <div>
+        <div class="col-head">闭源 / 注意力</div>
+        <article class="ev closed"><div class="tags"><span class="tag o">闭源 0 新模型</span><span class="tag">产品/政策</span></div><h3>0 新闭源 LLM：只有 Skydive Windows、Quick Write、Anthropic 政策争议、SpannerCG</h3><p>OpenRouter 自 12-19 02:07Z（INTELLECT-4）后无新增；AA 无 12-19/20 新 release；12-20 为周日且厂商博客静默。产品/政策：OpenAI Skydive 扩展至 Windows，Plus（非 EEA/UK/CH）与 Business Standard 每周 60 分钟免费至 2027-01-02 10:00 PT；Anthropic Claude Quick Write beta 跨应用语音听写；Anthropic 12-18 预训练研究限制持续发酵，社区出现 MITNC-1.0 许可与取消订阅；Google SpannerCG（12-19 博客+MIT 仓库）代码图谱 MCP，自报省 50% token/65% 工具调用，需付费 Spanner。均非新模型。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">回声 / 传闻 / 日期</span><span class="tag">日期审计</span></div><h3>12-20 回声：Helium / GPT-Live-1.2 / Muse / Mistral 5 / INTELLECT-4 / Cascade-3；Kimi K3.2 仅传闻</h3><p>Gemini Helium（12-18 美西，12-20 媒体回声）；GPT-Live-1.2（12-18 美西/12-19 UTC+8）；Muse Glimmer 1.5 / INTELLECT-4 / Cascade-3 / Pack of Pups（12-19 UTC+8 已覆盖）；Mistral 5（12-17，Observer 12-20 专栏只是报道）；LingSante-3.1-flash（官方列 11-20/论文 12-10）；GLM-5.4 权重未放（12-01/02 API）；Qwen4-Max 11-16；Nox Orion 5 12-17；Kimi K3.2 Flash 仅灰度传闻无发布页/API；Anthropic 生态争议与 compute.cheap（$0.0094/M、812 tok/s abliterated DeepSeek V4.1 Flash）为第三方/政策事件；Strata 作者称 Claude 删除功能为未证实传闻。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">社区反馈</span><span class="tag">HN</span><span class="tag y">评测缺口</span></div><h3>HN：compute.cheap 466 分、Claude API 成本帖 944 分；AA v5.1 快照 Helium 55 / Muse 31 / Mistral 5 Flash 37</h3><p>HN 12-20 最高热度：compute.cheap abliterated DeepSeek V4.1 Flash（466 分/221 评论，价格/匿名/无 ToS 被质疑 honeypot）；“Don't pay Claude API rates”（944 分/422 评论，成本/任务分析）；Q4_0 量化误差帖（50966693）；Strata 传闻（35 分）。AA v5.1 快照：GPT-6.3 Astra 61.46、Helium 54.76、Kimi K3.1 Pro 43、DeepSeek V4.1 Flash 37.67、Mistral 5 Flash 36.67、Muse Glimmer 1.5 30.96、Qwen4 23.92；22 开放/94 总；INTELLECT-4/Cascade-3/Pups/MoreL/Ember 无 AA 条目；LMArena 停在 12-15 快照。HITL：开放落后闭源约 4 月/19 点；host 成本差 34×、24/103 端点低于 lab 设置。</p></article>
+      </div>
+    </section>
+
   </main>
 
   <div class="note">
@@ -414,7 +432,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
 
   <footer class="footer">
     <div>LLM 雷达 · 公开信息整理，不构成采购/投资建议。</div>
-    <div class="mono">last updated 2026-12-20 03:55 UTC+8 · single-file HTML</div>
+    <div class="mono">last updated 2026-12-21 03:35 UTC+8 · single-file HTML</div>
   </footer>
 </div>
 <script>

@@ -1,0 +1,74 @@
+  <!-- ================= OVERVIEW ================= -->
+  <section class="section" id="overview">
+    <div class="section-head reveal">
+      <div class="section-num">01 / OVERVIEW</div>
+      <div>
+        <div class="eyebrow">quiet sunday · small research models · derivative wave · zero closed release</div>
+        <h2>今天不是“又发了什么旗舰”，而是“没有旗舰时，社区在补哪些结构性实验”</h2>
+        <p class="sub">窗口定义：2026-12-20 00:00–24:00 Asia/Shanghai（= 2026-12-19 16:00Z – 2026-12-20 16:00Z）。跨时区条目逐条标注；研究快照：2026-12-21 03:00–04:00 UTC+8。发布判定以官方模型卡/权重首次公开可用/API 首次可用为准，HF 仓库创建时间只作预置证据，媒体报道日只作注意力日期。</p>
+      </div>
+    </div>
+
+    <div class="day-strip six reveal">
+      <div class="day-cell">
+        <div class="t">OPEN · 14:10 UTC+8</div>
+        <div class="h">MoreL Flash 0.3B</div>
+        <div class="s">290.7M 线性混合 · int4 157MiB · MOL v1 · 自报召回 93%</div>
+      </div>
+      <div class="day-cell">
+        <div class="t">OPEN·GATED · 09:53 UTC+8</div>
+        <div class="h">Ember 4-2B Research Preview</div>
+        <div class="s">2B 从零医疗 QA · 引文+守卫 · 自由写作 61.5% 错误</div>
+      </div>
+      <div class="day-cell">
+        <div class="t">DERIVATIVE · 全天</div>
+        <div class="h">社区衍生/量化波</div>
+        <div class="s">Helix-Chimera · IteraCoder v2 · Honey E8 · AitherCore · Ingot</div>
+      </div>
+      <div class="day-cell">
+        <div class="t">CLOSED · 0 新模型</div>
+        <div class="h">产品与政策日</div>
+        <div class="s">Skydive Windows · Claude Quick Write · MITNC · SpannerCG</div>
+      </div>
+      <div class="day-cell">
+        <div class="t">EVALS · AA v5.1 快照</div>
+        <div class="h">Helium 55 / Glimmer 31</div>
+        <div class="s">Kimi 43 开放第一 · Mistral 5 Flash 37 · 新小模型无条目</div>
+      </div>
+      <div class="day-cell">
+        <div class="t">ATTENTION · HN</div>
+        <div class="h">成本与第三方托管</div>
+        <div class="s">compute.cheap 466 分 · Claude API 成本帖 944 分</div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:14px">
+      <div class="card reveal qwen">
+        <h4>一句话结论 ① 严格 12-20：前沿首发为 0</h4>
+        <p>OpenRouter 模型列表在 12-19 02:07Z（INTELLECT-4）后无新增；Artificial Analysis 模型页最新 releaseDate 仍是 12-18 的 Muse Glimmer 1.5 与 Gemini Helium；12-20 的中文/英文日报都在回顾 Gemini Helium、GPT-Live-1.2、Muse Glimmer 1.5、Mistral 5、INTELLECT-4 等 12-17～12-19 发布。<strong>不要把这些回声写成 12-20 首发。</strong></p>
+      </div>
+      <div class="card reveal m4">
+        <h4>一句话结论 ② 两个“小而实”的新模型值得看</h4>
+        <p><strong>MoreL Flash 0.3B</strong> 把 delta-rule 线性记忆 + 衰减门控做成 290M 参数可下载检查点（含自写 int4 格式与 Rust 引擎），并罕见地公开失败：真实文本只与 Transformer 打平，没超越；官方文案写 sliding-window，但参考实现源码明确跑的是 full causal attention。<strong>Ember 4-2B</strong> 把“安全”做成架构：默认不自由生成医疗建议，只从本地公共领域库抽句并强制 guard；代价是仍常答非所问，且完全 gated。</p>
+      </div>
+      <div class="card reveal arcus">
+        <h4>一句话结论 ③ 衍生波很热闹，独立评测很冷</h4>
+        <p>12-20 有至少 10 个社区微调/量化/压缩检查点（Helix-Chimera、IteraCoder v2 三档、Honey 30B E8、AitherCore、Ingot LXIII、AETHOS v2、StarBurst-1220 等），多数有漂亮自报数字，<strong>但没有任何一个进入 AA / LMArena / Vals 等独立榜</strong>；IteraCoder-27B-v2 自测甚至显示与基座 0.00pp 差异，是这波里少见的“诚实基线”。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>今天最值得记住的五个数字</h4>
+      <ul class="two-col-list">
+        <li><strong>290,743,296 / 20 层：</strong>MoreL Flash 0.3B 的精确参数与层数；10 层 delta-rule + 10 层注意力，d=1024、16 heads、head dim 64、FFN 2816、vocab 32,768、训练上下文 2,048。fp16 文件 581,505,472 B（555MiB），int4 文件 164,558,532 B（157MiB）。</li>
+        <li><strong>93.3% / 6.4046 vs 6.4029：</strong>MoreL 自报合成召回 T16→T128 几乎不掉；真实文本 seq4096 验证 loss 与同规格 Transformer 差 +0.0017——作者把“打平、未超越”写进了摘要，而不是藏进附录。</li>
+        <li><strong>61.5%：</strong>Ember 4-2B 的独立评审发现自由写作回答日常健康问题时，61.5% 含错误/误导性表述；模型卡因此把默认输出改为“引文库句子 + 标明出处/不知道”，但即便引文仍有约一半答非所问。</li>
+        <li><strong>55 ≠ 31：</strong>AA v5.1 快照里闭源 Gemini Helium (xhigh) 54.76（≈55）领先，开放权重第一是 Kimi K3.1 Pro 43；Muse Glimmer 1.5 30.96（≈31）、Mistral 5 Flash (Max) 36.67（≈37）。开放与前沿仍差约 18.5 个指数点，但“同一模型不同 effort / 不同指数版本”的混用会造成更大误读。</li>
+        <li><strong>$0.0094 / M · 812 tok/s：</strong>12-20 HN 466 分/221 评论的 compute.cheap 托管 abliterated DeepSeek V4.1 Flash；社区主要质疑匿名运营、无 ToS、价格与 GPU 成本对不上（“honeypot”担忧），是当日最热的“模型使用反馈”，不是新模型。</li>
+      </ul>
+    </div>
+
+    <div class="callout d19 reveal" style="margin-top:14px">
+      <strong>怎么读这份“空窗日报”：</strong>日报不会为了凑数把 12-18/19 的模型改日期重复算。我们把 12-20 拆成四层：① 严格窗口内的新权重/论文/工具；② 同日出现的社区衍生与量化；③ 海外/前一日发布的回声与日期边界；④ 闭源产品、政策与社区评测反馈。每层的证据等级在下文分别标明。
+    </div>
+  </section>

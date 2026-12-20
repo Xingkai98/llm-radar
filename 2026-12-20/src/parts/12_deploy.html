@@ -1,0 +1,131 @@
+  <!-- ================= DEPLOY ================= -->
+  <section class="section" id="deploy">
+    <div class="section-head reveal">
+      <div class="section-num">12 / DEPLOY & ENVIRONMENT</div>
+      <div>
+        <div class="eyebrow">generic tiers · memory calculator · access/license checklist · minimal commands</div>
+        <h2>通用部署环境：先看权重+缓存+运行时的分项，再决定用什么档位</h2>
+        <p class="sub">本节只给通用硬件/内存档位与由公开文件大小、config、源码推导的估算，不针对任何具体设备或运行环境。运行时缓冲、线程、上下文、量化与后端都会改变实际占用；标“估”的数字不是厂商承诺。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ⑥ · 部署内存/显存估算器（12-20 发布与衍生）</h4>
+          <p class="lab-sub">选择模型/格式与上下文长度，查看权重、缓存/状态、缓冲与总估算。MoreL 的上下文只影响 10 层 full causal attention KV（f32 80KiB/token）与固定 delta 状态；其他条目按公开文件大小与自报运行内存估算。</p>
+        </div>
+      </div>
+      <div id="deployLab" class="kv-grid mem20">
+        <div class="d19-controls">
+          <div class="grid2">
+            <label>模型 / 格式
+              <select id="deployModel">
+                <option value="morel-int4">MoreL Flash 0.3B · int4 MFQI（157MiB）</option>
+                <option value="morel-fp16">MoreL Flash 0.3B · fp16 safetensors（555MiB）</option>
+                <option value="ember-2b">Ember 4-2B Research Preview（gated，约 4GiB + 库）</option>
+                <option value="helix-29b">Helix-Chimera-29B-A3B（作者自报 18.24GiB）</option>
+                <option value="itera-27b-bf16">IteraCoder-27B-v2 · BF16（51.75GiB）</option>
+                <option value="itera-27b-fp8">IteraCoder-27B-v2 · FP8（29.10GiB）</option>
+                <option value="itera-27b-q4">IteraCoder-27B-v2 · GGUF Q4_K_M（15.84GiB）</option>
+                <option value="honey-e8">Honey 30B E8 · 打包（12.50GiB）</option>
+                <option value="honey-e8-unpacked">Honey 30B E8 · 解包（28.84GiB）</option>
+                <option value="starburst">StarBurst-1220 · fp16（约 1.5TB）</option>
+              </select>
+            </label>
+            <label><div class="row"><span>MoreL 上下文长度（仅 MoreL 生效）</span><span class="val" id="depCtxOut">2,048</span></div><input type="range" id="depCtx" min="0" max="5" step="1" value="3"></label>
+          </div>
+          <div class="mini-note">MoreL 刻度：128 / 512 / 1,024 / 2,048 / 4,096 / 8,192。缓存 = 2.58MiB 固定 delta 状态 + 80KiB × T（f32 KV，10 层 full causal）。Ember 权重按 3.96GB≈3.69GiB、库/索引约 0.27GiB；缓冲为通用估算余量（0.05–3GiB 视模型大小），不是官方下限。</div>
+          <div class="lab-stats">
+            <div><span>权重</span><b id="depWeights">157 MiB</b></div>
+            <div><span>缓存 / 状态</span><b id="depKV">162.58 MiB</b></div>
+            <div><span>缓冲（估）</span><b id="depExtra">50 MiB</b></div>
+            <div><span>合计（估算）</span><b id="depTotal">369.58 MiB</b></div>
+          </div>
+        </div>
+        <div class="lab-side">
+          <div class="mem-total">
+            <div class="k">GENERIC TIER · 通用档位建议</div>
+            <div class="v" id="depTier">CPU 4GB 档（作者目标机；100 tok/s 未达成）</div>
+            <div class="s" id="depNote">MoreL int4 权重仅 157MiB，但 2K 上下文下 KV 约 160MiB，缓存已接近/超过权重；官方实测在共享 4 核环境约 36 tok/s，不能把“能跑”读成“流畅”。</div>
+          </div>
+          <div class="mem-result" id="depBars">
+            <div class="mem-line"><span>权重</span><div class="bar w"><i id="depBarW" style="width:42%"></i></div><span class="v" id="depValW">157 MiB</span></div>
+            <div class="mem-line"><span>缓存 / 状态</span><div class="bar k"><i id="depBarK" style="width:44%"></i></div><span class="v" id="depValK">162.58 MiB</span></div>
+            <div class="mem-line"><span>缓冲</span><div class="bar b"><i id="depBarB" style="width:14%"></i></div><span class="v" id="depValB">50 MiB</span></div>
+          </div>
+          <div class="mini-note" id="depExtraNote">运行时：MoreLFlow Rust CPU（int4 分组量化，KV int8 可减半注意力缓存）；无 llama.cpp / vLLM 官方路径。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>通用硬件档位参考（不针对任何具体设备）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table runtime-table" style="min-width:620px">
+          <thead><tr><th>档位</th><th>12-20 相关可运行选项</th><th>注意</th></tr></thead>
+          <tbody>
+            <tr><td>CPU · 4–8GB 内存</td><td>MoreL Flash 0.3B int4（157MiB 权重；2K 上下文缓存 ~163MiB；作者引擎）；MIND-1.0（1.04GB FP32）；Kawi-100M / concept-tree-140m</td><td>MoreL 100 tok/s 目标未达成（作者共享 4 核环境约 36 tok/s）；自定义架构不能直接喂 llama.cpp；小模型质量有限</td></tr>
+            <tr><td>8–16GB 内存 / 显存</td><td>Ember 4-2B（约 4.4GiB 权重+库+缓冲，gated）；MoreL fp16 + 4K/8K 上下文（缓存 0.32/0.64GiB）；Honey 30B E8 打包 12.50GiB（需 codec）</td><td>Ember 默认引文流程依赖本地库/索引与 guard；Honey 不是标准 GGUF，需配套解包/推理代码</td></tr>
+            <tr><td>24GB GPU</td><td>Helix-Chimera-29B-A3B（作者称 18.24GiB VRAM）；IteraCoder-27B-v2 GGUF Q4_K_M（15.84GiB）；AitherCore 14B（4.57GiB，自研运行时）；Ingot 27B q2 级</td><td>Helix 最佳速度需自研 SYCL 引擎；IteraCoder/Ingot 的 GGUF 可在 llama.cpp 生态；量化质量需自测</td></tr>
+            <tr><td>32–48GB GPU / 统一内存</td><td>IteraCoder-27B-v2 FP8（29.10GiB）；Honey 30B E8 解包（28.84GiB）；Muse 1.5 4-bit / Mistral 5 Nano 等本周参考模型</td><td>32GB 档要留 KV/缓冲余量；FP8 需要支持 FP8 的 GPU/内核</td></tr>
+            <tr><td>80GB GPU</td><td>IteraCoder-27B-v2 BF16（51.75GiB）；Cascade-3 BF16（63.2GiB，12-19）等</td><td>单卡可放权重，长上下文仍要加 KV；多模态/长上下文需留更多余量</td></tr>
+            <tr><td>多卡 / 大内存集群</td><td>StarBurst-1220 fp16（48 shards 约 1.5TB）；INTELLECT-4 MXFP8 296.3GB（12-19）等</td><td>StarBurst 还涉及文本+视觉与自定义许可；不是单机可玩对象</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal">
+        <h4>许可 / 访问清单（下载前逐项核对）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>模型</th><th>访问</th><th>许可要点</th><th>再分发义务</th></tr></thead>
+          <tbody>
+            <tr><td>MoreL Flash 0.3B</td><td>HF 公开（非 gated）</td><td>MOL v1（MIT 基础 + 条款）；框架 MIT</td><td>注明 “Built with MoreL” + 链接；不得用 MoreL 名称背书</td></tr>
+            <tr><td>Ember 4-2B</td><td>gated auto（HF 登录 + 表单 + AUP）</td><td>Ember 4 Community License + AUP</td><td>必须保留 safety guard；不得用于医疗决策/诊疗</td></tr>
+            <tr><td>Helix-Chimera / IteraCoder / Honey / AETHOS / concept-tree / Kawi</td><td>HF 公开</td><td>Apache 2.0（Honey/AETHOS 基于 Apache 上游）</td><td>保留版权/许可声明；上游条款继续适用</td></tr>
+            <tr><td>AitherCore</td><td>HF 公开</td><td>ORRL-1.0（自定义；上游 Apache 2.0）</td><td>需读自定义条款</td></tr>
+            <tr><td>Ingot-LXIII / MIND-1.0</td><td>HF 公开</td><td>模型卡未声明 license</td><td>默认保留所有权利；商用前需联系作者</td></tr>
+            <tr><td>StarBurst-1220</td><td>HF 公开</td><td>MIT 基础 + StarBurst Open License 1.0</td><td>叠加条款；模型体量 1.5TB</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+    </div>
+
+    <div class="card flat reveal" style="margin-top:14px">
+      <h4>最小可跑命令与入口（来源：官方模型卡/仓库；未验证的步骤已注明）</h4>
+      <div class="grid-2">
+        <div>
+          <div class="d19-kicker">MoreL Flash 0.3B · int4（官方推荐路径）</div>
+          <div class="cmd">git clone https://github.com/morel-ai-lab/morelflow
+cd morelflow && cargo build --release -p morel-flow-infer
+./target/release/morel-infer serve \
+  --quantized morel-flash-0.3b-int4.mfqi \
+  --tokenizer tokenizer.json \
+  --host 127.0.0.1 --port 8080 --threads 4</div>
+          <p class="mini-note">需要先克隆 MoreLFlow 并按卡下载 HF 仓库中的 <code>morel-flash-0.3b-int4.mfqi</code> 与 <code>tokenizer.json</code>；无 GPU 也能运行。官方模型卡内置短系统提示可稳定身份/问候。</p>
+          <div class="d19-kicker" style="margin-top:10px">Ember 4-2B（需先接受 gate）</div>
+          <div class="cmd"><span class="c"># 在 HF 页面接受 AUP/Community License 并完成 gated 表单后：</span>
+git clone https://huggingface.co/Nox-AI-health/Ember-4-2B-Research-Preview
+cd Ember-4-2B-Research-Preview
+pip install -r requirements.txt
+python examples/demo.py   <span class="c"># 具体参数以仓库 README 为准</span></div>
+          <p class="mini-note">仓库含 <code>ember4/</code> 包、<code>kb/</code> 索引与 <code>eval/</code>；不得移除 guard 或用于个人医疗决策。</p>
+        </div>
+        <div>
+          <div class="d19-kicker">IteraCoder-27B-v2 · GGUF / Ollama 等</div>
+          <div class="cmd"><span class="c"># 以 llama.cpp 为例（需自行准备对应 GGUF 文件）</span>
+llama-cli -m IteraCoder-27B-v2-Q4_K_M.gguf \
+  -p "Write a Python function..." -ngl 99</div>
+          <p class="mini-note">vLLM/SGLang 使用 BF16/FP8 仓库；GGUF 文件来自 IteraCompute 同名仓库，许可 Apache 2.0。36 项自测与基座 0.00pp 差异，别期待“后训练提升”。</p>
+          <div class="d19-kicker" style="margin-top:10px">MIND-1.0 / Kawi-100M / concept-tree-140m</div>
+          <div class="cmd"><span class="c"># 均为自定义/小规模仓库，按各自模型卡加载；无标准 GGUF 依赖</span>
+<span class="c"># MIND-1.0: trust_remote_code=True，自带终端聊天；Kawi: ONNX/GGUF/safetensors</span></div>
+          <p class="mini-note">社区小实验，许可与质量状态不齐；仅适合研究/冒烟，不应作为生产依赖。</p>
+        </div>
+      </div>
+    </div>
+  </section>
