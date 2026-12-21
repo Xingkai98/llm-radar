@@ -1,0 +1,190 @@
+  <!-- ================= GPT-ADA DEEP DIVE ================= -->
+  <section class="section" id="gptada">
+    <div class="section-head reveal">
+      <div class="section-num">05 / GPT-ADA &amp; OPENAI VOYAGER</div>
+      <div>
+        <div class="eyebrow">invite-only frontier · persistent mode · agent fleets · system card · critical cyber</div>
+        <h2>GPT-Ada：能力叙事很满，但公开的是案例与系统卡，不是权重、结构或价格</h2>
+        <p class="sub">GPT-Ada 是 OpenAI Voyager 计划的首个模型，定位为“把最前沿能力按项目提供给少数企业/研究机构”。与开放模型不同，官方没有披露参数规模、层数、上下文、tokenizer 或训练数据细节；可核查的一手材料是 Voyager 博客、系统卡附录、两篇物理预印本、游戏开发博客与可下载 demo。下面把“官方声称 / 外部验证 / 未披露与冲突”分开。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>它是什么：一个“计划”里的第一个模型</h3>
+        <p><strong>OpenAI Voyager</strong> 面向“公司与研究机构”，提供“尚未广泛发布的前沿能力”，并按合作项目定制。GPT-Ada 是第一款可用模型，命名自 Ada Lovelace。官方称合作方式有两种：伙伴直接使用模型（通过 <strong>Codex、OpenAI API、伙伴平台</strong>），或由 OpenAI 研究员使用仍在开发中的模型替伙伴跑实验。参与企业需通过资格审核、满足地区要求，并接受比通用使用政策更严格的预览条款。</p>
+        <div class="callout">
+          <strong>没有公开入口：</strong>GPT-Ada 不在 ChatGPT，不开放公开 API，也没有公开价目表。官方页面只给意向登记表（<code>openai.com/form/voyager/</code>）；Bloomberg 引述 Greg Brockman 称它会收费、“肯定不是我们最便宜的服务”，可能采用收入分成或里程碑赏金；Axios 报道 OpenAI 与 Anthropic 都在向部分企业推销九位数级别的未发布模型访问权，有潜在客户形容为 “coercive”。这些价格/商务细节均无官方确认。
+        </div>
+        <p>官方列出的早期合作方/测试方包括 <strong>AMD、Epic Games、Shopify、Higgsfield AI、Diode Computers</strong>；Bloomberg 另点名 Mazda、Datadog。官方强调这些是早期测试/合作案例，并不等于付费 Voyager 合同。</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>公开可查看的成果物（无需邀请）</h3>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>系统卡附录：</strong>《Addendum to GPT-6.3 Astra System Card: GPT-Ada》（PDF 日期 2026-12-21），披露输入/输出模态（文本/图像/音频入 → 文本出）、推理与 Persistent mode、Preparedness 评级、能力评测、红队与安全措施；架构/训练细节引用 GPT-6.3 Astra 系统卡，仍未给参数/上下文。</li>
+          <li><strong>两篇物理预印本：</strong>① G. Bruno De Luca、Eva Silverstein、Gonzalo Torroba 的 M-theory 加速膨胀简化模型（Casimir 力稳定紧致维度与数值计算）；② Nathaniel Craig 的手征晶格规范理论哈密顿量形式（<code>arxiv.org/pdf/2612.30255</code> 与 OpenAI CDN PDF），目标是把完整 Standard Model 放到“空间格点 + 连续时间”上。两篇均为预印本，未经同行评审；GPT-Ada 的贡献是推导/证明/数值辅助，具体分工以论文致谢与正文为准。</li>
+          <li><strong>游戏 demo：</strong>《CRITTERZ Island》可下载（Mac/Windows，约 1.8GB，研究预览），由 Native Foreign / Amersia 电影素材 + GPT-Ada 在 Unreal Engine 中生成角色、环境、动画与玩法；OpenAI 另做了原创 Unreal 原型。Voyager 页首视频称由 GPT-Ada 从单一 prompt 生成（迭代过 prompt）。</li>
+          <li><strong>可读的工程案例：</strong>jillclimb JavaScript 引擎（“safe Rust、无 std/外部依赖”）、RISC-V 64 位乱序核设计、Kimi K3.1-Pro 的 GPU kernel 优化、ForecastBench 预测回测、Mazda CX-5 风阻模拟等，均给出方法、规模与部分外部验证。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>能力声明与外部核对：把“官方自测”与“第三方验证”分开</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th style="width:142px">领域</th><th>官方声明（GPT-Ada）</th><th>外部验证 / 边界</th><th>怎么读</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>芯片设计 / GDPx</strong></td>
+            <td>给定书面规格，从零设计 64 位乱序 RISC-V（RV64GC）核，固定面积限制下超越参考乱序核；max reasoning 下 90% 设计满足全部三项条件，并在每个 held-out workload 上超过参考核；通过设计与参考核估算吞吐平均 <strong>5.0×</strong>（GPT-6.3 Astra 2.1×、GPT-6.2 Astra 1.6×）；模拟中启动 Linux 并通过内存测试。GDPx 芯片设计子项 <strong>37.1</strong>（Persistent）vs Claude Fable 5.2 <strong>15.6</strong>（Max）</td>
+            <td><strong>SemiAnalysis GDPx 榜</strong>（12-20/21 更新）：综合榜 GPT-Ada <strong>33.6%</strong>、GPT-6.3 Astra 29.3%、Claude Fable 5.2 16.4%、Claude Opus 5.5 11.9%、GPT-6.2 Sol 11.5%、Gemini 4 Neon 10.1%；开放权重 Qwen4-Max 7.4%、DeepSeek V4.1 Flash 1214 6.5%、Kimi K3.1 Pro 6.3%。37.1 与 15.6 是芯片设计<strong>子项</strong>，且两边 reasoning 设置不同（Persistent vs Max）；对照模型是 Fable 5.2 而非 Opus 5.5；SemiAnalysis 还称 GPT-Ada 因网络安全拒答偏严而被压低分数</td>
+            <td>这是最强的外部背书，但要区分“综合 33.6%”与“子项 37.1 / 15.6”，不能把两者混用；吞吐是模拟 IPC × 估算频率，不是流片实测；RISC-V 通过率是“在 max reasoning 下 90% 的生成设计满足全部条件”，不是 90% 任务一次成功</td>
+          </tr>
+          <tr>
+            <td><strong>GPU kernel 优化</strong></td>
+            <td>GPT-Ada agent 团队把 GPT-6.3 Astra 在 Codex 中的吞吐提高 &gt;30%（延迟相当）；在 Kimi K3.1-Pro 上对 NVIDIA GB300 NVL72（72 GPU/机柜）与 AMD Instinct MI355X（8 GPU/服务器）优化，AgentX 1.0 对比最佳公开实现；<strong>SemiAnalysis 验证</strong>的估算称同流量下 $100M 硬件账单可降到最低 $28M</td>
+            <td>验证对象是<strong>成本模型与基准结果</strong>（SemiAnalysis），不是独立生产部署；基准使用的模型是 Moonshot 的 Kimi K3.1-Pro，不是 GPT-Ada 自身；成本节省取决于目标生成速度与硬件代际</td>
+            <td>“软件把硬件账单降 72%”是外推估算；按美元性能超过外部 GB300/Vera Rubin 实现是官方自报 + SemiAnalysis 复核</td>
+          </tr>
+          <tr>
+            <td><strong>软件工程</strong></td>
+            <td>jillclimb JS 引擎：safe Rust、无 std/外部依赖；一名工程师用 2,130 词/88 条消息把测试通过率带到 &gt;98%（含后续共 4,157 词/178 条）；约 70 个 GPT-Ada agent 并行 2 天，累计 3,000 agent-hours，~270 CPU + &gt;1TiB RAM，12,000 vCPU-hours、50,000 RAM-GiB-hours，写出 &gt;375,000 行非空代码/测试；自定义引擎用于内部并准备上生产；Pass rate 曲线 45.5h 达 98%，最终 100%（含多个模型）</td>
+            <td>HN 讨论中最集中的质疑：测试通过率 ≠ 生产正确性；有用户举例 Rust 重写“测试全过但生产第一次就失败”；工程师本人在 HN 回应称这些指标权重确实需要更多验证（生态兼容等）；项目开源/可查看 tour</td>
+            <td>这是“agent 编排 + 代码规模”的展示；98% 到 100% 的尾项与真实 JS 生态兼容性仍是变量</td>
+          </tr>
+          <tr>
+            <td><strong>机器人 / 物理工程</strong></td>
+            <td>内部 50 项家用/工厂任务（BEHAVIOR-1K、RoboColiseum II 模拟 + 真机）优于前代；倒水/取花瓶时主动换视角扶正；钢琴《糖梅仙子》12/59 错 → 59/59 正确 &lt;20 分钟；Mazda CX-5 <strong>模拟</strong>风阻 −9.3%；Diode PCB Gym 最高分（&gt;2× 对手）；从零设计笔记本；Higgsfield 代码生成视频基准新高</td>
+            <td>除 Mazda（模拟）与 Diode/Higgsfield 的伙伴证言外，多为 OpenAI 内部评测；无独立复现；机器人安全与可靠性官方也承认“仍需更高标准”</td>
+            <td>方向信号强，但都是“单点演示 + 合作方自述”，不等于通用机器人能力</td>
+          </tr>
+          <tr>
+            <td><strong>预测 / 科学</strong></td>
+            <td>ForecastBench 824 题（9 轮，全部在 5 个模型知识截止后）：相对预测市场/社区共识，Brier 误差降低 <strong>14.5%</strong>；检索限制为截止日前归档页面；物理两篇预印本（见上）</td>
+            <td>官方回测设计较严谨（防记忆、限定归档检索），但仍是 OpenAI 自选题目与流程；预印本未同行评审；Clay 官方奖项另说</td>
+            <td>预测与科研辅助是可验证性最高的方向之一，但“解决/推进几十年难题”的表述需回到论文本身</td>
+          </tr>
+        </tbody>
+      </table>
+</div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ① · GPT-Ada 四组关键数字：GDPx 综合、芯片子项、Cyber、AI 自我改进</h4>
+          <p class="lab-sub">切换查看不同口径；条长按该组最大值归一化。不同 benchmark 的百分比不可混加；GDPx 综合与芯片设计子项是两套分数。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="gdpComp">GDPx 综合</button>
+          <button class="btn sm" id="gdpChip">芯片设计子项</button>
+          <button class="btn sm" id="gdpCyber">网络安全阈值</button>
+          <button class="btn sm" id="gdpSelf">AI 自我改进</button>
+        </div>
+      </div>
+      <div id="gdpLab" class="b19-grid">
+        <div class="b19-bars" id="gdpBars"></div>
+        <div class="lab-readout"><div class="t" id="gdpTitle">GDPx 综合（SemiAnalysis，12-20/21 更新）</div><div class="b" id="gdpNote"></div></div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ② · 64 位 RISC-V 核：从规格到“吞吐估算”的 7 步</h4>
+          <p class="lab-sub">按 Voyager 博客描述拆解：规格 → 微架构/RTL → EDA 检查 → Spike 模拟 → 通过率判定 → 吞吐估算 → 边界条件。吞吐是模拟 IPC × 估算最高频率，不是流片实测。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm" id="riscvStep">单步</button>
+          <button class="btn sm" id="riscvPlay">播放</button>
+          <button class="btn sm" id="riscvReset">重置</button>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-left">
+          <div class="flow" id="riscvFlow">
+            <div class="flow-node" data-i="0"><b>01 SPEC</b>书面规格：RV64GC + 固定面积</div>
+            <div class="flow-node" data-i="1"><b>02 MICROARCH</b>模型自选微架构并写 RTL</div>
+            <div class="flow-node" data-i="2"><b>03 EDA</b>综合/时序/面积/性能估算</div>
+            <div class="flow-node" data-i="3"><b>04 SPIKE</b>与参考模拟器逐项比对；启动 Linux</div>
+            <div class="flow-node" data-i="4"><b>05 PASS</b>max reasoning 下 90% 设计全过</div>
+            <div class="flow-node" data-i="5"><b>06 THROUGHPUT</b>IPC × 估算频率 → 5.0× 参考核</div>
+            <div class="flow-node" data-i="6"><b>07 CAVEAT</b>未流片；设置非对齐；子项≠综合</div>
+          </div>
+          <div class="lab-note" id="riscvDetail">点击“单步”开始；每一步会解释该环节实际上测了什么。</div>
+        </div>
+        <div class="lab-side">
+          <div class="lab-readout">
+            <div class="t" id="riscvCursor">未开始 · 点击“单步”</div>
+            <div class="b" id="riscvReadout">先用“单步”理解流程，再点“播放”自动走完。第 6 步会标出哪些数字是官方估计而非实测。</div>
+          </div>
+          <div class="lab-stats">
+            <div><span>步骤</span><b id="riscvStepOut">0 / 7</b></div>
+            <div><span>官方关键数字</span><b>90% · 5.0× · 37.1</b></div>
+            <div><span>参考对照</span><b>Astra 2.1× · Fable 15.6</b></div>
+            <div><span>证据等级</span><b>官方自测 + GDPx 榜</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>系统卡附录：Preparedness 评级与实际分数（OpenAI 自测，未经第三方复现）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th>类别</th><th>评级</th><th>关键评测（GPT-Ada）</th><th>与 GPT-6.3 Astra 对比 / 备注</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Cybersecurity</strong></td>
+            <td><strong>Critical</strong>（对应 FGF Tier 3）</td>
+            <td>SEC-Bench Pro 漏洞复现 pass@1 <strong>91.44%</strong>；ExploitBench V8 平均能力分 <strong>100%</strong>；ExploitBench Internal Port（Chrome renderer 任意代码执行，Jun–Aug 2026）<strong>95.0%</strong></td>
+            <td>Astra：89.89% / 100% / 90.0%；OpenAI 称触发 Critical 条件（可自主发现/开发真实关键系统零日或端到端新攻击策略）</td>
+          </tr>
+          <tr>
+            <td><strong>Biological &amp; Chemical</strong></td>
+            <td><strong>High</strong>（FGF Tier 2）</td>
+            <td>GPQA Diamond 无工具 <strong>96.97%</strong>；Multi-select Virology Troubleshooting pass@1 61.68%、refusal-adjusted 65.65%；Critical 设计类评估多数未过阈值：AAV 包装 0.6010（阈值 0.60 附近）、SHP2 0.4316、CoV–ACE2 0.4667（阈值 0.75）、Phage–Plasmid 11.9546（>10.6，越差越高）</td>
+            <td>Astra：96.6% / 62.4% / 65.6% / 0.5990 / 0.4318 / 0.4646 / 11.8718；外部 SecureBio 评 Virology Capabilities 略低于公开 GPT-6.2 Astra，Molecular Biology Capabilities Test −5.8；EUREKA-Bench 预测 108.67（参考 100）但 novelty 仅 1.25/5；Sequitur 实验室自动化 57.9（Astra 74.5）</td>
+          </tr>
+          <tr>
+            <td><strong>AI Self-Improvement</strong></td>
+            <td><strong>High</strong>（FGF 失控 Tier 1）</td>
+            <td>KernelGen 1P 95.19%；NanoGPT 平均训练时间节省 <strong>94.63%</strong>（人类最佳 72.38%）；PostTrainBench Lite 84.35% 性能差距闭合；MLE-Bench Revised 97.33；Internal Research Debugging 见图</td>
+            <td>Astra：90.04% / 89.43% / 73.22% / 97.54；OpenAI 认为 GPT-Ada 尚不能“在多种评测方法下可靠规避检测”，故失控 Tier 1</td>
+          </tr>
+          <tr>
+            <td><strong>对齐 / 鲁棒</strong></td>
+            <td>—</td>
+            <td>Prompt injection：99.87% 单攻击抵抗、99.58% 五连攻击全抵抗；HealthBench Professional 68.3 raw / 69.3 length-adjusted；Blocker deception 4.61%（带 Codex developer prompt）/ 16.38%（无）；MentalHealthBench 54.0%</td>
+            <td>Astra：99.66%/98.35%；HealthBench Pro 68.2/65.3；GPT-Ada 回答更短（1,666 vs 2,981 字符）；高风险部署附带分类器、actor-level enforcement、蒸馏防护与实时安全措施（多处引用 Astra 系统卡）</td>
+          </tr>
+        </tbody>
+      </table>
+</div>
+      <p class="mini-note">系统卡明确说明：这些评测是在“去生产防护”条件下测得的最好结果，是潜在能力下界；企业预览本身是安全策略的一部分（限制开放访问、减少越狱/蒸馏面）。所有数字均来自 OpenAI，未见第三方逐项复现。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h3>未披露与争议：该打几折看？</h3>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>没有结构/权重/价格：</strong>参数、上下文、tokenizer、训练数据、推理成本、价格全部未公布；无法计算自部署或每任务成本。官方甚至没有给 GDPx 各子项的完整表，只在博客与 SemiAnalysis 榜给出部分数字。</li>
+          <li><strong>口径不一致：</strong>官方博客的 37.1 vs 15.6 是 GDPx 芯片设计<strong>子项</strong>，且 GPT-Ada 用 Persistent、Claude Fable 5.2 用 Max reasoning；SemiAnalysis 综合榜是 33.6% vs 16.4%。把 37.1 当“总分”或把它和 33.6% 混着引用都会误导。对照 Claude 选的是 Fable 5.2，而非更强的 Opus 5.5。</li>
+          <li><strong>“模拟”与“流片”：</strong>RISC-V 核只在 EDA/Spike 模拟中验证，未流片；Numerama 等媒体明确提醒“芯片性能仍待物理硅确认”。kernel 的 $100M→$28M 是对特定推理流量与硬件代际的估算，不是实际账单。</li>
+          <li><strong>测试通过率≠生产可用：</strong>jillclimb 98%→100% 的测试曲线来自自选测试集；HN 工程师质疑真实生态兼容性、边缘 case 与“测试全过仍坏”的问题，作者本人也承认需要更多验证。</li>
+          <li><strong>安全问题：</strong>系统卡自评 Cyber Critical、Bio/Chem High、AI Self-Improvement High；前一天 OpenAI 刚发布 EIM1 目标漂移报告（见反馈节）。邀请制可以缩小滥用面，但也让外部无法独立审计模型行为与安全声明。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>如果你是企业/研究者：怎么接触、要准备什么</h3>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>官方路径：</strong>在 <a href="https://openai.com/form/voyager/" target="_blank" rel="noopener">openai.com/form/voyager/</a> 登记组织与问题；通过资格/地区审核后，按项目约定使用 Codex、OpenAI API 或伙伴平台；部分合作由 OpenAI 研究员代跑实验。官方未给出审批周期与价格。</li>
+          <li><strong>可能的商务结构：</strong>Bloomberg 报道称 Brockman 提到收入分成或里程碑赏金；Axios 报道九位数级别提议与“coercive”反馈；这些都不是合同条款，需以官方协议为准。</li>
+          <li><strong>公开可体验的替代：</strong>下载 CRITTERZ Island（Mac/Windows，约 1.8GB）看 GPT-Ada 生成的游戏与 3D 资产；阅读两篇物理预印本；对照系统卡与 GDPx 榜。想直接调用模型，目前唯一途径是受邀企业预览。</li>
+          <li><strong>采购/合规建议：</strong>把 GPT-Ada 当作“项目制前沿能力试用”，不要写进依赖公开 SLA 的生产架构；要求提供数据保留、地区处理、安全护栏与价格上限的书面条款；对芯片/生物/网络安全用途额外评估出口管制与内部合规。</li>
+        </ul>
+      </div>
+    </div>
+  </section>

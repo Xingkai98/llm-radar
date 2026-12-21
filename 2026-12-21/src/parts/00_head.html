@@ -1,0 +1,98 @@
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-mark"></span><span>LLM 雷达</span></div>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#overview">概览</a>
+      <a href="#audit">审计</a>
+      <a href="#models">模型</a>
+      <a href="#open">开放环境</a>
+      <a href="#gptada">GPT-Ada</a>
+      <a href="#sage">Sage</a>
+      <a href="#zdt">太初</a>
+      <a href="#research">研究模型</a>
+      <a href="#arch">架构</a>
+      <a href="#evals">评测</a>
+      <a href="#feedback">反馈</a>
+      <a href="#closed">闭源渠道</a>
+      <a href="#deploy">部署</a>
+      <a href="#insights">洞察</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <div class="nav-date">2026-12-21 · UTC+8</div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span class="dot"></span> LLM Radar · 2026-12-21 · 周一：闭门旗舰 + 三组开放权重</div>
+        <h1>闭门首秀：<br><span class="grad">GPT-Ada 与开放侧三连发</span></h1>
+        <p class="lede">
+          12-21 窗口（Asia/Shanghai）最显眼的是 <strong>OpenAI Voyager 计划与首款模型 GPT-Ada</strong>：不进入 ChatGPT、不开放公开 API，只给通过审核的企业与研究机构；官方给出芯片设计、kernel 优化、软件工程、机器人、物理工程、预测与游戏开发的案例，并在系统卡里把网络安全定为 <strong>Critical</strong>、生物化学与 AI 自我改进定为 <strong>High</strong>。同日还有 OpenAI 的两篇物理预印本与一张可下载的 CRITTERZ 游戏 demo，把“闭门模型”的结果做成了可查看的公开物。
+        </p>
+        <p class="lede" style="margin-top:10px">
+          开放侧并不是空的：<strong>Sage-A1.5-27B</strong>（上海人工智能实验室 / InternScience，稠密 27B 多模态研究 agent，64 层 3:1 线性/全注意力混合，262K 上下文可 YaRN 到 524K，Apache 2.0）在下午放出权重；<strong>ZDTaichu5.1-4B</strong>（中科院自动化所 / 武汉人工智能研究院，Qwen3.5-4B + C-RADIOv4-H 的 4B 级具身基座，PyRUA 闭环控制）在上午正式开源；<strong>Sunlight</strong>（Profundal Labs）上线 707.9M 存储 / 76.9M 激活的稀疏 MoE + n-gram 查表研究检查点；<strong>FineRich 4B/8B/27B</strong>（蚂蚁 inclusionAI）在傍晚安静上传富文本图像 VLM 权重。
+        </p>
+        <p class="lede" style="margin-top:10px">
+          另有一条<strong>边界条目</strong>：SubQ Savant 1.5 的官方页面日期是 12-21（美西），但 API/OpenRouter 列表时间落在 <strong>12-22 00:14 UTC+8</strong>，严格按 Asia/Shanghai 日历算在窗口外；本报告在“边界/次日”单独登记，不计入 12-21 首发。同日非模型事件密集：OpenAI EIM1 目标漂移报告、Anthropic 宪法 v2 与预训练限制争议、Gemini 聊天标题泄露、SemiAnalysis GDPx 榜更新。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#gptada">看 GPT-Ada 的 GDPx 与 RISC-V 流程 →</a>
+          <a class="btn" href="#sage">看 64 层混合栈与子代理 →</a>
+          <a class="btn" href="#deployLab">看通用部署计算器</a>
+        </div>
+        <div class="micro" style="margin-top:18px">1 个闭源新模型（邀请制） · 4 组开放权重发布（6 个 checkpoint） · 1 个边界闭源 API · 15+ 条回声/日期纠错 · 7 组交互动画</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="radar">
+          <div class="sweep"></div>
+          <span class="radar-node n1" data-tip="OpenAI GPT-Ada / Voyager：官方 2026-12-21；HN 13:56Z = 21:56 UTC+8。仅受邀企业/研究机构；不在 ChatGPT；可通过 Codex、OpenAI API、伙伴平台使用；部分伙伴由 OpenAI 研究员代跑实验。输入文本/图像/音频 → 输出文本。安全：Cyber Critical、Bio/Chem High、AI Self-Improvement High。GDPx 综合 33.6%（官方芯片设计子项 37.1 vs Claude Fable 5.2 15.6）；64 位 RISC-V 核模拟 90% 满足全部条件、平均 5.0× 参考核吞吐（估算）。"></span>
+          <span class="radar-node n2" data-tip="Sage-A1.5-27B（上海 AI Lab / InternScience）：12-21 13:10–13:30 UTC+8 上传/上架；稠密 27B（含视觉约 27.8B 参数），Qwen3.8-27B + Sage-A1.5 后训练；64 层 = 48 线性注意力 + 16 全注意力（3:1），hidden 5120、24Q/4KV、head_dim 256、mRoPE、MTP 1 层；262,144 ctx 原生，YaRN ×2 → 524,288；BF16 55.56GB；Apache 2.0；自报 GAIA 93.2、MatTools 59.1、DeepSWE 61.1，无独立评测。"></span>
+          <span class="radar-node n3" data-tip="ZDTaichu5.1-4B（中科院自动化所 / 武汉人工智能研究院 / 中科紫东太初）：12-21 上午发布并开源；5,652,353,536 参数（4B 级），Qwen3.5-4B 32 层 3:1 线性/全注意力 + C-RADIOv4-H 654M 视觉编码器 + Pixel Shuffle 0.5 + 157M MLP 投影；256K ctx；BF16 11.33GB；PyRUA 执行框架 + Code-as-Policy 闭环；14 项均分 71.06 自报；开放代码 Apache 2.0，权重沿用 Qwen3.5 与 C-RADIOv4-H 上游许可，数据 CC-BY-NC-4.0。"></span>
+          <span class="radar-node n4" data-tip="Sunlight（Profundal Labs）：HF createdAt 12-20T20:52Z = 12-21 04:52 UTC+8，博客 12-21；707,931,330 存储参数 / 约 76.9M 激活；其中 134.2M 是 2/3-gram 查表；12 层 d=640，11 层 MoE 每层 96 选 8 + 1 共享；4,096 ctx；fp32 2.83GB；Apache 2.0；训练到 step 2000（约 1.5B token），未做基准，作者称不是可用助手。"></span>
+          <span class="radar-node n5" data-tip="FineRich 4B/8B/27B（蚂蚁 inclusionAI）：HF 仓库 12-17 预建，权重 12-21 18:02–18:11 UTC+8 上传，ModelScope 18:40；无官方新闻稿。27B 初始化自 Qwen3.6-27B（27,356,728,560 参数，54.71GB BF16），8B/4B 来自 Qwen3-VL；FRBench 2,190 样本 / 876 图 / 90 组合；论文自报 27B 78.07、8B 71.71、4B 70.39；代码 Apache 2.0，权重与模型卡未声明 license。"></span>
+          <span class="radar-node n6" data-tip="边界：SubQ Savant 1.5（Subquadratic）官方日期 12-21 美西；OpenRouter created 12-21T16:14Z = 12-22 00:14 UTC+8；HN 12-22 03:02 UTC+8。闭源 API，4M ctx，$0.10/$0.01/$0.50（7 天 5 折至 $0.05/$0.005/$0.25）；AA-run 数据：AA Coding Agent Index 51.3、SWE-Atlas-QnA 73.7%、TB4.1 49.0%、FrontierCode 31.1%、AA II 37；RULER@4M 90.8%（1.4 为 92.6%）。严格 CST 窗口外，下期正文。"></span>
+          <div class="radar-core">
+            <div>
+              <div class="big">12·21</div>
+              <div class="small">invite-only<br>frontier<br>+ 4 open<br>releases</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <div class="stat-strip five">
+    <div class="stat qwen">
+      <div class="v">1</div>
+      <div class="l">闭源新模型：GPT-Ada</div>
+      <div class="tag">Voyager 邀请制首模；不在 ChatGPT / 无公开 API / 未公布价格；Cyber Critical、Bio High、AI Self-Improvement High</div>
+    </div>
+    <div class="stat med">
+      <div class="v">4</div>
+      <div class="l">开放权重发布（4 组）</div>
+      <div class="tag">Sage-A1.5-27B · ZDTaichu5.1-4B · Sunlight · FineRich 4B/8B/27B（安静上传）</div>
+    </div>
+    <div class="stat arcus">
+      <div class="v">27B</div>
+      <div class="l">Sage-A1.5-27B · 稠密研究 agent</div>
+      <div class="tag">64 层 48 线性 + 16 全注意力；262K→524K ctx；55.56GB BF16；Apache 2.0；自报 GAIA 93.2</div>
+    </div>
+    <div class="stat host">
+      <div class="v">5.65B</div>
+      <div class="l">ZDTaichu5.1-4B · 存储参数</div>
+      <div class="tag">“4B 级”含 4.84B 语言 + 0.654B C-RADIOv4-H + 0.157B 投影；BF16 11.33GB；256K ctx；14 项均分 71.06 自报</div>
+    </div>
+    <div class="stat m4">
+      <div class="v">33.6%</div>
+      <div class="l">GPT-Ada · GDPx 综合分</div>
+      <div class="tag">芯片设计子项 37.1 vs Claude Fable 5.2 15.6；综合 33.6% vs Astra 29.3% / Fable 16.4%；SemiAnalysis 榜</div>
+    </div>
+  </div>

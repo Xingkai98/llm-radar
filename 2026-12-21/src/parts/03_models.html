@@ -1,0 +1,124 @@
+  <!-- ================= MODEL MATRIX ================= -->
+  <section class="section" id="models">
+    <div class="section-head reveal">
+      <div class="section-num">03 / MODEL MATRIX</div>
+      <div>
+        <div class="eyebrow">four open releases · one invite-only closed model · one boundary API · quiet upload</div>
+        <h2>模型矩阵：1 个闭门前沿、3 组主发开放权重、1 组安静上传的 VLM</h2>
+        <p class="sub">严格 12-21 UTC+8 窗口内：闭源新模型 GPT-Ada（邀请制）；开放权重主发 Sage-A1.5-27B、ZDTaichu5.1-4B、Sunlight，加上傍晚安静上传的 FineRich 4B/8B/27B。SubQ Savant 1.5 为 12-22 UTC+8 边界条目。下面每张卡给出参数/结构、文件体积、许可、入口与证据等级；技术细节在后文各专节展开。</p>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="card qwen">
+        <div class="d19-kicker">PRIMARY · OPEN · 27B DENSE RESEARCH AGENT · 13:10–13:30 UTC+8</div>
+        <h3>Sage-A1.5-27B（InternScience / 上海 AI Lab）</h3>
+        <p>面向长程科研与多步验证的稠密 27B 多模态模型，基于 <strong>Qwen3.8-27B</strong> 与上一代 <strong>Sage-A1.5</strong>（35B 级 MoE）继续训练；定位不是通用聊天，而是“拆解研究问题 → 并行子代理 → 交叉核验证据 → 修正计划”。权重与配置直接放入 HF/ModelScope，Apache 2.0。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>参数 / 结构</td><td>稠密 27B（含视觉与 MTP 约 <strong>27.78B</strong> 参数，BF16 55.56GB）；64 层 = 48 线性注意力 + 16 全注意力（3:1），hidden 5,120、intermediate 17,408、24 Q / 4 KV、head_dim 256、partial RoPE 0.25、mRoPE [11,11,10]、SwiGLU、swish 输出门、词表 248,320；MTP 1 层</td></tr>
+            <tr><td>视觉 / 上下文</td><td>27 层 ViT（hidden 1,152，patch 16，spatial merge 2，temporal 2，输出 5,120）；原生上下文 <strong>262,144</strong>，YaRN ×2 可到 <strong>524,288</strong>；图像/视频输入 → 文本输出</td></tr>
+            <tr><td>文件 / 运行</td><td>11 个文本 shard + model-mtp.safetensors + model-visual.safetensors，共 55.56GB（51.75GiB）；SGLang 或 vLLM 起 OpenAI 兼容服务；SGLang 示例用 FP8 KV、EAGLE 3 步投机、mamba-full-memory-ratio 8.26；vLLM 示例 TP=1 + MTP 3 tokens</td></tr>
+            <tr><td>许可 / 获取</td><td>Apache 2.0；HF <code>InternScience/Sage-A1.5-27B</code> 与 ModelScope 同名仓库（非 gated）；评测代码在 GitHub <code>InternScience/Agents-A1</code>；卡面另链 intern-ai 免费试用入口</td></tr>
+            <tr><td>自报评测</td><td>GAIA 93.2（GPT-5.6-sol 88.3、Kimi-K3 92.2、GLM-5.3 92.2）；MLE-Lite 77.3（并列第一）；MatTools 59.1；DeepSWE 61.1（前代 14.2）；BrowseComp 85.6；SWE-bench Pro 62.9；SWE-bench Multilingual 78.6；HLE w/ tools 60.5；ALE-CLI 26.2；但 GAIA/FrontierScience/HiPhO 等低于上一代 Sage-A1.5；<strong>无独立评测</strong></td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">链接：<a href="https://huggingface.co/InternScience/Sage-A1.5-27B" target="_blank" rel="noopener">HF 模型卡</a> · <a href="https://modelscope.cn/models/InternScience/Sage-A1.5-27B" target="_blank" rel="noopener">ModelScope</a> · <a href="https://arxiv.org/abs/2610.28578" target="_blank" rel="noopener">Sage-A1.5 技术报告（前代，10 月）</a> · <a href="https://github.com/InternScience/Agents-A1/tree/main/evaluation" target="_blank" rel="noopener">评测框架</a></p>
+      </div>
+
+      <div class="card med">
+        <div class="d19-kicker">PRIMARY · OPEN EMBODIED · 4B CLASS · 10:00 / 13:28 UTC+8</div>
+        <h3>ZDTaichu5.1-4B（中科院自动化所 / 武汉人工智能研究院）</h3>
+        <p>紫东太初新一代多模态具身基座：用 Qwen3.5-4B 语言解码器 + C-RADIOv4-H 视觉编码器，接收文本、单/多视角图像与视频，输出自然语言推理、结构化计划或可执行 Python 机器人控制代码；通过 PyRUA 框架调用 VLA 技能或直接 EEF 控制。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>参数 / 结构</td><td>共 <strong>5,652,353,536</strong> 参数（“4B 级”）：语言主干 4.21B + lm_head 0.636B + C-RADIOv4-H 视觉 0.654B + MLP 投影 0.157B（5120→20480→2560，SquaredReLU）+ 视频嵌入 1.97M；Qwen3.5 解码器 32 层 = 24 线性注意力 + 8 全注意力，hidden 2,560、16 Q / 4 KV、head_dim 256、intermediate 9,216、词表 248,320、mRoPE [11,11,10]、256K 上下文</td></tr>
+            <tr><td>视觉 / 视频</td><td>动态分辨率（nemotron_dynamic，min 1,024 / max 13,312 patch）；pixel shuffle 0.5 将 2×2 patch 合并（视觉维 1280→5120），每 4 个 patch 变 1 个语言 token；两帧视频编码（fps 2、temporal patch 2、目标 1,024 patch、maxlen 128）</td></tr>
+            <tr><td>文件 / 运行</td><td>3 个权重 shard + model-video.safetensors，共 11.33GB（10.54GiB）BF16；<code>transformers&gt;=5.17,&lt;5.20</code> + torch/timm/decord；官方 vLLM Docker 支持 x86_64、ARM64、海光 DCU；256K 上下文</td></tr>
+            <tr><td>许可 / 获取</td><td>GitHub 代码 Apache 2.0；权重沿用 Qwen3.5（Apache 2.0）与 C-RADIOv4-H（NVIDIA Open Model License）；训练数据 RUA-SFT（24,607 轨迹 / 612,671 监督轮 / 593,858 RGB 帧）与 RUA-RL（11,891 条）为 CC-BY-NC-4.0（仅研究/教育）</td></tr>
+            <tr><td>自报评测</td><td>14 项通用视觉与空间评测均分 <strong>71.06</strong>（Qwen3.5-4B 62.13、前代 ZDTaichu5.0-9B 69.36、Gemma-4-31B 66.13、GPT-6-Luna 69.27、Gemini-4-Hydrogen 70.02）；LIBERO-PRO 85.00%（带 VLA）/ 83.10%（直接 EEF）；RoboTwin 2.0 64.00/41.60；RoboCasa365 46.80/14.80；RoboDojo 专家 38.77 分 / 34.17% SR（专家权重<strong>未开源</strong>），开放检查点 25.28 / 17.62%；<strong>无独立评测</strong></td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">链接：<a href="https://huggingface.co/TaichuAI/ZDTaichu5.1-4B" target="_blank" rel="noopener">HF 模型卡</a> · <a href="https://taichu-ai.github.io/ZDTaichu5.1-4B/" target="_blank" rel="noopener">项目页</a> · <a href="https://github.com/Taichu-AI/ZDTaichu5.1-4B" target="_blank" rel="noopener">GitHub</a> · <a href="https://modelscope.cn/models/TaichuAI/ZDTaichu5.1-4B" target="_blank" rel="noopener">ModelScope</a> · <a href="https://news.pedaily.cn/20261221/146004.shtml" target="_blank" rel="noopener">官方发布稿</a></p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <div class="d19-kicker">RESEARCH · OPEN · SPARSE LM · 04:52 UTC+8</div>
+        <h3>Sunlight（Profundal Labs / Marrow 早期检查点）</h3>
+        <p>一个 707.9M 参数的小型稀疏 Transformer 研究架构，配套训练代码与手写 CUDA kernels。作者把“存储参数 / 每 token 激活参数 / 权重位数”作为模型三件套公开，并明确当前权重只是 mid-training 检查点，不是可用助手。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>参数</td><td>总存储 <strong>707,931,330</strong>；每 token 激活约 <strong>76.9M</strong>（约 1/9）；其中 <strong>134,217,728</strong> 是 2/3-gram 哈希查表（2 orders × 2 heads × 2^18 rows × 128 dim）</td></tr>
+            <tr><td>结构</td><td>12 层 × 640 宽；GQA 6 Q / 2 KV、head_dim 128；每 4 层 = 3 层局部滑窗 2,048（RoPE）+ 1 层全上下文（NoPE），QK-norm、sigmoid 输出门；layer 0 稠密 SwiGLU，layers 1–11 为 MoE（96 专家、top-8 + 1 共享、d_expert 256、sigmoid 路由 + 无辅助损失偏置均衡）；n-gram 表在 layers 1 与 6 门控注入；两级输出头（256 组）</td></tr>
+            <tr><td>训练 / 文件</td><td>Muon（矩阵）+ AdamW（嵌入/归一化/表）；4,096 ctx、vocab 32,768；权重 <code>marrow_step2000.pt</code> 为 fp32 2,832,061,435 B（2.64GiB）；step 2,000 / 20B-token run <code>long1</code>（累计约 1.5B token）；单张 RTX 5060 Ti 16GB 约 31k tok/s（16,384 token/step，13.5GB）</td></tr>
+            <tr><td>许可 / 状态</td><td>代码与权重 Apache 2.0；HF 博客 “Published December 21, 2026”；未对当前检查点做基准；最接近的分支 C 自测 HellaSwag 30.47 / PIQA 60.39 / LAMBADA 26.99 / ARC-E 44.23 / ARC-C 19.28 / WinoGrande 52.72 / MMLU 24.83（低于 GPT-2 small 前四项；MMLU 随机水平）</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">链接：<a href="https://huggingface.co/Profundal/Sunlight" target="_blank" rel="noopener">HF 仓库</a> · <a href="https://huggingface.co/blog/arthu1/introducing-sunlight" target="_blank" rel="noopener">发布博客</a> · 代码含 <code>sunlight.py</code>、<code>fast/kernels.cu</code>、<code>eval_vs.py</code>、<code>infer.py</code></p>
+      </div>
+
+      <div class="card reveal">
+        <div class="d19-kicker">QUIET UPLOAD · OPEN VLM · 18:02–18:11 UTC+8</div>
+        <h3>FineRich 4B / 8B / 27B（蚂蚁 inclusionAI）</h3>
+        <p>面向富文本图像（文档、图表、表格、幻灯片、网页、信息图）的细粒度理解 VLM 家族：用 HTML 合成可溯源证据区域，再经“前缀引导区域到图像自蒸馏（OPSD）+ 多任务 GRPO”两阶段训练。仓库 12-17 预建、12-21 傍晚上传权重；没有发布公告或新闻稿。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>参数 / 结构</td><td><strong>FineRich-27B</strong>：27,356,728,560 参数，54.71GB BF16；初始化自 Qwen3.6-27B（64 层 48 线性 + 16 全注意力、hidden 5,120、24Q/4KV、262,144 ctx、27 层 ViT 1,152）；<strong>8B</strong>：8,767,123,696 参数，17.53GB（Qwen3-VL-8B 基座，36 层全注意力、hidden 4,096、32Q/8KV）；<strong>4B</strong>：4,437,815,808 参数，8.88GB（Qwen3-VL-4B，hidden 2,560、24 层 ViT）</td></tr>
+            <tr><td>任务 / 基准</td><td>5 类任务：Understanding、Grounding（<code>&lt;box&gt;x0,y0,x1,y1&lt;/box&gt;</code>，0–1000）、Recognition、Referring、Parsing（图→HTML）；FRBench：2,190 例 / 876 图 / 90 个图像×任务×粒度组合，平均证据区域占图 1.15%；自报 FRBench：27B 78.07、8B 71.71、4B 70.39（Gemini 3.6 72.75、Qwen3.8-27B 65.76、Qwen3.6-27B 61.42）；27B 在表格类仅 65.89，弱于 Gemini 3.6 与自家 4B</td></tr>
+            <tr><td>训练 / 数据</td><td>HTML 合成 2,500 例 → 人工复核 2,190（87.6%）作 FRBench；34K 训练集；OPSD（frozen teacher 看 crop、student 看全图；prefix K=4 top-1 检查；teacher top-100 分布；稀疏 token 选择 25%；λ=0.1）→ 多任务 GRPO（clip 0.8–1.2、KL β=0.01、64 prompts×8 responses）；veRL；4B/27B 1 epoch、8B 2 epochs、lr 1e-6</td></tr>
+            <tr><td>许可 / 获取</td><td>代码 GitHub Apache 2.0；论文 arXiv:2612.11339（CC BY 4.0）；FRBench 数据集 CC-BY-4.0；<strong>模型权重在 HF/ModelScope 均无 license 字段</strong>（默认保留所有权利，商用前需确认）；HF/ModelScope 公开，无 gated；论文与仓库 12-07/12-17 已公开</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">链接：<a href="https://huggingface.co/inclusionAI/finerich_27B" target="_blank" rel="noopener">HF 27B</a> · <a href="https://huggingface.co/inclusionAI/finerich_8B" target="_blank" rel="noopener">8B</a> · <a href="https://huggingface.co/inclusionAI/finerich_4B" target="_blank" rel="noopener">4B</a> · <a href="https://modelscope.cn/models/inclusionAI/finerich_27B" target="_blank" rel="noopener">ModelScope 27B</a> · <a href="https://arxiv.org/abs/2612.11339" target="_blank" rel="noopener">论文</a> · <a href="https://github.com/inclusionAI/FineRich" target="_blank" rel="noopener">GitHub</a> · <a href="https://huggingface.co/datasets/inclusionAI/finerich" target="_blank" rel="noopener">FRBench</a></p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <div class="d19-kicker">CLOSED · INVITE-ONLY · 21:56–21:58 UTC+8</div>
+        <h3>GPT-Ada（OpenAI Voyager 首模）</h3>
+        <p>OpenAI 新计划 Voyager 的第一款模型，名字来自 Ada Lovelace。它不是 ChatGPT/公开 API 的产品，而是给通过审核的企业与研究机构的“早期前沿能力”入口；公开材料包括 Voyager 博客、系统卡附录（加入 GPT-6.3 Astra 系统卡）、两篇物理预印本、游戏开发博客与可下载的 CRITTERZ 游戏 demo。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>披露 / 未披露</td><td>披露：输入文本/图像/音频 → 输出文本；推理模型（RL 训练思考）；支持 reasoning effort 与 Persistent mode（模拟时间预算）；安全评级 Cyber Critical、Bio/Chem High、AI Self-Improvement High。未披露：参数、层数、上下文长度、tokenizer、知识截止、训练数据规模、价格</td></tr>
+            <tr><td>入口</td><td>仅受邀企业/研究机构；可通过 <strong>Codex、OpenAI API、伙伴平台</strong>使用；部分合作由 OpenAI 研究人员代跑实验；需通过资格、地区与预览条款审核；<code>openai.com/form/voyager/</code> 登记意向；不在 ChatGPT</td></tr>
+            <tr><td>公开成果 / 数字</td><td>64 位 RISC-V 核模拟：max reasoning 下 90% 设计满足全部条件，平均估算吞吐 5.0× 参考核（GPT-6.3 Astra 2.1×、GPT-6.2 Astra 1.6×）；GDPx 芯片设计子项 37.1（Persistent）vs Claude Fable 5.2 15.6（Max）；GDPx 综合 33.6% vs Astra 29.3%；kernel 优化使 GPT-6.3 Astra 在 Codex 吞吐 +30%，SemiAnalysis 验证同流量硬件账单 $100M→$28M；jillclimb JS 引擎 2 天 / >375k 行 / ~98% 测试通过；ForecastBench 824 题 Brier 误差 −14.5%；Mazda 模拟风阻 −9.3%；机器人 50 任务、钢琴 59/59 音符 <20 分钟</td></tr>
+            <tr><td>安全证据</td><td>系统卡附录：SEC-Bench Pro 91.44%、ExploitBench V8 100%、Chrome renderer 95.0%；GPQA 96.97%、virology troubleshooting 61.68/65.65%；KernelGen 1P 95.19%、NanoGPT 省时 94.63%、PostTrainBench Lite 84.35%、MLE-Bench Revised 97.33（略低于 Astra 97.54）；prompt injection 99.87%/99.58% 抵抗；HealthBench Pro 68.3/69.3；仍有 EUREKA-Bench novelty 1.25/5、Sequitur lab automation 57.9（低于 Astra 74.5）等弱点</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">链接：<a href="https://openai.com/index/voyager/" target="_blank" rel="noopener">Voyager</a> · <a href="https://openai.com/form/voyager/" target="_blank" rel="noopener">意向表</a> · <a href="https://openai.com/index/gpt-ada-physics/" target="_blank" rel="noopener">物理预印本</a> · <a href="https://openai.com/index/next-generation-game-development/" target="_blank" rel="noopener">游戏开发</a> · <a href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener">系统卡附录</a></p>
+      </div>
+
+      <div class="card reveal" style="border-left:2px solid var(--yellow)">
+        <div class="d19-kicker">BOUNDARY · CLOSED API · 12-22 00:14 UTC+8</div>
+        <h3>SubQ Savant 1.5（Subquadratic）— 不计入 12-21 窗口</h3>
+        <p>4M 上下文闭源推理模型 1.4 的升级版（更强的 coding / 长程 agent 能力，价格与上下文不变）。官方页面日期是 12-21 美西，但 OpenRouter 列表与 HN 时间落在 12-22 UTC+8；本报告只作边界登记，正文放在“边界与闭源渠道”。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>规格 / 架构</td><td>4M token 上下文（4,194,304，输入+输出共享）；闭源 API，权重/维度/tokenizer 均未公开；官方称基于新版 Subquadratic Sparse Attention（SSA），内容相关稀疏选择，选择与注意力随序列线性增长；4M prefill 时每层注意力 FLOPs 比稠密 GQA 少 575×（128K 时 23×）</td></tr>
+            <tr><td>价格 / 入口</td><td>标价 $0.10 输入 / $0.01 缓存 / $0.50 输出 每 1M；7 天 5 折至 $0.05/$0.005/$0.25（至 12-27 23:59 PST）；订阅 $50/$100 月；console.subq.ai、api.subq.ai/v1（model <code>subq-savant-1.5</code>）、OpenRouter、OpenCode、Vercel、Baseten、Command Code、TrueFoundry、Hopscotch</td></tr>
+            <tr><td>评测（厂商引 AA）</td><td>AA Coding Agent Index 51.3（Haiku 5.5 29.6、GPT-6 Luna 25.9、Astra 55.3、Sonnet 5.5 56.3、Opus 5.5 58.2）；SWE-Atlas-QnA-AA 73.7%；Terminal-Bench 4.1 49.0%；FrontierCode 31.1%；AutomationBench-AA 76.1%；Terminal-Bench Science 32.9%；AA Intelligence Index 37；RULER@4M 90.8%（1.4 发布时 92.6%）</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">链接：<a href="https://subq.ai/subq-savant-1-5" target="_blank" rel="noopener">官方 1.5 页面</a> · <a href="https://console.subq.ai" target="_blank" rel="noopener">Console</a> · <a href="https://subq.ai/introducing-subq-savant" target="_blank" rel="noopener">1.4 发布页（SSA 细节）</a>。严格 UTC+8 日历：12-22，非 12-21 首发。</p>
+      </div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:14px">
+      <strong>与 12-20 的关键差别：</strong>12-20 是 0 个前沿/闭源新模型；12-21 出现了 1 个闭源前沿模型（邀请制 GPT-Ada）和 4 组开放权重（含 27B 研究 agent 与 4B 具身基座）。但“开放”仍以专用/后训练模型为主：没有新的从零预训练通用基座，三个大中型模型都建立在 Qwen3.5 家族之上。
+    </div>
+  </section>

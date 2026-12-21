@@ -1,0 +1,110 @@
+  <!-- ================= DEPLOY ================= -->
+  <section class="section" id="deploy">
+    <div class="section-head reveal">
+      <div class="section-num">13 / DEPLOY &amp; SELECTION</div>
+      <div>
+        <div class="eyebrow">generic memory calculator · formats · access · selection by goal</div>
+        <h2>通用部署与选型：先把权重、KV/状态、缓冲拆开算，再谈能不能跑</h2>
+        <p class="sub">本节只给通用硬件档位与由公开文件大小/config 推导的估算，不针对任何具体设备或运行环境。所有数字为近似值：实际占用还取决于视觉 token、批大小、KV 精度、框架实现与显存碎片。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ⑩ · 部署内存/显存估算器（12-21 模型）</h4>
+          <p class="lab-sub">选择模型、上下文与精度档位：权重按官方 BF16/FP32 文件大小换算 GiB；KV 按 config 的层数/KV heads/head_dim 估算；线性状态按常数估算；缓冲为通用余量（0.5–2GiB）。闭源模型仅展示入口/价格，不提供自托管估算。</p>
+        </div>
+      </div>
+      <div id="deployLab" class="kv-grid mem21">
+        <div class="d19-controls">
+          <div class="grid2">
+            <label>模型 / 档位
+              <select id="deployModel">
+                <option value="sage-262-fp8">Sage-A1.5-27B · BF16 + FP8 KV @ 262K</option>
+                <option value="sage-262-bf16">Sage-A1.5-27B · BF16 + BF16 KV @ 262K</option>
+                <option value="sage-524-fp8">Sage-A1.5-27B · BF16 + FP8 KV @ 524K (YaRN)</option>
+                <option value="sage-524-bf16">Sage-A1.5-27B · BF16 + BF16 KV @ 524K (YaRN)</option>
+                <option value="zdt-8k">ZDTaichu5.1-4B · BF16 @ 8K ctx</option>
+                <option value="zdt-32k">ZDTaichu5.1-4B · BF16 @ 32K ctx</option>
+                <option value="zdt-256k">ZDTaichu5.1-4B · BF16 @ 256K ctx</option>
+                <option value="sun-fp32">Sunlight · FP32 权重（4K ctx）</option>
+                <option value="fine27-8k">FineRich-27B · BF16 @ 8K ctx</option>
+                <option value="fine27-32k">FineRich-27B · BF16 @ 32K ctx</option>
+                <option value="fine27-262k">FineRich-27B · BF16 @ 262K ctx</option>
+                <option value="fine8-8k">FineRich-8B · BF16 @ 8K ctx</option>
+                <option value="fine8-32k">FineRich-8B · BF16 @ 32K ctx</option>
+                <option value="fine8-262k">FineRich-8B · BF16 @ 262K ctx</option>
+                <option value="fine4-8k">FineRich-4B · BF16 @ 8K ctx</option>
+                <option value="fine4-32k">FineRich-4B · BF16 @ 32K ctx</option>
+                <option value="gptada">GPT-Ada · 闭源邀请制（无公开权重）</option>
+                <option value="subq">SubQ Savant 1.5 · 闭源 API（4M ctx）</option>
+              </select>
+            </label>
+            <label><div class="row"><span>上下文长度（按档位预设）</span><span class="val" id="depCtxOut">262,144</span></div><input type="range" id="depCtx" min="0" max="1" step="1" value="0" disabled></label>
+          </div>
+          <div class="mini-note">KV 估算：Sage/FineRich-27B 为 16 层全注意力 × 2 × 4 KV × 256 head_dim；ZDTaichu 为 8 层 × 2 × 4 KV × 256；FineRich-8B/4B 为 36 层全注意力 × 8 KV。线性状态：Sage ≈0.14GiB、ZDTaichu ≈0.05GiB。缓冲：0.5–2GiB。均不含视觉 token/激活/碎片。</div>
+          <div class="lab-stats">
+            <div><span>权重</span><b id="depWeights">51.75 GiB</b></div>
+            <div><span>KV / 状态</span><b id="depKV">8.00 GiB</b></div>
+            <div><span>缓冲（估）</span><b id="depExtra">2.00 GiB</b></div>
+            <div><span>合计（估算）</span><b id="depTotal">61.89 GiB</b></div>
+          </div>
+        </div>
+        <div class="lab-side">
+          <div class="mem-total">
+            <div class="k">GENERIC TIER · 通用档位建议</div>
+            <div class="v" id="depTier">80GB 级（余量约 18GiB）</div>
+            <div class="s" id="depNote">Sage-A1.5-27B BF16 权重 51.75GiB + 262K FP8 KV 8GiB + 线性状态约 0.14GiB + 缓冲 2GiB。80GB 级可放，但视觉 token/激活与长输出会吃掉余量；524K 或 BF16 KV 需要更大显存或多卡。</div>
+          </div>
+          <div class="mem-result" id="depBars">
+            <div class="mem-line"><span>权重</span><div class="bar w"><i id="depBarW" style="width:83%"></i></div><span class="v" id="depValW">51.75 GiB</span></div>
+            <div class="mem-line"><span>KV / 状态</span><div class="bar k"><i id="depBarK" style="width:13%"></i></div><span class="v" id="depValK">8.00 GiB</span></div>
+            <div class="mem-line"><span>缓冲</span><div class="bar b"><i id="depBarB" style="width:3%"></i></div><span class="v" id="depValB">2.00 GiB</span></div>
+          </div>
+          <div class="mini-note" id="depExtraNote">运行时建议：SGLang + FP8 KV + EAGLE 3 步投机（262K），或 vLLM + MTP 3 tokens；512K 需 YaRN factor 2.0 覆盖配置。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>通用硬件档位速查（不针对任何具体设备）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table runtime-table" style="min-width:640px">
+          <thead><tr><th>档位</th><th>可跑选项</th><th>典型限制</th></tr></thead>
+          <tbody>
+            <tr><td>4–8GB 级</td><td>Sunlight FP32（2.64GiB + 0.5GiB 缓冲）；Petrel4-340M；Kaze-T1-10M GGUF</td><td>自定义代码/无安全对齐；Sunlight 不是助手；Kaze 需自定义 runtime</td></tr>
+            <tr><td>12–16GB 级</td><td>ZDTaichu5.1-4B 短上下文/中等图像（约 12.3GiB）；FineRich-4B @8K（约 10GiB）；FineRich-4B @32K（约 12.1GiB）</td><td>ZDTaichu 长上下文/高分辨率视觉 token 会上升；FineRich 无官方量化</td></tr>
+            <tr><td>24GB 级</td><td>ZDTaichu5.1-4B @32K–256K（约 13–20GiB）；FineRich-8B @8K（约 19GiB）；FineRich-8B @32K（约 22.3GiB）</td><td>FineRich-8B @262K 需 36GiB KV，24GB 不够；ZDTaichu 满 256K 需要 20GiB+ 实际余量</td></tr>
+            <tr><td>48GB 级</td><td>FineRich-4B 满 262K（约 32GiB）；社区未来量化版</td><td>27B BF16 权重本身 51–52GiB，48GB 放不下</td></tr>
+            <tr><td>80GB 级</td><td>Sage-A1.5-27B 262K FP8 KV（约 62GiB）；Sage 512K FP8 KV（约 70GiB）；FineRich-27B 8K–262K（约 53–69GiB）；FineRich-8B 262K（约 54GiB）</td><td>视觉/激活/长输出会占用余量；512K 与 BF16 KV 更建议多卡</td></tr>
+            <tr><td>多卡 / 大内存</td><td>Sage 512K BF16 KV（约 86GiB）；FineRich-27B 262K（约 69GiB）+ 长输出；全参数 SFT/RL</td><td>训练 ZDTaichu RL 需 Ray+Megatron 集群；Sage TP 需框架支持</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal">
+        <h4>按目标给选择（12-21 快照）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>目标</th><th>首选 / 可试</th><th>理由与前置条件</th><th>不要选 / 注意</th></tr></thead>
+          <tbody>
+            <tr><td>闭门前沿能力（芯片/kernel/长程 agent），预算充足且能通过审核</td><td><strong>GPT-Ada（Voyager 邀请制）</strong></td><td>官方 GDPx 综合 33.6%、SemiAnalysis 验证 kernel 成本估算；需企业资格/地区/预览条款</td><td>不在 ChatGPT、无公开价；参数/上下文/权重不公开；Cyber Critical；不要把 37.1 当归一化总分</td></tr>
+            <tr><td>自建科研/长程研究 agent</td><td><strong>Sage-A1.5-27B</strong></td><td>Apache 2.0、稠密 27B、262K→524K、SGLang/vLLM 完整命令、并行子代理与 Verification Mode</td><td>80GB 档起步；无独立评测；旧 35B MoE 在 GAIA 等更高；子代理需自己实现工具循环</td></tr>
+            <tr><td>具身/机器人 VLA+代码策略研究</td><td><strong>ZDTaichu5.1-4B</strong></td><td>4B 级、BF16 11.33GB、256K、完整 SFT/RL/harness/数据；Code-as-Policy + 失败恢复</td><td>专家权重未开源、真机脚本 coming soon；空间推理与非 VLA 直接控制弱；需机器人/仿真环境</td></tr>
+            <tr><td>富文本图像/文档/表格 OCR 与定位</td><td><strong>FineRich-27B</strong>（80GB 档）或 4B/8B（12–24GB 档）</td><td>FRBench 自报强（27B 78.07）、Grounding 60.25、坐标 0–1000；代码/论文/数据公开</td><td>表格类仍弱（27B 65.89）；权重无 license；作者自建基准；8B/4B 长上下文 KV 成本高</td></tr>
+            <tr><td>小模型架构/稀疏记忆研究</td><td><strong>Sunlight</strong>（2.83GB fp32）</td><td>代码与 kernel 全开、参数拆分透明、单卡可复现；n-gram 表 + MoE 组合有教学/研究价值</td><td>当前检查点未测、低于 GPT-2 small、不是助手；无 transformers/vLLM 支持</td></tr>
+            <tr><td>4M 超长上下文闭源 API（成本敏感）</td><td><strong>SubQ Savant 1.5</strong>（12-22 UTC+8 边界）</td><td>$0.10/$0.50 per 1M（7 天 5 折 $0.05/$0.25）、4M ctx、AA Coding 51.3；OpenRouter/Console 可立即用</td><td>闭源、维度/tokenizer 不公开；RULER@4M 略低于 1.4；第三方称开放检索在 RULER 上更强</td></tr>
+            <tr><td>今天就要用的闭源强模型</td><td>GPT-6.3 Astra（$8/$40）· Gemini Helium（$1.50/$7.50）· Claude Opus 5.5/Fable 5.2</td><td>成熟公开入口（ChatGPT/Codex/API、AI Studio/Gemini API、claude.ai/API）</td><td>都不是 12-21 新模型；注意地区限制、价格与各自安全政策/争议</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:14px">
+      <strong>部署前的三个硬检查：</strong>① 许可——FineRich 权重无 license、ZDTaichu 权重受上游 Qwen3.5 + C-RADIOv4-H 条款约束、数据集 CC-BY-NC-4.0；② 格式——今天四组开放权重都没有官方 GGUF/AWQ/FP8 权重，别按“llama.cpp 即开即用”做计划；③ 缓存——4B/8B 全注意力模型的每 token KV 可能高于 27B 混合模型，长上下文选型要先算 KV 再选模型。
+    </div>
+  </section>

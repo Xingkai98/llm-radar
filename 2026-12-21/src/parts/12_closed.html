@@ -1,0 +1,83 @@
+  <!-- ================= CLOSED MODELS & CHANNELS ================= -->
+  <section class="section" id="closed">
+    <div class="section-head reveal">
+      <div class="section-num">12 / CLOSED MODELS &amp; CHANNELS</div>
+      <div>
+        <div class="eyebrow">GPT-Ada invite-only · SubQ Savant 1.5 boundary · existing closed flagship entry points</div>
+        <h2>闭源模型在哪里体验：GPT-Ada 要申请，SubQ 1.5 可直接付费 API</h2>
+        <p class="sub">12-21 严格窗口内唯一的新闭源模型是 GPT-Ada，且它<strong>没有公开体验入口</strong>：只能通过企业/研究机构的 Voyager 申请，或等待未来能力下放到公开模型。边界条目 SubQ Savant 1.5 则是公开可付费的闭源 API。本节给出两者的精确渠道、价格/限制，并列出当天可直接使用的既有闭源旗舰入口（不计入 12-21 发布）。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>GPT-Ada（OpenAI Voyager）· 邀请制</h3>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <tbody>
+            <tr><td>公开入口</td><td><strong>无</strong>。不在 ChatGPT / 公共 API / 应用商店；官方明确它是通过 Voyager 面向少数企业/研究机构的有限邀请制预览</td></tr>
+            <tr><td>申请渠道</td><td><a href="https://openai.com/form/voyager/" target="_blank" rel="noopener">openai.com/form/voyager/</a>（官方意向表）；需通过资格审核、地区要求与额外预览条款；官方未公布审批周期、名额或价格</td></tr>
+            <tr><td>获邀后使用</td><td>通过 <strong>Codex、OpenAI API、伙伴平台</strong>调用；或由 OpenAI 研究人员用仍在开发的模型替伙伴跑实验；合作方式按项目定制。合作/测试方：AMD、Epic Games、Shopify、Higgsfield AI、Diode Computers（Bloomberg 另提 Mazda、Datadog）</td></tr>
+            <tr><td>价格</td><td>未公布。Bloomberg 引 Brockman：“It certainly is not our cheapest model to serve.” 可能按使用量收费、收入分成或里程碑赏金；Axios 报道九位数级别谈判与“coercive”反馈，均非官方价目</td></tr>
+            <tr><td>公众可看/可玩</td><td>① <a href="https://openai.com/index/next-generation-game-development/" target="_blank" rel="noopener">CRITTERZ Island 游戏 demo</a>（Mac/Windows，约 1.8GB，研究预览，页面内下载链接）；② <a href="https://openai.com/index/gpt-ada-physics/" target="_blank" rel="noopener">两篇物理预印本</a>；③ <a href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener">系统卡附录</a>；④ Voyager 页面的视频与案例</td></tr>
+            <tr><td>限制</td><td>安全评级 Cyber Critical / Bio-Chem High / AI Self-Improvement High；企业预览需遵守比通用政策更严格的条款；不可用于个人医疗/法律等高风险决策；未披露数据保留/日志政策细节</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">如果你只是想“体验一下 GPT-Ada 类能力”：公开可选的最接近模型仍是 GPT-6.3 Astra（ChatGPT 付费/Codex/API；见下表），但 GPT-Ada 在芯片/kernel/长程 agent 的官方案例不代表 Astra 具备同等能力。</p>
+      </div>
+
+      <div class="card reveal" style="border-left:2px solid var(--yellow)">
+        <h3>SubQ Savant 1.5 · 闭源 API（12-22 UTC+8 边界）</h3>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <tbody>
+            <tr><td>官方入口</td><td><a href="https://console.subq.ai" target="_blank" rel="noopener">console.subq.ai</a> 注册/取 key；API base <code>https://api.subq.ai/v1</code>，模型 <code>subq-savant-1.5</code>（兼容 OpenAI Responses / Chat Completions 客户端）；文档 <a href="https://docs.subq.ai" target="_blank" rel="noopener">docs.subq.ai</a></td></tr>
+            <tr><td>第三方网关</td><td>OpenRouter（created 12-21T16:14Z = 12-22 00:14 UTC+8）、OpenCode、Vercel、Baseten、Command Code、TrueFoundry、Hopscotch</td></tr>
+            <tr><td>按量价格</td><td>输入 <strong>$0.10</strong> / 缓存输入 <strong>$0.01</strong> / 输出 <strong>$0.50</strong> 每 1M token；发布后 7 天 5 折（至 12-27 23:59 PST）：$0.05 / $0.005 / $0.25。官方称长上下文不额外加价（对比 Haiku 5.5 >100K 2×、GPT-6 Luna >272K 5× 等）</td></tr>
+            <tr><td>订阅 / 限额</td><td>Explorer $50/月、Adventurer $100/月（无 5 小时上限，团队共享，可用于 Savant 与 Snap）；按量 Start 档 250 请求/5M 输入/500K 输出 每分钟；累计买 $100 翻倍（Build）、$500 再翻倍（Scale）、Enterprise 定制</td></tr>
+            <tr><td>上下文 / 能力</td><td>4,194,304 token 总上下文（输入+输出共享；第三方引 VS Code 配置为 3.872M 输入 + 128K 输出）；官方称 4M 上下文 + 更强 coding / tool calling / 长程任务，SWE-Atlas-QnA-AA 73.7%、AA Coding Agent Index 51.3、AA Intelligence Index 37；权重/模型维度/tokenizer 不公开</td></tr>
+            <tr><td>限制</td><td>闭源、不可自部署；reasoning 以编码串返回（第三方检查称 <code>rt1.0.</code> 开头，非可读文本）；官方称用户 19 天 100 万亿 token、68% prompt &gt;300K；第三方对 1.4 的“远超常规”叙事有保留，1.5 的 AA 跑分相对更扎实</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">时间边界：官方发布页 Date “December 21, 2026”（美西）；OpenRouter/HN 的 CST 时间落在 12-22 00:14 / 03:02，严格 12-21 UTC+8 窗口外，本报告不把它计入 12-21 首发。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>当天可直接使用的既有闭源旗舰 / 产品入口（不计入 12-21 发布）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th style="width:150px">模型 / 产品</th><th>体验渠道</th><th>价格 / 额度</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>OpenAI GPT-6.3 Astra</strong><br>12-11 美西 · 闭源旗舰</td>
+            <td>ChatGPT 付费档（Plus/Pro/Business/Enterprise/Ultra）· Codex · OpenAI API（<code>gpt-6.3-astra</code>）· OpenRouter · 部分云平台</td>
+            <td>$8 / $40 每 1M 输入/输出；缓存输入 $0.40；输入 &gt;272K 时 $16 / $60</td>
+            <td>~1.05–1.1M 上下文、128K 输出；Persistent 24h 模式；AA 61.46；系统卡 Cyber Critical、Bio High；当前公开最强 OpenAI 模型</td>
+          </tr>
+          <tr>
+            <td><strong>Google Gemini Helium</strong><br>12-18 美西 · 闭源</td>
+            <td>Google AI Studio（免费+付费）· Gemini API（<code>gemini-helium</code>）· Vertex AI · Gemini App（Pro/Ultra；免费层自动选模）· Google Antigravity · Search AI Mode · Workspace 部分功能 · GitHub Copilot · OpenRouter</td>
+            <td>$1.50 / $7.50 每 1M；缓存读 $0.075；Batch $0.75/$3.75；Priority $2.70/$13.50</td>
+            <td>1,048,576 ctx；五档思考 minimal/low/medium/high/xhigh；AA 54.76；无 Live API；12-21 的“Alphabet 股价上涨”是报道回声，非新模型</td>
+          </tr>
+          <tr>
+            <td><strong>Anthropic Claude Opus 5.5 / Fable 5.2</strong><br>既有闭源</td>
+            <td>claude.ai 与桌面/移动 App · Claude API · Amazon Bedrock / Google Vertex 等云伙伴（以 Anthropic 官方可用性为准）</td>
+            <td>以 Anthropic 定价页为准</td>
+            <td>受 12-18 预训练限制政策影响：下一代 Opus 起将拒绝 LLM 预训练研究协助（应用自动回退旧模型、API opt-in）；12-21 宪法 v2 为政策更新，不是新模型</td>
+          </tr>
+          <tr>
+            <td><strong>OpenAI GPT-Live-1.2 / Quip</strong><br>12-18 美西 · 实时语音/视频</td>
+            <td>ChatGPT 付费语音（iOS/Android 可开 live video + 屏幕共享）· API <code>gpt-live-1.2</code>（WebRTC）· Microsoft Foundry</td>
+            <td>活跃音频 $0.05/min；带视频 $0.07/min；待机 $0.02/min</td>
+            <td>全双工音视频前端 + 后端委派；Free/Go 用 Quip（仅音频，无 API）；AA S2S 88</td>
+          </tr>
+        </tbody>
+      </table>
+</div>
+      <p class="mini-note">价格与可用性随地区/套餐/时间变化，以官方页面为准；Claude、ChatGPT、Gemini 在部分地区的可用性受地区限制。表中均为 12-21 之前已发布的闭源模型/产品，列在这里是为了满足“今天想体验闭源能力去哪”的需求，不计入 12-21 首发数。</p>
+    </div>
+  </section>

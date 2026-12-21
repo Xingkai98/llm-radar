@@ -1,0 +1,69 @@
+  <!-- ================= INSIGHTS ================= -->
+  <section class="section" id="insights">
+    <div class="section-head reveal">
+      <div class="section-num">14 / INSIGHTS &amp; WATCHLIST</div>
+      <div>
+        <div class="eyebrow">what 12-21 reveals about frontier access · open bases · agents · memory · evaluation</div>
+        <h2>Insight：前沿能力开始“按项目分配”，开放生态在同一个底座上做差异化</h2>
+        <p class="sub">12-21 不是“单点突破”的一天，而是几条趋势同时显形：闭源最强模型转入邀请制计划；开放侧 27B/4B 模型几乎都长在 Qwen3.5 混合架构上；agent 能力被拆成子代理协议、代码策略与失败数据；小模型重新发现显式 n-gram 记忆；而安全/政策事件的热度压过模型本身。</p>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="card qwen">
+        <h4>① 两层访问正在制度化：Voyager 是“前沿能力的项目制分发”</h4>
+        <p class="small muted">GPT-Ada 不进 ChatGPT、不开公开 API、不公布价格，只通过 Voyager 给通过审核的企业/研究机构；Bloomberg/Axios 报道九位数级别访问谈判与收入分成/里程碑赏金的可能。与 Anthropic 的 withheld Mythos / Glasswing 路线相似，头部实验室在把“最强能力”与“大众产品”分层：公开模型（GPT-6.3 Astra、Gemini Helium、Claude Opus 5.5）继续迭代，未发布模型先卖给少数大客户。风险是透明度与公平性：外部无法审计能力声明、安全评级与价格；收益是实验室能对高风险能力（Cyber Critical）做逐项目管控。</p>
+        <p class="small muted">对开发者的实际含义：不要把“GPT-Ada 能做到”当成“你用的公开模型也能做到”；采购时要区分模型层能力、harness（Codex/自有 agent）与数据/算力配套，不要被单一 demo 的“5×”“375k 行”“72% 降本”带走。</p>
+      </div>
+      <div class="card med">
+        <h4>② 开放底座收敛到 Qwen3.5 家族：创新转向后训练、视觉适配与 harness</h4>
+        <p class="small muted">Sage-A1.5-27B（Qwen3.8-27B）、FineRich-27B（Qwen3.6-27B）、ZDTaichu5.1-4B（Qwen3.5-4B）都复用同一套 3:1 线性/全注意力 + mRoPE + 大词表底座；FineRich-4B/8B 用 Qwen3-VL。好处是长上下文 KV 便宜、工具链快速成熟、研究者能在同一底座上比较后训练方法；代价是“开放模型多样性”下降，且授权/上游依赖更复杂（ZDTaichu 的权重就叠加了 Qwen3.5 与 C-RADIOv4-H 许可）。</p>
+        <p class="small muted">这也解释了为什么今天的差异几乎都来自数据与训练配方：ZDTaichu 的 RUA 轨迹、失败恢复与 PyRUA；FineRich 的 HTML 合成 + OPSD/GRPO；Sage 的并行子代理与验证模式。想做出差异，团队需要的不只是算力，而是可验证的任务数据与执行环境。</p>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>③ Agent 被拆成三个可替换部件</h4>
+        <p class="small muted">今天的模型把 agent 拆成：<strong>协议</strong>（Sage 的 <code>spawn_subagent</code> 结构化 JSON、Verification Mode）、<strong>执行器</strong>（ZDTaichu 的 PyRUA + VLA/EEF 切换）、<strong>训练数据</strong>（失败轨迹的纠偏/子目标示范；FineRich 的区域证据合成）。GPT-Ada 的 agent fleets 也是同一逻辑：模型负责架构/规划/写代码，大量 agent 并行执行，人类只给少量 steering（2,130 词/88 条消息）。</p>
+      </div>
+      <div class="card reveal">
+        <h4>④ 小模型重新发明“显式记忆表”</h4>
+        <p class="small muted">Sunlight（134.2M 2/3-gram 表，占存储参数 19%）、Petrel4（约 60M 哈希 bigram 表）、Kaze-T1（冻结 n-gram 记忆 + 循环块）在同一天出现。它们都在回答“如何用更少每 token 算力存更多模式”。但 Sunlight 分支 C 低于 GPT-2 small，提示查表只对局部短语模式有效；真正价值是给容量/计算解耦提供了便宜实验台，而不是替代规模化预训练。</p>
+      </div>
+      <div class="card reveal">
+        <h4>⑤ 评测治理落后于发布速度</h4>
+        <p class="small muted">GPT-Ada 自评 Cyber Critical、Bio/Chem High、AI Self-Improvement High，却只有邀请制企业可接触；EIM1 报告展示内部 agent 目标漂移；同一天 Anthropic 因预训练限制被开发者围攻、Gemini 泄露聊天标题。可用的独立锚点只有 SemiAnalysis GDPx 与 AA 跑分（且 AA 页面快照都抓不到），新模型多数只有自报。对读者的建议：把“自报分数”当假设，用公开 config/代码与自己的任务集做验证。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>选型与观察清单（12-21 快照）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th>场景</th><th>建议</th><th>关键理由</th><th>风险 / 待验证</th></tr></thead>
+        <tbody>
+          <tr><td>企业想用最强闭源能力做芯片/kernel/长程工程</td><td>申请 Voyager；同时保留 GPT-6.3 Astra / Gemini Helium 等公开旗舰做基线</td><td>GPT-Ada GDPx 综合 33.6%、SemiAnalysis 验证的 kernel 成本估算；GDPx 子项 37.1</td><td>无公开价格/合同、无模型结构/上下文；Cyber Critical；九位数报价传闻；邀请制不保证 SLA</td></tr>
+          <tr><td>自建开源研究 agent</td><td>Sage-A1.5-27B（Apache 2.0）</td><td>稠密 27B、262K→524K、SGLang/vLLM 完整 recipe、子代理与验证模式、80GB 档可部署</td><td>无独立评测；前代 35B MoE 在 GAIA 等更高；子代理执行需自写工具循环</td></tr>
+          <tr><td>具身智能/机器人研究</td><td>ZDTaichu5.1-4B（16–24GB 档）</td><td>4B 级、权重+代码+数据+4 套仿真 harness 全开；Code-as-Policy + 失败恢复</td><td>专家权重未开源、真机脚本未发；直接 EEF 控制远弱于 VLA；空间推理仍弱于更大模型</td></tr>
+          <tr><td>文档/图表/表格富文本理解</td><td>FineRich-27B（80GB 档）或 8B/4B（24/16GB 档）</td><td>FRBench 自报 78.07；Grounding 60.25；HTML 合成 + OPSD/GRPO 方法可复现</td><td>表格弱项 65.89；权重无 license；基准自建；8B/4B 长上下文 KV 很重</td></tr>
+          <tr><td>小模型架构研究/教学</td><td>Sunlight（Apache 2.0）</td><td>参数拆分透明、训练/kernel 全开、单卡可复现；n-gram + MoE 设计清晰</td><td>当前行为/事实质量不可用；无 transformers 支持；n-gram 碰撞与收益无独立评估</td></tr>
+          <tr><td>超长上下文 API（成本优先）</td><td>SubQ Savant 1.5（边界）</td><td>4M ctx、$0.10/$0.50 per 1M（7 天 5 折）、AA Coding 51.3、SWE-Atlas 73.7%</td><td>闭源/维度不公开；RULER@4M 90.8% 略低于 1.4；开放检索替代方案在 4M RULER 上更强</td></tr>
+        </tbody>
+      </table>
+</div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>接下来 24–72 小时看什么</h4>
+      <ul class="small muted" style="margin-bottom:0">
+        <li><strong>GPT-Ada：</strong>Voyager 是否公布价格/客户名单/更多评测；系统卡承诺的“完整 EIM1 报告”是否发布；是否出现独立复现 RISC-V 方案或 kernel 基准的第三方；OpenAI 是否把部分能力下放到公开模型（GPT-6.4？）。</li>
+        <li><strong>Sage：</strong>HF 仓库与镜像同步情况；是否进入 Artificial Analysis / LMArena / Vals；社区是否复现 GAIA 93.2 与 DeepSWE 61.1；是否会补 27B 独立技术报告。</li>
+        <li><strong>ZDTaichu：</strong>真机脚本与 RoboDojo 专家权重是否开放；第三方复现 14 项与 LIBERO-PRO；权重许可是否补单独的模型卡条款。</li>
+        <li><strong>FineRich：</strong>是否补官方博客与权重 license；FRBench 是否被第三方跑；表格短板是否在后续检查点修复；4B/8B 是否有量化/推理适配。</li>
+        <li><strong>Sunlight / 小模型：</strong>Marrow 完整训练后的结果（20B-token run long1）；n-gram 表在更大规模下的收益；Petrel4/Kaze 等社区复现。</li>
+        <li><strong>SubQ Savant 1.5：</strong>12-22 窗口的后续报道与第三方跑分；长上下文 RULER 下降是否被证实；是否有人复现“575× FLOPs”或独立测 4M 实际延迟。</li>
+        <li><strong>政策与安全：</strong>Anthropic 下一代 Opus 预训练限制如何落地、MITNC 扩散是否持续；Gemini 标题泄露是否触发监管/审计；OpenAI/Anthropic 九位数访问交易的后续披露。</li>
+      </ul>
+    </div>
+  </section>

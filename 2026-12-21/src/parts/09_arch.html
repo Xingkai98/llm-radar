@@ -1,0 +1,111 @@
+  <!-- ================= ARCHITECTURE COMPARISON ================= -->
+  <section class="section" id="arch">
+    <div class="section-head reveal">
+      <div class="section-num">09 / ARCHITECTURE</div>
+      <div>
+        <div class="eyebrow">shared Qwen3.5 hybrid lineage · n-gram memory · closed black box · KV math</div>
+        <h2>把 12-21 的模型放在同一张结构表里：同一底座，不同“外挂”</h2>
+        <p class="sub">今天最鲜明的结构事实是收敛：Sage-A1.5-27B、ZDTaichu5.1-4B、FineRich-27B 都建立在 Qwen3.5 家族（3 层线性注意力 + 1 层全注意力、mRoPE、大词表）之上；FineRich-4B/8B 是 Qwen3-VL 全注意力；Sunlight 是独立小架构；GPT-Ada 与 SubQ Savant 1.5 则不披露结构细节。下表把公开 config/源码能确认的部分放在一起，并标注推导估算。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h4>结构对照（数字来自各模型卡 / config.json / 论文；KV 与状态为推导估算）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table model-compare">
+        <thead><tr><th>模型（日期）</th><th>参数 / 基座</th><th>层型与混合</th><th>位置 / 输出</th><th>视觉 / 多模态</th><th>上下文 / 缓存</th><th>关键取舍</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Sage-A1.5-27B</strong><br>12-21 · Apache 2.0</td>
+            <td>稠密 27.78B（含视觉/MTP）<br>Qwen3.8-27B + Sage-A1.5</td>
+            <td>64L = 48 线性注意力（Gated DeltaNet 式）+ 16 全注意力（3:1）；hidden 5,120、inter 17,408、24Q/4KV、head_dim 256、swish 门；MTP 1</td>
+            <td>partial RoPE 0.25 + 交错 mRoPE [11,11,10]，θ=1e7；vocab 248,320，untied；文本输出</td>
+            <td>27 层 ViT 1,152，patch 16，merge 2，temporal 2 → 5,120</td>
+            <td>262,144 原生；YaRN×2 → 524,288；KV 64KiB/tok BF16（32KiB FP8）；线性状态约 144MiB 常数</td>
+            <td>27B 稠密在 80GB 档可部署；长上下文 KV 只有纯 64 层全注意力的 1/4；无独立评测</td>
+          </tr>
+          <tr>
+            <td><strong>ZDTaichu5.1-4B</strong><br>12-21 · 代码 Apache 2.0</td>
+            <td>5.65B 存储（4B 级）<br>Qwen3.5-4B + C-RADIOv4-H</td>
+            <td>32L = 24 线性 + 8 全注意力（3:1）；hidden 2,560、inter 9,216、16Q/4KV、head_dim 256；视觉 27 层 ViT 654M；投影 157M</td>
+            <td>partial RoPE 0.25 + mRoPE [11,11,10]；vocab 248,320；像素 shuffle 后注入 &lt;image_pad&gt;；输出文本/代码</td>
+            <td>C-RADIOv4-H 动态分辨率（1,024–13,312 patch），pixel shuffle 0.5，两帧视频（fps 2，maxlen 128）</td>
+            <td>262,144；KV 32KiB/tok BF16（8 层全注意力）；线性状态约 48MiB 常数；图像 token 计入上下文</td>
+            <td>4B 级可做 VQA/机器人控制；直接 EEF 比 VLA 工具调用难很多；权重受上游多许可约束</td>
+          </tr>
+          <tr>
+            <td><strong>FineRich-27B</strong><br>12-21 上传 · 权重无 license</td>
+            <td>27.36B<br>Qwen3.6-27B 初始化</td>
+            <td>同 Qwen3.5 家族：64L = 48 线性 + 16 全注意力；hidden 5,120、24Q/4KV、inter 17,408；视觉 27 层 1,152</td>
+            <td>同 Qwen3.5 系列 mRoPE/partial RoPE；vocab 248,320；文本输出（HTML/坐标/转录）</td>
+            <td>同族 27 层 ViT 1,152，patch 16，merge 2，temporal 2 → 5,120</td>
+            <td>262,144；KV 64KiB/tok BF16（16 层全注意力）；8K KV 0.5GiB、262K KV 16GiB</td>
+            <td>靠 HTML 合成数据 + OPSD/GRPO 后训练到 FRBench 78.07；表格类仅 65.89；权重许可缺失</td>
+          </tr>
+          <tr>
+            <td><strong>FineRich-8B / 4B</strong><br>12-21 上传</td>
+            <td>8.77B / 4.44B<br>Qwen3-VL-8B / 4B</td>
+            <td>36 层<strong>全注意力</strong>；8B hidden 4,096、32Q/8KV、inter 12,288，ViT 27L 1,152；4B hidden 2,560、32Q/8KV、inter 9,728，ViT 24L 1,024</td>
+            <td>vocab 151,936；mRoPE 系列；<code>enable_thinking=False</code>；文本输出</td>
+            <td>图像输入，merge 2；无混合线性层</td>
+            <td>262,144；8B KV 144KiB/tok → 8K 1.1GiB / 262K 36GiB；4B KV 90KiB/tok → 8K 0.7GiB / 262K 23GiB</td>
+            <td>小模型便宜但长上下文 KV 反而很贵；无官方量化；基座文档与训练协议不同</td>
+          </tr>
+          <tr>
+            <td><strong>Sunlight</strong><br>12-21 · Apache 2.0</td>
+            <td>707.9M 存储 / 76.9M 激活<br>从零（Profundal Labs）</td>
+            <td>12L × 640；每 4 层 3 局部滑窗 2,048 + 1 全局（NoPE）；GQA 6Q/2KV、head_dim 128、QK-norm；L0 稠密，L1–11 MoE 96 选 8 + 1 共享；n-gram 表注入 L1/L6</td>
+            <td>局部层 RoPE；全局层 NoPE；vocab 32,768；两级输出头（256 组）</td>
+            <td>纯文本</td>
+            <td>4,096；12 层注意力全有 KV（局部+全局），GQA 2 KV；fp32 权重 2.83GB</td>
+            <td>用 134.2M 哈希查表 + 稀疏专家换容量；当前检查点未测且低于 GPT-2 small；研究价值 &gt; 实用价值</td>
+          </tr>
+          <tr>
+            <td><strong>GPT-Ada</strong><br>12-21 · 闭源邀请制</td>
+            <td>未披露<br>OpenAI 推理模型</td>
+            <td>未披露；系统卡仅称 reasoning 模型通过 RL 训练思考，支持多档 reasoning effort 与 Persistent mode（模拟时间预算）；参考 GPT-6.3 Astra 系统卡</td>
+            <td>未披露；输入文本/图像/音频 → 文本输出</td>
+            <td>支持图像与音频输入；具体编码器/分辨率未披露</td>
+            <td>上下文长度未披露；无公开 KV/价格</td>
+            <td>能力靠案例与 GDPx 榜；安全评级 Cyber Critical；不可自部署、不可独立审计结构</td>
+          </tr>
+          <tr>
+            <td><strong>SubQ Savant 1.5</strong><br>12-22 UTC+8 边界 · 闭源 API</td>
+            <td>未披露<br>Subquadratic SSA</td>
+            <td>未披露；官方称内容相关稀疏注意力 SSA，选择与注意力随序列线性，4M prefill 时每层注意力 FLOPs 比稠密 GQA 少 575×（128K 时 23×）；原生可训练</td>
+            <td>未披露；4M 上下文；reasoning 以编码串 <code>rt1.0.</code> 返回（第三方检查）</td>
+            <td>官方 1.5 页面未声明多模态；API 文本为主</td>
+            <td>4,194,304 总上下文（共享输入/输出）；维度/tokenizer 不公开</td>
+            <td>4M 上下文与价格是卖点；但权重/方法不公开，第三方质疑其“远超常规”的叙事</td>
+          </tr>
+        </tbody>
+      </table>
+</div>
+      <p class="mini-note">KV/状态估算口径：Sage/FineRich-27B 全注意力层 × 2(KV) × 4 KV heads × 256 head_dim × 2B = 64KiB/token；ZDTaichu 8 层 × 4 KV × 256 × 2B = 32KiB/token；FineRich-8B 36 层 × 8 KV × 128 × 2B = 144KiB/token；4B × 80 head_dim = 90KiB/token。线性状态近似 = 层数 × value heads × key_dim × value_dim × 4B。均未计激活、图像 token、conv 状态与框架缓冲。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>12-21 结构观察 ① 混合线性注意力成为 27B/4B 的默认底座</h4>
+        <p class="small muted">Qwen3.5/3.6/3.8 家族的 3:1 结构（3 个线性注意力 + 1 个全注意力）让长上下文 KV 降为同规格全注意力的 1/4，同时保留 1/4 层的精确全注意力。今天三个大中型新模型都复用它：Sage（27B）、ZDTaichu（4B）、FineRich-27B（27B）。代价是线性状态在混合缓存管理里需要单独处理（Sage 的 SGLang 示例出现 <code>mamba-full-memory-ratio 8.26</code>、<code>mamba-radix-cache-strategy extra_buffer</code>），且生态工具对该架构的支持仍不如纯 Transformer 成熟。</p>
+        <div class="kv-bars">
+          <div class="kv-row"><span>Sage-27B · BF16 KV</span><div class="kv-track blue"><i style="width:44.4%"></i></div><span class="kv-val">64 KiB/tok</span></div>
+          <div class="kv-row"><span>Sage-27B · FP8 KV</span><div class="kv-track aqua"><i style="width:22.2%"></i></div><span class="kv-val">32 KiB/tok</span></div>
+          <div class="kv-row"><span>ZDTaichu-4B · BF16 KV</span><div class="kv-track aqua"><i style="width:22.2%"></i></div><span class="kv-val">32 KiB/tok</span></div>
+          <div class="kv-row"><span>FineRich-8B · BF16 KV</span><div class="kv-track orange"><i style="width:100%"></i></div><span class="kv-val">144 KiB/tok</span></div>
+          <div class="kv-row"><span>FineRich-4B · BF16 KV</span><div class="kv-track violet"><i style="width:62.5%"></i></div><span class="kv-val">90 KiB/tok</span></div>
+          <div class="kv-row"><span>FineRich-27B · BF16 KV</span><div class="kv-track blue"><i style="width:44.4%"></i></div><span class="kv-val">64 KiB/tok</span></div>
+        </div>
+        <p class="mini-note">条长以 144KiB 为 100%；反直觉点：4B/8B Qwen3-VL 全注意力模型的每 token KV 比 27B 混合模型更高，长上下文下显存反而更吃紧。</p>
+      </div>
+      <div class="card reveal">
+        <h4>12-21 结构观察 ②（左）记忆外置与（右）结构黑箱</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>小模型把记忆搬到查表：</strong>Sunlight 用 134.2M 参数的 2/3-gram 表（占存储参数 19%）换取“短语本”，每 token 只读 4 行；同日的 Petrel4-340M 加约 60M 哈希 bigram 表，Kaze-T1 冻结 n-gram 记忆 + 2 块循环 MoE。共同想法是“参数存得多、每 token 算得少”，把容量与计算解耦——但 Sunlight 当前检查点仍低于 GPT-2 small，说明查表只能补局部模式，不能替代规模与训练。</li>
+          <li><strong>多模态接口比语言底座更分化：</strong>ZDTaichu 用 C-RADIOv4-H + pixel shuffle + 宽 MLP + 动态分辨率；FineRich 用 Qwen3-VL/3.6 的视觉塔与 262K 上下文；Sage 用 Qwen3.5 原生视觉塔与 MTP。三者都避免从头训视觉塔，视觉部分更像“适配器 + 数据配方”的竞赛。</li>
+          <li><strong>闭源模型的结构黑箱：</strong>GPT-Ada 与 SubQ Savant 1.5 完全不披露层数、hidden、tokenizer 与 KV 机制；SubQ 用“575× 少 FLOPs / 4M 上下文”叙事替代可复算的结构，第三方只能做黑盒行为与成本检查。对采购方来说，这是比开源模型更大的不确定性来源。</li>
+          <li><strong>KV 的“显存悬崖”：</strong>同样 262K 上下文，Sage-27B FP8 KV 约 8GiB、ZDTaichu-4B 约 8GiB、FineRich-27B BF16 约 16GiB、FineRich-8B 约 36GiB、FineRich-4B 约 23GiB。选型不能只看参数量。</li>
+        </ul>
+      </div>
+    </div>
+  </section>

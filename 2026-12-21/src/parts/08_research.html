@@ -1,0 +1,150 @@
+  <!-- ================= RESEARCH MODELS: SUNLIGHT / FINERICH / COMMUNITY ================= -->
+  <section class="section" id="research">
+    <div class="section-head reveal">
+      <div class="section-num">08 / RESEARCH &amp; SMALL MODELS</div>
+      <div>
+        <div class="eyebrow">Sunlight sparse+ngram · FineRich HTML synthesis · from-scratch community wave</div>
+        <h2>研究模型：707.9M 的“存储 vs 激活”实验，27B 的富文本证据链，以及一批从零小模型</h2>
+        <p class="sub">除三大主模型外，12-21 还有两组值得细读的研究发布：Profundal Labs 的 <strong>Sunlight</strong>（稀疏 MoE + 哈希 n-gram 查表，公开训练与 CUDA kernel，诚实标注“不是可用助手”）与蚂蚁 inclusionAI 的 <strong>FineRich</strong>（用 HTML 合成可溯源证据，两阶段 OPSD + GRPO，权重在傍晚安静上传）。此外 Petrel4、Kaze-T1、Haidass 等社区从零小模型也延续了“小模型 + n-gram 记忆”的方向。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>Sunlight：把“存了多少 / 每 token 用多少 / 几位存”写成三件套</h3>
+        <p>Sunlight 的小型稀疏 Transformer 有 12 层、宽 640；每 4 层 = 3 层局部滑窗 2,048（RoPE）+ 1 层全上下文（NoPE），GQA 6 Q / 2 KV、head_dim 128、QK-norm、sigmoid 输出门。第 0 层是稠密 SwiGLU；第 1–11 层各有 <strong>96 个小专家</strong>（<code>d_expert=256</code>），每 token 选 <strong>8 个 + 1 个共享专家</strong>，路由用 sigmoid 权重归一化 + DeepSeek-V3 式无辅助损失偏置均衡，用 grouped GEMM 实现。还有 <strong>2/3-gram 哈希查表</strong>：2 个 order × 2 个 head × 2^18 行 × 128 维 = <strong>134.2M</strong> 参数，在 layer 1 与 layer 6 门控注入残差流，给模型一本“短语本”，让其余权重专注更难的模式。输出头是 256 组的<strong>两级 softmax</strong>（先选组再选词，降低 32K 词表输出成本）。</p>
+        <div class="lab-head" style="margin-top:10px">
+          <div>
+            <h4 style="margin:0">互动 ⑦ · 存储 707.9M vs 激活 76.9M：一个 token 经过 Sunlight</h4>
+            <p class="lab-sub">每行一层，96 格代表 96 个专家。切到“激活视角”并单步：layer 0 稠密全开，之后每层只点亮 top-8 + 1 个共享专家；其余 88 个不参与该 token 计算。n-gram 表是另一块 134.2M 参数，查表只读少量行。</p>
+          </div>
+          <div class="lab-controls">
+            <button class="btn sm" id="sunToken">下一个 token</button>
+            <button class="btn sm" id="sunMode">切换：激活视角</button>
+            <button class="btn sm" id="sunReset">重置</button>
+          </div>
+        </div>
+        <div id="sunLab">
+          <div class="sun-head"><span>层</span><span>96 experts（示意；每格一个专家）</span><span>本 token</span></div>
+          <div id="sunLayers" class="sun-layers"></div>
+          <div class="sun-ngram">
+            <span class="so-k">N-GRAM TABLES</span>
+            <div class="sun-ngram-bars">
+              <div><b>order 2 × 2 heads</b><i style="width:50%"></i><span>67.1M</span></div>
+              <div><b>order 3 × 2 heads</b><i style="width:50%"></i><span>67.1M</span></div>
+            </div>
+            <span class="sun-ngram-note">合计 134.2M 参数；每 token 只查 2 个 order × 2 heads = 4 行 × 128 维</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="lab-readout">
+          <div class="t" id="sunCursor">未开始 · 点击“下一个 token”</div>
+          <div class="b" id="sunReadout">总存储 707.9M 参数；其中 134.2M 在 n-gram 表，573.7M 在 Transformer/专家。按配置若每层 96 选 8+1 共享，每 token 实际激活约 76.9M（约 1/9）。点击切换激活视角并单步查看。</div>
+        </div>
+        <div class="lab-stats" style="margin-top:8px">
+          <div><span>存储参数</span><b>707.93M</b></div>
+          <div><span>每 token 激活（约）</span><b id="sunActiveOut">76.9M · 10.9%</b></div>
+          <div><span>n-gram 表</span><b>134.22M（4×2^18×128）</b></div>
+          <div><span>当前步骤</span><b id="sunStepOut">0 / 12</b></div>
+          <div><span>权重文件</span><b>fp32 2.83GB（2.64GiB）</b></div>
+        </div>
+        <p class="mini-note">架构配置 <code>mini32h</code>；代码另有 <code>mini32x</code>（加 Exclusive Self Attention，作者称在一次 117M token 实验上 val loss 变差 +0.023，仍被选为后续 run 的配置）、循环层、PKM、Peri-LN 等未启用的实验开关。n-gram 行数 2^18、2/3-gram 哈希：哈希碰撞是可接受的设计取舍，不是无损记忆。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>Sunlight 的分支 C 基线（非当前 checkpoint 本身）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th>模型</th><th>HellaSwag (norm)</th><th>PIQA</th><th>LAMBADA</th><th>ARC-Easy</th><th>ARC-Challenge</th><th>WinoGrande</th><th>MMLU (cloze)</th></tr></thead>
+        <tbody>
+          <tr><td>Sunlight 分支 C（自测）</td><td>30.47</td><td>60.39</td><td>26.99</td><td>44.23</td><td>19.28</td><td>52.72</td><td>24.83</td></tr>
+          <tr><td>GPT-2 small 124M（2019，参考）</td><td>约 31.3</td><td>约 63.1</td><td>约 33.7</td><td>约 43.9</td><td>—</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+</div>
+      <p class="mini-note">作者明确：当前发布的 <code>marrow_step2000.pt</code> 是 20B-token run <code>long1</code> 的第 2,000 步（累计约 1.5B token），<strong>还没有对它做基准</strong>；表里是“最接近的已测模型”分支 C 在 LR 衰减后的 zero-shot 数字。MMLU 处于随机水平，模型“英文流畅但事实常错”。这是一份架构/训练栈公开研究，不是可用的聊天模型。</p>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="section-head" style="margin-bottom:6px">
+        <div class="section-num" style="font-size:.7rem">FINERICH</div>
+        <div>
+          <h3 style="margin:0">FineRich：用 HTML 把“证据在哪”变成可训练数据</h3>
+          <p class="sub" style="margin:4px 0 0">富文本图像理解难在“答案区域只占图 1% 左右”。FineRich 的解法是把源图转成 HTML/DOM，编辑与问题相关的证据 DOM 提高局部信息密度，再重渲染得到带坐标与文本真值的合成图；随后用两阶段后训练把 4B/8B/27B 基座专门化。论文 12-07 公开，权重 12-21 傍晚安静上传。</p>
+        </div>
+      </div>
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ⑧ · FineRich 数据合成与两阶段训练（5 步）</h4>
+          <p class="lab-sub">步骤示意：HTML 合成 → 人工复核 FRBench → OPSD 区域到图像自蒸馏 → 多任务 GRPO → 覆盖范围与局限。点击单步/播放查看每步实际参数与数字。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm" id="fineStep">单步</button>
+          <button class="btn sm" id="finePlay">播放</button>
+          <button class="btn sm" id="fineReset">重置</button>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-left">
+          <div class="flow fine-flow" id="fineFlow">
+            <div class="flow-node" data-i="0"><b>01 SYNTH</b>源图 → HTML(DOM) → 编辑证据区 → 重渲染</div>
+            <div class="flow-node" data-i="1"><b>02 FRBENCH</b>2,500 合成 → 人工复核 2,190（87.6%）</div>
+            <div class="flow-node" data-i="2"><b>03 OPSD</b>teacher 看 crop / student 看全图；prefix K=4、top-100、25% token</div>
+            <div class="flow-node" data-i="3"><b>04 GRPO</b>多任务奖励；clip 0.8–1.2、KL β=0.01、64×8 rollout</div>
+            <div class="flow-node" data-i="4"><b>05 SCALE</b>4B/8B(Qwen3-VL) + 27B(Qwen3.6-27B)；FRBench 70.39/71.71/78.07</div>
+          </div>
+        </div>
+        <div class="lab-side">
+          <div class="lab-readout">
+            <div class="t" id="fineCursor">未开始 · 点击“单步”</div>
+            <div class="b" id="fineReadout">按论文第 3–4 节与实现细节：HTML 合成用 Kimi-K2.6 做图→HTML，Qwen3.8-27B/Kimi-K2.6 做测试/训练标注；训练用 veRL，4B/27B 1 epoch、8B 2 epochs、lr 1e-6。</div>
+          </div>
+          <div class="lab-stats">
+            <div><span>步骤</span><b id="fineStepOut">0 / 5</b></div>
+            <div><span>FRBench</span><b>2,190 例 · 876 图 · 90 组合</b></div>
+            <div><span>平均证据面积</span><b>1.15%（最细 ≤0.2%）</b></div>
+            <div><span>训练集</span><b>34K 合成样本</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>FineRich 自报结果与短板</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>模型</th><th>FRBench Overall</th><th>Grounding</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td>FineRich-27B</td><td><strong>78.07</strong></td><td>60.25</td><td>网页 88.28、图表 87.87；表格仅 65.89（低于 Gemini 3.6 与 FineRich-4B）；27.36B 参数 / 54.71GB</td></tr>
+            <tr><td>FineRich-8B</td><td>71.71</td><td>38.54</td><td>训练 2 epochs；8.77B 参数 / 17.53GB；Qwen3-VL-8B 基座</td></tr>
+            <tr><td>FineRich-4B</td><td>70.39</td><td>42.22</td><td>4.44B 参数 / 8.88GB；4B 即可超过部分百亿级通用 MLLM（按作者自测）</td></tr>
+            <tr><td>Gemini 3.6（闭源，对手）</td><td>72.75</td><td>35.33</td><td>作者引用/自跑，非同 harness 独立比较；论文称 27B 超过它</td></tr>
+            <tr><td>Qwen3.8-27B / Qwen3.6-27B</td><td>65.76 / 61.42</td><td>— / 16.92</td><td>Qwen3.6-27B 是 FineRich-27B 的初始化基座（+12.31 分）</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">FRBench 5 任务：Understanding、Grounding（坐标 0–1000 的 <code>&lt;box&gt;</code>）、Recognition（框内文字转录）、Referring（给坐标读文字）、Parsing（表/图转 HTML）；6 类图 × 5 任务 × 3 粒度 = 90 组合全部覆盖。论文也报告外部泛化：OCRBench 90.50 vs 基座 85.90、CC-OCR 86.80、OmniDocBench 92.89、SlideVQA 77.64、DOGR 67.27 vs 58.35、Fox 65.05 vs 52.12（均为作者评测）。局限：全是自家 FRBench/自报；拍摄文档照片不在训练分布；权重未声明 license；无官方公告；8B/4B 早先被媒体写成“页面仍 closed”，实际当晚上传完成。</p>
+      </div>
+      <div class="card reveal">
+        <h4>社区从零模型与衍生（12-21 窗口）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table model-matrix21">
+          <thead><tr><th>模型</th><th>窗口时间</th><th>类型 / 结构</th><th>状态 / 自报</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://huggingface.co/hudsongouge/Petrel4-340M-15hr" target="_blank" rel="noopener">Petrel4-340M-15hr</a></td><td>12-21 05:25</td><td>从零 341.7M + 约 60M 哈希 bigram 表；13 层 × 1,152d，18Q/6KV，2,048 ctx，32K vocab；Token Superposition 预训练 + NorMuon–Aurora</td><td>23.84B token / 单张 RTX 5090 14.9 小时；自测 8 项均分 47.0（SmolLM2-135M 45.0、SmolLM2-360M 50.8）；Apache 2.0；research base</td></tr>
+            <tr><td><a href="https://huggingface.co/rusting-studio/Kaze-T1-10M-A7M" target="_blank" rel="noopener">Kaze-T1:10M-A7M</a></td><td>12-21 09:21</td><td>从零 10M 级；复用 2 个 Transformer 块 + 路由专家 + 冻结 n-gram 记忆；Rust 引擎规划中</td><td>2.28B token 预训练；GGUF 16.9–104.5MB；自测 Chat 9.21M 参数均值 36.9%（Pythia-14M 36.4%）；Apache 2.0</td></tr>
+            <tr><td><a href="https://huggingface.co/DALabCommunity/Haidass-Chat-2.0-146M-zh" target="_blank" rel="noopener">Haidass-Chat-2.0-146M-zh</a></td><td>12-21 13:01</td><td>146M 中文端侧对话（基于 Haidass-2.0-146M-Base，GRPO 后训练）</td><td>BF16 约 282MiB；配 ZeroGPU demo 与昇腾 C 引擎；Apache 2.0</td></tr>
+            <tr><td><a href="https://huggingface.co/Polyvorn/Vorn-1.0-3B" target="_blank" rel="noopener">Vorn-1.0-3B</a></td><td>12-21 12:31</td><td>衍生：Nanbeige4.3-3B-Uncensored 后训练；22 物理层 ×2 循环 = 44 有效层；3.15B 非嵌入 / 4.17B 总参（166,144 词表 untied）</td><td>GGUF 2.40–3.19GiB；土耳其语/英语编码与工具调用；Apache 2.0；自报</td></tr>
+            <tr><td><a href="https://huggingface.co/twinfox-productions/Qloth-1-Aleph" target="_blank" rel="noopener">Qloth-1-Aleph</a></td><td>12-21 16:00</td><td>衍生：Gemma-4-26B-A4B-it 微调，25.2B / ~3.8B active，128 专家 top-8</td><td>日/英 chat、coding、long-context；Apache 2.0；自研 Qloth.cpp 引擎；自报</td></tr>
+            <tr><td><a href="https://huggingface.co/PresenceAI/Halcyon-35B-A3B" target="_blank" rel="noopener">Halcyon-35B-A3B</a></td><td>12-21 11:46</td><td>衍生：Qwen4-35B-A3B StyleTune 的 Expert-Frozen On-Policy DPO，仅训 14.25M / 0.04% 参数（130 个线性/Gated DeltaNet 投影）</td><td>Apache 2.0；对话/角色扮演；自报；不改专家与视觉/MTP 权重</td></tr>
+            <tr><td><a href="https://huggingface.co/apus-ailab/APUS-Reflex4-10M" target="_blank" rel="noopener">APUS-Reflex4-10M</a></td><td>12-21 14:34</td><td>衍生：Qwen4-35B-A3B 基座，主打多模态/长上下文（宣称 10M token 记忆）/决策</td><td>Apache 2.0；9 likes；需 96GB+ GPU（卡面提示）；自报；未独立验证</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+    </div>
+  </section>

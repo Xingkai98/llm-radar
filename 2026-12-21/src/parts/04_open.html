@@ -1,0 +1,153 @@
+  <!-- ================= OPEN RUNTIME / ENVIRONMENT ================= -->
+  <section class="section" id="open">
+    <div class="section-head reveal">
+      <div class="section-num">04 / OPEN RUNTIME &amp; ENVIRONMENT</div>
+      <div>
+        <div class="eyebrow">generic hardware tiers · weights formats · frameworks · licenses · minimal commands</div>
+        <h2>开源模型怎么跑起来：四组权重的通用环境要求与最小命令</h2>
+        <p class="sub">本节只给通用硬件/内存档位、权重格式、框架与许可清单，由公开文件大小、config 与官方 README 推导，不针对任何具体设备、主机或运行环境。实际占用取决于上下文长度、图像/视频分辨率、批大小、KV 精度、量化与后端。12-21 的四组开放权重均<strong>没有官方 GGUF / AWQ / FP8 权重</strong>（均为 BF16 或 FP32）；社区量化需自行验证。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h4>四组开放权重：通用运行要求一览（BF16/FP32，除非另注）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table runtime-table open21" style="min-width:1020px">
+        <thead><tr><th style="width:120px">模型</th><th>权重体积 / 量化</th><th>通用硬件档位（估算）</th><th>推理框架 / 额外依赖</th><th>上下文 / 多模态需求</th><th>许可 / 获取</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Sage-A1.5-27B</strong></td>
+            <td>BF16 55.56GB（51.75GiB）；无官方 GGUF/FP8/AWQ</td>
+            <td>BF16 权重约 51.75GiB → <strong>80GB 级单卡</strong>可配 262K + FP8 KV（约 8GiB KV + 约 0.14GiB 线性状态 + 2–4GiB 缓冲，合计约 62–64GiB）；512K YaRN 需 16GiB FP8 KV（约 70GiB）或 BF16 KV 32GiB → 80GB 紧或需多卡/更大内存；2×48GB TP 可行但需按框架支持评估</td>
+            <td>SGLang（示例：FP8 KV、FlashInfer、EAGLE 3 步投机、mamba-full-memory-ratio 8.26、mamba-ssm-dtype float32）或 vLLM（示例 TP=1、MTP 3 tokens、mm-encoder-tp-mode data）；Python 3.12 + uv；模型含 Qwen3.5/视觉/MTP 自定义代码</td>
+            <td>原生 262,144 ctx；YaRN factor 2.0 → 524,288；图像/视频输入（27 层 ViT，temporal 2、merge 2）→ 文本；MTP 1 层可用于投机解码</td>
+            <td>Apache 2.0；HF/ModelScope 公开非 gated；评测代码 GitHub</td>
+          </tr>
+          <tr>
+            <td><strong>ZDTaichu5.1-4B</strong></td>
+            <td>BF16 11.33GB（10.54GiB）；无官方 GGUF/量化</td>
+            <td><strong>16GB 级</strong>可在短上下文与 512 级图像下运行；<strong>24GB 级</strong>更稳妥；256K 满上下文 KV 约 8GiB（32KiB/token BF16）+ 约 48MiB 线性状态 → 24GB 紧、32GB 级更舒服；动态分辨率最高 13,312 patch/图会增加视觉 token 与激活</td>
+            <td><code>transformers&gt;=5.17,&lt;5.20</code> + torch/torchvision/accelerate/timm/decord/pillow（<code>trust_remote_code=True</code>、<code>attn_implementation="sdpa"</code>、bfloat16）；或官方 vLLM OpenAI 兼容 Docker（x86_64 NVIDIA、ARM64 NVIDIA、海光 DCU）；<code>--reasoning-parser qwen3 --tool-call-parser qwen3_coder</code></td>
+            <td>256K ctx；文本 + 单/多图 + 视频（2fps，两帧编码，maxlen 128，目标 1,024 patch）；512×512 图 = 1,024 patch → 256 视觉 token；1024×1024 = 1,024 token；机器人仿真需 PyRUA-Lean / RoboDojo 环境</td>
+            <td>代码 Apache 2.0；权重沿用 Qwen3.5 Apache 2.0 + C-RADIOv4-H NVIDIA Open Model License；数据 CC-BY-NC-4.0</td>
+          </tr>
+          <tr>
+            <td><strong>Sunlight</strong></td>
+            <td>FP32 2.83GB（2.64GiB）；无 GGUF/量化</td>
+            <td><strong>4–8GB 级 GPU</strong>可加载 fp32 权重（另加 4K 上下文缓存与运行时）；训练常用自定义 kernels 面向 sm_120（RTX 50 系列），不编译 <code>--fast</code> 也能在较新 CUDA GPU 上跑</td>
+            <td>纯 PyTorch 自定义代码（<code>sunlight.py</code>、<code>infer.py</code>、<code>fast/kernels.cu</code>）；不兼容 transformers/vLLM/llama.cpp；训练用 <code>fast/build.sh</code>（CUDA 12.9、CUTLASS 3.8）</td>
+            <td>4,096 ctx；vocab 32,768；文本-only；fp32 权重 + 自定义 tokenizer（<code>tok/student.json</code>）；无 chat/safety 调优</td>
+            <td>Apache 2.0（代码+权重）；HF 公开；研究早期检查点</td>
+          </tr>
+          <tr>
+            <td><strong>FineRich-27B</strong></td>
+            <td>BF16 54.71GB（50.96GiB）；无官方量化</td>
+            <td><strong>80GB 级单卡</strong>：8K ctx KV 约 0.5GiB，32K 约 2GiB，262K 约 16GiB（16 层全注意力 × 4 KV × 256 × 2B = 64KiB/token）；满 262K 约 69GiB+缓冲，80GB 很紧；96GB+/多卡更稳</td>
+            <td><code>transformers&gt;=5.2,&lt;6</code> + accelerate + pillow；27B 用 <code>Qwen3_5ForConditionalGeneration</code>；bfloat16、<code>enable_thinking=False</code>；论文评测用 vLLM（8×A100）；FRBench 代码 GitHub</td>
+            <td>262,144 ctx；图像输入（文档/图表/表格/网页等），ViT 27 层 1,152、patch 16、merge 2；长表格输出需增大 <code>max_new_tokens</code></td>
+            <td>代码 Apache 2.0、论文 CC BY 4.0、数据集 CC-BY-4.0；<strong>权重无 license 字段</strong>（商用前确认）</td>
+          </tr>
+          <tr>
+            <td><strong>FineRich-8B / 4B</strong></td>
+            <td>8B 17.53GB（16.33GiB）；4B 8.88GB（8.27GiB）；无官方量化</td>
+            <td>8B：<strong>24GB 级</strong>可跑 8K（KV 约 1.1GiB），32K KV 4.5GiB（24GB 紧），262K KV 约 36GiB；4B：<strong>12–16GB 级</strong>可跑 8K（KV 约 0.7GiB），32K KV 2.8GiB，262K KV 约 23GiB（36 层全注意力 × 8 KV × 90KiB/token）</td>
+            <td>同上（Qwen3-VL 架构，<code>Qwen3VLForConditionalGeneration</code>）；<code>enable_thinking=False</code>；bfloat16</td>
+            <td>262,144 ctx；图像输入；4B/8B 为 36 层全注意力，长上下文 KV 成本明显高于 27B 混合架构</td>
+            <td>同上；权重无 license 字段</td>
+          </tr>
+        </tbody>
+      </table>
+</div>
+      <p class="mini-note">KV/状态为按 config 的<strong>估算</strong>：Sage 16 层全注意力 × 2(KV) × 4 KV heads × 256 head_dim × 2B = 64KiB/token（FP8 减半），48 层线性状态按 48×48×128×128×4B≈144MiB 固定；ZDTaichu 8 层全注意力 × 4 KV × 256 × 2B = 32KiB/token，24 层线性状态约 48MiB；FineRich-27B 同 Sage 注意力规格；FineRich-8B/4B KV 按 36 层 × 8 KV × (128/80) head_dim 估算。不含激活、显存碎片、视觉 token 与运行时缓冲。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>通用硬件档位参考（不针对任何具体设备）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table runtime-table" style="min-width:640px">
+          <thead><tr><th>通用档位</th><th>12-21 可运行选项</th><th>注意</th></tr></thead>
+          <tbody>
+            <tr><td>4–8GB GPU（或 CPU 研究）</td><td>Sunlight fp32（2.64GiB 权重 + 4K 缓存）；Petrel4-340M（约 0.8GB BF16）；Kaze-T1-10M（GGUF 17–105MB）</td><td>Sunlight 需自定义 PyTorch 代码，且不是可用助手；Petrel4/Kaze 为研究用 base/小对话模型</td></tr>
+            <tr><td>12–16GB GPU</td><td>ZDTaichu5.1-4B（10.54GiB 权重，短上下文/中等图像）；FineRich-4B（8.27GiB + 8K KV 约 0.7GiB）；ZDTaichu 512 图约 256 视觉 token</td><td>长上下文/视频/高分辨率会明显抬高占用；256K 上下文的 ZDTaichu KV 约 8GiB</td></tr>
+            <tr><td>24GB GPU</td><td>ZDTaichu5.1-4B（更舒服的图文/视频与 32K 档）；FineRich-8B（16.33GiB + 8K KV 约 1.1GiB）；FineRich-4B 32K（KV 约 2.8GiB）</td><td>FineRich-8B 的 32K KV 4.5GiB，24GB 档需压缩上下文或减批；无官方量化可用</td></tr>
+            <tr><td>40–48GB GPU</td><td>FineRich-4B 满 262K（权重+KV 约 31GiB + 缓冲）；FineRich-8B 长上下文；社区后续量化版（若出现）</td><td>四个 27B 级模型 BF16 均需 &gt;50GiB 权重，48GB 不够单卡放权重</td></tr>
+            <tr><td>80GB 级 GPU</td><td>Sage-A1.5-27B（51.75GiB 权重 + 262K FP8 KV 约 8GiB + 0.14GiB 状态）；FineRich-27B（50.96GiB + 8K–32K KV）；ZDTaichu5.1-4B 满 256K</td><td>80GB 放 Sage/FineRich-27B 权重后余量有限；长上下文优先 FP8 KV 或多卡；FP8 KV 需内核支持</td></tr>
+            <tr><td>多卡 / 大统一内存 / 集群</td><td>Sage-A1.5-27B 524K YaRN（FP8 KV 16GiB 或 BF16 32GiB）；FineRich-8B 262K（KV 36GiB）；FineRich-27B 262K（KV 16GiB）；全参数 SFT/RL 训练</td><td>Sage 训练/评测可用 TP；ZDTaichu RL 用 verl+Megatron Bridge 集群；FineRich 两阶段训练用 veRL（论文评测 8×A100）</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal">
+        <h4>许可 / 访问清单（下载前逐项核对）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>模型</th><th>访问</th><th>许可要点</th><th>再分发 / 使用注意</th></tr></thead>
+          <tbody>
+            <tr><td>Sage-A1.5-27B</td><td>HF / ModelScope 公开，非 gated</td><td>Apache 2.0</td><td>保留版权/许可声明；第三方评测/再发布需注明改动</td></tr>
+            <tr><td>ZDTaichu5.1-4B</td><td>HF / ModelScope / GitHub 公开，非 gated</td><td>代码 Apache 2.0；权重受 Qwen3.5（Apache 2.0）与 C-RADIOv4-H（NVIDIA Open Model License）约束；数据集 CC-BY-NC-4.0</td><td>仓库代码与权重许可不同；数据集仅研究/教育；真机部署需自行评估机器人安全</td></tr>
+            <tr><td>Sunlight</td><td>HF 公开，非 gated</td><td>Apache 2.0（代码+权重）</td><td>无安全/对话对齐；研究用途；自定义 kernels 面向特定 CUDA 架构</td></tr>
+            <tr><td>FineRich 4B/8B/27B</td><td>HF / ModelScope 公开，非 gated</td><td>代码 Apache 2.0；论文 CC BY 4.0；数据集 CC-BY-4.0；<strong>模型权重未声明 license</strong></td><td>权重默认保留所有权利；商用/再分发前需向作者确认；上游 Qwen3.6/3.5/3-VL 条款继续适用</td></tr>
+            <tr><td>GPT-Ada（闭源）</td><td>Voyager 受邀企业；无公开权重</td><td>预览条款（超出 OpenAI 通用使用政策）</td><td>需通过资格/地区审核；不得视为公开可用</td></tr>
+            <tr><td>SubQ Savant 1.5（边界）</td><td>闭源 API/网关</td><td>Subquadratic 商业条款</td><td>无本地权重；按 token 计费</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+    </div>
+
+    <div class="card flat reveal" style="margin-top:14px">
+      <h4>最小可跑命令与入口（来源：官方模型卡/仓库；均未在本报告运行，参数以官方 README 为准）</h4>
+      <div class="grid-2">
+        <div>
+          <div class="d19-kicker">Sage-A1.5-27B · SGLang（官方示例，262K）</div>
+          <div class="cmd">sglang serve --model-path InternScience/Sage-A1.5-27B \
+  --trust-remote-code --kv-cache-dtype fp8_e4m3 \
+  --mem-fraction-static 0.85 --attention-backend flashinfer \
+  --chunked-prefill-size 32768 --max-prefill-tokens 32768 \
+  --reasoning-parser qwen3 --tool-call-parser qwen3_coder \
+  --mamba-full-memory-ratio 8.26 \
+  --speculative-algorithm EAGLE --speculative-num-steps 3 \
+  --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 \
+  --mamba-radix-cache-strategy extra_buffer --mamba-ssm-dtype float32 \
+  --port 8000
+<span class="c"># 512K：加 --context-length 524288 + --json-model-override-args（YaRN factor 2.0）</span></div>
+          <div class="d19-kicker" style="margin-top:10px">Sage-A1.5-27B · vLLM（官方示例）</div>
+          <div class="cmd">vllm serve InternScience/Sage-A1.5-27B \
+  --tensor-parallel-size 1 --mm-encoder-tp-mode data \
+  --enable-auto-tool-choice --tool-call-parser qwen3_coder \
+  --reasoning-parser qwen3 \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --port 8000</div>
+          <div class="d19-kicker" style="margin-top:10px">ZDTaichu5.1-4B · Transformers（官方示例）</div>
+          <div class="cmd">pip install "transformers&gt;=5.17,&lt;5.20" torch torchvision accelerate timm decord pillow
+<span class="c"># AutoProcessor / AutoModelForCausalLM.from_pretrained(..., trust_remote_code=True, dtype=torch.bfloat16, attn_implementation="sdpa")</span>
+<span class="c"># 或用官方 vLLM Docker：registry-dx.wair.ac.cn/taichu-public/vllm-openai:v0.26.0.zdtaichu_5_1-x86</span>
+vllm serve /models/ZDTaichu5.1-4B --served-model-name taichu --port 8000 \
+  --trust-remote-code --reasoning-parser qwen3 --enable-auto-tool-choice \
+  --tool-call-parser qwen3_coder</div>
+        </div>
+        <div>
+          <div class="d19-kicker">Sunlight · 自定义 PyTorch 推理</div>
+          <div class="cmd">python infer.py --ckpt marrow_step2000.pt \
+  --tok tok/student.json --prompt "The capital of France is" --max_new 40
+<span class="c"># 训练：bash fast/build.sh（CUDA 12.9 + CUTLASS 3.8，sm_120）后 python train.py --fast</span></div>
+          <p class="mini-note">Sunlight 没有 chat template / 安全对齐，模型卡明确“不是可用助手”；需要自备数据 shard 才能训练。</p>
+          <div class="d19-kicker" style="margin-top:10px">FineRich-27B / 8B / 4B · Transformers</div>
+          <div class="cmd">python -m pip install "transformers&gt;=5.2.0,&lt;6" accelerate pillow
+<span class="c"># 27B：from transformers import Qwen3_5ForConditionalGeneration</span>
+<span class="c"># 4B/8B：from transformers import Qwen3VLForConditionalGeneration</span>
+<span class="c"># processor.apply_chat_template(..., enable_thinking=False); model.generate(..., max_new_tokens=256)</span></div>
+          <p class="mini-note">长表格/大段 HTML 输出要调大 <code>max_new_tokens</code>；FRBench 复现见 GitHub <code>inclusionAI/FineRich</code>；27B 无 license 字段。</p>
+          <div class="d19-kicker" style="margin-top:10px">ZDTaichu 机器人仿真评测</div>
+          <div class="cmd">cd harness/PyRUA-Lean
+python3 evaluation/run_eval.py --benchmark libero-pro \
+  --model taichu --base-url http://127.0.0.1:8000/v1 \
+  --primitives no-vla --smoke
+cd harness/RoboDojo &amp;&amp; bash run_robodojo.sh plan ./runs/demo-plan</div>
+          <p class="mini-note">真机脚本标 “coming soon”；仿真环境需按仓库 README 安装 LIBERO/RoboCasa/RoboTwin/RoboDojo 依赖。</p>
+        </div>
+      </div>
+    </div>
+  </section>

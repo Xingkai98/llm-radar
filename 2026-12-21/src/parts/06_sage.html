@@ -1,0 +1,132 @@
+  <!-- ================= SAGE-A1.5-27B DEEP DIVE ================= -->
+  <section class="section" id="sage">
+    <div class="section-head reveal">
+      <div class="section-num">06 / SAGE-A1.5-27B</div>
+      <div>
+        <div class="eyebrow">dense 27B research agent · 3:1 linear/full hybrid · 262K→524K · spawn_subagent · verification mode</div>
+        <h2>Sage-A1.5-27B：把“研究代理”做成权重，而不是只靠外挂框架</h2>
+        <p class="sub">Sage-A1.5-27B 是上海人工智能实验室（InternScience）在 12-21 放出的稠密 27B 多模态模型，初始化自 Qwen3.8-27B 与上一代 Sage-A1.5。它没有单独发布新的 27B 技术报告（卡面引用 10 月的 Sage-A1.5 论文 arXiv:2610.28578），因此结构细节主要来自官方 <code>config.json</code>/README；评测全部为厂商自报，并把对手分数从各自技术报告拼表。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>结构：64 层 3:1 线性/全注意力混合 + 视觉塔 + MTP</h3>
+        <p>配置 <code>Qwen3_5ForConditionalGeneration</code>，文本部分 <code>qwen3_5_text</code>：<strong>64 层</strong>按 3 个 <code>linear_attention</code> + 1 个 <code>full_attention</code> 重复（48 线性 + 16 全注意力），hidden 5,120、intermediate 17,408、24 个 query heads、4 个 KV heads、<code>head_dim=256</code>、SwiGLU、swish 输出门、tie embeddings=false、词表 248,320。线性注意力侧：16 个 key heads、48 个 value heads、key/value head_dim 128、短卷积 kernel 4、状态 dtype <code>float32</code>。全注意力用 partial RoPE（0.25）、θ=1e7、rope type default，位置 ID 是 4 通道交错的 M-RoPE（sections [11,11,10]）。</p>
+        <div class="formula">每 token KV（BF16，估算）：16 层 × 2(K,V) × 4 KV heads × 256 × 2B = 64 KiB/token
+FP8 KV（SGLang 示例 fp8_e4m3）：32 KiB/token
+线性状态（近似）：48 层 × 48 value heads × 128 × 128 × 4B ≈ 144 MiB（常数）
+262,144 ctx：BF16 KV 16 GiB / FP8 KV 8 GiB
+524,288 ctx（YaRN ×2）：BF16 KV 32 GiB / FP8 KV 16 GiB</div>
+        <p>视觉编码器是 27 层 ViT（hidden 1,152、patch 16、spatial merge 2、temporal patch 2、输出投影 5,120），支持图像/视频输入；另有 <strong>1 层 MTP</strong>（<code>mtp_num_hidden_layers=1</code>），SGLang 示例用 EAGLE 3 步（top-k 1、4 draft tokens）投机解码，vLLM 示例用 <code>method=mtp, num_speculative_tokens=3</code>。SGLang 示例还带 <code>--mamba-full-memory-ratio 8.26</code> 与 <code>--mamba-radix-cache-strategy extra_buffer</code>，提示混合缓存需要专门管理线性状态与全注意力 KV。</p>
+      </div>
+      <div class="card reveal">
+        <h3>两种“高级模式”：并行子代理 + 同轮自检</h3>
+        <p><strong>Agentic Orchestration（应用侧注册工具）：</strong>模型调用 <code>spawn_subagent</code>，一次传入 1–5 个独立子任务（默认 <code>max_tasks_per_spawn=5</code>）；每个子任务包含自包含的 <code>task</code>、背景 <code>context</code>、输出格式 <code>expected_output</code>。子代理有各自独立的上下文窗口与工具集（默认继承主 agent 工具，可用 <code>subagent_tools</code> 限制为搜索/读页），返回结构化 JSON：<code>{answer, status, evidence, unresolved_issues}</code>；主模型按原顺序合并结果。默认每个子代理最多 20 轮（<code>subagent_max_turns=20</code>）。子代理看不到主对话，所以主模型必须把所需信息写进 task/context；有依赖的任务要等结果回来再另起一批。</p>
+        <p><strong>Verification Mode（推理期自检）：</strong>默认关闭；请求时传 <code>chat_template_kwargs: {"verification": true}</code>（JSON 布尔，不是字符串），chat template 会把验证协议触发器追加到 system message 末尾，模型在 <code>reasoning_content</code> 里做证据核对、进度检查与路线修正，再给最终答案。要求 system 消息非空（否则模板触发 HTTP 400）；与是否使用工具无关。它不是独立 verifier 模型，也不是沙箱校验，只是提示/模板层的自检流程。</p>
+        <div class="quote"><b>怎么理解这套设计：</b>与 ZDTaichu 的 PyRUA、GPT-Ada 的 agent fleets 一样，Sage 把“分解—并行—证据—复核”写进模型的后训练与模板，但把真正的执行与合并留给调用方应用。好处是框架轻、可替换；代价是并行子代理的成本/延迟、上下文重复与工具权限都要由集成方自己管。</div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ③ · 64 层混合栈与 KV 计算器（点击任意层 / 拖动上下文）</h4>
+          <p class="lab-sub">每格一层，蓝色 = 线性注意力（48 层），橙色 = 全注意力（16 层，每 4 层一个）。拖动上下文并切换 KV 精度，查看估算 KV 与“权重 + 状态 + KV + 缓冲”的总内存。权重按 51.75GiB、线性状态按约 0.14GiB、缓冲 2GiB 估算。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm" id="sageKvBtn">KV：FP8</button>
+          <button class="btn sm" id="sageReset">重置</button>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-left">
+          <div class="hyb-grid sage-grid" id="sageGrid"></div>
+          <div class="ml-legend"><span><i class="delta" style="background:rgba(51,140,237,.5)"></i>线性注意力（48 层 · 常数状态）</span><span><i class="attn" style="background:rgba(231,102,36,.55)"></i>全注意力（16 层 · KV 随 T 增长）</span></div>
+          <div class="slider-row">
+            <div class="row"><span>上下文长度</span><span class="val" id="sageCtxOut">262,144</span></div>
+            <input type="range" id="sageCtx" min="0" max="2" step="1" value="1" aria-label="Sage 上下文长度">
+          </div>
+          <div class="mini-note">刻度：131,072 / 262,144 / 524,288（最后一个需 YaRN factor 2.0 覆盖配置，SGLang 需 <code>SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1</code>）。KV 按 16 层全注意力 × 4 KV heads × 256 head_dim 估算；线性状态按 48 层近似；不含激活/视觉 token/运行时开销。</div>
+        </div>
+        <div class="lab-side">
+          <div class="lab-readout">
+            <div class="t" id="sageLayerOut">点击任意层查看类型</div>
+            <div class="b" id="sageLayerNote">48 层线性注意力用常数状态保存历史（类似 Gated DeltaNet），16 层全注意力保留完整 KV；262K 原生上下文，YaRN×2 到 524K。混合架构把长上下文 KV 成本压到“纯 64 层全注意力”的 1/4，但线性状态本身也占约 144MiB。</div>
+          </div>
+          <div class="cache-bars">
+            <div class="cache-row"><span>全注意力 KV</span><div class="cache-track attn"><i id="sageBarKv" style="width:50%"></i></div><span class="cache-val" id="sageKvMem">8.00 GiB</span></div>
+            <div class="cache-row"><span>权重（BF16）</span><div class="cache-track delta"><i id="sageBarW" style="width:100%"></i></div><span class="cache-val" id="sageWeights">51.75 GiB</span></div>
+            <div class="cache-row"><span>合计（估算）</span><div class="cache-track total"><i id="sageBarTotal" style="width:80%"></i></div><span class="cache-val" id="sageTotal">61.89 GiB</span></div>
+          </div>
+          <div class="lab-stats">
+            <div><span>KV 精度</span><b id="sageKvOut">FP8 · 32 KiB/token</b></div>
+            <div><span>线性状态（常数）</span><b>≈ 0.14 GiB</b></div>
+            <div><span>预计 80GB 档</span><b id="sageFit">262K + FP8 KV：可放</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ④ · spawn_subagent 与 Verification Mode（逐步派发）</h4>
+          <p class="lab-sub">模拟官方 README 描述的工具协议：主 agent 每次最多派发 5 个独立子任务，每个子代理有独立上下文；点击“派发”逐个加入，点击“开启验证模式”切换自检提示。这里是流程示意，不调用模型。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm" id="sageSpawn">派发子任务（0 / 5）</button>
+          <button class="btn sm" id="sageVerify">开启 Verification Mode</button>
+          <button class="btn sm" id="sageSubReset">重置</button>
+        </div>
+      </div>
+      <div class="sage-orch" id="sageOrch">
+        <div class="sage-main">
+          <div class="so-k">MAIN AGENT · 262K 上下文</div>
+          <div class="so-b">接到研究问题 → 拆成独立子问题 → 收集 JSON 证据 → 冲突时改计划</div>
+          <div class="so-tags"><span>spawn_subagent</span><span>verification: off</span></div>
+        </div>
+        <div class="sage-subs" id="sageSubs">
+          <div class="sage-sub" data-i="1"><b>SUB 1</b><span>等待派发</span></div>
+          <div class="sage-sub" data-i="2"><b>SUB 2</b><span>等待派发</span></div>
+          <div class="sage-sub" data-i="3"><b>SUB 3</b><span>等待派发</span></div>
+          <div class="sage-sub" data-i="4"><b>SUB 4</b><span>等待派发</span></div>
+          <div class="sage-sub" data-i="5"><b>SUB 5</b><span>等待派发</span></div>
+        </div>
+      </div>
+      <div class="lab-readout" style="margin-top:8px"><div class="t" id="sageSubTitle">未派发 · 等待操作</div><div class="b" id="sageSubOut">点击“派发子任务”逐个创建并行子代理；每个子代理只能看到主模型写入的 task/context/expected_output，看不到主对话。返回字段：answer、status、evidence、unresolved_issues。</div></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>自报评测：新 27B 赢下传播最广的几行，但输给自家旧 35B MoE</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>Benchmark</th><th>Sage-A1.5-27B</th><th>Sage-A1.5（旧 35B MoE）</th><th>Qwen3.8-27B</th><th>GPT-5.6-sol</th><th>Kimi-K3</th></tr></thead>
+          <tbody>
+            <tr><td>GAIA</td><td><strong>93.2</strong></td><td>95.2</td><td>87.4</td><td>88.3</td><td>92.2</td></tr>
+            <tr><td>MLE-Lite</td><td><strong>77.3</strong></td><td>65.2</td><td>65.9</td><td>77.3</td><td>72.7</td></tr>
+            <tr><td>MatTools</td><td><strong>59.1</strong></td><td>42.6</td><td>34.9</td><td>45.6</td><td>24.3</td></tr>
+            <tr><td>DeepSWE</td><td><strong>61.1</strong></td><td>14.2</td><td>42.2</td><td>72.7</td><td>67.5</td></tr>
+            <tr><td>SWE-bench Pro</td><td>62.9</td><td>61.2</td><td>61.7</td><td>64.6</td><td>63.3</td></tr>
+            <tr><td>BrowseComp</td><td>85.6</td><td>81.7</td><td>80.3</td><td>90.4</td><td>91.2</td></tr>
+            <tr><td>FrontierScience-Research</td><td>43.4</td><td><strong>48.3</strong></td><td>48.3</td><td>26.7</td><td>21.7</td></tr>
+            <tr><td>FrontierScience-Olympiad</td><td>80.0</td><td><strong>81.0</strong></td><td>65.0</td><td>73.0</td><td>69.0</td></tr>
+            <tr><td>CMT</td><td>76.0</td><td><strong>80.0</strong></td><td>42.0</td><td>50.0</td><td>34.0</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">以上全部来自 Sage-A1.5-27B 模型卡（作者自报）；对手分数取自各自技术报告或在缺分时由作者用同一协议补跑。SWE-bench Pro / Multilingual 用 mini-SWE-agent 离线评测（temperature 1.0、top-p 0.95、200K 上下文、自动压缩），不是满 262K；模型卡本身也列出旧 Sage-A1.5 在新模型输掉的几行。</p>
+      </div>
+      <div class="card reveal">
+        <h4>评价、缺口与使用建议</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>没有独立评测：</strong>截至快照未见 Artificial Analysis / LMArena / Vals 条目；TLDR 等聚合明确写“页面没有描述独立评测”。HN 讨论量很小（50986015，约 9 分），社区关注度远低于同日的 GPT-Ada 与 Anthropic 事件。</li>
+          <li><strong>不是同口径对比：</strong>对手数字来源不一（官方报告/作者补跑）、harness 与推理设置未统一；GAIA 93.2 与旧 Sage-A1.5 95.2 的差距“只有再跑一次才能确认”。若只看“超过 GPT-5.6-sol 88.3、Kimi 92.2”会漏掉自家前代更强这一行。</li>
+          <li><strong>优点：</strong>Apache 2.0、稠密 27B（部署比 35B MoE 更简单）、262K 原生上下文 + 524K YaRN、SGLang/vLLM 有完整命令（含 FP8 KV、MTP/EAGLE 投机）、明确提供并行子代理协议与 Verification Mode；在同规模开源模型里工程完成度高。</li>
+          <li><strong>适合谁：</strong>想自建长程研究/工具调用 agent、需要科研检索与多步核验、想要可审计的稠密 27B 基座；80GB 级 GPU 起步，262K 建议 FP8 KV，512K 需多卡/更大显存。</li>
+          <li><strong>注意：</strong>图片/视频输入依赖视觉塔与 Qwen3.5 自定义代码；真正子代理执行需自己实现 <code>spawn_subagent</code> 工具循环；<code>verification=true</code> 需非空 system message 与 JSON 布尔。</li>
+        </ul>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,96 @@
+  <!-- ================= EVALUATIONS ================= -->
+  <section class="section" id="evals">
+    <div class="section-head reveal">
+      <div class="section-num">10 / EVALUATIONS</div>
+      <div>
+        <div class="eyebrow">SemiAnalysis GDPx · AA-cited SubQ · vendor self-reports · conflicts & missing entries</div>
+        <h2>评测全景：一个半独立的外部锚点，和一堆需要标注“自报”的漂亮数字</h2>
+        <p class="sub">12-21 的大部分新模型分数来自作者自测：Sage、ZDTaichu、FineRich、Sunlight 都没有独立复现，Sunlight 甚至没测当前检查点。外部锚点只有两个：<strong>SemiAnalysis GDPx</strong> 对 GPT-Ada / 前沿模型的榜，以及 <strong>SubQ 页面引用的 Artificial Analysis 跑分</strong>（明确写“所有模型、所有 benchmark 由 AA 跑，数据截至 2026-12-20”）。AA 模型页抓取时网络超时，因此沿用 12-20 快照。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ⑨ · 自报 vs 外部：切换查看六组关键分数</h4>
+          <p class="lab-sub">绿色 = 今天的主角/自报模型，蓝/紫/灰 = 对照或外部榜；不同 benchmark 的数值不可跨组比较。GDPx 与 AA Index 是复合分，不是准确率。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="benchGDPx">GDPx 综合</button>
+          <button class="btn sm" id="benchSage">Sage · GAIA</button>
+          <button class="btn sm" id="benchZdt">ZDTaichu · 14 项</button>
+          <button class="btn sm" id="benchFine">FineRich · FRBench</button>
+          <button class="btn sm" id="benchSubQ">SubQ · AA Coding</button>
+          <button class="btn sm" id="benchSun">Sunlight · 分支 C</button>
+        </div>
+      </div>
+      <div id="benchLab" class="b19-grid">
+        <div class="b19-bars" id="benchBars"></div>
+        <div class="lab-readout"><div class="t" id="benchTitle">SemiAnalysis GDPx 综合（12-20/21 更新，外部榜）</div><div class="b" id="benchNote"></div></div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>外部锚点：SemiAnalysis GDPx（206 任务 / 11 领域，综合分）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th>模型</th><th>类型</th><th>GDPx 综合</th><th>芯片设计子项</th><th>备注 / 口径</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GPT-Ada</strong>（Persistent）</td><td>闭源，邀请制</td><td><strong>33.6%</strong></td><td><strong>37.1</strong></td><td>12-21 登顶；SemiAnalysis 称网络安全拒答偏严压低分数，否则芯片子项可能 &gt;50%；无公开价格，未列入性价比图</td></tr>
+          <tr><td>GPT-6.3 Astra</td><td>闭源</td><td>29.3%</td><td>未在官方博客单列</td><td>Persistent 模式；官方博客称 GPT-Ada 子项 37.1 vs Fable 15.6</td></tr>
+          <tr><td>Claude Fable 5.2</td><td>闭源</td><td>16.4%</td><td>15.6</td><td>Max reasoning；Opus 5.5 综合 11.9%，高于 Fable 的对照被部分评论质疑选错对手</td></tr>
+          <tr><td>Claude Opus 5.5</td><td>闭源</td><td>11.9%</td><td>—</td><td>OpenAI 博客未把 Opus 列入 GPT-Ada 的子项对比</td></tr>
+          <tr><td>GPT-6.2 Sol</td><td>闭源</td><td>11.5%</td><td>—</td><td>—</td></tr>
+          <tr><td>Gemini 4 Neon</td><td>闭源</td><td>10.1%</td><td>—</td><td>—</td></tr>
+          <tr><td>Qwen 4 Max</td><td>闭源/API</td><td>7.4%</td><td>—</td><td>开放权重最高为 DeepSeek V4.1 Flash 1214</td></tr>
+          <tr><td>DeepSeek V4.1 Flash 1214</td><td>开放权重（MIT）</td><td><strong>6.5%</strong></td><td>—</td><td>12-20 公布：高于前代 1017 的 5.4%，略超 Kimi K3.1 Pro 6.3%；Claude Code harness、Max 设置；约 $1.32/任务 vs Kimi $19.83（约 93% 便宜）；12-14 旧模型，非 12-21 新发布</td></tr>
+          <tr><td>Kimi K3.1 Pro</td><td>开放权重</td><td>6.3%</td><td>—</td><td>Kimi Code harness、Max 设置；~$19.83/任务</td></tr>
+        </tbody>
+      </table>
+</div>
+      <p class="mini-note">GDPx 由 SemiAnalysis 与 14 家数据伙伴构建：206 任务、11 领域（芯片/半导体、硬件设计、量化交易、软件工程、网络安全、生物、金融、法律等），等权、3 次尝试平均、支持部分分。6.5% 是加权得分，不是“解出 6.5% 任务”。来源：SemiAnalysis 榜/更新经多家媒体转述（tpsreport、aiindustrytoday、TokenPost、Calathea 等）；本报告未直接访问 SemiAnalysis 原站。官方 Voyager 博客与 SemiAnalysis 数字存在 37.1（子项）vs 33.6%（综合）的口径差，引用时必须写明。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>Artificial Analysis 快照（12-20，v5.1）与 SubQ 引用的 AA 数据</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>模型</th><th>类型</th><th>AA Intelligence Index v5.1</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>GPT-6.3 Astra (Max)</td><td>闭源</td><td>61.46</td><td>总榜第一（12-20 快照）；SubQ 表四舍五入 61</td></tr>
+            <tr><td>Gemini Helium (Xhigh)</td><td>闭源</td><td>54.76</td><td>12-18；output speed 244.8 tok/s；1M ctx</td></tr>
+            <tr><td>Kimi K3.1 Pro</td><td>开放权重</td><td>43</td><td>开放权重第一（22 开放 / 94 总）</td></tr>
+            <tr><td>DeepSeek V4.1 Flash 1214 (Max)</td><td>开放权重</td><td>37.67</td><td>552B；1M ctx；SubQ 表写作 38</td></tr>
+            <tr><td>Mistral 5 Flash (Max)</td><td>开放权重（商业许可）</td><td>36.67</td><td>422B/24B；1M ctx</td></tr>
+            <tr><td>Amazon Ergo</td><td>开放权重</td><td>34.83</td><td>12-01 旧模型</td></tr>
+            <tr><td>Muse Glimmer 1.5 (Xhigh)</td><td>开放权重（Apache 2.0）</td><td>30.96</td><td>30B；1M ctx</td></tr>
+            <tr><td>Qwen4 35B A3B (Xhigh)</td><td>开放权重</td><td>23.92</td><td>12-04 旧模型</td></tr>
+            <tr><td><strong>SubQ Savant 1.5</strong></td><td>闭源 API（边界）</td><td><strong>37</strong></td><td>SubQ 页面引用 AA；同表：Haiku 5.5 34、GPT-6 Luna 24、GPT-6.2 Sol 54、Sonnet 5.5 52、Opus 5.5 55、Gemini 4 Hydrogen 50</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">AA 页面本次抓取超时，以上 12-20 快照来自前一工作日记录；SubQ 的表格明确写“All benchmarks for all models were run by Artificial Analysis… Data as of December 20, 2026”，但具体榜单/effort 解释权在 AA 与 SubQ 页面。AA 快照里没有：Sage-A1.5-27B、ZDTaichu5.1-4B、FineRich、Sunlight、GPT-Ada；LMArena 文本榜最新仍是 12-15 快照，没有 12-21 新模型条目。</p>
+      </div>
+      <div class="card reveal">
+        <h4>自报分数汇总：每个模型的关键数字与缺口</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>模型</th><th>自报核心数字</th><th>缺口 / 冲突</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Sage-A1.5-27B</strong></td><td>GAIA 93.2；MLE-Lite 77.3；MatTools 59.1；DeepSWE 61.1；BrowseComp 85.6；SWE-bench Pro 62.9；HLE w/tools 60.5；ALE-CLI 26.2</td><td>无独立复现；旧 35B MoE 在 GAIA 95.2、XBench 92.0、FrontierScience-Research 48.3、CMT 80.0 更高；对手分数来源不一；SWE 用 200K 离线压缩协议</td></tr>
+            <tr><td><strong>ZDTaichu5.1-4B</strong></td><td>14 项均分 71.06（通用 83.90 / 空间 58.21）；LIBERO-PRO 85.00/83.10；RoboTwin 64.00/41.60；RoboCasa365 46.80/14.80；RoboDojo 专家 38.77/34.17%</td><td>全自报；专家权重未开源，开放检查点 RoboDojo 17.62%；空间推理低于 Qwen4-35B-A3B/GPT-6.2 Astra；真机脚本未发布</td></tr>
+            <tr><td><strong>FineRich 27B/8B/4B</strong></td><td>FRBench 78.07 / 71.71 / 70.39；27B grounding 60.25、reading by coords 88.39；OCRBench 90.50、CC-OCR 86.80、OmniDocBench 92.89、SlideVQA 77.64、DOGR 67.27、Fox 65.05</td><td>全部自建 FRBench/作者评测；表格类 65.89 是弱项；无官方公告、权重无 license；8B/4B 可用性曾被他文误写为 closed</td></tr>
+            <tr><td><strong>Sunlight</strong></td><td>当前检查点未测；分支 C：HellaSwag 30.47、PIQA 60.39、LAMBADA 26.99、ARC-E 44.23、ARC-C 19.28、WinoGrande 52.72、MMLU 24.83</td><td>低于 GPT-2 small 的前四项（ARC-E 除外）；作者明确不是可用助手；n-gram 表 vs 稠密容量无独立对照</td></tr>
+            <tr><td><strong>GPT-Ada</strong></td><td>GDPx 综合 33.6%（外部）；芯片子项 37.1；RISC-V 90% / 5.0×；kernel +30% / $100M→$28M（SemiAnalysis 验证）；jillclimb >375k 行 / 98%；ForecastBench −14.5%</td><td>多数为 OpenAI 自测/合作方证言；无参数/价格；吞吐为模拟估算；GDPx 设置不同；对照用 Fable 而非 Opus；安全评级自评</td></tr>
+            <tr><td><strong>SubQ Savant 1.5</strong></td><td>AA Coding Agent Index 51.3；SWE-Atlas-QnA 73.7%；TB4.1 49.0%；FrontierCode 31.1%；AutomationBench 76.1%；TB Science 32.9%；RULER@4M 90.8%</td><td>AA 跑分为厂商引用的二手表；RULER 为厂商自报且 1.5 的 4M RULER 低于 1.4 的 92.6；第三方批评：开放检索在 RULER 4M 上 98.46% 超过 1.4（Iluvatar Labs）</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:14px">
+      <strong>冲突与未核实数字清单：</strong>① GDPx：官方 37.1 vs 15.6 是芯片设计子项，综合榜是 33.6% vs 16.4%，且 GPT-Ada 用 Persistent、Fable 用 Max；不要混用。② Sage GAIA 93.2 低于旧 Sage-A1.5 95.2；Media/TLDR 已提醒无独立评测。③ ZDTaichu 的 34.17% RoboDojo 是专家权重，不是开放权重（17.62%）。④ FineRich 27B 78.07 只在自建 FRBench 上，且表格任务不如 Gemini 3.6；没有独立榜单。⑤ SubQ 1.5 RULER@4M 90.8% 比 1.4 的 92.6% 低，官方说“long-range retrieval held”，但严格说数值下降了；开放检索基线 Iluvatar Labs 称 4M RULER 98.46%，且其 4M 运行在 2×RTX 3090 级设备。⑥ GPT-Ada 的 RISC-V 5.0× 是“模拟 IPC × 估算频率”的平均吞吐，不是流片；jillclimb 98%→100% 依赖自选测试集。⑦ Sunlight 分支 C 低于 GPT-2 small，当前检查点未测。
+    </div>
+  </section>

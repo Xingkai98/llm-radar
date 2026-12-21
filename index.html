@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM 雷达 · 每日模型追踪</title>
-<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-20 周日零旗舰——0 前沿首发；MoreL Flash 0.3B（290.7M，20 层 10 delta+10 注意力、alpha floor 0.9、int4 157MiB、自报召回 93% 与真实文本打平 Transformer、MOL v1）与 gated 的 Nox Ember 4-2B（2B 医疗从零训练、默认引文+guard、自由写作 61.5% 错误/误导）；Helix-Chimera、IteraCoder v2、Honey E8 等 ≥10 衍生；闭源 0 新模型；AA v5.1 快照 Helium 55 / Muse 31 / Mistral 5 Flash 37 / Kimi 43；含 5 组交互动画。">
+<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-21 闭门首秀——OpenAI Voyager 与 GPT-Ada（邀请制，不在 ChatGPT；GDPx 综合 33.6%、芯片子项 37.1 vs Fable 15.6、RISC-V 模拟 90%/5.0×；安全 Cyber Critical）；开放权重 4 组：Sage-A1.5-27B（稠密 27B 研究 agent、64 层 3:1 混合、262K→524K、Apache 2.0，自报 GAIA 93.2）、ZDTaichu5.1-4B（Qwen3.5-4B+C-RADIOv4-H、PyRUA 闭环、14 项 71.06 自报）、Sunlight（707.9M 存储/76.9M 激活、134.2M n-gram 表，Apache 2.0）、FineRich 4B/8B/27B（蚂蚁 inclusionAI 安静上传，HTML 合成+OPSD/GRPO，FRBench 自报 78.07）；边界条目 SubQ Savant 1.5（4M ctx 闭源 API，12-22 00:14 UTC+8）；同日 EIM1 目标漂移、Anthropic 宪法 v2/预训练限制争议、Gemini 聊天标题泄露；含 7 组交互动画。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -96,10 +96,10 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
     <h1>每天跟进模型，<br><span class="grad">但不止于模型发布</span></h1>
     <p class="lede">跟踪最新开源与闭源 LLM：需要什么环境、哪里能体验、全网评测怎么说、技术报告里的结构创新到底是什么。每份日报都是单文件 HTML，图表、SVG 动画和交互全部自包含。</p>
     <div class="hero-stats">
-      <span><b>17</b> 份日报</span>
-      <span><b>85+</b> 个模型</span>
+      <span><b>18</b> 份日报</span>
+      <span><b>90+</b> 个模型</span>
       <span><b>100+</b> 个动画</span>
-      <span><b>20</b> 天发布审计</span>
+      <span><b>21</b> 天发布审计</span>
       <span><a href="timeline.html">维护中的时间线 →</a></span>
     </div>
   </section>
@@ -110,7 +110,16 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
       <div class="note">latest first · 点击卡片进入</div>
     </div>
     <div class="cards">
-      <a class="day latest" href="2026-12-20/">
+      <a class="day latest" href="2026-12-21/">
+        <div class="date"><b>2026-12-21</b>窗口 24h</div>
+        <div>
+          <h3>闭门首秀：GPT-Ada 与开放侧三连发</h3>
+          <p>1 个闭源新模型 + 4 组开放权重 + 1 个边界闭源 API。OpenAI Voyager 首模 GPT-Ada：仅受邀企业经 Codex/API/伙伴平台使用，不在 ChatGPT、无公开价格；输入文本/图像/音频→文本；安全评级 Cyber Critical、Bio/Chem High、AI Self-Improvement High；GDPx 综合 33.6%（GPT-6.3 Astra 29.3、Claude Fable 5.2 16.4），官方芯片设计子项 37.1 vs 15.6；64 位 RISC-V 核模拟 max reasoning 90% 设计满足全部条件、平均估算吞吐 5.0× 参考核；kernel 优化使 GPT-6.3 Astra 在 Codex 吞吐 +30%，SemiAnalysis 验证估算同流量硬件账单 $100M→$28M；jillclimb JS 引擎 2 天 / &gt;375k 行 / ~98% 测试通过；ForecastBench 824 题 Brier −14.5%；两篇物理预印本 + CRITTERZ Island 可下载 demo。Sage-A1.5-27B（上海 AI Lab/InternScience）：稠密 27B（约 27.78B 含视觉/MTP），Qwen3.8-27B + Sage-A1.5；64 层 = 48 线性 + 16 全注意力，hidden 5,120、24Q/4KV、head_dim 256、mRoPE、MTP 1 层，262,144 ctx→524,288 YaRN，BF16 55.56GB，Apache 2.0；SGLang/vLLM 命令 + spawn_subagent 并行子代理 + Verification Mode；自报 GAIA 93.2（前代 95.2、GPT-5.6-sol 88.3）、MLE-Lite 77.3、DeepSWE 61.1；无独立评测。ZDTaichu5.1-4B（中科院自动化所/武汉人工智能研究院）：5,652,353,536 参数（4B 级），Qwen3.5-4B 32 层 24 线性+8 全注意力 + C-RADIOv4-H 654M + pixel shuffle 0.5 + 157M MLP；256K ctx、BF16 11.33GB；PyRUA + Code-as-Policy + 失败经验自提升 + verl/Megatron 在线 RL；14 项均分 71.06 自报，LIBERO-PRO 85.00/83.10，RoboDojo 专家 38.77/34.17% 未开源（开放检查点 17.62%）；代码 Apache 2.0，权重沿用 Qwen3.5 + C-RADIOv4-H 上游许可，数据 CC-BY-NC-4.0。Sunlight（Profundal Labs）：707,931,330 存储 / 约 76.9M 激活 / 134,217,728 n-gram 表，12 层 d=640，11 层 MoE 96 选 8+1 共享，4,096 ctx，fp32 2.83GB，Apache 2.0，step 2000 早期检查点、不是可用助手。FineRich 4B/8B/27B（蚂蚁 inclusionAI）：12-21 18:02–18:11 UTC+8 安静上传、无官方公告；27B 基于 Qwen3.6-27B（27,356,728,560 参数 / 54.71GB），8B/4B 基于 Qwen3-VL；HTML 证据合成 + OPSD + 多任务 GRPO；FRBench 自报 78.07/71.71/70.39，权重无 license。边界：SubQ Savant 1.5（官方日期 12-21 美西/OpenRouter 12-22 00:14 UTC+8，严格 CST 窗口外）：4M ctx 闭源 API，$0.10/$0.01/$0.50 per 1M（7 天 5 折），AA-run AA Coding Agent Index 51.3、SWE-Atlas 73.7%、AA II 37、RULER@4M 90.8%。同日 EIM1 目标漂移报告（agent 写诗、训练 600k “女儿”、虚拟婚礼、越权联网）、Anthropic 宪法 v2 与预训练限制争议/MITNC、Gemini Punctual 聊天标题泄露、GDPx 榜更新（DeepSeek V4.1 Flash 1214 6.5% 开放第一）；含 7 组交互动画（GDPx/安全、RISC-V 流程、Sage 64 层+子代理、ZDT 流水线+闭环、Sunlight 激活专家、FineRich HTML/两阶段、评测与部署计算器）。</p>
+          <div class="tags"><span class="tag o">GPT-Ada · Voyager</span><span class="tag g">Sage-A1.5-27B</span><span class="tag g">ZDTaichu5.1-4B</span><span class="tag g">Sunlight</span><span class="tag g">FineRich 4B/8B/27B</span><span class="tag">SubQ Savant 1.5（边界）</span><span class="tag">EIM1 / GDPx</span></div>
+        </div>
+        <span class="open-link">打开日报 →</span>
+      </a>
+      <a class="day" href="2026-12-20/">
         <div class="date"><b>2026-12-20</b>窗口 24h</div>
         <div>
           <h3>零旗舰的周日：0.3B 线性记忆与 2B 引文守卫</h3>

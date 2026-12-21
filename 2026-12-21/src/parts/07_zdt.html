@@ -1,0 +1,148 @@
+  <!-- ================= ZDTAICHU 5.1 DEEP DIVE ================= -->
+  <section class="section" id="zdt">
+    <div class="section-head reveal">
+      <div class="section-num">07 / ZDTAICHU 5.1-4B</div>
+      <div>
+        <div class="eyebrow">C-RADIOv4-H + Qwen3.5-4B · pixel shuffle · PyRUA · code as policy · failure-driven RL</div>
+        <h2>ZDTaichu5.1-4B：用 4B 级模型做“会写代码的机器人大脑”</h2>
+        <p class="sub">中科院自动化所 / 武汉人工智能研究院（紫东太初）在 12-21 正式开源 ZDTaichu5.1-4B：Qwen3.5-4B 混合解码器 + C-RADIOv4-H 动态分辨率视觉塔，配 PyRUA 执行框架，把自然语言任务写成可执行 Python 控制代码，并依据视觉反馈闭环重规划。权重、训练/RL 代码、4 套仿真评测 harness 与 3.6 万+条轨迹数据同步开放；最强 RoboDojo 专家权重与真机脚本尚未开源。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>结构：654M 视觉塔 → Pixel Shuffle → MLP → 32 层混合解码器</h3>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>语言模型</td><td>Qwen3.5 混合解码器：32 层 = 24 线性注意力 + 8 全注意力（每 4 层 1 个 full）；hidden 2,560、intermediate 9,216、16 Q / 4 KV、head_dim 256、swish 输出门、partial RoPE 0.25、mRoPE [11,11,10]、θ=1e7、词表 248,320、tie=false；线性侧 16 key heads / 32 value heads、128 dim、conv 4、状态 f32</td></tr>
+            <tr><td>视觉塔</td><td>NVIDIA C-RADIOv4-H，约 654M 参数（ViT patch 16、hidden 1280、27 层级）；动态分辨率 “nemotron_dynamic”：min 1,024 / max 13,312 patches，去掉 class token</td></tr>
+            <tr><td>跨模态投影</td><td>pixel shuffle 0.5（2×2 合并，1280→5,120 维，视觉 token 变为原 patch 数 1/4）→ RMSNorm → Linear 5,120→20,480 → SquaredReLU → Linear 20,480→2,560（投影共 157.3M 参数）</td></tr>
+            <tr><td>视频</td><td>两帧时间 patch（temporal patch 2）、fps 2、目标 1,024 patch、maxlen 128 帧；额外 video_embedder 权重约 1.97M；video token id 248,057</td></tr>
+            <tr><td>参数量</td><td>总存储 <strong>5,652,353,536</strong>：language_model.model 4.206B（含 embed 0.636B）+ lm_head 0.636B + vision_model.radio_model 0.654B + mlp1 0.157B；BF16 文件 11,304,963,296 B（11.30GB / 10.53GiB）</td></tr>
+            <tr><td>上下文</td><td>262,144 tokens；8 层全注意力 KV = 32 KiB/token（BF16）→ 满 256K 约 8GiB；24 层线性状态约 48MiB 常数；图像 token 计入上下文</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p>模型卡把架构写成“C-RADIOv4-H 视觉编码器 + Pixel Shuffle 视觉 token 压缩 + MLP 投影 + Qwen3.5-4B 混合解码器 + M-RoPE”，像素 shuffle 把 4 个 patch 合成一个视觉 token，再用 20,480 维宽投影压回 2,560 维语言空间；这套结构在 9B 前代（ZDTaichu5.0-9B）上已有，5.1 的增量主要是 4B 档蒸馏/后训练、具身数据与 RL 配方。</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>方法论四根支柱：代码策略、失败经验、跨环境联合、在线 RL</h3>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>Code as Policy + 闭环重规划：</strong>子目标、动作序列与条件分支直接写成 Python 程序，一次调用组合抓取/平移/旋转/放置，减少推理轮次与输出 token；关键动作后用视觉反馈校验（如 <code>object_moves_with_gripper(obs)</code> 不成立就 <code>replan_grasp(estimate_pose(obs))</code>，<code>insertion_blocked(state)</code> 就 <code>retract_and_realign_eef(delta_pose)</code>）。</li>
+          <li><strong>失败经验驱动的自提升：</strong>在强模型成功率 &lt;10% 的长尾任务上，把观测、代码与仿真器状态对齐到原子动作粒度，从失败轨迹中挖两类监督——<em>纠偏示范</em>（从错误恢复/回滚重规划，只保留仿真器验证成功的片段）与<em>子目标示范</em>（从已完成片段重标目标，如把物体抬起 &gt;5cm）。官方 RoboDojo 对照：加入两类数据后平均任务完成度 +3.26 分、成功率 +2.51%；头部任务从出错位置继续比从头重跑调用次数减少约 37%。</li>
+          <li><strong>跨环境联合训练：</strong>用统一 Robot-Use Agent（RUA）接口抽象平移/旋转/抓取，在 LIBERO-PRO（单臂鲁棒）、RoboTwin 2.0（双臂协作）、RoboCasa365（家庭长程）、RoboDojo（记忆/开放指令）四套仿真上联合训练同一套权重，并平衡空间感知、具身 QA 与通用 VQA 数据。</li>
+          <li><strong>异步在线 RL：</strong><code>verl</code> + NVIDIA Megatron Bridge + vLLM rollout；动态课程；终端奖励 + 更强模型里程碑过程奖励；全失败组回放历史成功并限制负反馈权重；自适应控制切换（闭合夹爪没带动物体时，从 LingBot-VLA 抓取切到直接 EEF 位姿微调）。SFT 用 MS-SWIFT + mcore-bridge，全参数多模态与工具调用微调。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ⑤ · 从图像/视频到机器人动作：端到端流水线 6 步</h4>
+          <p class="lab-sub">按模型卡与 <code>modeling.py</code> 拆解：输入 → C-RADIOv4-H → Pixel Shuffle ×4 压缩 → MLP 投影 → Qwen3.5 混合解码 → PyRUA 执行与视觉反馈。点击单步/播放查看每步实际发生什么。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm" id="zdtStep">单步</button>
+          <button class="btn sm" id="zdtPlay">播放</button>
+          <button class="btn sm" id="zdtReset">重置</button>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-left">
+          <div class="flow zdt-flow" id="zdtFlow">
+            <div class="flow-node" data-i="0"><b>01 INPUT</b>文本 + 单/多图 + 两帧视频片段</div>
+            <div class="flow-node" data-i="1"><b>02 VISION</b>C-RADIOv4-H 654M 动态分辨率 patch</div>
+            <div class="flow-node" data-i="2"><b>03 SHUFFLE</b>2×2 pixel shuffle：每 4 patch → 1 token</div>
+            <div class="flow-node" data-i="3"><b>04 PROJECT</b>MLP 5120→20480→2560，注入图像占位符</div>
+            <div class="flow-node" data-i="4"><b>05 DECODER</b>Qwen3.5-4B 32 层 24 线性 + 8 全注意力</div>
+            <div class="flow-node" data-i="5"><b>06 PYRUA</b>执行 Python 控制代码 → 视觉反馈 → 重规划</div>
+          </div>
+          <div class="slider-row">
+            <div class="row"><span>图像边长（正方形示意）</span><span class="val" id="zdtResOut">1024 × 1024</span></div>
+            <input type="range" id="zdtRes" min="0" max="4" step="1" value="2" aria-label="ZDTaichu 图像分辨率">
+          </div>
+          <div class="lab-stats" style="margin-top:8px">
+            <div><span>patch 数（16px）</span><b id="zdtPatchOut">4,096</b></div>
+            <div><span>视觉 token（÷4）</span><b id="zdtTokOut">1,024</b></div>
+            <div><span>分辨率档位范围</span><b>1,024 – 13,312 patch（1 图）</b></div>
+          </div>
+        </div>
+        <div class="lab-side">
+          <div class="lab-readout">
+            <div class="t" id="zdtCursor">未开始 · 点击“单步”</div>
+            <div class="b" id="zdtReadout">先用单步理解 6 个阶段；第 6 步会展示 PyRUA 如何执行生成的代码并把执行结果作为下一轮观测。</div>
+          </div>
+          <div class="lab-stats">
+            <div><span>步骤</span><b id="zdtStepOut">0 / 6</b></div>
+            <div><span>视觉 token 举例</span><b>512→256 · 1024→1,024</b></div>
+            <div><span>最大 13,312 patch</span><b>→ 3,328 视觉 token</b></div>
+            <div><span>开放权重</span><b>BF16 11.33GB · 256K</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ⑥ · 闭环重规划：正常、滑脱、插入受阻三种分支</h4>
+          <p class="lab-sub">按项目页“Code as Policy &amp; Closed-Loop Replanning”伪代码示意：模型生成的动作经 PyRUA 执行后，读取视觉反馈；失败时按分支重新估计位姿、重抓或回撤对齐。这是策略流程示意，不是实际策略输出。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="zdtNormal">正常执行</button>
+          <button class="btn sm" id="zdtSlip">抓取滑脱</button>
+          <button class="btn sm" id="zdtBlocked">插入受阻</button>
+        </div>
+      </div>
+      <div class="zdt-loop">
+        <div class="zdt-code"><div class="k">生成的策略代码（示意）</div><div class="cmd" id="zdtCodeOut">plan = pick_then_place(target)
+if not object_moves_with_gripper(obs):
+    replan_grasp(estimate_pose(obs))
+elif insertion_blocked(state):
+    retract_and_realign_eef(delta_pose)
+return run_code(plan)</div></div>
+        <div class="lab-readout"><div class="t" id="zdtLoopTitle">正常执行</div><div class="b" id="zdtLoopOut">视觉反馈确认物体随夹爪移动、目标位置对齐；PyRUA 直接完成后续子目标，无需再调用主模型即可完成当前段动作。</div></div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>自报评测：14 项通用/空间 71.06，操作分“带 VLA”与“直接 EEF”两套口径</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th>评测</th><th>ZDTaichu5.1-4B</th><th>对照</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><strong>通用视觉 + 空间 14 项均值</strong></td><td><strong>71.06</strong>（通用 7 项 83.90 / 空间与具身 7 项 58.21）</td><td>Qwen3.5-4B 62.13；ZDTaichu5.0-9B 69.36；Gemma-4-31B 66.13；GPT-6-Luna 69.27；Gemini-4-Hydrogen 70.02</td><td>13/14 项高于 Qwen3.5-4B；空间 7 项领先 +15.63；但复杂空间推理仍低于 Qwen4-35B-A3B / GPT-6.2 Astra（官方稿自述）</td></tr>
+          <tr><td><strong>LIBERO-PRO（带 VLA）</strong></td><td><strong>85.00%</strong></td><td>GPT-6 Astra 88.00%；Qwen3.8-Flash-Next 75.00%；DeepSeek-V4.1-Flash-1017 70.50%；Qwen3.5-4B 13.50%</td><td>调用 VLA/技能工具；直接 EEF 控制下为 83.10%，超过 GPT-6 Astra 的 82.00% 与 Fast RUA-27B 的 83.00%</td></tr>
+          <tr><td><strong>RoboTwin 2.0</strong></td><td>64.00% / 41.60%</td><td>GPT-6 Astra 66.80% / 66.40%；TinyAstral-4B 直接控制 62.80%</td><td>带 VLA vs 直接 EEF；直接控制掉到 41.60%，说明“会调工具”与“自己动手”差距很大</td></tr>
+          <tr><td><strong>RoboCasa365</strong></td><td>46.80% / 14.80%</td><td>DeepSeek-V4.1-Flash-1017 47.10%；GPT-6 Astra 56.40% / 36.40%</td><td>直接 EEF 明显更难；开放检查点在 RoboDojo 直接控制为 25.28 分 / 17.62% SR</td></tr>
+          <tr><td><strong>RoboDojo 专家</strong></td><td><strong>38.77 分 / 34.17% SR</strong>（specialist，<strong>未开源</strong>）</td><td>Opus 5.5 39.40；GPT-6 Astra 直接控制 28.97 / 22.48%；Fast RUA-27B 6.39 / 4.00%</td><td>记忆 71.00、长程 36.13（比 GPT-6 Astra 直接控制 +27.96 / +14.68）；开放权重是通用版，不能复现该专家分数</td></tr>
+          <tr><td><strong>失败经验消融</strong></td><td>完成度 +3.26、成功率 +2.51%；出错续跑调用 −37%</td><td>RoboDojo 对照实验</td><td>官方稿自报；轨迹数据 RUA-SFT/RL 已开源，但专家与真机脚本未公开</td></tr>
+        </tbody>
+      </table>
+</div>
+      <p class="mini-note">全部为发布方自报，未检索到独立复现；开放检查点与专家 checkpoint 的 RoboDojo 差距（17.62% vs 34.17%）是最需要读者注意的一条。真机演示（移液、双臂灵巧手、七块拼图）视频在项目页，可逐段观看；真机脚本仍“coming soon”，复现真机结果需自备 AUBO / AgileX / RealMan 等机器人。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h3>社区反馈：中文媒体积极，技术社区重点关注“可复现边界”</h3>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>媒体/自媒体标题：</strong>“参数砍半能力反升”“一脑多形真机稳了”“机器人学会从失败中接着干”——强调 4B 级做到接近大模型的空间与操作分数，并把失败恢复作为卖点。</li>
+          <li><strong>知乎/技术分析质疑：</strong>① 所有分数为厂商自报、没有第三方复现；② 最强 RoboDojo 来自未开源专家权重，开放检查点只有 17.62% SR；③ 复杂空间推理仍落后 Qwen4-35B-A3B / GPT-6.2 Astra；④ VLA 工具调用与直接 EEF 控制差距大（RoboTwin 64%→41.6%，RoboCasa 46.8%→14.8%）；⑤ 真机脚本 coming soon，仿真到真机未独立验证；⑥ 普通开发者没有机械臂时只能跑 VQA/仿真“看热闹”。</li>
+          <li><strong>正面评价：</strong>完整开源 SFT/RL 代码、4 套评测 harness、RUA 数据集与每步配置，比只放权重更利于复现；Code-as-Policy 与失败经验数据挖掘是具身 agent 的可迁移思路；权重体量适合单机 16–24GB 档做研究。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>许可与工程注意</h3>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>三层许可：</strong>GitHub 代码 Apache 2.0；权重受 Qwen3.5（Apache 2.0）与 C-RADIOv4-H（NVIDIA Open Model License）约束；RUA 数据集 CC-BY-NC-4.0（仅研究/教育）。HF/ModelScope 模型卡本身没有单独 license 字段，商用前要读 README 与上游条款。</li>
+          <li><strong>自定义代码：</strong>依赖 <code>transformers&gt;=5.17,&lt;5.20</code> 与 <code>trust_remote_code=True</code>；视觉 token 占位符与图片网格必须一致，<code>num_image_tokens</code>/<code>image_grid_thw</code> 不匹配会直接报错；视频需两帧时间 patch 与 grid 校验。</li>
+          <li><strong>部署：</strong>Transformers + SDPA 或官方 vLLM Docker（x86_64、ARM64、海光 DCU）；<code>--reasoning-parser qwen3 --tool-call-parser qwen3_coder</code>；仓库内提供 PyRUA-Lean 与 RoboDojo 评测脚本，真机脚本未发。</li>
+          <li><strong>安全/伦理：</strong>机器人控制代码在真实世界执行前应有限位、急停与人工监督；模型空间推理与长程成功率仍有限，不能把开放检查点直接当生产安全控制器。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
