@@ -1,0 +1,120 @@
+  <!-- ================= EVALUATIONS ================= -->
+  <section class="section" id="evals">
+    <div class="section-head reveal">
+      <div class="section-num">11 / EVALUATIONS</div>
+      <div>
+        <div class="eyebrow">Artificial Analysis · ExploitBench PLUS · Arena · GDPx · vendor self-reports · conflicts &amp; missing entries</div>
+        <h2>评测全景：今天有真正的独立锚点，但每个锚点都带着自己的 harness</h2>
+        <p class="sub">与此前几天的“几乎全自报”不同，12-22 有一批可核对的外部数字：<strong>Artificial Analysis</strong> 给了 Opus 5.6（65）、Sonnet 5.6（59）、Kimi K3.2 Flash（43）的独立 Index 与 token/成本；<strong>ExploitBench PLUS</strong> 给了 GPT-6.2 Cyber 的 82.7% Chrome ACE；<strong>Arena Agent Arena</strong> 给了 Kimi 1245；<strong>SemiAnalysis GDPx</strong> 给了 Opus 33.7%；Anthropic 系统卡还包含 <strong>METR</strong> 与 <strong>Irregular</strong> 的外测。但同一模型在厂商表与独立 harness 之间反复反转，且 Supra2.7 / SubQ 1.5 仍缺独立复现。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ⑨ · 榜单切换：AA / Kimi / GDPx / Terminal-Bench / SubQ</h4>
+          <p class="lab-sub">绿色 = 今日主角，蓝/灰 = 对照；不同榜单单位不同（Index 分、GDPx 百分比、Terminal-Bench 百分比、AA Coding Agent Index 分），不可跨组比较。把鼠标放在数字口径上，先看 harness 与日期。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="benchAA">AA Intelligence Index</button>
+          <button class="btn sm" id="benchKimi">Kimi K3.2 Flash</button>
+          <button class="btn sm" id="benchGDPx">GDPx 综合</button>
+          <button class="btn sm" id="benchTB">Terminal-Bench 4.1</button>
+          <button class="btn sm" id="benchSubQ">SubQ · AA Coding</button>
+        </div>
+      </div>
+      <div id="benchLab" class="b19-grid">
+        <div class="b19-bars" id="benchBars"></div>
+        <div class="lab-readout"><div class="t" id="benchTitle">AA Intelligence Index v5.1（独立，2026-12-21/22）</div><div class="b" id="benchNote">Opus 5.6 65（Max）第一；Fable 5.2 62、GPT-6.3 Astra 61、Sonnet 5.6 59、Gemini 4 Neon 59、Gemini 4 Helium 55、Opus 5.5 55、Kimi K3.2 Flash 43、DeepSeek V4.1 Flash 1214 38。AA v5.1 于 12-18 启用，Fable 5.2 / GPT-6.3 Astra 等对手分数被重新基线化。</div></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>Artificial Analysis 独立结果：能力、成本与回退口径</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>模型 / 档位</th><th>AA II v5.1</th><th>Cost / task（AA）</th><th>关键说明</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Claude Opus 5.6 · Max</strong></td><td><strong>65</strong></td><td>见备注</td><td>第一；比 Opus 5.5（55）高 10，比 Fable 5.2（62，重基线）高 3；9 项中 3 项第一（TB4.1 73%、FrontierCode-AA 2.0 51%、AutomationBench-AA 92%）</td></tr>
+            <tr><td>Claude Opus 5.6 · Xhigh</td><td>62</td><td><strong>$3.35</strong></td><td>与 Fable 5.2 Max（62 分）同分；Fable 5.2 Max 成本 $32.63；输出 token 比 Max 少约 66%</td></tr>
+            <tr><td>Claude Opus 5.6 · Low</td><td>59</td><td><strong>$1.42</strong></td><td>已达 Opus 5.5 Max 的 59 分（$12.22），约 1/9 成本</td></tr>
+            <tr><td>Claude Sonnet 5.6 · Max</td><td><strong>59</strong></td><td>—</td><td>系统卡：Max 59；比 Opus 5.5 Max 高 2 分；Xhigh 57，输出 token 比 Max 少约 53%</td></tr>
+            <tr><td>Claude Sonnet 5.6 · Xhigh</td><td>57</td><td>$2.80</td><td>AA 摘要一处写作“59 分 @ $2.80”（与系统卡 57 有出入）；以 AA 原页为准，注意 effort/成本口径</td></tr>
+            <tr><td>Claude Opus 5.5 · Max</td><td>55</td><td>$12.22</td><td>前代对照</td></tr>
+            <tr><td>Claude Fable 5.2 · Max</td><td>62</td><td>$32.63</td><td>重基线后 62；AA 文章标题“less than half Cost per Task”与正文 $3.35 vs $32.63（约 1/10）不一致</td></tr>
+            <tr><td>GPT-6.3 Astra</td><td>61</td><td>—</td><td>重基线后 61</td></tr>
+            <tr><td>Gemini 4 Neon / Helium</td><td>59 / 55</td><td>—</td><td>—</td></tr>
+            <tr><td><strong>Kimi K3.2 Flash · Max</strong></td><td><strong>43</strong></td><td>N/A（无公开 API）</td><td>追平 K3.1 Pro 43 与 MiniMax M4 43；输出 277K token/任务、输入 45.4M；AA-Briefcase 1747 Elo；Top 9 项中 APEX-Agents 76.2、AutomationBench-AA 76.0、GDP.pdf 49.0</td></tr>
+            <tr><td>Kimi K3.1 Pro</td><td>43</td><td>$4.59</td><td>输出 81.2K token/任务；AA-Briefcase 1157（Arena）；成本对照</td></tr>
+            <tr><td>DeepSeek V4.1 Flash 1214</td><td>38</td><td>—</td><td>Kimi 比其高 5 分</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">AA 的 0–12% 回退：AA 跑 Opus/Sonnet 5.6 时启用了 safeguards 与 fallback，Max 档 0–12% 的尝试（按评测与模型而异）被转到更早 Claude 模型；因此 AA 分数带“防护启用”口径。AA-Briefcase 回退：Opus 5.6 1758 vs Opus 5.5 1789（超出置信区间）、Sonnet 5.6 1732/1733 vs Sonnet 5.5 1804；GDPval-AA：Opus 1766 vs Opus 5.5 1866，Sonnet 1801 vs Sonnet 5.5 1838；GDP.pdf all-pass：Opus 42%（+3）、Sonnet 39%（−5）。AA-Omniscience：Opus 幻觉率 31%（从 50% 降 19 点）、准确率 76%（+10）；Sonnet 准确率 72%（+21）。AA 与 Anthropic 表在个别项有 1 分取整差（如 Sonnet AA-Briefcase 1733 vs 1732），以各原文为准。另有转引称 Opus Max 成本 $11.37，与 $3.35（Xhigh）不同；文章标题与正文成本口径也互相矛盾——只把方向性结论（单位智能成本下降）当事实。</p>
+      </div>
+
+      <div class="card reveal">
+        <h4>SemiAnalysis GDPx 综合（12-21/22 更新，外部榜）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>模型</th><th>类型</th><th>GDPx 综合</th><th>成本 / 任务</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Claude Opus 5.6</strong></td><td>闭源</td><td><strong>33.7%</strong></td><td>$48.36</td><td>Claude Code / Max effort；4/11 领域第一（软件工程 60.0%、芯片设计 61.0%、alignment、cyber）</td></tr>
+            <tr><td>GPT-Ada</td><td>闭源，邀请制</td><td>33.6%</td><td>无公开价</td><td>Codex / Persistent；7/11 领域第一（量化交易 76.1% vs Opus 45.6%、硬件、材料等）；0.1 分差在噪声内</td></tr>
+            <tr><td>GPT-6.3 Astra</td><td>闭源</td><td>29.3%</td><td>$117.89</td><td>Persistent / Codex；软件工程 28.9%</td></tr>
+            <tr><td>Claude Sonnet 5.6</td><td>闭源</td><td>22.1%</td><td>$28.27</td><td>软件工程 66.7%，全场最高</td></tr>
+            <tr><td>GPT-6.2 Astra</td><td>闭源</td><td>19.3%</td><td>$46.76</td><td>—</td></tr>
+            <tr><td>Claude Fable 5.2</td><td>闭源</td><td>16.4%</td><td>$88.15</td><td>Max reasoning</td></tr>
+            <tr><td>Claude Opus 5.5</td><td>闭源</td><td>11.9%</td><td>$51.87</td><td>—</td></tr>
+            <tr><td>DeepSeek V4.1 Flash 1214</td><td>开放权重</td><td>6.5%</td><td>约 $1.32</td><td>开放权重最高；12-14 旧模型</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">GDPx：206 任务 / 11 领域 / 14 家数据伙伴、等权、每任务平均 3 次尝试、支持部分分。Opus 5.6 vs GPT-Ada 用不同 agent/harness（Claude Code Max vs Codex Persistent），软件工程仅 15 题来自同一伙伴；SemiAnalysis 与自己前一日榜单都显示 0.1 分差可由重跑翻转，所以更准确的说法是“打平”而非“超越”。来源：SemiAnalysis X 帖与多家转述（Digg、Marketscreener、Indie Hackers 等），本次快照未直接打开 SemiAnalysis 原站。</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>Arena Agent Arena（12-22）与 Kimi 的“开放权重第一”</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>项目</th><th>Kimi K3.2 Flash (Max)</th><th>对照</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>Agent Arena Index</td><td><strong>1,245 ±41</strong></td><td>K3.1 Pro 1,157（+88）；GPT-6.2 Astra ≈1,220–1,228</td><td>列为开放权重 #1；全榜约 #14/79；与 GPT-6.2 Astra 差约 3 分</td></tr>
+            <tr><td>中位任务成本</td><td><strong>$0.33</strong></td><td>K3.1 Pro $1.49（−78%）；GPT-6.2 Astra $3.60（−91%）；GPT-6.1 Terra $0.97（−65%）；Sonnet 5.5 $0.95（−65%）</td><td>Arena 自有计价；与 AA 的“输出 token 成本 $0.33 vs $0.81”口径不同</td></tr>
+            <tr><td>WebDev Arena</td><td><strong>1,776</strong></td><td>#5 总体 / #1 开放权重</td><td>中位任务成本 $0.30</td></tr>
+            <tr><td>中位任务耗时</td><td>14.2 分钟</td><td>K3.1 Pro 9.1 分钟；GPT-6.2 Sol 8.6 分钟</td><td>更慢但更便宜</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">关键 caveat：Arena 在 12-22 将 K3.2 Flash 列为“开放权重第一”，但当时<strong>权重不可下载、API 未公开上线</strong>；Arena 显然通过内部/早期访问完成评测。榜单的“open-weight”分类是 anticipatory（预归类），不应被解读为“社区今天可以本地跑第一开源模型”。此外 Arena 与 AA 的分数/成本口径不同，不能混算。</p>
+      </div>
+
+      <div class="card reveal">
+        <h4>厂商自报 vs 独立/外部：今日冲突清单</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>项目</th><th>厂商口径</th><th>独立 / 外部口径</th><th>结论</th></tr></thead>
+          <tbody>
+            <tr><td>Opus 5.6 AutomationBench</td><td>Anthropic 表：Opus 63、Gemini 4 Neon 71（Neon 赢）</td><td>AA AutomationBench-AA：Opus 92、Neon 89（Opus 赢）</td><td>同名/近似任务不同 harness 与子集，结果反转；不可只引用一方</td></tr>
+            <tr><td>Opus 5.6 Terminal-Bench-Science</td><td>Anthropic：Opus 79.3 vs GPT-6.3 Astra 78.9（Opus 微赢）</td><td>AA 自跑：Astra 83 vs Opus 78（Astra 赢）</td><td>差距在噪声/任务子集内，不能宣称“领先”</td></tr>
+            <tr><td>Kimi K3.2 Flash Terminal-Bench 4.1</td><td>官方 60.6（Claude Code harness，Max）</td><td>AA 统一 mini-SWE harness：57.1%（DeepSeek 53.0）</td><td>官方高出 3.5 分；跨厂商表使用 Claude Code harness 对部分对手有利/不利</td></tr>
+            <tr><td>Kimi 每 token vs 每任务</td><td>官方“便宜约 85–88%”</td><td>AA 277K vs 81.2K 输出 token；输出成本 $0.33 vs $0.81（2.4×）；Arena 中位 $0.33 vs $1.49（4.5×）</td><td>“88%”只适用于单价；任务成本优势显著更小</td></tr>
+            <tr><td>GPT-6.2 Cyber ExploitBench Plus</td><td>OpenAI：82.7% vs Gemini Titanium 63.5%、Mythos 5.2 36.5%；称 token 少 5×</td><td>ExploitBench PLUS 页面：43/52、33/52、19/52 与 82.7/63.5/36.5 一致；token 数未见独立记录；标注 preliminary</td><td>分数可核对；token 优势未被独立验证；harness 不同</td></tr>
+            <tr><td>GPT-6.2 Cyber Hardened 降幅</td><td>发布页：GPT-6 Cyber −13.7 分；系统卡 PDF：GPT-6 Cyber −11.4 分、GPT-6.2 Astra −9.0、Cyber −2.9</td><td>未见第三方复现</td><td>官方文档内部不一致，引用需注明年源</td></tr>
+            <tr><td>Opus 5.6 成本 / 任务</td><td>——</td><td>AA 标题“less than half Fable 5.2”；正文 $3.35（Xhigh）vs $32.63（Max）；另一转引 $11.37（Max）</td><td>看 effort 与 token 口径；方向（单位智能成本下降）可信，倍数不可当精确</td></tr>
+            <tr><td>SubQ Savant 1.5</td><td>AA-run 数据：Coding Agent Index 51.3、SWE-Atlas 73.7%；RULER@4M 90.8%；4M FLOPs −575×</td><td>AA 数据为厂商引用表（截至 12-20）；Iluvatar Labs 称开放检索+RAG 4M RULER 98.46% vs 1.4 92.31%；维度/tokenizer 不公开</td><td>长上下文指标与“必须用稀疏注意力”的叙事均未独立确认</td></tr>
+            <tr><td>Supra2.7-M3-Base</td><td>作者自测四项均分 39.01（低于自家混合前代 42.45）；NIAH 6/6→2/6</td><td>无独立评测；模型卡披露失败曲线</td><td>自报但可复现（权重/代码公开）；不应与前沿模型榜单直接比</td></tr>
+            <tr><td>Kimi “开源权重第一”</td><td>Arena 预归类为开放权重 #1；官方称“未来几周”放权重</td><td>12-22 快照无权重可下载、无 API、无许可</td><td>排名与可获取性脱节；待权重发布后再验证</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:14px">
+      <strong>评测 Insight：</strong>① 今天最好的三个独立锚点是 <strong>AA 的 Intelligence Index / token 计数</strong>、<strong>ExploitBench PLUS 的能力阶梯</strong> 和 <strong>Arena 的 agent 成本/排名</strong>——但它们各自绑定 harness、effort、案例集与时间，不能拼成“统一总榜”。② 榜上反转并非造假，而是<strong>模型 × harness × 工具权限 × 回退策略 × token 预算</strong>的交互；看榜时先问“谁跑的、什么 harness、开没开 safeguards、每任务烧多少 token”。③ 厂商最爱选的对照组仍是“上一代”或“上一代竞品”（Kimi 对比 Opus 5.5/GPT-6.2 Sol；Opus 5.6 对比 Opus 5.5/Fable 5.2），独立榜会把当天/近一周更前的模型拉进来，排名自然变化。④ “低价”与“低成本”不是同一件事：Kimi 是今天最典型的例子；⑤ “强能力”与“可用性”也不一样：GPT-6.2 Cyber 的分数面向极少数审核组织，Kimi 的分数面向尚未开放的 API/权重，Opus 5.6 的分数部分带 fallback 与拒绝策略。⑥ 没有独立复现的数字（Supra、SubQ、Cyber 真实漏洞案例、所有厂商自报）应保留“自报/初步”标签，不用来下绝对结论。
+    </div>
+  </section>

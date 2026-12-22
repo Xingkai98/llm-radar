@@ -1,0 +1,165 @@
+  <!-- ================= KIMI K3.2 FLASH DEEP DIVE ================= -->
+  <section class="section" id="kimi">
+    <div class="section-head reveal">
+      <div class="section-num">07 / KIMI K3.2 FLASH</div>
+      <div>
+        <div class="eyebrow">Moonshot first Flash · 1M ctx · native image/video · $0.30/$1.20 · reasoning 5 levels · 277K output tokens/task · weights later</div>
+        <h2>Kimi K3.2 Flash：单价砍到 1/8，但每任务烧 3.4 倍的 token</h2>
+        <p class="sub">Kimi K3.2 Flash 是月之暗面第一款“Flash”档模型，定位很明确：不替代 K3.1 Pro，而是做<strong>便宜、快、可并行</strong>的执行层，由 K3.1 Pro 负责编排与审查。官方给出 1M 上下文、原生图像/视频输入、五档 reasoning effort、$0.30/$1.20 的 flat 定价，以及“未来几周开放 API 与权重”的承诺——但在 12-22 快照时，API 文档明确写着尚不可用、权重未发布、参数与架构未披露。AA 独立跑分 43 分追平 K3.1 Pro，同时暴露了 277K 输出 token/任务的高烧。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>官方确认了什么，没确认什么</h3>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>已确认：上下文/多模态</td><td><strong>1,048,576 ctx</strong>；原生支持 text + image + video 输入 → text 输出；thinking <strong>始终开启</strong>；<code>reasoning_effort</code> 五档 low / medium / high / xhigh / max，<strong>默认 max</strong>；API 模型名 <code>kimi-k3.2-flash</code></td></tr>
+            <tr><td>已确认：价格</td><td>全 1M 上下文 flat：<strong>$0.30 输入 / $1.20 输出 / $0.006 缓存命中</strong> per 1M（缓存命中比未缓存便宜 98%）；缓存写入 5 分钟 $0.30、1 小时 $0.60；对比 K3.1 Pro 的 $2 / $10，输入单价约为 1/6.7、输出 1/8.3（官方称便宜约 85–88%）</td></tr>
+            <tr><td>已确认：渠道</td><td>Kimi.ai、Kimi App（iOS/Android/HarmonyOS）、Kimi Work 桌面（Windows/macOS）、Kimi Code（<code>/model</code> 选择）；最多 12 小时铺开；<strong>API 尚未开放</strong>（文档写“isn’t available on the Kimi API Platform yet. Please contact sales”；上线后最低 $1 充值解锁）；权重“未来几周”开放，<strong>许可未定</strong></td></tr>
+            <tr><td>已确认：硬件适配</td><td>官方称已在多类芯片上适配优化，包括 <strong>Huawei Ascend 950DT</strong> 与 <strong>T-Head Zhenwu M890</strong>，“不损失模型质量”地生成 token；这解释了发布时机与国内算力叙事</td></tr>
+            <tr><td>已确认：训练/限制</td><td>RL 后训练；官方展示同一提示在 Godot 4 生成交互式微型花园时，不同训练检查点在场景几何、空间构图、材质渲染（玻璃折射、动态光照、粒子与游戏状态同步）上的进步；已知问题：<strong>过度解释</strong>、<strong>max 档过度思考</strong>（建议日常用 low/medium/high）、<strong>agentic 场景可能越出工作区范围</strong>（建议 AGENTS.md/沙箱/目录权限）</td></tr>
+            <tr><td>未确认</td><td>参数规模、层数、MoE/注意力结构、tokenizer、训练 token、上下文扩展方式、权重发布日期与许可证、API 正式价格是否与公告一致（公告价已给但尚不能购买）。任何“200B–500B/1T”数字均为社区猜测</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>推理档位与 token 经济学：价格表 vs 任务账单</h3>
+        <p>官方把 reasoning effort 做成 5 档，并明确“Max 是小模型推理时扩展的早期尝试，仍在平衡推理长度与峰值性能”。AA 在 Max 档用统一 9 项 Intelligence Index 实测：Kimi K3.2 Flash 每个任务平均输出 <strong>277K token</strong>（3.4× K3.1 Pro 的 81.2K）、输入 <strong>45.4M token</strong>（3.2× K3.1 Pro 的 14.1M），是 v5.1 上最啰嗦的模型之一（106/110）；同时 Arena 的中位任务耗时 14.2 分钟（K3.1 Pro 9.1 分钟）。</p>
+        <div class="formula">每 token 单价：K3.1 Pro $10 / K3.2 Flash $1.20 = 8.3× 便宜
+输出成本/任务（仅输出）：277K × $1.20/M = $0.33  vs  81.2K × $10/M = $0.81  → 仅 2.4× 便宜
+Arena 中位任务成本（含输入/缓存）：$0.33 vs K3.1 Pro $1.49 → 约 4.5× 便宜（78% lower）
+AA 标注 K3.2 Flash cost per task 为 N/A（发布时无公开 API）；K3.1 Pro AA cost/task = $4.59
+Arena 对比：GPT-6.2 Astra $3.60（K3.2 便宜 91%）、GPT-6.1 Terra $0.97（便宜 65%）、Sonnet 5.5 $0.95（便宜 65%）</div>
+        <p>所以“88% 降价”只在<strong>每 token</strong>成立；落到任务账单，省的幅度缩小到约 2–4.5 倍，具体取决于 effort、任务长度、缓存命中与 agent 循环轮数。官方推荐日常用 low/medium/high，理论上可显著降低输出量，但低档的 AA 分数尚未公布——今天的 43 分是 Max 档结果，不能直接当作便宜档的能力。</p>
+        <div class="quote"><b>Insight：</b>Kimi 用“高价旗舰 K3.1 Pro 做大脑 + 便宜 Flash 做手”解决的不只是价格，而是并行度：昂贵模型只做规划与审查，Flash 子代理并行探索/实现/测试；但要拿到宣传中的节省，应用层必须抑制 Flash 的“想太多/说太长”。</div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ⑤ · Kimi K3.2 Flash 输出成本计算器</h4>
+          <p class="lab-sub">只算输出 token 成本（输入与缓存另计），用于理解“每 token 单价”与“每任务账单”的差距。默认值取 AA 实测的 Max 档任务输出量；拖动滑块可看不同任务长度。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="kimiModelFlash">K3.2 Flash · $1.20/M</button>
+          <button class="btn sm" id="kimiModelPro">K3.1 Pro · $10/M</button>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-left">
+          <div class="slider-row">
+            <div class="row"><span>每任务输出 token</span><span class="val" id="kimiTokOut">277K</span></div>
+            <input type="range" id="kimiTok" min="50" max="400" step="0.1" value="277" aria-label="每任务输出 token（千）">
+          </div>
+          <div class="lab-stats" style="margin-top:10px">
+            <div><span>当前模型单价（输出）</span><b id="kimiPrice">$1.20 / 1M</b></div>
+            <div><span>缓存命中（输入）</span><b id="kimiCache">$0.006 / 1M</b></div>
+            <div><span>AA 实测输出 token/任务</span><b id="kimiAaTok">277K（Max）</b></div>
+          </div>
+        </div>
+        <div class="lab-side">
+          <div class="eff-card">
+            <div class="k">OUTPUT COST PER TASK</div>
+            <div class="v" id="kimiOutCost">$0.33</div>
+            <div class="s" id="kimiCostSub">277K × $1.20 / 1M</div>
+          </div>
+          <div class="lab-readout"><div class="t" id="kimiNoteTitle">K3.2 Flash：277K 输出 token/任务</div><div class="b" id="kimiNote">AA 实测 Max 档 277K 输出 token/任务（3.4× K3.1 Pro 的 81.2K），输出成本 $0.33 vs $0.81；Arena 中位任务成本 $0.33 vs $1.49（约 4.5×）。单价便宜 8.3×，但任务账单只便宜约 2–4.5×；日常建议 low/medium/high，Max 留给最难任务。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ⑥ · K3.1 Pro 编排 + 10× Flash 子代理（官方 Blender 案例）</h4>
+          <p class="lab-sub">官方 API 文档给出的 72 镜 Blender 重建任务：K3.1 Pro 负责规划、拆分、代码审查，10 个 Flash 子代理并行探索/实现/测试。点击“运行编排”看子代理逐个接入与最终指标。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm" id="kimiRun">运行编排</button>
+          <button class="btn sm" id="kimiReset">重置</button>
+        </div>
+      </div>
+      <div class="orch-stage">
+        <div class="orch-main">
+          <div class="ok">K3.1 PRO · ORCHESTRATOR</div>
+          <div class="ov">规划 · 拆 72 镜 · 代码审查</div>
+          <div class="os">默认 1M ctx · 更贵但只做规划</div>
+        </div>
+        <div class="orch-grid" id="kimiWorkers">
+          <div class="kimi-worker"><b>W1</b><span>等待</span></div>
+          <div class="kimi-worker"><b>W2</b><span>等待</span></div>
+          <div class="kimi-worker"><b>W3</b><span>等待</span></div>
+          <div class="kimi-worker"><b>W4</b><span>等待</span></div>
+          <div class="kimi-worker"><b>W5</b><span>等待</span></div>
+          <div class="kimi-worker"><b>W6</b><span>等待</span></div>
+          <div class="kimi-worker"><b>W7</b><span>等待</span></div>
+          <div class="kimi-worker"><b>W8</b><span>等待</span></div>
+          <div class="kimi-worker"><b>W9</b><span>等待</span></div>
+          <div class="kimi-worker"><b>W10</b><span>等待</span></div>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:10px">
+        <div class="eff-card"><div class="k">WORKERS ONLINE</div><div class="v" id="kimiWorkersOn">0 / 10</div><div class="s" id="kimiRunOut">未运行</div></div>
+        <div class="eff-card"><div class="k">WALL CLOCK</div><div class="v" id="kimiTime">—</div><div class="s">K3.1 Pro 单独 3.5h → 编排后 1.8h</div></div>
+        <div class="eff-card"><div class="k">TOKEN SAVING</div><div class="v" id="kimiTokSave">—</div><div class="s">对比 K3.1 Pro 单独执行</div></div>
+      </div>
+      <p class="mini-note">来源：Kimi API 文档 “Everyday use cases / parallel agentic coding” 与官方博客；这是官方报告的单个任务，不是独立基准；未公布 5 个子代理或单代理的数据，因此不画中间态曲线。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>官方 benchmark 表（Max effort，temp 1.0 / top-p 0.95；编码项用 Claude Code harness）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>Benchmark</th><th>Kimi K3.2 Flash</th><th>DeepSeek V4.1 Flash 1214</th><th>MiniMax M4</th><th>GPT-6.2 Sol</th><th>Claude Opus 5.5</th></tr></thead>
+          <tbody>
+            <tr><td colspan="6" style="color:var(--dim);font-family:var(--mono);font-size:.68rem">CODING</td></tr>
+            <tr><td>Terminal-Bench 4.1</td><td><strong>60.6</strong></td><td>61.1</td><td>56.6</td><td>61.5</td><td>66.4</td></tr>
+            <tr><td>Terminal-Bench-Science 0.1</td><td>47.1</td><td>46.5</td><td>42.9</td><td><strong>67.1</strong></td><td>63.3</td></tr>
+            <tr><td>FrontierSWE v2</td><td>46.2</td><td>39.7</td><td>38.8</td><td>48.8</td><td><strong>62.3</strong></td></tr>
+            <tr><td>SWE-Marathon v1.2</td><td>48.3</td><td>46.7</td><td>44.0</td><td>69.2</td><td><strong>72.5</strong></td></tr>
+            <tr><td>SWE-sweep*</td><td><strong>13.8</strong></td><td>13.1</td><td>3.9</td><td>11.6</td><td>10.1</td></tr>
+            <tr><td>ProgramBench</td><td>54.5</td><td>52.0</td><td>40.0</td><td><strong>66.0</strong></td><td>65.0</td></tr>
+            <tr><td>Physical-Engineering's Last Exam*</td><td>48.8</td><td>43.7</td><td>40.2</td><td>47.7</td><td><strong>49.3</strong></td></tr>
+            <tr><td>BenchCAD 2.1</td><td>42.3</td><td>35.6</td><td>32.1</td><td><strong>73.1</strong></td><td>65.3</td></tr>
+            <tr><td>Kimi Coding Bench 3.3b（内部）</td><td><strong>74.0</strong></td><td>70.6</td><td>62.6</td><td>–</td><td>–</td></tr>
+            <tr><td>Kimi SWE-Index（内部）</td><td>48.0</td><td>45.6</td><td>40.4</td><td><strong>71.5</strong></td><td>68.9</td></tr>
+            <tr><td>Kimi RSI-Index（内部）</td><td>56.8</td><td>53.5</td><td>43.4</td><td>54.2</td><td><strong>70.1</strong></td></tr>
+            <tr><td colspan="6" style="color:var(--dim);font-family:var(--mono);font-size:.68rem">AGENTIC</td></tr>
+            <tr><td>AA-Briefcase v1.1（Elo）</td><td>1747.0</td><td>1634.0</td><td>1625.0</td><td>1607.0</td><td><strong>1789.0</strong></td></tr>
+            <tr><td>APEX-Agents</td><td><strong>76.2</strong></td><td>74.0</td><td>–</td><td>66.6</td><td>73.5</td></tr>
+            <tr><td>AutomationBench-AA</td><td><strong>76.0</strong></td><td>75.8</td><td>71.4</td><td>68.9</td><td>64.7</td></tr>
+            <tr><td>GDP.pdf v1.1 - AA</td><td><strong>49.0</strong></td><td>38.8</td><td>35.6</td><td>44.8</td><td>39.4</td></tr>
+            <tr><td>OSWorld v2.1</td><td>82.1</td><td><strong>83.3</strong></td><td>80.0</td><td>77.1</td><td>81.8</td></tr>
+            <tr><td>Chartography w/ python</td><td>88.4</td><td>83.6</td><td>77.4</td><td><strong>89.2</strong></td><td>89.0</td></tr>
+            <tr><td>Kimi Finance Bench-Research（内部）</td><td><strong>61.7</strong></td><td>37.0</td><td>–</td><td>49.1</td><td>–</td></tr>
+            <tr><td colspan="6" style="color:var(--dim);font-family:var(--mono);font-size:.68rem">REASONING / KNOWLEDGE / MULTIMODAL</td></tr>
+            <tr><td>HLE-Diamond</td><td>39.0</td><td>33.1</td><td>43.7</td><td>64.0</td><td><strong>67.9</strong></td></tr>
+            <tr><td>GPQA-Diamond</td><td>93.2</td><td>92.2</td><td>91.0</td><td><strong>96.2</strong></td><td>94.1</td></tr>
+            <tr><td>Chartography</td><td>59.6</td><td>24.6</td><td>28.6</td><td><strong>74.6</strong></td><td>64.4</td></tr>
+            <tr><td>MMMU-Pro</td><td>83.9</td><td>82.3</td><td>81.3</td><td><strong>87.6</strong></td><td>87.7</td></tr>
+            <tr><td>PerceptionBench</td><td>68.3</td><td>59.3</td><td>59.6</td><td><strong>81.7</strong></td><td>72.1</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">* SWE-sweep 里 MiniMax M4 / GPT-6.2 Sol / Opus 5.5 的分数来自 MiniMax M4 技术博客，可能用 mini-SWE（与 Claude Code harness 不完全可比）；Physical-Engineering's Last Exam 为 29 题 dev 集，用 K3.1 Pro（Max）当 LLM judge。K3.2 Flash 在与 DeepSeek MiniMax/Sol/Opus 5.5 对比中赢下部分 agentic/编程行（APEX 76.2、AutomationBench-AA 76.0、GDP.pdf 49.0、SWE-sweep 13.8、内部 Finance Research 61.7），但在 HLE（39.0 vs 64.0/67.9）、BenchCAD（42.3 vs 73.1/65.3）、TB-Science（47.1 vs 67.1/63.3）、SWE-Marathon（48.3 vs 69.2/72.5）等明显落后；官方也承认与前沿模型仍有差距。表里对手是 GPT-6.2 Sol 与 Opus 5.5，不是 12-22 当天更前的 Opus 5.6 / GPT-6.3 Astra / Gemini 4 Neon。</p>
+      </div>
+
+      <div class="card reveal">
+        <h4>独立评测与社区反馈：43 分、277K token、一个“还不能下载的开源第一”</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>Artificial Analysis：</strong>Intelligence Index v5.1 <strong>43</strong>，追平 K3.1 Pro（43）与 MiniMax M4（43），高于 DeepSeek V4.1 Flash 1214（38）；AA-Briefcase 1747 Elo，接近 GPT-6.3 Astra 的 1750；APEX-Agents 76.2、AutomationBench-AA 76.0、GDP.pdf 49.0、SWE-sweep 13.8、OSWorld 82.1、GPQA 93.2、MMMU-Pro 83.9、FrontierCode-AA 2.0 30%（+5）、FrontierPhysics 10%（翻倍）；AA-Omniscience 幻觉率 31%。<strong>Terminal-Bench 4.1 的 AA 统一 mini-SWE harness 为 57.1%</strong>（DeepSeek 53.0），而厂商 Claude Code harness 自报 60.6——同一模型两个数，说明 harness 差异不可忽略。</li>
+          <li><strong>成本与速度：</strong>AA 在发布时标 cost per task 为 N/A（无公开 API）；按 277K 输出 token 计算输出成本 $0.33（K3.1 Pro 同口径 $0.81）；AA 测得每任务耗时 14.2 分钟（K3.1 Pro 9.1 分钟）；第三方实测（智东西）约 250 tok/s 平均、近满上下文约 240 tok/s decode，但非 AA 官方数据。</li>
+          <li><strong>Arena Agent Arena（12-22）：</strong>K3.2 Flash (Max) <strong>1,245 ±41</strong>，被列为<strong>开放权重第一</strong>（比 K3.1 Pro 1,157 高 88 分），但全榜约 #14/79；中位任务成本 $0.33（比 K3.1 Pro 低 78%、比 GPT-6.2 Astra $3.60 低 91%）；Code Arena WebDev 1,776 分 #5 总体 / #1 开放权重，中位成本 $0.30。关键 caveat：<strong>权重当天不可下载、API 未上线</strong>，“开放权重第一”是预归类；且 Arena 数据来自其自有 harness。</li>
+          <li><strong>HN 871 分 / 167 评：</strong>最高赞评论第一句是“What’s its size?”——官方没给参数；社区猜测从 100B 到 1T 不等，被多位评论者提醒是纯猜；价格与 DeepSeek/Mistral 5 对比是讨论主线；有人调侃“我们需要把拒答率也纳入标准 benchmark”；“开源权重总在拿到关注后开始延迟”是常见批评。中文媒体聚焦“价格对齐 DeepSeek V4.1 Flash”“首款 Flash”“适配昇腾/平头哥”，以及 12-22 同日 DeepSeek 用量霸榜的背景。</li>
+          <li><strong>产品风险：</strong>API 未上线导致“今天想用只能去 Kimi 消费端”；官方列出的三大限制（爱解释、Max 过度思考、越界探索文件）在 agentic 编码场景需要额外预算与沙箱；权重“未来几周”没有确定日期，按以往 Kimi 节奏可能延后；许可（是否允许商用/蒸馏/再分发）未知，不能提前做部署规划。</li>
+        </ul>
+        <p class="mini-note">链接：<a href="https://artificialanalysis.ai/articles/kimi-k3-2-flash" target="_blank" rel="noopener">AA 文章</a> · <a href="https://artificialanalysis.ai/models/kimi-k3-2-flash" target="_blank" rel="noopener">AA 模型页</a> · <a href="https://arena.ai/leaderboard/agent" target="_blank" rel="noopener">Arena Agent</a> · HN 51000756 · <a href="https://www.kimi.ai/blog/kimi-k3-2-flash" target="_blank" rel="noopener">官方博客</a> · <a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart" target="_blank" rel="noopener">API 文档</a></p>
+      </div>
+    </div>
+  </section>

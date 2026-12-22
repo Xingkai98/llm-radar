@@ -1,0 +1,151 @@
+  <!-- ================= SUPRA2.7-M3-BASE DEEP DIVE ================= -->
+  <section class="section" id="supra">
+    <div class="section-head reveal">
+      <div class="section-num">08 / SUPRA2.7-M3-BASE</div>
+      <div>
+        <div class="eyebrow">102M pure Mamba-3 SISO · 12 blocks · d_state 128 · fixed 9.25MiB state · 262K train ctx · Apache 2.0</div>
+        <h2>Supra2.7-M3-Base：把“长上下文不用 KV cache”的代价也写进模型卡</h2>
+        <p class="sub">这是 12-22 唯一从零发布的开放权重语言基座，也是今天最适合拿来理解“状态空间模型（SSM）到底怎么算”的样本：102,114,624 个参数、12 层、无 attention、任何上下文长度都只占 <strong>9.25MiB</strong> 常数状态；训练到 262,144 窗口，但长上下文检索在 32–64K 就进入软上限。作者把模型卡写成了一份小型技术报告：结构、数据配比、优化器、硬件吞吐、失败曲线全部给出。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>单个 block 里有什么：Mamba-3 SISO mixer + SwiGLU MLP</h3>
+        <div class="mamba-arch" aria-label="Supra2.7-M3-Base 结构示意">
+          <div class="ma-node io"><b>TOKEN</b><span>embed · vocab 4,100（tied）</span></div>
+          <div class="ma-arrow">→</div>
+          <div class="ma-stack">
+            <div class="ma-block"><b>BLOCK ×12</b><span>pre-norm residual</span><em>width 768</em></div>
+            <div class="ma-block mixer"><b>Mamba-3 SISO mixer</b><span>d_inner 1,536 · 24 heads × 64 · d_state 128 · chunk 64</span><em>RoPE 64/128 state dims · 梯形离散 · 数据相关 A（floor 1e-4）</em></div>
+            <div class="ma-block mlp"><b>SwiGLU MLP</b><span>hidden 1,920 · gated</span><em>RMSNorm</em></div>
+          </div>
+          <div class="ma-arrow">→</div>
+          <div class="ma-node io"><b>LOGITS</b><span>tied head · 4,100</span></div>
+        </div>
+        <div class="formula">每层状态：24 heads × 64 head_dim × d_state 128 的相关矩阵 + k/v/angle 向量
+12 层 fp32 状态总量 = 0.75 MiB × 12 = <strong>9.25 MiB</strong>（与上下文 1K 或 256K 无关）
+反观 attention 的 KV cache 随 T 线性增长；这里用固定状态换 O(1) 解码内存
+代价：状态是“有损压缩”，长上下文检索在 32–64K 后明显下降</div>
+        <p>模型卡里的几个“实际结构细节”很关键：</p>
+        <ul class="small muted">
+          <li><strong>Mamba-3 SISO：</strong>SISO = 每个 head 单输入单输出，头数 24、每头 64 维、<code>d_inner=1536</code>；输入先经线性投影 + 短卷积进入 SSM；<code>d_state=128</code> 的状态在 <strong>64 维上施加 RoPE</strong>（<code>rope_fraction=0.5</code>），帮助状态记住位置；采用梯形离散化（trapezoidal discretisation）与数据相关的 A（重尾激活、下界 1e-4），<code>dt_bias</code> 初始在 0.001–0.1。</li>
+          <li><strong>chunk 64：</strong>训练时把序列切成 64-token 的 chunk 做并行扫描（chunked scan），chunk 间传递状态；推理时 prefill 用 chunked scan，之后逐 token 做一次精确递归步进，生成成本不随上下文增长。</li>
+          <li><strong>MLP 与归一化：</strong>每个 block 是 pre-norm 残差：RMSNorm → Mamba-3 SISO mixer → 残差；RMSNorm → SwiGLU（hidden 1,920）→ 残差；嵌入与输出头 tied。</li>
+          <li><strong>词表 4,100 的“法医细节”：</strong>4,096 个 BPE token + 4 个后加 special（<code>&lt;|im_start|&gt;</code>、<code>&lt;|im_end|&gt;</code>、<code>&lt;think&gt;</code>、<code>&lt;/think&gt;</code>，id 4096–4099）。它们从未作为训练目标出现，嵌入行只收到 softmax 梯度：范数 2.0（训练行均值 5.5）、logits 约 −7.8、排名约 3600/4100，因此<strong>不可当作可用 chat special</strong>；EOS 与 pad 都是 id 0。作者主动披露这一点，体现了这份卡的可复现取向。</li>
+          <li><strong>无 attention 层：</strong>12 层全部是 SSM+MLP，没有局部/全局 attention 混合；这也是它比 85M 的 GDN-2/attention 混合前代弱的原因之一。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h3>训练配方：24.13B token、8×32K 段携状态、Muon + AdamW</h3>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>数据</td><td>24.13B token、11 个公开源、只跑一遍（与 Supra2.6-Pro-Base 同一 packed corpus）：climbmix-400b-shuffle 8.00B、Ultra-FineWeb 4.30B、Cosmopedia v2 4.30B、TxT360-v2 3.00B、OpenMathInstruct-2 2.35B、open-web-math 1.36B、NuminaMath-CoT 0.55B、TinyStories 0.15B、openstax 0.058B、orca-math 0.053B、gsm8k 0.002B</td></tr>
+            <tr><td>序列与步数</td><td>每步 8 个 262,144-token window = 2,097,152 token/step，共 11,504 步；每个 256K window 拆成 <strong>8 段 × 32,768</strong>，段间携带 Mamba 状态并做分段激活检查点（精确梯度）</td></tr>
+            <tr><td>边界处理</td><td>next-token CE 覆盖所有位置；状态<strong>跨越 packed 文档边界继续携带</strong>（无 document masking）——这简化了实现，但会让不同文档的状态互相污染，也是长上下文两跳/自然文本检索变弱的结构性原因之一</td></tr>
+            <tr><td>优化器</td><td><strong>Muon</strong> lr 0.01 作用于 60 个 block 矩阵（98.87M 参数，5 次 Newton-Schulz 迭代、动量 0.95、grad clip 1.0）；<strong>AdamW</strong> 3e-3 作用于 embeddings/norms/biases（3.25M 参数）；warmup 2%、constant 到 50%、后 50% 线性衰减到 0</td></tr>
+            <tr><td>训练硬件与效率</td><td>单张 RTX PRO 6000 Blackwell 96GB（molab），bf16，19.34 s/step，108.4k tok/s，峰值显存 60.2GB；按 6N 口径约 13.3% MFU（相对约 500 TFLOPS bf16 峰值）；作者指出 Mamba-3 SISO scan kernel 在 24 heads × batch 8 下是延迟受限</td></tr>
+            <tr><td>未做</td><td>无指令微调、无 context extension 阶段、无 chat template；训练完 24.1B 后 loss 曲线在 14.5B 之后基本走平（31.6@0.1B → 36.5@2B → 38.3@7B → 39.3@14.5B → 39.0@24.1B）</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">数据来源：HF 模型卡 README（6,137 B）与仓库 config；无 arXiv/独立评测；作者自己把它定位为研究模型而非助手。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ⑦ · Mamba-3 状态扫描与固定内存（8 段 × 32K = 262,144）</h4>
+          <p class="lab-sub">点击“单块推进”或“播放”：每步扫过一个 32,768-token 段（= 512 个 chunk × 64 token），段间把固定大小状态传给下一段。右侧状态网格始终亮同样数量的格子——状态不随上下文增长。切换上下文长度查看 NIAH 检索分数（与状态内存无关）。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm" id="mambaPlay">播放</button>
+          <button class="btn sm" id="mambaStep">单段推进</button>
+          <button class="btn sm" id="mambaReset">重置</button>
+          <select id="mambaCtx" class="d19-select" style="width:auto;min-width:150px" aria-label="上下文长度">
+            <option value="1000">ctx 1,000</option>
+            <option value="16000" selected>ctx 16,000</option>
+            <option value="32000">ctx 32,000</option>
+            <option value="64000">ctx 64,000</option>
+            <option value="128000">ctx 128,000</option>
+            <option value="256000">ctx 256,000</option>
+          </select>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-left">
+          <div class="mamba-scan" id="mambaScan">
+            <div class="ms-seg" data-i="1"><b>SEG 1</b><span>32K · 512 chunks</span></div>
+            <div class="ms-seg" data-i="2"><b>SEG 2</b><span>32K</span></div>
+            <div class="ms-seg" data-i="3"><b>SEG 3</b><span>32K</span></div>
+            <div class="ms-seg" data-i="4"><b>SEG 4</b><span>32K</span></div>
+            <div class="ms-seg" data-i="5"><b>SEG 5</b><span>32K</span></div>
+            <div class="ms-seg" data-i="6"><b>SEG 6</b><span>32K</span></div>
+            <div class="ms-seg" data-i="7"><b>SEG 7</b><span>32K</span></div>
+            <div class="ms-seg" data-i="8"><b>SEG 8</b><span>32K</span></div>
+          </div>
+          <div class="mamba-chunkline">
+            <div class="mc-item">chunk 64 token × 512 → 状态更新</div>
+            <div class="mc-arrow">⇄</div>
+            <div class="mc-item">同一份状态传给下一段（不增长）</div>
+          </div>
+          <div class="mamba-state-wrap">
+            <div class="ms-title">RECURRENT STATE · 24 heads × 128 d_state（示意 24×6 格）</div>
+            <div class="mamba-state" id="mambaStateGrid"></div>
+            <div class="ms-legend"><span><i class="on"></i>被本段更新</span><span><i></i>空闲/未高亮</span><span>总量固定 9.25 MiB fp32</span></div>
+          </div>
+        </div>
+        <div class="lab-side">
+          <div class="lab-readout">
+            <div class="t" id="mambaCursor">未开始 · 点击“单段推进”</div>
+            <div class="b" id="mambaNote">Mamba-3 SISO 把历史压进固定状态：prefill 用 chunked scan，解码每 token 只做一次精确递归步进，所以显存不随上下文增长；但“固定容量”意味着长上下文检索有上限。</div>
+          </div>
+          <div class="lab-stats">
+            <div><span>扫描进度</span><b id="mambaStepOut">0 / 8</b></div>
+            <div><span>状态大小</span><b id="mambaState">9.25 MiB · 常数</b></div>
+            <div><span>NIAH 检索</span><b id="mambaNiah">6/6 @ 16K</b></div>
+            <div><span>权重（bf16）</span><b>204 MB</b></div>
+          </div>
+          <div class="mini-note" id="mambaCtxNote">NIAH 是 5 位数字、重复合成 haystack、4 选 1、3 深度 × 2 种子的简单设置；自然文本 haystack 显著更弱（32K 时 log-prob margin 降到 0.26 nats/token，精确 5/5 数字在 2K 后已罕见，两跳问题 8K 后失效）。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>评测与失败账本：固定状态换来了什么、失去了什么</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>项目</th><th>Supra2.7-M3-Base</th><th>对照 / 说明</th></tr></thead>
+          <tbody>
+            <tr><td>HellaSwag</td><td>33.26</td><td rowspan="5">四项零样本 acc_norm 均分 <strong>39.01</strong>；同语料 85.1M 的 Supra2.6-Pro-Base（32 层 GDN-2/attention 混合 + n-gram 记忆，2K→8K）为 <strong>42.45</strong>（8K 扩展后 43.4）</td></tr>
+            <tr><td>ARC-Easy</td><td>35.52</td></tr>
+            <tr><td>ARC-Challenge</td><td>23.04</td></tr>
+            <tr><td>PIQA</td><td>64.20</td></tr>
+            <tr><td>四项均分</td><td><strong>39.01</strong></td></tr>
+            <tr><td>NIAH（1K–16K / 32K / 64K / 128K / 256K）</td><td>6/6 · 6/6 · 5/6 · 3/6 · 2/6</td><td>作者把 32–64K 称为“软上限”，128–256K 不可靠；训练虽到 256K</td></tr>
+            <tr><td>检索能力随训练进度</td><td>0.9B: 10/36（1K–32K）；7.8B: 完美到 16K；17.4B: 完美到 32K、64K 5/6</td><td>检索范围随 token 增长，但最终仍远小于训练窗口</td></tr>
+            <tr><td>自然文本 haystack</td><td>log-prob margin 1.8 nats/token @1K → 0.26 @32K；精确 5/5 数字 2K 后罕见；两跳问题 8K 后失效</td><td>合成 NIAH 高分≠真实长文理解；这是最诚实的失败披露</td></tr>
+            <tr><td>生成行为</td><td>greedy 易循环；采样 temp 0.8 / top-p 0.9 / repetition penalty 1.1 可用</td><td>无指令微调、无 chat template；4 个 special 不可用</td></tr>
+            <tr><td>推理参考实现</td><td>纯 PyTorch：prefill 1,540 tok/s、decode 64 tok/s（4GB GTX 750 fp32，423MB 峰值）；单 token 步进对全量 forward 的 logits 误差 9.5e-6（logits 尺度 18.9）</td><td>无需 Triton；作者自己的旧卡参考数据，用于验证实现正确性</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal">
+        <h4>技术解读：为什么“常数内存”没有自动带来“无限上下文”</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>状态是压缩瓶颈：</strong>每层 24×64×128 的状态要同时压缩过去所有 token 的信息；attention 的 KV 是“保真存储”，SSM 状态是“有损摘要”。序列越长，早期信息被后续写入覆盖得越多，NIAH 分数从 16K 的 6/6 降到 256K 的 2/6，就是这个容量瓶颈的直接体现。</li>
+          <li><strong>训练目标与使用场景错位：</strong>模型在 256K 窗口上训练，但每步把 window 拆成 8 段 32K、状态跨段传递；分段激活检查点保证了梯度精确，却让“跨 32K 段”的记忆依赖多次状态传播。检索头需要学会在长距离上保留关键位，这在 24.1B token 的预算里没有充分学出来（14.5B 后 loss 已走平）。</li>
+          <li><strong>无 document masking 的污染：</strong>packed corpus 的状态跨越文档边界继续携带；不同文档的语义/风格会互相干扰，且每个文档开头并没有“重置状态”的强信号。对真实 RAG/多文档任务，这种训练方式会放大首段偏差。</li>
+          <li><strong>RoPE on state + 梯形离散：</strong>Mamba-3 的改进点之一是在部分状态维上加旋转位置编码（64/128）并用梯形离散化，让 SSM 对相对位置更敏感；数据相关 A 与 dt_bias 让模型能按 token 自适应调整遗忘速度。这些设计提升了 32K 内的检索，但没有改变固定状态的根本容量上限。</li>
+          <li><strong>工程价值大于榜单价值：</strong>102M 纯 SSM 在无 attention 的情况下做到 39.01 均分、204MB 权重、9.25MiB 常数状态、纯 PyTorch 参考实现——对教学、边缘设备和“状态空间 vs 混合架构”的消融是干净样本；作者也诚实指出它弱于自家 85M 混合前代。今天若要做长上下文产品，混合架构（少量全注意力 + 线性/SSM 层）仍是更实际的折中。</li>
+        </ul>
+        <p class="mini-note">来源：<a href="https://huggingface.co/SupraLabs/Supra2.7-M3-Base" target="_blank" rel="noopener">HF 模型卡</a>；所有数字为作者自报，无独立复现；模型为 base LM，不应作为助手部署。</p>
+      </div>
+    </div>
+  </section>

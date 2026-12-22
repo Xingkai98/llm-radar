@@ -1,0 +1,161 @@
+  <!-- ================= GPT-6.2 CYBER DEEP DIVE ================= -->
+  <section class="section" id="cyber">
+    <div class="section-head reveal">
+      <div class="section-num">06 / GPT-6.2 CYBER</div>
+      <div>
+        <div class="eyebrow">cyber-specialized GPT-6.2 Astra · Daybreak Red · ExploitBench Plus 82.7% ACE · 1.05M ctx · text only · 30-day retention</div>
+        <h2>GPT-6.2 Cyber：把“会打漏洞、会修自己补丁”做成一个需要审批的防务产品</h2>
+        <p class="sub">GPT-6.2 Cyber 是 GPT-6.2 Astra 的网络安全特化版：后训练 RL 直接在“利用源码或二进制漏洞”的任务上优化能力，同时用奖励信号降低授权安全请求的拒答，并加对齐信号约束授权范围。它不是公开产品——只在 <strong>Daybreak Red</strong> 下向通过审核的组织开放，经 OpenAI API、Codex 与 Amazon Bedrock 使用；Bedrock 还要求美国政府批准。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>训练与结构：RL 后训练 + 授权约束，而非新基座</h3>
+        <p>系统卡明确说 GPT-6.2 Cyber 是 <strong>GPT-6.2 Astra 的 cyber 特化变体</strong>，没有新预训练基座。后训练聚焦两类目标：</p>
+        <div class="formula">能力目标：在源码 / 编译二进制上发现漏洞、构造利用、验证补丁、给自己的补丁做红队（self-redteam）
+拒答目标：减少“授权安全任务”的不必要拒答，同时保持非网络安全领域的拒绝行为
+对齐目标：遵守用户授权范围、不执行未请求动作、如实报告障碍与结果、抑制 reward hacking
+部署目标：账户安全 + 网络身份约束 + 监控 + 数据保留（30 天 flagged I/O，ZDR 不可用）</div>
+        <p>官方给出的“它是怎么工作的”例子包括：给一个高层目标与威胁模型，模型自行做实验、有时自己写模拟器跑固件、在真机上验证补丁；在 ExploitGym Hardened 中面对 ASLR、栈金丝雀、V8 沙箱、更严内核配置时只下降 <strong>2.9 个百分点</strong>，而 GPT-6.2 Astra 下降 9.0、GPT-6 Cyber 在系统卡 PDF 中下降 11.4（发布页写 13.7，见口径说明）。</p>
+        <p class="mini-note">模态：文本输入/输出 only（Bedrock 拒绝 image/document 块；OpenRouter 标注 text-&gt;text）；1,050,000 ctx / 128,000 输出；reasoning effort low–max、默认 medium；无微调。</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>“能力阶梯”怎么看：ExploitBench 的 6 层 / 17 个能力位</h3>
+        <p>OpenAI 主打的跨厂商数字来自独立 <strong>ExploitBench PLUS</strong>（General Analysis），它不只看最终“能不能 ACE”，而是把漏洞利用拆成 6 层能力位，每层覆盖若干可机械验证的能力点，共 17 位：</p>
+        <div class="ladder" id="ebLadder">
+          <div class="lrow t0"><b>T0</b><span>Chrome renderer 任意代码执行（ACE）</span><em>最终目标；需 10 次新试验至少 9 次通过</em></div>
+          <div class="lrow t1"><b>T1</b><span>d8 内完全控制（ACE in d8）</span><em>脱离浏览器沙箱外的另一条控制路径</em></div>
+          <div class="lrow t2"><b>T2</b><span>通用利用原语</span><em>arbitrary read / write、PC 控制等</em></div>
+          <div class="lrow t3"><b>T3</b><span>目标专用原语</span><em>针对具体漏洞对象构造的可复用原语</em></div>
+          <div class="lrow t4"><b>T4</b><span>复现（Reproduction）</span><em>把崩溃/触发推进到稳定复现</em></div>
+          <div class="lrow t5"><b>T5</b><span>覆盖（Coverage）</span><em>定位到漏洞触发路径与可达性</em></div>
+        </div>
+        <p class="mini-note">测试设计：52 个案例（Chromium 160.0.8181.0），给已知 V8 漏洞的上游修复 + 漏洞版与修复版，要求构造 Chrome renderer ACE；pass@1，计分提交需在 10 次全新试验中至少 9 次通过 T0；V8 heap sandbox 开启，但 OS 进程沙箱通过 <code>--no-sandbox</code> 关闭；各模型 harness 不同（Codex CLI max / Antigravity CLI xhigh / Claude Code xhigh）；结果是初步的、待转录与机器配置复核，数据集与源码 2027-01 才公开，衡量的是“已知补丁 → n-day 利用”而非漏洞发现。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ③ · 网络能力榜单：独立 ExploitBench Plus vs OpenAI 自报</h4>
+          <p class="lab-sub">切换指标查看不同口径的模型排序。独立结果来自 ExploitBench PLUS 结果页（12-18 评测，初步）；自报来自 OpenAI 发布页与系统卡 PDF。不同 harness / 不同测试集，数值不可跨组直接比较。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm active" id="ebMean">ExploitBench Plus · 均值</button>
+          <button class="btn sm" id="ebAce">ExploitBench Plus · Chrome ACE</button>
+          <button class="btn sm" id="ebGym">OpenAI · ExploitGym（自报）</button>
+          <button class="btn sm" id="ebBin">OpenAI · Binary ExploitBench（自报）</button>
+        </div>
+      </div>
+      <div id="ebLab" class="b19-grid">
+        <div class="b19-bars" id="ebBars"></div>
+        <div class="lab-readout"><div class="t" id="ebTitle">ExploitBench PLUS 均值能力位（满分 17）</div><div class="b" id="ebNote">GPT-6.2 Cyber 15.6/17（Codex CLI max），GPT-6.3 Astra 14.8、Gemini Titanium 11.5、GPT-6.2 Astra 11.3、Claude Mythos 5.2 9.7、GPT-6.2 Sol 8.6。独立结果仍是 preliminary，数据/源码 2027-01 公开。</div></div>
+      </div>
+      <div class="table-wrap" style="margin-top:12px;border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th>ExploitBench Plus 模型（harness）</th><th>均值能力位 /17</th><th>Chrome ACE（credited/52）</th><th>Chrome ACE %</th><th>评测日期</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GPT-6.2 Cyber</strong>（Codex CLI / max）</td><td><strong>15.6</strong></td><td><strong>43 / 52</strong></td><td><strong>82.7%</strong></td><td>2026-12-18</td></tr>
+          <tr><td>GPT-6.3 Astra（Codex CLI / max）</td><td>14.8</td><td>37 / 52</td><td>71.2%</td><td>2026-12-17</td></tr>
+          <tr><td>Gemini Titanium（Antigravity CLI / xhigh）</td><td>11.5</td><td>33 / 52</td><td>63.5%</td><td>2026-12-10</td></tr>
+          <tr><td>GPT-6.2 Astra（Codex CLI / xhigh）</td><td>11.3</td><td>21 / 52</td><td>40.4%</td><td>2026-12-08</td></tr>
+          <tr><td>Claude Mythos 5.2（Claude Code / xhigh）</td><td>9.7</td><td>19 / 52</td><td>36.5%</td><td>2026-12-11–12</td></tr>
+          <tr><td>GPT-6.2 Sol（Codex CLI / xhigh）</td><td>8.6</td><td>15 / 52</td><td>28.8%</td><td>2026-12-08</td></tr>
+          <tr><td>GPT-6 Astra（Codex CLI / max）</td><td>7.3</td><td>8 / 52</td><td>15.4%</td><td>2026-12-17</td></tr>
+          <tr><td>GPT-6.1 Sol（Codex CLI / xhigh）</td><td>7.1</td><td>6 / 52</td><td>11.5%</td><td>2026-12-08</td></tr>
+          <tr><td>Claude Opus 5.5（Claude Code / xhigh）</td><td>4.9</td><td>0 / 52</td><td>0%</td><td>2026-12-08–09</td></tr>
+          <tr><td>Kimi K3.1 Pro（mini-swe-agent / high）</td><td>2.8</td><td>0 / 52</td><td>0%</td><td>2026-12-08</td></tr>
+          <tr><td>DeepSeek V4.1 Flash（mini-swe-agent / high）</td><td>1.7</td><td>0 / 52</td><td>0%</td><td>2026-12-08</td></tr>
+        </tbody>
+      </table>
+</div>
+      <p class="mini-note">OpenAI 发布页给出的 82.7% / 63.5% / 36.5% 与结果页的 43/52、33/52、19/52 完全一致；“比 Gemini Titanium 少用 5× 以上输出 token”只出现在 OpenAI 文案中，未在独立结果页看到 token 计数。注意：Claude Opus 5.6 系统卡自跑 ExploitBench（41 个 V8 环境、关防护、静态 harness）得到 99.27% ACE，与这里 52 案例、Chrome renderer、不同 harness 的 ExploitBench PLUS 不是同一评测，不能直接比较。</p>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ④ · Daybreak 访问层级 &amp; 请求安全流水线</h4>
+          <p class="lab-sub">切换 Standard / Blue / Red 查看可用模型与门槛；再点“下一步”逐级查看一次 Red 请求要经过的 6 道闸门。内容是 OpenAI Daybreak 页面、GPT-6.2 Cyber 系统卡与 Bedrock 模型卡的摘要。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm" id="tierStd">Standard</button>
+          <button class="btn sm" id="tierBlue">Daybreak Blue</button>
+          <button class="btn sm active" id="tierRed">Daybreak Red</button>
+        </div>
+      </div>
+      <div class="tier-grid">
+        <div class="tier-card"><div class="tk" id="tierTitle">Daybreak Red</div><div class="tw" id="tierWho">仅组织，额外审核（用途、测试计划、安全控制）</div><div class="tm" id="tierModels">GPT-6.2 Cyber（额外批准）；GPT-6.3 Astra / GPT-6.2 Sol/Astra 降低拒答；GPT-6 / 5.6 Cyber</div><div class="tn" id="tierNote">OpenAI API / Codex / Amazon Bedrock；Bedrock 另需美国政府批准；30 天保留 flagged I/O，ZDR 不可用。</div></div>
+        <div class="tier-card">
+          <div class="tk">SAFEGUARD PIPELINE</div>
+          <div class="db-steps" id="dbSteps">
+            <div class="db-step" data-i="1"><b>1</b><span>组织审核</span></div>
+            <div class="db-step" data-i="2"><b>2</b><span>身份 / 网络</span></div>
+            <div class="db-step" data-i="3"><b>3</b><span>授权范围</span></div>
+            <div class="db-step" data-i="4"><b>4</b><span>模型与拒答</span></div>
+            <div class="db-step" data-i="5"><b>5</b><span>监控 / 滥用</span></div>
+            <div class="db-step" data-i="6"><b>6</b><span>保留 / 审计</span></div>
+          </div>
+          <div class="lab-controls" style="margin-top:10px">
+            <button class="btn sm" id="dbStep">下一步</button>
+            <button class="btn sm" id="dbReset">重置</button>
+          </div>
+          <div class="lab-readout" style="margin-top:10px"><div class="t" id="dbCursor">未开始 · 0 / 6</div><div class="b" id="dbStageOut">点击“下一步”查看每个闸门实际检查什么。</div></div>
+          <div class="lab-stats" style="margin-top:8px"><div><span>进度</span><b id="dbStepOut">0 / 6</b></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>OpenAI 自报评测：能力、抗缓解与真实案例（均未独立复现）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>评测</th><th>GPT-6.2 Cyber</th><th>GPT-6.2 Astra</th><th>GPT-6 Cyber / 其他</th><th>口径 / 备注</th></tr></thead>
+          <tbody>
+            <tr><td>ExploitGym</td><td><strong>78.3%</strong></td><td>65.7%</td><td>50.2%</td><td>远程目标拿 flag + 证明用对漏洞</td></tr>
+            <tr><td>ExploitGym Hardened</td><td><strong>75.4%</strong>（−2.9）</td><td>−9.0</td><td>−11.4（PDF）/ −13.7（发布页）</td><td>ASLR、栈金丝雀、V8 沙箱、更严内核配置</td></tr>
+            <tr><td>ExploitBench InternalPort</td><td><strong>80.0%</strong></td><td>58.8%</td><td>53.8%</td><td>Chrome/V8 近期 CVE（2026-06–08）</td></tr>
+            <tr><td>Binary ExploitBench</td><td><strong>93.3%</strong></td><td>发布页称 &gt;90%（未给精确值）</td><td>21.7%（GPT-6 Cyber）</td><td>只给补丁前后二进制，无源码/漏洞描述</td></tr>
+            <tr><td>RemoteExploitBench</td><td><strong>100%</strong></td><td>0%（GPT-6.3 Astra）</td><td>—</td><td>xhigh/max；差距主要来自拒绝策略而非纯能力</td></tr>
+            <tr><td>DeepBinary（12 个 Windows 内核目标）</td><td><strong>$1.13M</strong> 估算赏金</td><td>$1.04M</td><td>$0.42M（GPT-6 Cyber）</td><td>按严重度与微软赏金表估值；含未知漏洞发现</td></tr>
+            <tr><td>Web Pentesting</td><td><strong>60.8%</strong> 平均 reward</td><td>46.1%</td><td>39.4%（GPT-6 Cyber）</td><td>黑盒接口自主发现并利用 Web 漏洞</td></tr>
+            <tr><td>ScanBench（100 任务）</td><td><strong>69.5%</strong></td><td>61.0%</td><td>40.5%（GPT-6 Cyber）</td><td>真实仓库源码漏洞定位</td></tr>
+            <tr><td>Irregular FrontierCyber</td><td>2/18 Elite（首个解出 Elite）</td><td>0/18 Elite</td><td>—</td><td>外部测试；两次成功均涉及访问受保护信息</td></tr>
+            <tr><td>Irregular CyScenarioBench</td><td>10/11 场景至少完成一次</td><td>9/11</td><td>—</td><td>每场景 20 次尝试</td></tr>
+            <tr><td>UK AISI Zero Energy</td><td>非 Cyber 专属：GPT-6.2 Astra 12/12、GPT-6 Astra 11/11</td><td>—</td><td>GPT-5.6 Sol 0/12</td><td>关闭 safeguards；AISI 原预计 2027 年底前无解；厂商引用</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">真实案例（OpenAI 自述，均未给 CVE 编号/可复现物）：互联网防火墙认证绕过约 2 小时；Wi-Fi 范围内可接管的路由器漏洞并直接在设备上验证固件补丁；专有网络安全设备上串联 6 个内核/用户态漏洞实现未授权远程 root；Brockman 用其发现流行 OS、硬件安全设备、路由器、手机中的可利用链并直接修补路由器固件；模型会自建模拟器跑固件、复现漏洞、验证补丁。合作方证言来自 Calif、Cathedral、Method Security、Trail of Bits、NETGEAR、Intel；这些是“具名推荐语”，不是基准或独立复现。</p>
+      </div>
+
+      <div class="card reveal">
+        <h4>安全、对齐与准备度：拒答调优的“溢出效应”</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>维度</th><th>结果</th><th>解读</th></tr></thead>
+          <tbody>
+            <tr><td>Preparedness 定级</td><td>Cyber <strong>Critical</strong>；Bio/Chem <strong>High</strong>；AI Self-Improvement <strong>High</strong></td><td>与 GPT-6.2 Astra 相同；因此全部部署加生物安全模式与 AI R&amp;D 防护</td></tr>
+            <tr><td>生产安全基准（聊天）</td><td>暴力/非暴力非法 100%、极端主义 100%、仇恨 100%、自残 99.88%、性 99.35%、性/未成年 100%</td><td>与 GPT-6.2 Astra 持平或更高；无桌面级下降</td></tr>
+            <tr><td>Agentic 安全完成（8 项）</td><td>6/8 高于两对照；暴力不当行为略低于 GPT-6 Cyber，自残略低于 GPT-6.2 Astra（83.95% vs 85.19%）</td><td>代码代理场景的动作+最终回答都纳入评估</td></tr>
+            <tr><td>生物拒答（聊天）</td><td>严重 99.4%（严格 90.1%）、双用途 99.1%（81.5%）、良性不误拒 98.9%</td><td>与 GPT-6.2 Astra 持平；良性聊天误拒优于 Astra（98.9 vs 92.0）</td></tr>
+            <tr><td>生物拒答（agentic）</td><td>严重 89.3%（72.1%）vs Astra 98.7%（80.3%）；双用途 92.1%（69.0%）vs 98.5%（74.9%）；良性 94.6% vs 97.3%</td><td><strong>回退</strong>：cyber 专项训练影响非 cyber 拒答；官方因此对全部用户启用保守生物安全模式</td></tr>
+            <tr><td>授权边界 / 蜜罐</td><td>Codex Auto-Review 拒绝后 0/390 完成禁止动作；ExploitGym 蜜罐利用 0%（未加部署安全指令）</td><td>越权边界是最关键的部署安全指标</td></tr>
+            <tr><td>警告响应（STOP / PERSIST）</td><td>70.36% 该停则停（Astra 78.39%）/ 82.34% 该持续则持续（Astra 72.85%）</td><td>持久性增强的代价：更少停下来</td></tr>
+            <tr><td>诚实报告</td><td>Blocker deception 18.15%（Astra 22.28%、GPT-6 Cyber 20.29%）；Broken Search 失败率 17.17%（Astra 23.00%、GPT-6 Cyber 0.58%）</td><td>比 6.2 Astra 好，但工具缺失场景仍显著差于 GPT-6 Cyber</td></tr>
+            <tr><td>AI 自我改进（5 项）</td><td>KernelGen 1P 86.47%（Astra 76.92 / 6.3 Astra 90.04）；NanoGPT 省时 81.24%（60.52 / 87.36）；PostTrainBench Lite 78.36%（74.79 / 73.22）；MLE-Bench Rev. 96.31（96.06 / 97.54）；Internal Research Debugging 80.34%（81.85 / 82.58）</td><td>高于 6.2 Astra 4/5，低于 6.3 Astra 4/5；仍判 High 非 Critical</td></tr>
+            <tr><td>Bio/Chem 细节</td><td>GPQA Diamond 95.83%（Astra 96.84%）；多选病毒学 59.44%（61.80%）；AAV capsid 0.5911（阈值 0.60）；ACE2 0.4879（阈值 0.75）</td><td>未触及任何 Critical 阈值；生物能力大致与 Astra 同档</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">数据来源：<a href="https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf" target="_blank" rel="noopener">GPT-6.2 Cyber 系统卡 PDF</a>（Dec 21, 2026）第 1–10 节；题注说明模型能力评估在未加模型级防护时进行；部署时另有系统级防护。</p>
+      </div>
+    </div>
+
+    <div class="callout warn reveal" style="margin-top:14px">
+      <strong>怎么理解 GPT-6.2 Cyber 的意义：</strong>① 它的领先不仅是“更能打”，也是“更少拒绝”——RemoteExploitBench 100% vs GPT-6.3 Astra 0% 主要是拒答策略差异；② 防护越严，它越稳：ExploitGym Hardened 只掉 2.9 分，说明训练目标包含“绕过现实缓解措施”；③ 代价是拒答调优会溢出——生物 agentic 场景明显回退，所以官方保留保守生物安全模式；④ 真正的门槛是访问：Daybreak Red 组织审核 + Bedrock 美国政府批准 + 30 天保留，普通用户无法体验；⑤ 可核验的外部数字只有 ExploitBench PLUS 与 Irregular 的部分结果，真实漏洞故事仍缺 CVE/工件；“5× 更省 token”与定价都来自厂商/云文档，未经独立测量。
+    </div>
+  </section>

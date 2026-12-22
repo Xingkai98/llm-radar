@@ -1,0 +1,117 @@
+  <!-- ================= ARCHITECTURE CROSS-COMPARISON ================= -->
+  <section class="section" id="arch">
+    <div class="section-head reveal">
+      <div class="section-num">10 / ARCHITECTURE &amp; CONTROL</div>
+      <div>
+        <div class="eyebrow">fallback router vs access tiers vs token economics vs pure SSM vs sparse attention</div>
+        <h2>五种结构回答同一个问题：能力、成本、访问，怎么同时约束？</h2>
+        <p class="sub">12-22 的六个模型/条目恰好代表五种不同的工程取舍：Anthropic 把安全做成<strong>推理时的分类器路由</strong>；OpenAI 把网络安全能力做成<strong>访问层级产品</strong>；Moonshot 把成本做成<strong>编排 + 便宜执行器</strong>；SupraLabs 用<strong>纯状态空间</strong>换常数内存；Subquadratic 用<strong>内容相关稀疏注意力</strong>把上下文推到 4M。这一节把公开结构、上下文/状态、价格与治理并排对照。</p>
+      </div>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="card qwen">
+        <h4 style="margin-top:0">A · 模型内路由（Claude 5.6）</h4>
+        <p>能力提升不是全部：Opus 5.6 因 CB-2 推迟发布；上线时把生物、cyber、密码分析、AI R&amp;D 四类请求交给分类器，命中后<strong>回退到旧模型</strong>（Opus 4.8/5/5.5、Sonnet 5/5.5）；thinking 常开、五档 effort、1M ctx；默认 30 天数据保留，ZDR 需资格。技术卖点是空间/视觉、CAD/机器人、长程编码；产品代价是误伤与“同模型不同脑”的体感。</p>
+      </div>
+      <div class="card med">
+        <h4 style="margin-top:0">B · 访问层级产品（GPT-6.2 Cyber）</h4>
+        <p>把“降低拒答”作为训练目标，再把“谁可以触发”做成 Standard / Blue / Red 三层：只有 Red 组织能拿到 cyber 专才，Bedrock 还叠加美国政府批准；文本 only、1.05M ctx、$40/$200、30 天保留 flagged I/O。技术指标强（ExploitBench Plus 82.7%），但真实世界案例与定价都缺独立验证。</p>
+      </div>
+      <div class="card arcus">
+        <h4 style="margin-top:0">C · 编排 + 便宜执行器（Kimi K3.2 Flash）</h4>
+        <p>不追求单模型全能：K3.1 Pro 规划/审查，K3.2 Flash 并行执行；1M ctx、图/视频输入、五档 effort（默认 max）；$0.30/$1.20 单价低 8×，但 277K 输出 token/任务让任务账单只便宜 2–4.5×；API 与权重延期，参数/结构不公开。</p>
+      </div>
+    </div>
+    <div class="grid-2 reveal" style="margin-top:12px">
+      <div class="card m4">
+        <h4 style="margin-top:0">D · 纯状态空间（Supra2.7-M3-Base）</h4>
+        <p>12 层 Mamba-3 SISO，无 attention；固定 9.25MiB 状态、204MB bf16、纯 PyTorch 参考实现。换来的常数内存没有自动换来长上下文：NIAH 16K 6/6 → 256K 2/6，四项均分 39.01 低于自家 85M 混合前代 42.45。价值在透明、可复现、边缘设备与消融，而不是榜单。</p>
+      </div>
+      <div class="card host">
+        <h4 style="margin-top:0">E · 内容相关稀疏注意力（SubQ Savant 1.5）</h4>
+        <p>4M 上下文、$0.10/$0.01/$0.50、闭源 API；官方称 SSA 让选择与注意力随序列线性增长、4M prefill 每层注意力 FLOPs 少 575×。但维度/tokenizer 不公开、RULER@4M 90.8% 低于 1.4 的 92.6%、第三方称开放检索+RAG 可到 98.46%——长上下文的竞争开始从“窗口多大”转向“检索多准、多便宜、可不可核验”。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>关键规格并排对照（12-22 窗口 + SubQ 边界）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th>模型 / 条目</th><th>类型 / 可用性</th><th>上下文 / 输出</th><th>模态</th><th>推理 / 思考</th><th>价格 per 1M</th><th>权重 / 许可</th><th>访问门禁 / 数据</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Claude Opus 5.6</strong></td><td>闭源；12-22 03:36 CST（官方 12-21 美西）</td><td>1M / 128K</td><td>文本+图像+文件 → 文本</td><td>thinking 常开；5 档 effort（默认 medium）；Fast 最高 2.5×</td><td>$4/$20；Fast $8/$40；cache read $0.20</td><td>无；商用 API/订阅</td><td>claude.ai 付费 / API / AWS / GCP / Foundry；CB-2 + 多层分类器回退；<strong>默认保留数据</strong>（ZDR 需资格）</td></tr>
+          <tr><td><strong>Claude Sonnet 5.6</strong></td><td>闭源；12-22 03:36 CST</td><td>1M / 128K</td><td>文本+图像+文件 → 文本</td><td>thinking 常开；5 档 effort</td><td>$2/$10；cache read $0.10</td><td>无</td><td>claude.ai <strong>Free 默认</strong> + 付费；首款带生物分类器的 Sonnet；cyber 回退 Sonnet 5</td></tr>
+          <tr><td><strong>GPT-6.2 Cyber</strong></td><td>闭源受限；12-22 04:36 CST（官方 12-21 美西）</td><td>1.05M / 128K</td><td>文本 only</td><td>effort low–max，默认 medium</td><td>$40/$200（≤272K）；$80/$300（&gt;272K）Global CRIS；In-Region $44/$220 与 $88/$330</td><td>无</td><td><strong>Daybreak Red 组织 + 审核</strong>；OpenAI API/Codex/Bedrock；Bedrock 需美国政府批准；<strong>30 天保留 flagged I/O，ZDR 不可用</strong></td></tr>
+          <tr><td><strong>Kimi K3.2 Flash</strong></td><td>API-first 闭源；12-22 10:10 CST；API/权重未上线</td><td>1.048M / 未公布</td><td>文本+图像+视频 → 文本</td><td>thinking 常开；5 档 effort，默认 max</td><td>$0.30/$1.20/$0.006 缓存；cache write $0.30/$0.60</td><td><strong>未发布</strong>（“未来几周”，许可未定）</td><td>Kimi 产品已上线；API 需等开放（contact sales）；权重未放</td></tr>
+          <tr><td><strong>Supra2.7-M3-Base</strong></td><td>开放研究基座；12-22 18:14 CST</td><td>训练 262K；检索软上限 32–64K</td><td>文本 only</td><td>无推理/思考；base LM</td><td>自托管（权重免费）</td><td>Apache 2.0；HF 公开</td><td>无门禁；无 chat template/安全对齐；固定 9.25MiB 状态</td></tr>
+          <tr><td><strong>SubQ Savant 1.5</strong></td><td>闭源 API；边界 12-22 00:14 CST（官方 12-21 美西）</td><td>4M（输入+输出共享）</td><td>文本</td><td>未公开（reasoning 编码串 <code>rt1.0</code>）</td><td>$0.10/$0.01/$0.50；7 天 5 折 $0.05/$0.005/$0.25</td><td>无</td><td>console/API/OpenRouter 等网关；商业条款；维度/tokenizer 不公开</td></tr>
+        </tbody>
+      </table>
+</div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>结构图：记忆随上下文怎么增长？</h4>
+        <div class="arch-visual">
+          <svg viewBox="0 0 900 300" role="img" aria-label="KV cache 随上下文线性增长 vs Mamba 固定状态；Kimi 单价与任务成本对比">
+            <defs>
+              <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#338ced" stop-opacity=".75"/><stop offset="1" stop-color="#64e0c6" stop-opacity=".9"/></linearGradient>
+              <linearGradient id="gOrange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e76624" stop-opacity=".8"/><stop offset="1" stop-color="#ffb27d" stop-opacity=".9"/></linearGradient>
+            </defs>
+            <g font-family="SFMono-Regular,Consolas,monospace" font-size="11" fill="#8ea0b5">
+              <text x="18" y="24" fill="#e8eef5" font-size="12">A · 长上下文的内存模型</text>
+              <line x1="50" y1="240" x2="380" y2="240" stroke="#243140"/>
+              <line x1="50" y1="70" x2="50" y2="240" stroke="#243140"/>
+              <text x="50" y="262">1K</text><text x="195" y="262">128K</text><text x="365" y="262">4M</text>
+              <text x="10" y="85">memory</text>
+              <path d="M50 232 L380 92" stroke="url(#gOrange)" stroke-width="3" fill="none" class="arch-line"/>
+              <text x="268" y="150" fill="#ffc09c">KV cache ∝ T</text>
+              <line x1="50" y1="206" x2="380" y2="206" stroke="#00a888" stroke-width="3" stroke-dasharray="6 5"/>
+              <text x="240" y="196" fill="#9fe3c4">Mamba-3 state = 9.25 MiB</text>
+              <text x="18" y="290">attention/混合：随 token 线性；纯 SSM：常数，但容量有损</text>
+            </g>
+            <g font-family="SFMono-Regular,Consolas,monospace" font-size="11" fill="#8ea0b5">
+              <text x="440" y="24" fill="#e8eef5" font-size="12">B · Kimi：单价 vs 任务账单</text>
+              <text x="455" y="64">每 token 单价（输出）</text>
+              <rect x="455" y="74" width="260" height="22" rx="5" fill="rgba(231,102,36,.25)"/>
+              <rect x="455" y="74" width="260" height="22" rx="5" fill="url(#gOrange)"/>
+              <text x="725" y="90" fill="#ffc09c">$1.20 vs $10 → 8.3×</text>
+              <text x="455" y="134">每任务输出成本（AA）</text>
+              <rect x="455" y="144" width="260" height="22" rx="5" fill="rgba(51,140,237,.2)"/>
+              <rect x="455" y="144" width="230" height="22" rx="5" fill="url(#gBlue)"/>
+              <text x="725" y="160" fill="#9ecbff">$0.33 vs $0.81 → 2.4×</text>
+              <text x="455" y="204">Arena 中位任务成本</text>
+              <rect x="455" y="214" width="260" height="22" rx="5" fill="rgba(0,168,136,.2)"/>
+              <rect x="455" y="214" width="206" height="22" rx="5" fill="rgba(0,168,136,.65)"/>
+              <text x="725" y="230" fill="#9fe3c4">$0.33 vs $1.49 → 4.5×</text>
+              <text x="440" y="290">token 越便宜，越要盯“每任务输出 token 数”</text>
+            </g>
+          </svg>
+        </div>
+        <p class="mini-note">图表为示意：左轴只表达增长趋势，非精确内存刻度；Mamba 固定状态为 9.25MiB fp32；Kimi 为 AA/Arena 实测与单价计算，输出成本按 277K×$1.20/M vs 81.2K×$10/M；Arena 为 12-22 中位任务成本。</p>
+      </div>
+
+      <div class="card reveal">
+        <h4>结构细节对照：谁公开了什么</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>模型</th><th>架构公开度</th><th>关键结构 / 训练技术</th><th>推理/服务技术</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Opus/Sonnet 5.6</td><td>参数/结构/tokenizer 均不公开；系统卡公开训练数据来源、截止日期、后训练、防护与评测</td><td>proprietary mix + substantial post-training；训练调整限制 LLM 研究/加速器 kernel 能力；CB-2 判定；对齐审计/外部测试</td><td>分类器路由 + fallback 表；preserved thinking；thinking 常开；5 档 effort；1M ctx；Fast mode（2.5×）；prompt injection 最强；结构化输出不再保证 schema</td></tr>
+            <tr><td>GPT-6.2 Cyber</td><td>不公开结构；系统卡公开后训练目标与安全/评测细节</td><td>GPT-6.2 Astra 的 cyber 变体；RL on exploit/patch/self-redteam（源码/二进制）；能力 + 降拒答 + 范围对齐 + 抗 reward hacking 多目标</td><td>Daybreak 三层访问；Auto-Review / 蜜罐 / 监控 / 抗蒸馏；Private Safety Processing；30 天 flagged 保留；reasoning effort 5 档</td></tr>
+            <tr><td>Kimi K3.2 Flash</td><td>参数/结构/tokenizer 不公开；仅说“更小模型”、RL、适配昇腾 950DT/镇武 M890</td><td>RL 训练检查点展示视觉编码（Godot 4）进步；K3.1 Pro 编排 + 并行 Flash 子代理（72 镜 Blender 3.5h→1.8h、−65% token）</td><td>1M flat pricing；原生图/视频；thinking 常开；5 档 effort（默认 max）；缓存命中 $0.006（−98%）；已知过度解释/过度思考/越界风险</td></tr>
+            <tr><td>Supra2.7-M3-Base</td><td><strong>全公开</strong>：102M、12 层、Mamba-3 SISO、d_state 128、chunk 64、RoPE 64/128、数据配比、Muon+AdamW、硬件吞吐、失败曲线</td><td>纯 SSM 无 attention；分段 32K 携状态 + 激活检查点；无 document masking；vocab 4,100（4 special 不可用）；24.13B token；单卡 RTX PRO 6000 96GB</td><td>纯 PyTorch <code>modeling_mamba3.py</code>（chunked scan + 单 token 精确步进）；固定 9.25MiB 状态；无 Triton；采样 temp 0.8/top-p 0.9/rep 1.1；greedy 循环</td></tr>
+            <tr><td>SubQ Savant 1.5</td><td>不公开维度/tokenizer；仅有 SSA 定性描述与 FLOPs 倍数宣称</td><td>新版 Subquadratic Sparse Attention：内容相关稀疏选择，选择与注意力随序列线性增长；4M prefill 每层注意力 FLOPs 少 575×（128K 23×）</td><td>4M 输入+输出共享；兼容 OpenAI Responses/Chat Completions；网关分发；reasoning 编码串 <code>rt1.0</code>（第三方观察）；价格/上下文是主卖点</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">本表区分“官方公开”与“第三方观察”；空白不代表不存在，只代表未公开。闭源模型的结构细节只能从系统卡、API 文档、行为评测反推；开放模型（Supra）可以把全部配方摊开但仍需独立复现。</p>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:14px">
+      <strong>一句话架构结论：</strong>12-22 的五条路线没有一个“全面胜利”：Claude 5.6 证明能力可以继续涨，但把产品复杂度和开发者摩擦一并推高；GPT-6.2 Cyber 证明专才模型可以极强，但必须用访问审批与数据保留兜底；Kimi K3.2 Flash 证明单价可以砍到 1/8，但 token 浪费会把账单拉回 2–4.5 倍差距；Supra2.7 证明常数内存与完全透明可复现，但固定状态的长上下文容量上限是硬约束；SubQ 证明 4M 窗口可以卖得很便宜，但检索准确率与结构透明度仍是问号。选型时先问“约束是预算、上下文、合规还是可复现”，再看榜单。
+    </div>
+  </section>

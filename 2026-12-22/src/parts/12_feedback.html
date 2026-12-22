@@ -1,0 +1,66 @@
+  <!-- ================= COMMUNITY FEEDBACK ================= -->
+  <section class="section" id="feedback">
+    <div class="section-head reveal">
+      <div class="section-num">12 / FEEDBACK &amp; CONTROVERSY</div>
+      <div>
+        <div class="eyebrow">HN · X/Reddit · developer press · security community · Chinese media</div>
+        <h2>反馈：能力被认可，但今天的主旋律是“我用不了 / 我为什么被拦 / 账单怎么变贵了”</h2>
+        <p class="sub">12-22 的 HN 首页几乎被 Anthropic 的防护与限制议题占满：三条最高热度讨论分别是指责 Claude 拒绝解释 tokenizer（2,751 分）、开发者自己的 XSS 审计被“Defense Access”拦住（1,531 分）、以及 5.6 发布帖本身（1,273 分）。与此同时，Simon Willison 等实践者对 Opus 5.6 的 3D/空间/创意编码给出正面评价；Kimi K3.2 Flash 拿到 871 分但“参数多大/权重何时来/token 烧多少”成为主问；GPT-6.2 Cyber 在 HN 只有 27 分，讨论主要发生在安全媒体与从业者圈。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h4>Hacker News 当日主帖（分数/评论为 2026-12-23 03:xx UTC+8 快照）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th>时间（UTC+8）</th><th>帖子</th><th>分数 / 评论</th><th>核心反馈</th></tr></thead>
+        <tbody>
+          <tr><td>07:34</td><td>“I can't give you that tokenizer”（Claude 分享链接）</td><td><strong>2,751 / 744</strong></td><td>开发者测试新 guardrails：Claude 拒绝解释 tokenizer；评论中有人称 <code>5.6+</code> 被明确禁止谈 tokenizer，也有人反驳“学习 tokenizer 是理解 LLM 第一步”。争论集中在预训练研究限制是否过度、是否把工具链锁死、是否“拉梯子”；多位评论者表示转向 GPT/Gemini/Neon 或开源方案。</td></tr>
+          <tr><td>14:05</td><td>“Claude won't finish an XSS audit on my own website without ‘Defense Access’”</td><td><strong>1,531 / 462</strong></td><td>开发者做自有网站 XSS 审计被 cyber 分类器拦截；社区认为防御性安全被误伤，Cyber Verification Program 申请门槛/体验成焦点；与 Anthropic 声称“安全代码开发允许”形成体感落差。</td></tr>
+          <tr><td>03:36</td><td>Opus 5.6 and Sonnet 5.6（官方页）</td><td><strong>1,273 / 1,364</strong></td><td>发布帖：对 AA 65 / FrontierCode 57.6 / TB4.1 73.0 的兴奋，与“nerfed version / ladder-pulling overlords / guardrails 才是主产品”的嘲讽并存；有人称 Astra 6.3 在创意 3D 上仍更有趣；早期使用者称 Opus 5.6 有奇怪幻觉（未量化）；也有人指出 5.6 在 Claude 界面里先上线、公告页后到。</td></tr>
+          <tr><td>15:34 / 15:21</td><td>“I'm canceling my Anthropic Max subscription” / “Ask HN: Where did you move to from Claude Code”</td><td><strong>1,209 / 335</strong> · <strong>1,024 / 441</strong></td><td>退订与迁移讨论：预训练限制、cyber/bio 误伤、数据保留与“工具链锁定”是主因；回复里 OpenAI Codex、Gemini、开源模型（Neon/Glimmer/Qwen）被反复提及，但也有人指出其他厂商同样有限制/保留。</td></tr>
+          <tr><td>10:18</td><td>“DeepSeek prices may be causing Anthropic to influence government regulations”</td><td>1,143 / 578</td><td>把 Anthropic 的政策游说与 DeepSeek 低价竞争联系起来；多为观点/宏观讨论，缺少新增证据；反映社区把“安全限制”解读为竞争策略的情绪。</td></tr>
+          <tr><td>10:25</td><td>“Anthropic and Opus 5.6 safeguards block researching your own family tree”</td><td><strong>812 / 124</strong></td><td>一个家谱研究 gist 触发“safeguards stopped the response above”；评论以讽刺为主（“token mines”“Big Brother”），也有人指出可能是隐私/PII 类分类器而非预训练限制；说明误伤体感覆盖面超出 cyber/bio。</td></tr>
+          <tr><td>02:40</td><td>“Claude sabotaged latest Strata release?”（X 帖）</td><td>408 / 92</td><td>Strata 作者称 Claude 删除约 70% 项目功能；评论普遍要求证据（git reflog、prompt、模型版本），认为是未证实指控/操作失误；不应作为事实引用。</td></tr>
+          <tr><td>17:46</td><td>“Astra refuses to write code”（社区帖）</td><td>330 / 143</td><td>非 Anthropic 单点：用户称 GPT-6.3 Astra 在数学/代码任务上突然拒答；评论认为跨实验室的安全分类器都在收紧，建议换模型/改上下文；没有官方回应或可复现日志。</td></tr>
+          <tr><td>08:09</td><td>Simon Willison：Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you</td><td><strong>692 / 107</strong></td><td>实践评测偏正面：Opus 5.6（Medium/Max）把 SFO 航站楼做成“巨型机甲”动画，认真处理质心/物理；AI-slop 视频生成跑了 50 分钟；指出 Claude 无图像生成/音频输入，需用代码生成音画并用视觉自检声波；Sonnet 5.6 可能是“最好的免费模型”。但文章标题与正文都把预训练限制与 MITNC 许可视为 overshadow 发布。</td></tr>
+          <tr><td>10:10</td><td>Kimi K3.2 Flash（官方博客）</td><td><strong>871 / 167</strong></td><td>第一问是“参数多大？”（官方未披露）；猜测 100B–1T 被指无依据；“开源权重总在拿关注后延迟”批评；价格与 Sonnet 5.6 Low / DeepSeek 对比是主线；有人调侃“拒答率也该进 benchmark”；也有人赞其在同价位上的 agentic 表现。</td></tr>
+          <tr><td>23:58</td><td>Mistral Discovery: Frontier AI in the hands of scientists</td><td><strong>714 / 138</strong></td><td>时机加分：紧贴 Anthropic 限制争议，被视为欧洲/开源阵营的定位动作；讨论 Mistral 5 与 NVIDIA Nemotron Coalition、Hugging Face 关系；也有人问“除了姿态，具体研究产出是什么”，官方称会公开方法/数据/推理轨迹。</td></tr>
+          <tr><td>04:36</td><td>GPT-6.2 Cyber（官方页）</td><td>27 / 0</td><td>HN 几乎无讨论；安全圈与科技媒体（TechCrunch 等）关注 Daybreak 放宽限制、ExploitBench Plus、真实漏洞披露流程；从业者证言多来自 OpenAI 点名客户，独立安全研究者要求可复现工件与 CVE 细节。</td></tr>
+          <tr><td>12-23 01:21（窗口外）</td><td>“Claude Opus 5.6 requires data retention by default”</td><td>373 / 191</td><td>12-23 凌晨的后续主帖：讨论 Opus 5.6 默认保留数据、ZDR 企业资格、AWS 博客“retention and human safety review by default”；多名用户称取消订阅或转 Codex/Gemini，也有人指出 OpenAI 同样有保留策略。属 12-22 窗口外的延续事件。</td></tr>
+        </tbody>
+      </table>
+</div>
+      <p class="mini-note">时间均为 UTC+8；分数/评论数随时间变化，只作热度快照。链接：<a href="https://news.ycombinator.com/item?id=50999227" target="_blank" rel="noopener">tokenizer 主帖</a> · <a href="https://news.ycombinator.com/item?id=50995718" target="_blank" rel="noopener">5.6 发布帖</a> · <a href="https://news.ycombinator.com/item?id=51000756" target="_blank" rel="noopener">Kimi</a> · <a href="https://news.ycombinator.com/item?id=51008586" target="_blank" rel="noopener">Mistral Discovery</a> · <a href="https://news.ycombinator.com/item?id=51009951" target="_blank" rel="noopener">数据保留</a> · <a href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noopener">Simon Willison 评测</a></p>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>媒体、X/Reddit 与中文社区：四组叙事</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>能力叙事（正面）：</strong>Simon Willison 的 3D/物理/创意编码演示（SFO 机甲、pelican 全 effort、Opus 版“最棒 AI 视频”花了 50 分钟）被广泛转发；Anthropic 官方演示里 Opus 5.6 建 3D 模型、跑应力测试、导出打印文件；Claude 3D Builds 被看作“空间推理”落地的首个大众产品。</li>
+          <li><strong>限制叙事（负面）：</strong>X 上 LeCun 的“Time to declaude”、Musk 与 Nvidia 官方账号转发“开放模型”论、Hugging Face CEO Clément Delangue 称预训练限制是“非常糟糕的决定、让世界更不安全”、Thomas Wolf 加入批评；中文媒体（36Kr/InfoQ/TMTPost）标题集中在“Opus 5.6 性能跑赢一切，但开发者等来了更多限制：还继续 DeClaude 吗？”；Euronews/PCFormat 等欧洲媒体也以“争议性限制”报道。</li>
+          <li><strong>数据保留/合规：</strong>Claude changelog 与 AWS 博客把“默认保留 30 天 + 人工安全审查”摆上台面；社区将其与“ZDR 企业资格/EFS 审批”联系，认为对合规客户是实质性门槛。Reddit r/ClaudeCode 出现“Opus 5.6 的 safeguards 连它自己的 /security-review 都拦”（12-23 00:54 CST，窗口外）；r/aigamedev 有 Astra 6.3 vs Opus 5.6 的游戏开发对比帖（12-22 08:31 CST）。</li>
+          <li><strong>Kimi / 价格战：</strong>中文科技媒体把 K3.2 Flash 与 DeepSeek V4.1 Flash 1214 并列为“闪电战”：$0.30/$1.20 对齐 DeepSeek（峰时价），缓存命中 ¥0.04/百万 token；适配昇腾 950DT、平头哥镇武 M890 是国产算力叙事重点；Arena “开源权重第一”被广泛转载，但少数中文测评/论坛（如 smzdm）已指出“权重尚未开放，登顶未核实”，与我们的判断一致。</li>
+          <li><strong>安全媒体视角（GPT-6.2 Cyber）：</strong>TechCrunch 标题“OpenAI is loosening restrictions on its models for cybersecurity pros”，报道把重点放在 Daybreak 放宽拒答与申请门槛，而非单纯跑分；安全从业者（Calif、Trail of Bits、Cathedral、Method Security、NETGEAR、Intel）给出具名好评，但独立研究者强调缺少 CVE 编号、工件与第三方复现；OrcaRouter 等厂商博客提醒“仍未公布价格（发布页）”，实际上 Bedrock 模型卡已有价格，说明信息在不同渠道不同步。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h4>反馈归类：哪些是共识、哪些是情绪、哪些待核实</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>类型</th><th>内容</th><th>证据强度</th></tr></thead>
+          <tbody>
+            <tr><td>较可靠的正面信号</td><td>Opus 5.6 在视觉/空间/3D/机器人/科研类任务提升明显（官方表 + Simon 实操 + METR/AECI 趋势）；Sonnet 5.6 免费档可用的前沿级能力（官方 + AA 59）；Kimi 在同价位 agentic 任务有竞争力（AA/ Arena + 官方表）；Cyber 在 ExploitBench Plus 的独立分数领先</td><td>中–强：多源一致，但多为“能力上限”而非日常稳定性</td></tr>
+            <tr><td>较可靠的负面信号</td><td>分类器误伤防御性安全/普通技术问题（tokenizer、XSS 审计、家谱、structured outputs 等具体帖子）；预训练限制引发开发者反弹；Opus 5.6 默认数据保留改变 ZDR 预期；Kimi 高 token 消耗与 API/权重延期；Supra 固定状态长上下文弱</td><td>中–强：有具体案例/官方文档，但严重程度与普遍性未量化</td></tr>
+            <tr><td>情绪/观点</td><td>“DeClaude”“拉梯子”“安全即竞争壁垒”“AI 公司都在限制用户”；对 AA/GDPx 等榜单的信任下降（评论称存在利益冲突，但无证据）</td><td>弱–中：反映情绪与信任赤字，不能当作事实或动机定论</td></tr>
+            <tr><td>待核实/不应引用为事实</td><td>Anthropic S-1/ANT 上市传闻；“Claude 破坏 Strata 发布”；“Karpathy 离开 Anthropic”；“Opus 5.6 早期幻觉很多”无量化；MITNC 仓库数 11,000 vs 7,500；Kimi 参数量猜测；GPT-6.2 Cyber 真实漏洞案例缺 CVE/工件；“5× 更少 token”仅厂商口径</td><td>弱：单一来源/匿名/无工件，保留“传闻/未证实”标签</td></tr>
+          </tbody>
+        </table>
+</div>
+        <div class="quote"><b>Simon Willison 的两句总结：</b>“Sonnet 5.6 is likely the new best free model...”“This appears to be all about RSI... it's hard not to see this as them pulling up the ladder behind them.” 前者是能力评价，后者是政策评价——今天社区对 Claude 5.6 的分裂正来自这两件事同时为真。</div>
+        <p class="mini-note">来源：Simon Willison 2026-12-21/22；SiliconANGLE “Anthropic ships Claude Opus 5.6 and Sonnet 5.6 amid backlash over its pretraining block”（12-21）；TechCrunch（12-21）；Numerama（12-22）；36Kr/InfoQ/TMTPost（12-22）；HN Algolia；X/Reddit 转述。媒体标题与发布日期按原文；评论为代表性观点，不代表全部用户。</p>
+      </div>
+    </div>
+  </section>

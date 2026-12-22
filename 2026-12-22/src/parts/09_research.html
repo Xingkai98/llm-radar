@@ -1,0 +1,111 @@
+  <!-- ================= BOUNDARY / RESEARCH / NON-MODEL ================= -->
+  <section class="section" id="research">
+    <div class="section-head reveal">
+      <div class="section-num">09 / BOUNDARY, RESEARCH &amp; NON-MODEL</div>
+      <div>
+        <div class="eyebrow">SubQ Savant 1.5 4M carryover · Mistral Discovery team · Constitution v2 · AISI Zero Energy · DeepSeek usage</div>
+        <h2>边界与研究：4M 上下文 API 的账本，以及一场“开放科学”的时机战</h2>
+        <p class="sub">这一节把三类条目放在一起：① 12-21 美西 / 12-22 00:14 CST 的边界结转 <strong>SubQ Savant 1.5</strong>（闭源 4M 上下文 API，12-21 报告只作登记，本期正文展开）；② 非模型事件 <strong>Mistral Discovery</strong>（研究团队，不是模型）；③ 同日安全/政策/生态事件：Anthropic 宪法 v2 与 alignment 报告、数据保留反弹、UK AISI Zero Energy、DeepSeek 用量份额。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="d19-kicker">BOUNDARY CARRYOVER · CLOSED 4M API · $0.10/$0.01/$0.50</div>
+        <h3>SubQ Savant 1.5（Subquadratic）</h3>
+        <p>官方页日期 December 21, 2026（美西），OpenRouter created 12-21T16:14Z = <strong>12-22 00:14 CST</strong>，HN 12-22 03:02 CST。12-21 报告将其列为“严格窗口外边界”，按约定本期展开、仍不计入 12-22 首发。它目前是唯一公开可付费的 4M 上下文闭源 API，但架构维度、tokenizer、参数均不公开，“575× FLOPs 节省”无法独立核对。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>上下文 / 结构</td><td><strong>4,194,304</strong>（输入+输出共享）；官方称基于新版 Subquadratic Sparse Attention（SSA），内容相关稀疏选择，选择与注意力随序列线性增长；4M prefill 每层注意力 FLOPs 比稠密 GQA 少 575×（128K 时 23×）；维度/tokenizer/reasoning 编码未公开（第三方见 <code>rt1.0</code> 串）</td></tr>
+            <tr><td>价格 / 档位</td><td><strong>$0.10 输入 / $0.01 缓存 / $0.50 输出</strong> per 1M；<strong>7 天 5 折</strong>至 <strong>$0.05 / $0.005 / $0.25</strong>（至 12-27 23:59 PST）；订阅 Explorer $50/月、Adventurer $100/月（无 5 小时上限、团队共享）；按量档 Start 250 请求/5M 输入/500K 输出 每分钟，累计买 $100 翻倍 Build、$500 再翻倍 Scale、Enterprise 定制</td></tr>
+            <tr><td>入口 / 网关</td><td><code>console.subq.ai</code> 注册取 key；API base <code>https://api.subq.ai/v1</code>，模型 <code>subq-savant-1.5</code>（OpenAI 兼容 Responses/Chat Completions）；文档 <code>docs.subq.ai</code>；第三方网关：OpenRouter、OpenCode、Vercel、Baseten、Command Code、TrueFoundry、Hopscotch</td></tr>
+            <tr><td>AA-run 数据</td><td>SubQ 页面引用 AA 跑分（全部由 AA 跑，截至 2026-12-20）：AA Coding Agent Index <strong>51.3</strong>（Opus 5.5 58.2、Sonnet 5.5 56.3、Astra 55.3、Gemini 4 Hydrogen 52.3、Sol 49.8、DeepSeek 49.0、Kimi 48.7、Haiku 29.6、Luna 25.9）；SWE-Atlas-QnA <strong>73.7%</strong>（称全场最高）；TB4.1 49.0%；FrontierCode 31.1%；AutomationBench 76.1%；TB Science 32.9%；AA II <strong>37</strong></td></tr>
+            <tr><td>长上下文与争议</td><td>自报 RULER@4M <strong>90.8%</strong>（1.4 为 92.6%，数值下降）；Iluvatar Labs 第三方（12-07）称开放检索 + Qwen4-35B-A3B 在 4M RULER 达 <strong>98.46%</strong> vs 1.4 92.31%、2M 100 vs 90.46%；Rubix982 检查指出维度/tokenizer 不公开；厂商称 19 天 100T tokens / 250k 用户、68% prompt &gt;300K、34% &gt;1M（自报）</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal">
+        <div class="d19-kicker">NON-MODEL · RESEARCH TEAM · 12-22 23:58 UTC+8</div>
+        <h3>Mistral Discovery：不是模型，是一次“开放科学”的时机战</h3>
+        <p>Mistral 在 12-22 深夜发布的是研究团队，不是新模型：约 12 名领域科学家 + AI 研究者 + 工程师（已运行数月，2027 年将大幅扩招），对标“Bell Labs 精神”，做基础科学问题并把方法、数据集、推理轨迹公开以复现。官方 X 帖把矛头指向“少数公司决定哪些科学家能访问前沿 AI、能问什么问题”，时机紧贴 Anthropic 因限制预训练/密码学研究而引发的反弹。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>公布内容</td><td>团队定位与招聘（数学/物理/化学/生物 + AI 研究 + 实习）；与 CNRS、Inria 合作开放数学数据集；与 CERN 的物理合作（10-15 意向书，拟用数十亿 LHC 质子碰撞模拟训练物理模型）；报道另提 ASML、Samsung；AI for Engineering 团队的 Crashtral 被提及——但 Crashtral 是 <strong>12-03</strong> 的旧事件（29M/358M/1.5B 整车碰撞物理基础模型，权重计划 2027-01 开放），不是 12-22 发布</td></tr>
+            <tr><td>模型相关说法</td><td>报道/检索摘要称 Mistral 5 Flash/Nano（12-17 开源权重，NVIDIA Nemotron Coalition 合作训练）在 CritPt、RiemannBench、BrokenArXiv、MathArena 上领跑开放权重，声称领先 Claude Fable 5.1；Nano 在学生笔记本上以 &lt;$3 解出 4 道 Erdős 问题；Flash/Fable 5 均 IMO 42/42（&lt;$1 vs $51）；两者 Putnam 11/12——这些都是厂商展示，本次快照无独立复现</td></tr>
+            <tr><td>证据限制</td><td>官方页面 <code>mistral.ai/news/mistral-discovery/</code> 在本次快照无法直接取回；细节来自 Numerama 现场报道（12-22 18:47 CET）、HN 51008586（714/138）引用的官方页文本与检索摘要；合作清单、指标与人数均按“报道/厂商自述”引用，不当作已独立核实</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ⑧ · SubQ 4M 上下文输入账单（含 7 天 5 折）</h4>
+          <p class="lab-sub">拖动上下文长度、切换 7 天 5 折，查看单次 prompt 的输入成本（输出 $0.50/M、缓存 $0.01/M 另计；未计缓存命中折扣）。长上下文很便宜的前提是“真的用到百万级输入”，而不是把 4M 当营销数字。</p>
+        </div>
+        <div class="lab-controls">
+          <button class="btn sm" id="subqPromo">7 天 5 折：关</button>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-left">
+          <div class="slider-row">
+            <div class="row"><span>单次 prompt 长度</span><span class="val" id="subqTokOut">4,194,304</span></div>
+            <input type="range" id="subqTok" min="0" max="5" step="1" value="5" aria-label="SubQ prompt 长度">
+          </div>
+          <div class="lab-stats" style="margin-top:10px">
+            <div><span>输入单价</span><b id="subqPrice">$0.10 / 1M</b></div>
+            <div><span>缓存输入</span><b id="subqCache">$0.01 / 1M（5 折 $0.005）</b></div>
+            <div><span>输出单价</span><b id="subqOutPrice">$0.50 / 1M（5 折 $0.25）</b></div>
+            <div><span>RULER@4M（自报）</span><b>90.8%（1.4: 92.6%）</b></div>
+          </div>
+        </div>
+        <div class="lab-side">
+          <div class="eff-card">
+            <div class="k">PROMPT INPUT COST</div>
+            <div class="v" id="subqCost">$0.42</div>
+            <div class="s" id="subqCostSub">4,194,304 × $0.10 / 1M</div>
+          </div>
+          <div class="lab-readout"><div class="t" id="subqNoteTitle">4M prompt：约 $0.42（5 折 $0.21）</div><div class="b" id="subqNote">即便按 4M 输入，单次 prompt 也只要约 $0.21–0.42；如果真实任务是 300K–1M 输入，成本更低。但 4M 长上下文的真正瓶颈是检索准确率（自报 RULER 90.8%，低于 1.4 的 92.6%）与第三方对稀疏结构的不透明质疑，而不是价格。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>同日安全 / 政策 / 生态事件（非模型）</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>Anthropic 宪法 v2：</strong>官方 Published Dec 21（美西，CST 12-22 凌晨），CC0。要点：删去“corrigibility（可纠正性）”一词（定义模糊）；把 v1 的四项排序价值改为“Claude 的角色与品格”；“双报纸测试”改为“模范专业人士测试”；新增自主多智能体协作章节；明确不得擅自告密；HN 讨论 38/4（前一天已有主讨论）。这是宪法更新，不是模型发布。</li>
+          <li><strong>Anthropic alignment 报告：</strong>同日发布“Sharing our current approach to aligning Claude”“How AI is changing AI research”“Piloting a speed limit on AI self-improvement”等研究/政策文章；与 Opus 5.6 发布捆绑，强调“内部研究模型不受对外限制”的理由。</li>
+          <li><strong>数据保留反弹：</strong>Claude changelog（Dec 21 美西）“Opus 5.6 requires data retention by default”；AWS ML 博客 12-22 12:45 CST 标题写“requires retention and human safety review by default”；HN 主帖 51009951 于 12-23 01:21 CST 拿到 373 分/191 评（<strong>在 12-22 窗口外，列为后续</strong>）；X 上 LeCun “Time to declaude”、Musk、NVIDIA、Hugging Face 的 Clément Delangue/Thomas Wolf 批评；社区出现 MITNC-1.0（MIT + NO CLAUDE）许可，Simon Willison 称已出现在 11,000 个仓库（此前 12-21 报告记录为 7,500，数字未核实，仅作趋势）。</li>
+          <li><strong>UK AISI Zero Energy：</strong>AISI 花 5 个月设计/加固的“最难网络靶场”，原本预计 2027 年底前无解；关闭 safeguards 后 GPT-6 Astra 11/11、GPT-6.2 Astra 12/12 完成，GPT-5.6 Sol 0/12（OpenAI 引用）。注意这是 Astra 通用模型而非 GPT-6.2 Cyber 的评测，属厂商引用的外部测试结果。</li>
+          <li><strong>DeepSeek 用量：</strong>中文媒体（21 世纪经济报道 12-22）称 OpenRouter 周 token 用量榜 DeepSeek V4.1 Flash 1214 以约 110T token 第一、旧版 1017 约 50.7T 第二、base 约 11.6T 第三，DeepSeek 占文本请求约 38.8%（OpenAI 17.4%、Google 12.4%）；中国模型周用量约 192.6T vs 美国约 26.9T，全球约 308T（+23%）。模型本身是 12-14 旧发布，12-22 只是用量/份额新闻；同期还有 DeepSeek 开源 Ascend 推理代码“DeepInfer”、STAR 上市与 C 端收费传闻（未证实，勿当事实）。</li>
+          <li><strong>未证实/不采用：</strong>Anthropic 已向 SEC 提交 S-1、拟以 ANT 登陆纳斯达克的传闻（仅见二手转述，无官方来源）；“Claude 破坏 Strata 发布”（12-21 未证实传闻）；“Karpathy 离开 Anthropic”（社媒猜测）。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h4>把边界条目放回时间线：为什么 SubQ 与 Mistral Discovery 不计入“12-22 首发”</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>条目</th><th>官方日期</th><th>最早可观察时间（CST）</th><th>归类</th></tr></thead>
+          <tbody>
+            <tr><td>SubQ Savant 1.5</td><td>Dec 21, 2026（美西）</td><td>12-22 00:14（OpenRouter created）；HN 03:02</td><td>12-21 边界结转；本期正文展开，不计 12-22 首发</td></tr>
+            <tr><td>Claude Opus/Sonnet 5.6</td><td>Dec 21, 2026（美西）</td><td>12-22 02:22（OpenRouter）；HN 03:36</td><td>按 CST 日历计入 12-22 首发；保留官方美西日期</td></tr>
+            <tr><td>GPT-6.2 Cyber</td><td>Dec 21, 2026（美西）</td><td>12-22 04:36（HN）；05:25（OpenRouter）</td><td>按 CST 日历计入 12-22 首发；Daybreak Red 限制</td></tr>
+            <tr><td>Kimi K3.2 Flash</td><td>Dec 22, 2026（官方博客）</td><td>12-22 10:10（HN）</td><td>12-22 首发（产品可用；API/权重待开）</td></tr>
+            <tr><td>Supra2.7-M3-Base</td><td>2026-12-22（HF createdAt）</td><td>12-22 18:14</td><td>12-22 新开放研究基座</td></tr>
+            <tr><td>Sage-A1.5-27B HF/FP8/GGUF</td><td>2026-12-22（HF createdAt）</td><td>12-22 11:58–12:19</td><td>12-21 模型的可用性补齐（回声）</td></tr>
+            <tr><td>Mistral Discovery</td><td>Dec 22, 2026</td><td>12-22 23:58（HN，距窗口结束 2 分钟）</td><td>非模型（研究团队）</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">时间线原则：官方发布日与 CST 日历窗口可能差一天；我们按“Asia/Shanghai 日历”归档日报，同时保留官方日期；对边界/非模型条目不混入“新模型”计数，但会放正文解释。官方页面未能取回的条目（Mistral Discovery）明确标注二手来源。</p>
+      </div>
+    </div>
+  </section>

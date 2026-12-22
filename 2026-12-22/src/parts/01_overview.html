@@ -1,0 +1,75 @@
+  <!-- ================= OVERVIEW ================= -->
+  <section class="section" id="overview">
+    <div class="section-head reveal">
+      <div class="section-num">01 / OVERVIEW</div>
+      <div>
+        <div class="eyebrow">three closed launches · one 102M open Mamba · boundary 4M API · governance heavy day</div>
+        <h2>一天三场闭源发布：能力继续涨，门禁也继续加厚</h2>
+        <p class="sub">窗口定义：2026-12-22 00:00–24:00 Asia/Shanghai（= 2026-12-21 16:00Z – 2026-12-22 16:00Z）。跨时区条目逐条标注：Anthropic 与 OpenAI 官方页日期为美西 12-21，落在 UTC+8 的 12-22 凌晨；研究快照 2026-12-23 03:00–03:50 UTC+8。发布判定以官方博客/模型卡/系统卡/API 或权重首次可用为准，HF 仓库创建时间与 HN 时间作交叉证据；严格窗口外或前一天已覆盖的条目不重复计数。</p>
+      </div>
+    </div>
+
+    <div class="day-strip six reveal">
+      <div class="day-cell">
+        <div class="t">CLOSED · 03:36 UTC+8</div>
+        <div class="h">Claude Opus 5.6 / Sonnet 5.6</div>
+        <div class="s">AA 65 登顶 · $4/$20 · 1M ctx · CB-2 与多层回退 · Opus 默认保留数据</div>
+      </div>
+      <div class="day-cell">
+        <div class="t">CLOSED · 04:36 UTC+8</div>
+        <div class="h">OpenAI GPT-6.2 Cyber</div>
+        <div class="s">Daybreak Red 限定 · ExploitBench Plus 82.7% ACE · $40/$200 · 文本 only</div>
+      </div>
+      <div class="day-cell">
+        <div class="t">CLOSED/API-FIRST · 10:10 UTC+8</div>
+        <div class="h">Kimi K3.2 Flash</div>
+        <div class="s">首款 Flash · 1M ctx · 图/视频 · $0.30/$1.20 · 277K token/任务 · 权重待开</div>
+      </div>
+      <div class="day-cell">
+        <div class="t">OPEN · 18:14 UTC+8</div>
+        <div class="h">Supra2.7-M3-Base</div>
+        <div class="s">102M 纯 Mamba-3 SISO · Apache 2.0 · 固定 9.25MiB 状态 · 均分 39.01</div>
+      </div>
+      <div class="day-cell">
+        <div class="t">BOUNDARY · 12-22 00:14 UTC+8</div>
+        <div class="h">SubQ Savant 1.5</div>
+        <div class="s">4M ctx 闭源 API · 官方 12-21 美西 · 结转正文 · AA-run 51.3</div>
+      </div>
+      <div class="day-cell">
+        <div class="t">NON-MODEL · 23:58 UTC+8</div>
+        <div class="h">Mistral Discovery · 反弹</div>
+        <div class="s">开放科学团队（非模型）· Anthropic 限制争议与 “DeClaude” · 宪法 v2</div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:14px">
+      <div class="card reveal qwen">
+        <h4>一句话结论 ① 闭源竞争进入“分级供给”</h4>
+        <p>三家闭源发布都没有走“单一通用 API 随便用”的老路：<strong>Anthropic</strong> 把 Opus 5.6 的发布本身拖到生物安全防护达标，并对预训练研究、密码分析、生物、网络安全分别设置分类器与<strong>回退到旧模型</strong>的路由；<strong>OpenAI</strong> 把 GPT-6.2 Cyber 做成需组织审核 + 美国政府批准的 Daybreak Red 产品，普通 ChatGPT 不提供；<strong>Moonshot</strong> 的 K3.2 Flash 先在自家产品上线，API 与权重都延后。能力在涨，但“能不能用、用来干什么”被拆成了多层产品。</p>
+      </div>
+      <div class="card reveal m4">
+        <h4>一句话结论 ② 开放侧没有大厂新基座，研究透明性反而稀缺</h4>
+        <p>窗口内唯一从零发布的开放研究模型是 <strong>Supra2.7-M3-Base</strong>（102M 纯 Mamba-3 SISO，Apache 2.0）：模型卡把层数、头数、状态维、扫描 chunk、数据配比、优化器、硬件吞吐与失败曲线全部摊开，四项常识均分 <strong>39.01</strong> 却低于自家 85M 混合前代 42.45，长上下文检索在 32–64K 就明显衰减。<strong>Sage-A1.5-27B</strong> 补齐了 HF 官方权重、FP8 与四档 GGUF，但它是 12-21 的模型；其余是 Qwen/Nanbeige 微调、PRM、三元量化与玩具模型。</p>
+      </div>
+      <div class="card reveal arcus">
+        <h4>一句话结论 ③ 评测口径比分数更值得读</h4>
+        <p>Opus 5.6 在 AA 拿 <strong>65</strong>，但 AA-Briefcase 从 1789 掉到 1758、GDPval-AA 从 1866 掉到 1766；Anthropic 表里 Gemini 4 Neon 在 AutomationBench 1.5 以 71 赢 Opus 63，AA 自跑同一族任务却是 Opus 92 对 Neon 89；GPT-6.2 Cyber 的 82.7% 来自独立 ExploitBench Plus，但每个模型跑在不同 CLI harness、且数据仍是“初步结果”；Kimi K3.2 Flash 被 Arena 列为“开源权重第一”时权重还不可下载。分数是“模型 × harness × effort × 拒答策略 × token 预算”的联合函数。</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>今天最值得记住的六个数字</h4>
+      <ul class="two-col-list">
+        <li><strong>65 / 59 / 33.7%：</strong>Claude Opus 5.6 的 AA Intelligence Index v5.1 为 65（Fable 5.2 62、GPT-6.3 Astra 61、Sonnet 5.6 59、Gemini 4 Neon 59）；Sonnet 5.6 以一半价格拿到 59；Opus 在 SemiAnalysis GDPx 拿 33.7%，仅比邀请制 GPT-Ada 的 33.6% 高 0.1 分，且在软件工程/芯片设计赢、量化交易等 7 个领域输，属于口径与噪声内的“打平”。</li>
+        <li><strong>82.7%（43/52）vs 63.5% / 36.5%：</strong>ExploitBench Plus 独立结果里，GPT-6.2 Cyber 在 Chrome renderer 达到任意代码执行 43/52，均值 15.6/17；GPT-6.3 Astra 37/52、Gemini Titanium 33/52、Claude Mythos 5.2 19/52。OpenAI 自报 ExploitGym 78.3% 对比 GPT-6.2 Astra 65.7% / GPT-6 Cyber 50.2%；强化防护后只掉 2.9 分（系统卡 PDF：GPT-6.2 Astra 掉 9.0、GPT-6 Cyber 掉 11.4）。</li>
+        <li><strong>277K / 81.2K / 3.4×：</strong>AA 实测 Kimi K3.2 Flash 每个 Index 任务输出 277K token、输入 45.4M，输出量是 K3.1 Pro（81.2K）的 3.4 倍；单价低 8.3 倍，但输出成本只从 $0.81 降到 $0.33（约 2.4 倍），Arena Agent 中位任务成本 $0.33 vs $1.49（约 4.5 倍）。官方建议日常改用 low/medium/high，max 仅用于最难任务。</li>
+        <li><strong>39.01 vs 42.45：</strong>Supra2.7-M3-Base（102M，纯 Mamba-3 SISO，24.1B token，262K 训练）四项零样本均分 39.01，低于同语料 85.1M 的 GDN-2/attention 混合前代 Supra2.6-Pro-Base 的 42.45；长上下文 NIAH 16K/32K 6/6、64K 5/6、128K 3/6、256K 2/6，作者把 32–64K 称为软上限。换来的是任何上下文都固定的 9.25MiB 状态与 204MB bf16 权重。</li>
+        <li><strong>4M / 90.8% / $0.10：</strong>SubQ Savant 1.5 以 4,194,304 token 上下文与 $0.10 输入/$0.01 缓存/$0.50 输出（7 天 5 折）进入 12-22 00:14 CST 边界；厂商引用的 AA 跑分为 Coding Agent Index 51.3、SWE-Atlas-QnA 73.7%、TB4.1 49.0%、AA II 37；自报 RULER@4M 90.8% 低于 1.4 的 92.6%。</li>
+        <li><strong>2,751 / 1,531 / 1,273：</strong>HN 当天热度最高的三个讨论：一条 Claude 拒绝解释 tokenizer 的分享帖 2,751 分/744 评；一位开发者称自己的 XSS 审计被“Defense Access”拦住 1,531/462；Opus 5.6 / Sonnet 5.6 发布帖 1,273/1,364。能力好评与“防护过度/预训练限制/数据保留”反弹同时出现，构成今日最强的社区信号。</li>
+      </ul>
+    </div>
+
+    <div class="callout d19 reveal" style="margin-top:14px">
+      <strong>怎么读这份日报：</strong>我们把 12-22 拆成五层：① 严格窗口内的三场闭源发布（Claude Opus/Sonnet 5.6、GPT-6.2 Cyber、Kimi K3.2 Flash）与一个新开放研究基座（Supra2.7-M3-Base）；② 边界与结转（SubQ Savant 1.5 官方 12-21 美西、CST 12-22 00:14；Sage-A1.5-27B 官方 HF/量化补齐）；③ 同日非模型事件（Mistral Discovery 研究团队、Anthropic 宪法 v2/alignment 报告、数据保留争议、AISI Zero Energy 结果、DeepSeek 用量里程碑）；④ 回声与日期纠错（GPT-Ada、GPT-6.3 Astra、Gemini Helium、Mistral 5、INTELLECT-4、Tencent Hy4.1 Flash 等）；⑤ 社区衍生/研究与评测复现。所有厂商自报与第三方数字分开标注，冲突处保留双方口径。
+    </div>
+  </section>

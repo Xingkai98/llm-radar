@@ -1,0 +1,128 @@
+  <!-- ================= MODEL MATRIX ================= -->
+  <section class="section" id="models">
+    <div class="section-head reveal">
+      <div class="section-num">03 / MODEL MATRIX</div>
+      <div>
+        <div class="eyebrow">3 closed launches · 4 model names · 1 open research base · 1 boundary API · 1 non-model initiative</div>
+        <h2>模型矩阵：一天三场闭源发布，开放侧是一张 102M 的“透明研究卡”</h2>
+        <p class="sub">严格 12-22 UTC+8 窗口内：闭源发布为 Claude Opus 5.6 / Claude Sonnet 5.6、GPT-6.2 Cyber、Kimi K3.2 Flash；开放权重新基座只有 Supra2.7-M3-Base；Sage-A1.5-27B 补齐 HF/FP8/GGUF 属 12-21 回声；SubQ Savant 1.5 是 12-21 美西/12-22 00:14 CST 的边界结转；Mistral Discovery 是非模型研究团队。下面每张卡给出参数/结构、体积、许可、入口与证据等级；技术细节在后文各专节展开。</p>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="card qwen">
+        <div class="d19-kicker">PRIMARY · CLOSED · FRONTIER OPUS · 12-22 03:36 UTC+8</div>
+        <h3>Claude Opus 5.6（Anthropic）</h3>
+        <p>Anthropic 新一代旗舰，定位“更认真读源、更会自检、视觉与空间推理跃升”的编码/分析/设计模型。官方称其在科学研、CAD、仿真机器人、法律工作上提升明显；AA Intelligence Index v5.1 拿 <strong>65</strong> 登顶，但伴随迄今最厚的产品级安全路由：Opus 5.6 因触及 CB-2（新型化生武器）阈值而推迟一般发布，直到防护加固达标；预训练研究、密码分析、生物、网络安全均有拦截/回退。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>参数 / 结构</td><td>未披露参数、架构、tokenizer；官方仅称 proprietary mix 训练 + substantial post-training；知识截止 <strong>2026 年 10 月</strong>；输入文本/图像/文件，输出文本 only（可写 SVG/HTML/代码，不直接生成图像/音频文件）</td></tr>
+            <tr><td>上下文 / 推理</td><td><strong>1,000,000 ctx / 128K max output</strong>（无长上下文附加费）；thinking <strong>始终开启</strong>（关掉会报错）；effort 五档 low/medium/high/xhigh/max（Opus 默认 medium）；preserved thinking + summarized thinking（摘要不再流式，整段到达）；Fast mode 最高 2.5× 速度</td></tr>
+            <tr><td>价格 / 渠道</td><td>标准 <strong>$4 / $20</strong> per 1M（cache read $0.20，5m write $5，1h $8；Batch 50% off）；Fast <strong>$8 / $40</strong>（Google Cloud 已可用，原生 Claude Platform “coming soon”）；claude.ai 付费档 / Claude Code / Cowork / Duet / 3D Builds (beta Pro/Max/Ultra) / Claude Platform / AWS / Google Cloud / Microsoft Foundry；节假日（12-21–1-3）符合条件付费档最高 2× 用量 + 一次 banked reset</td></tr>
+            <tr><td>安全 / 数据</td><td>CB-2 判定（Sonnet 5.6 为 CB-1）；cyber 达 Tier 1 未达 Tier 2；生物/网络安全拦截 + 生物安全模式；Opus 额外拦截 LLM 预训练研究；密码分析分类器扩到密码学/数论/复杂度/量子算法等；多数拦截回退旧模型（见专节）；<strong>默认要求数据保留</strong>（直连/云；ZDR 仅合格企业经 EFS/Verification Portal；不合规请求报错直到开启保留）</td></tr>
+            <tr><td>评测锚点</td><td>AA Index 65（Max；Xhigh 62，输出 token 约少 66%）；GDPx 33.7%（vs GPT-Ada 33.6%）；FrontierCode 2.0 57.6%；Terminal-Bench 4.1 73.0%；TB-Science 79.3%；ArXivMath w/tools 96.4%；BenchCAD 91.4%；RoboDojo Sim 82.2%；CVE Rediscovery 91.2%（关防护）；ExploitBench 全 ACE 407/410=99.27%（关防护）；AA-Briefcase/GDPval 出现回退（见评测节）</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">链接：<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">官方发布页</a> · <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card" target="_blank" rel="noopener">系统卡</a> · <a href="https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf" target="_blank" rel="noopener">系统卡 PDF</a> · <a href="https://claude.com/changelog/claude-opus-5-6-data-retention" target="_blank" rel="noopener">数据保留 changelog</a> · <a href="https://claude.com/resources/articles/claude-3d-builds" target="_blank" rel="noopener">3D Builds</a></p>
+      </div>
+
+      <div class="card med">
+        <div class="d19-kicker">PRIMARY · CLOSED · FRONTIER SONNET · 12-22 03:36 UTC+8</div>
+        <h3>Claude Sonnet 5.6（Anthropic）</h3>
+        <p>Sonnet 级同步升级，官方称“比 Sonnet 5.5 大幅更聪明”，每 token 价格不变，且成为 <strong>claude.ai 免费档默认模型</strong>；AA Index 59 与 Opus 5.5 持平、两倍于 Sonnet 5.5 的性价比。它在系统卡里被描述为“整体能力接近 Opus 5.5、价格只有一半”，是今天大众用户最容易直接体验到的前沿级模型。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>参数 / 结构</td><td>未披露；知识截止 2026 年 10 月；文本输出 only；输入文本/图像/文件</td></tr>
+            <tr><td>上下文 / 推理</td><td><strong>1,000,000 ctx / 128K max output</strong>；thinking 始终开启（changelog 专门提醒移除跳过 thinking 的请求）；effort 五档；preserved + summarized thinking，摘要整段返回；structured outputs 不再保证 schema 匹配（changelog）</td></tr>
+            <tr><td>价格 / 渠道</td><td><strong>$2 / $10</strong> per 1M（cache read $0.10，5m write $2.50，1h $4；Batch 50% off）；claude.ai Free 默认 + 所有付费档、Claude Code、Duet、Claude Platform（<code>claude-sonnet-5-6</code>）、AWS/Google Cloud/Microsoft Foundry；无 Fast mode 列表</td></tr>
+            <tr><td>安全 / 数据</td><td>CB-1（低于 Opus 5.6 的 CB-2）；<strong>首款带 dual-use 生物分类器的 Sonnet</strong>；cyber 与 Opus 5.6 同政策，回退到 Claude Sonnet 5；生物回退 Sonnet 5.5；AI R&D 回退 Sonnet 5；系统卡称 Opus 5.6 额外的 pretraining 阻断规则不在 Sonnet 条款内，但两者都经训练调整限制 AI 研发增益</td></tr>
+            <tr><td>评测锚点</td><td>AA Index 59（Max；Xhigh 57，输出 token 约少 53%）；FrontierCode 2.0 52.1%；Terminal-Bench 4.1 67.9%；TB-Science 74.9%；ArXivMath w/tools 93.9%；BenchCAD 82.0%；RoboDojo Sim 59.6%；HealthBench Pro raw 76.1%（仅比 Opus 低 0.6 分）；AutomationBench 50%（vs Opus 63）；CVE Rediscovery 85.6%</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">链接：<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">官方发布页</a> · <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/overview" target="_blank" rel="noopener">Claude Platform 模型页</a> · <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card" target="_blank" rel="noopener">系统卡</a></p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <div class="d19-kicker">PRIMARY · CLOSED · CYBER SPECIALIST · 12-22 04:36 UTC+8</div>
+        <h3>OpenAI GPT-6.2 Cyber（Daybreak Red）</h3>
+        <p>基于 GPT-6.2 Astra 的网络安全专才：专门做授权范围内的漏洞发现、利用开发、补丁验证与“给自己的补丁做红队”。它不是一个更便宜的通用模型，而是把“降低网络安全拒答 + 保持越权边界”做成 RL 后训练目标的产品；普通 ChatGPT 不提供，需组织通过 <strong>Daybreak Red</strong> 审核，经 Bedrock 还需美国政府批准。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>参数 / 结构</td><td>未披露参数/架构；GPT-6.2 Astra 的 cyber 变体；后训练 RL 覆盖源码/二进制漏洞利用，奖励信号减少授权安全请求拒答，并对齐用户授权范围、避免未请求动作、如实报告；输入/输出 <strong>文本 only</strong>（Bedrock 拒绝 image/document 块）</td></tr>
+            <tr><td>上下文 / 推理</td><td><strong>1,050,000 ctx / 128,000 max output</strong>；reasoning effort low/medium/high/xhigh/max，默认 medium；Fine-tuning 不支持；模型 ID <code>gpt-6.2-cyber</code>（Bedrock <code>openai.gpt-6.2-cyber</code> / <code>us.</code> / <code>global.</code>）</td></tr>
+            <tr><td>价格 / 渠道</td><td>Bedrock 模型卡：Global CRIS <strong>$40 / $200</strong>（≤272K 输入），<strong>$80 / $300</strong>（&gt;272K）；cache read $2/$4、write $50/$100；In-Region/Geo CRIS $44/$220 与 $88/$330。<strong>OpenAI API + Codex + Amazon Bedrock</strong>，仅 Daybreak Red 组织；需组织验证、用途审核、强认证、IP allowlist 或 workload identity federation；ZDR 客户需 Private Safety Processing；Bedrock 另需美国政府批准；Priority/Flex 不支持</td></tr>
+            <tr><td>安全 / 数据</td><td>Preparedness：<strong>Cyber Critical</strong>、Bio/Chem High、AI Self-Improvement High；<strong>30 天保留 classifier-flagged 输入输出，ZDR 不可用</strong>（Bedrock 明确）；全部用户启用保守生物安全模式；Codex Auto-Review 禁止动作 0/390、蜜罐利用 0%；生物 agentic 拒答相对 Astra 有回退；抗蒸馏与账户安全加固</td></tr>
+            <tr><td>评测锚点</td><td>ExploitBench Plus（独立）Chrome ACE 43/52=<strong>82.7%</strong>，均值 15.6/17；ExploitGym 78.3%（Astra 65.7%）/ Hardened 75.4%；Binary ExploitBench 93.3%（GPT-6 Cyber 21.7%）；RemoteExploitBench 100% vs GPT-6.3 Astra 0%；DeepBinary $1.13M vs $1.04M Astra / $0.42M GPT-6 Cyber；Irregular FrontierCyber 2/18 Elite vs 0/18；AISI Zero Energy 是 Astra 通用模型结果（11/11、12/12，关防护），非 Cyber 专属</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">链接：<a href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank" rel="noopener">发布页</a> · <a href="https://deploymentsafety.openai.com/gpt-6-2-cyber" target="_blank" rel="noopener">系统卡</a> · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-cyber.html" target="_blank" rel="noopener">Bedrock 模型卡</a> · <a href="https://openai.com/daybreak/access/" target="_blank" rel="noopener">Daybreak 申请</a> · <a href="https://exploitbench.ai/plus/results/" target="_blank" rel="noopener">ExploitBench PLUS 结果</a></p>
+      </div>
+
+      <div class="card reveal">
+        <div class="d19-kicker">PRIMARY · API-FIRST CLOSED · FIRST FLASH · 12-22 10:10 UTC+8</div>
+        <h3>Kimi K3.2 Flash（Moonshot AI）</h3>
+        <p>月之暗面首款 Flash 档模型：官方称“第一次尝试做更小、更快、更省钱的模型”，主打高吞吐日常任务与“K3.1 Pro 编排 + 多 Flash 子代理并行执行”的分层工作流。1024K 上下文 + 原生图像/视频输入；消费端今日上线，API 与权重均延期——所以今天还不能把它当开放权重或可购买 API 使用。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>参数 / 结构</td><td>官方未披露参数、架构、tokenizer、训练数据；仅说明为“更小的模型”、RL 后训练、适配华为昇腾 950DT 与阿里平头哥镇武 M890；任何“200B–500B/1T”说法均为无依据猜测，本报告不采用</td></tr>
+            <tr><td>上下文 / 多模态</td><td><strong>1,048,576 ctx</strong>；原生 text + image + video 输入 → text 输出；thinking 始终开启；<code>reasoning_effort</code> 五档 low/medium/high/xhigh/max，<strong>默认 max</strong>；API 模型名 <code>kimi-k3.2-flash</code>；上下文内 flat pricing</td></tr>
+            <tr><td>价格 / 渠道</td><td><strong>$0.30 / $1.20 / $0.006</strong> per 1M（输入/输出/缓存命中；缓存命中比未缓存便宜 98%）；cache write 5m $0.30、1h $0.60；已上线 Kimi.ai、Kimi App（iOS/Android/HarmonyOS）、Kimi Work（Win/macOS）、Kimi Code（<code>/model</code>），最多 12 小时铺开；<strong>API 尚未开放</strong>（文档写 contact sales；上线后最低 $1 充值解锁）；权重“未来几周”开放，许可未定</td></tr>
+            <tr><td>技术要点</td><td>RL 训练检查点展示 Godot 4 视觉编码增益（场景几何、空间构图、材质、玻璃折射、动态光照/粒子与游戏状态同步）；72 镜 Blender 重建任务中 10 个 Flash 子代理配合 K3.1 Pro 把 3.5 小时压到 1.8 小时、token 约省 65%（官方）；已知限制：爱长篇解释、max 档过度思考、偶发越出工作区范围</td></tr>
+            <tr><td>评测锚点</td><td>官方 Max 档：APEX-Agents 76.2、AutomationBench-AA 76.0、GDP.pdf v1.1-AA 49.0、SWE-sweep 13.8、OSWorld 82.1、GPQA 93.2、MMMU-Pro 83.9、Terminal-Bench 4.1 60.6（Claude Code harness）vs GPT-6.2 Sol 61.5 / Opus 5.5 66.4；AA 独立：Index <strong>43</strong>（平 K3.1 Pro/MiniMax M4）、TB4.1 57.1（mini-SWE）、输出 <strong>277K token/任务</strong>（3.4× K3.1 Pro）；Arena Agent 1245 列为开源权重第一（≈总榜 #14/79，中位成本 $0.33）</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">链接：<a href="https://www.kimi.ai/blog/kimi-k3-2-flash" target="_blank" rel="noopener">官方博客</a> · <a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart" target="_blank" rel="noopener">API 文档</a> · <a href="https://artificialanalysis.ai/articles/kimi-k3-2-flash" target="_blank" rel="noopener">AA 文章</a> · <a href="https://arena.ai/leaderboard/agent" target="_blank" rel="noopener">Arena Agent Leaderboard</a> · 官方 benchmark 图（<a href="https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/83d3cb46-f214-4f02-9a2a-1e798fa53f31.webp" target="_blank" rel="noopener">webp</a>）</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <div class="d19-kicker">PRIMARY · OPEN RESEARCH · PURE MAMBA-3 · 12-22 18:14 UTC+8</div>
+        <h3>Supra2.7-M3-Base（SupraLabs）</h3>
+        <p>窗口内唯一从零新发布的开放权重语言基座，也是今天技术细节最透明的一份：102M 纯状态空间（无 attention）模型，全部用 PyTorch 参考实现即可加载；模型卡把“参数、状态、数据配比、优化器、吞吐、失败点”完整摊开。它没有宣称通用助手能力，作者明确说四任务均分低于自家 85M 混合前代，长上下文召回在 32–64K 就进入软上限。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>参数 / 结构</td><td><strong>102,114,624</strong> 参数；12 blocks，width 768；Mamba-3 SISO mixer：d_inner 1,536、24 heads×64、d_state 128、chunk 64、状态维 64/128 加 RoPE、梯形离散化、数据相关 A（重尾激活，floor 1e-4，dt_bias 初始化 0.001–0.1）；SwiGLU MLP hidden 1,920；RMSNorm；tied embeddings；vocab <strong>4,100</strong>（4,096 BPE + 4 个不可用 specials）；EOS=pad=0</td></tr>
+            <tr><td>状态 / 上下文</td><td>纯 SSM、无 attention；任何上下文到 262,144 都是固定 <strong>9.25 MiB</strong> fp32 状态（0.75 MiB/层），无 KV cache；训练 ctx 262,144；bfloat16 权重 <strong>204 MB</strong>（fp32 408 MB）；<code>modeling_mamba3.py</code> 15KB 纯 PyTorch chunked scan + exact single-token step，无需 Triton</td></tr>
+            <tr><td>训练配方</td><td>24.13B token、11 个数据源一遍；8 windows × 262,144 = 2,097,152 token/step，11,504 步；每个 256K window 拆 8 段 × 32,768 携带状态 + 分段激活检查点；无文档 masking；Muon 0.01（60 个矩阵 / 98.87M 参数）+ AdamW 3e-3（3.25M 参数）；5 次 Newton-Schulz；单张 RTX PRO 6000 Blackwell 96GB，bf16，19.34 s/step，108.4k tok/s，峰值 60.2GB，13.3% MFU</td></tr>
+            <tr><td>评测 / 许可</td><td>HellaSwag 33.26、ARC-E 35.52、ARC-C 23.04、PIQA 64.20，均分 <strong>39.01</strong>（同语料 85.1M 混合前代 Supra2.6-Pro-Base 42.45）；NIAH 16K/32K 6/6、64K 5/6、128K 3/6、256K 2/6；自然文本 haystack 在 32K 后显著弱化；Apache 2.0；HF 公开非 gated；无 chat template/无指令微调；无独立评测</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">链接：<a href="https://huggingface.co/SupraLabs/Supra2.7-M3-Base" target="_blank" rel="noopener">HF 模型卡</a> · 模型文件：<code>model.safetensors</code> 204,431,816 B、<code>modeling_mamba3.py</code> 15,212 B、<code>config.json</code>、<code>tokenizer.json</code>、README</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="d19-kicker">BOUNDARY / CARRYOVER · CLOSED 4M API · 12-22 00:14 CST LISTING</div>
+        <h3>SubQ Savant 1.5（Subquadratic）— 边界与结转</h3>
+        <p>官方页面日期为 12-21（美西），但 OpenRouter 列表 created 落在 12-22 00:14 CST；按 12-21 报告约定，本期正文展开其结构与价格，不计入 12-22 首发。它是今天唯一能直接买到的 4M 上下文闭源 API，但维度/tokenizer 不公开、第三方复现有限。</p>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table spec-table">
+          <tbody>
+            <tr><td>规格 / 结构</td><td><strong>4,194,304 ctx</strong>（输入+输出共享）；闭源；维度/tokenizer/参数未公开；官方称基于新版 Subquadratic Sparse Attention（SSA），内容相关稀疏选择，选择与注意力随序列线性增长；声称 4M prefill 每层注意力 FLOPs 比稠密 GQA 少 <strong>575×</strong>（128K 时 23×）</td></tr>
+            <tr><td>价格 / 渠道</td><td><strong>$0.10 输入 / $0.01 缓存 / $0.50 输出</strong> per 1M；7 天 5 折至 <strong>$0.05 / $0.005 / $0.25</strong>（至 12-27 23:59 PST）；订阅 Explorer $50/月、Adventurer $100/月；按量档 Start/Build $100/Scale $500/Enterprise；<code>console.subq.ai</code>、<code>api.subq.ai/v1</code>（<code>subq-savant-1.5</code>）、OpenRouter、OpenCode、Vercel、Baseten、Command Code、TrueFoundry、Hopscotch</td></tr>
+            <tr><td>评测 / 争议</td><td>厂商引用 AA（全部由 AA 跑，截至 12-20）：AA Coding Agent Index 51.3、SWE-Atlas-QnA 73.7%、TB4.1 49.0%、FrontierCode 31.1%、AutomationBench 76.1%、TB Science 32.9%、AA II 37；自报 RULER@4M 90.8%（1.4 为 92.6%）；Iluvatar Labs 第三方称开放检索 + Qwen4-35B-A3B 在 4M RULER 98.46% vs 1.4 92.31%；Rubix982 指出维度/tokenizer 不公开、reasoning 编码串 <code>rt1.0</code></td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">链接：<a href="https://subq.ai/subq-savant-1-5" target="_blank" rel="noopener">官方 1.5 页面</a> · <a href="https://subq.ai/introducing-subq-savant" target="_blank" rel="noopener">1.4 发布页（SSA 细节）</a> · <a href="https://docs.subq.ai" target="_blank" rel="noopener">文档</a> · <a href="https://iluvatarlabs.com/blog/2026/12/simple-open-retrieval-beats-subq-savant/" target="_blank" rel="noopener">Iluvatar Labs 批评</a> · <a href="https://github.com/Rubix982/subq-savant-check" target="_blank" rel="noopener">Rubix982 check</a></p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>非模型条目：Mistral Discovery（12-22 23:58 UTC+8）</h4>
+      <p>Mistral 发布的是一个约 12 人的内部研究团队，不是新模型或 API：目标是与外部科学家合作做基础科学问题、把方法/数据集/推理轨迹公开，并以科学难题反哺下一代开放模型。官方 X 帖批评“少数公司决定哪些科学家能用前沿 AI”，时机紧贴 Anthropic 的限制争议。报道提到 CNRS、Inria、CERN（10-15 意向书，训练基于数十亿 LHC 质子碰撞模拟的物理模型）、ASML、Samsung 等合作，以及 Mistral 5 Flash/Nano（12-17 模型）在 CritPt/RiemannBench/BrokenArXiv/MathArena 的厂商自报领先与 Erdős/IMO/Putnam 展示。注意：Crashtral（整车碰撞物理基础模型）是 12-03 的旧事件，不是 12-22。官方页面本次快照未直接取回，细节据 Numerama 与 HN 引述，标注为二手报道。</p>
+      <p class="mini-note">链接：<a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">官方页面</a> · <a href="https://www.numerama.com/sciences/2406709-la-science-de-demain-ne-peut-pas-se-construire-a-huis-clos-alors-quanthropic-bride-claude-le-francais-mistral-veut-mettre-ses-ia-les-plus-avancees-entre-les-mains-de-tous-les.html" target="_blank" rel="noopener">Numerama 报道</a> · HN 51008586（714/138）</p>
+    </div>
+  </section>

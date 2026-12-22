@@ -1,0 +1,134 @@
+  <!-- ================= DEPLOY & SELECTION ================= -->
+  <section class="section" id="deploy">
+    <div class="section-head reveal">
+      <div class="section-num">14 / DEPLOY &amp; SELECTION</div>
+      <div>
+        <div class="eyebrow">generic memory tiers · open weights vs closed API · retention &amp; approval checklist · selection by goal</div>
+        <h2>通用部署与选型：先把权重/状态/缓冲拆开算，再看访问与数据条款</h2>
+        <p class="sub">本节只给通用硬件档位与由公开文件大小/config 推导的估算，不针对任何具体设备或运行环境。所有数字为近似值：实际占用还取决于视觉 token、批大小、KV/状态精度、框架实现与显存碎片。闭源模型只列入口、价格与合规限制，不做自托管估算。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="lab-head">
+        <div>
+          <h4 style="margin:0">互动 ⑩ · 部署内存 / 访问估算器（12-22 模型）</h4>
+          <p class="lab-sub">选择模型：开放权重显示权重 + KV/状态 + 缓冲估算；闭源模型显示 API 价格/上下文/访问门槛。Supra2.7 状态固定 9.25MiB；Sage 262K FP8 KV 8GiB（BF16 16GiB）、线性状态 0.14GiB、缓冲 2GiB；GGUF/Nostos/Vorn 为近似权重 + 运行时缓冲。</p>
+        </div>
+      </div>
+      <div id="deployLab" class="kv-grid mem21">
+        <div class="d19-controls">
+          <div class="grid2">
+            <label>模型 / 条目
+              <select id="deployModel" class="d19-select">
+                <option value="supra-bf16" selected>Supra2.7-M3-Base · BF16 @ 训练 262K（固定状态）</option>
+                <option value="supra-fp32">Supra2.7-M3-Base · FP32 参考权重</option>
+                <option value="nostos-q8">Nostos-0.6B · GGUF Q8_0</option>
+                <option value="vorn-q6">Vorn-1.1-3B · GGUF Q6_K</option>
+                <option value="sage-262-fp8">Sage-A1.5-27B · BF16 + FP8 KV @ 262K</option>
+                <option value="sage-262-bf16">Sage-A1.5-27B · BF16 + BF16 KV @ 262K</option>
+                <option value="sage-524-fp8">Sage-A1.5-27B · BF16 + FP8 KV @ 524K (YaRN)</option>
+                <option value="opus56">Claude Opus 5.6 · 闭源 API / 订阅</option>
+                <option value="gpt62cyber">GPT-6.2 Cyber · 闭源受限 API</option>
+                <option value="kimi32">Kimi K3.2 Flash · API 未上线 / 权重待开</option>
+                <option value="subq">SubQ Savant 1.5 · 闭源 4M API（边界）</option>
+              </select>
+            </label>
+            <div class="mini-note" style="margin-top:4px">表格与估算不针对任何具体设备或主机；开放权重请根据实际框架（PyTorch/vLLM/SGLang/llama.cpp）验证是否支持相应架构（Mamba-3、混合注意力、视觉塔、MTP、looped Nanbeige）。</div>
+          </div>
+          <div class="lab-stats">
+            <div><span>权重</span><b id="depWeights">0.19 GiB</b></div>
+            <div><span>KV / 状态</span><b id="depKV">0.01 GiB</b></div>
+            <div><span>缓冲（估）</span><b id="depExtra">0.05 GiB</b></div>
+            <div><span>合计（估算）</span><b id="depTotal">0.25 GiB</b></div>
+          </div>
+        </div>
+        <div class="lab-side">
+          <div class="mem-total">
+            <div class="k">GENERIC TIER / ACCESS · 通用档位或访问方式</div>
+            <div class="v" id="depTier">1GB 级（CPU 可跑）</div>
+            <div class="s" id="depNote">Supra2.7-M3-Base BF16 204MB + 固定状态 9.25MiB + 缓冲约 50MiB ≈ 0.25GiB；纯 PyTorch 参考实现，无需 Triton；无 chat template；长上下文检索在 32–64K 后明显变弱。</div>
+          </div>
+          <div class="mem-result" id="depBars">
+            <div class="mem-line"><span>权重</span><div class="bar w"><i id="depBarW" style="width:76%"></i></div><span class="v" id="depValW">0.19 GiB</span></div>
+            <div class="mem-line"><span>KV / 状态</span><div class="bar k"><i id="depBarK" style="width:4%"></i></div><span class="v" id="depValK">0.01 GiB</span></div>
+            <div class="mem-line"><span>缓冲</span><div class="bar b"><i id="depBarB" style="width:20%"></i></div><span class="v" id="depValB">0.05 GiB</span></div>
+          </div>
+          <div class="mini-note" id="depExtraNote">运行提示：模型卡示例用 <code>AutoModelForCausalLM.from_pretrained(repo, trust_remote_code=True)</code>；采样 temp 0.8 / top-p 0.9 / repetition penalty 1.1；base LM 无指令微调。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>通用硬件档位速查（不针对任何具体设备）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table runtime-table" style="min-width:640px">
+          <thead><tr><th>档位</th><th>12-22 可跑选项</th><th>典型限制</th></tr></thead>
+          <tbody>
+            <tr><td>计算器 / 任意 CPU</td><td>USTM-1（155K 参数，Casio fx-9750GIII add-in）；WVY-3D-Characters-2M（1.9M，浏览器渲染 HTML）；Supra2.7 BF16/FP32（0.19–0.38GiB，CPU 参考实现）</td><td>玩具/研究 base model，不是助手；Supra 需自采样、无 chat template</td></tr>
+            <tr><td>1–4GB 级</td><td>Nostos-0.6B Q8_0（约 0.6GiB）/ BF16（1.2GB）；Supra2.7 + 上下文缓冲；WVY-3D</td><td>Nostos 只做严格 JSON 工具路由；Supra 长上下文弱</td></tr>
+            <tr><td>4–8GB 级</td><td>Vorn-1.1-3B GGUF Q6_K（3.19GiB）；PYRAX-2.5 4-bit 自行量化（约 3GB 级）；JINXAI 三元 SmolSwarm（5.95GB，需自定义解码器）</td><td>Vorn 无安全对齐；PYRAX 训练长度约 4K；三元模型无任务评测</td></tr>
+            <tr><td>12–16GB 级</td><td>PYRAX-2.5 BF16（约 8GB 级）；Tally-Code 单模型（约 9GB）；Vorn BF16（若自转）</td><td>Tally 是 PRM 流水线；PYRAX 长上下文未测</td></tr>
+            <tr><td>24GB 级</td><td>Tally-Code 两个 4B 模型同时加载（约 18GB + KV/缓冲）；PYRAX 长上下文/批推理</td><td>Tally judge 需回传 thinking；两个模型可顺序部署降内存</td></tr>
+            <tr><td>80GB 级</td><td>Sage-A1.5-27B BF16 + 262K FP8 KV（约 61.9GiB）；524K YaRN FP8（约 69.9GiB，较紧）或 BF16 KV（约 86GiB，多卡/大内存）</td><td>Sage 是 12-21 模型；12-22 补齐 HF/FP8/GGUF；GGUF 需核对视觉塔/MTP 支持</td></tr>
+            <tr><td>纯 API（不自托管）</td><td>Claude Opus/Sonnet 5.6；GPT-6.2 Cyber（Daybreak Red）；Kimi K3.2 Flash（API 未开）；SubQ Savant 1.5（4M ctx）</td><td>价格/上下文见闭源渠道节；合规、地区、保留政策与审批是主要门槛</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal">
+        <h4>按目标给选择（12-22 快照）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>目标</th><th>首选 / 可试</th><th>理由与前置条件</th><th>不要选 / 注意</th></tr></thead>
+          <tbody>
+            <tr><td>零成本体验前沿级模型</td><td><strong>Claude Sonnet 5.6</strong>（claude.ai 免费档默认）</td><td>AA 59、1M ctx、$2/$10、Free 默认；thinking 常开；1M ctx</td><td>不能关 thinking；structured outputs 不保证 schema；cyber/bio 仍会回退</td></tr>
+            <tr><td>复杂编码 / 视觉空间 / CAD / 研究 agent（预算可承受）</td><td><strong>Claude Opus 5.6</strong>（$4/$20，Fast $8/$40）</td><td>AA 65 第一、FrontierCode 57.6、BenchCAD 91.4、RoboDojo 82.2、ArXivMath 96.4；3D Builds</td><td>默认保留数据（ZDR 需资格）；预训练/密码学/生物/cyber 拦截；无独立复现的“真实世界”说法；非峰值场景先试 Xhigh/Low 省成本</td></tr>
+            <tr><td>日常高吞吐 / 文档处理 / 并行编码子代理</td><td><strong>Kimi K3.2 Flash</strong>（API 开放后）或 Claude Sonnet 5.6 Low</td><td>K3.2 单价 $0.30/$1.20；1M ctx、图/视频；K3.1 Pro 编排 + 10 Flash 子代理可减时减 token</td><td>API/权重今天不可用；Max 档烧 277K token/任务；过度解释/过度思考/越界文件；开源许可未知</td></tr>
+            <tr><td>授权攻防 / 漏洞研究与补丁验证</td><td><strong>GPT-6.2 Cyber</strong>（Daybreak Red）或 Opus 5.6（Cyber Verification Program）</td><td>ExploitBench Plus 82.7% ACE、ExploitGym 78.3%、Hardened 仅掉 2.9 分；Opus 5.6 的 ExploitBench 99.27% ACE（不同评测，关防护）</td><td>Cyber 仅 Red 组织 + 审核 + 30 天保留，Bedrock 另需美国政府批准；文本 only；价格 $40/$200；真实案例缺 CVE/工件；生物 agentic 拒答回退</td></tr>
+            <tr><td>4M 超长上下文 / 低成本 API</td><td><strong>SubQ Savant 1.5</strong>（边界结转）</td><td>$0.10/$0.01/$0.50（7 天 5 折 $0.05/$0.005/$0.25）；4M ctx；AA-run Coding Agent 51.3</td><td>闭源、维度/tokenizer 不公开；RULER@4M 90.8% 低于 1.4；第三方称开放检索+RAG 更高；先做自己的长文检索评测</td></tr>
+            <tr><td>开源研究 / 教学 / 边缘设备实验</td><td><strong>Supra2.7-M3-Base</strong>（Apache 2.0，204MB）</td><td>纯 Mamba-3 SISO、固定 9.25MiB 状态、纯 PyTorch 参考实现、完整训练配方与失败披露</td><td>base LM、无 chat template、四项均分 39.01 低于自家混合前代 42.45；长上下文软上限 32–64K</td></tr>
+            <tr><td>本地研究 agent / 长上下文开源</td><td><strong>Sage-A1.5-27B</strong>（Apache 2.0，80GB 级）</td><td>262K→524K、Apache 2.0、官方 HF/FP8/GGUF 12-22 补齐；SGLang/vLLM 完整命令</td><td>12-21 模型；自报评测无独立复现；长上下文 KV 大；GGUF 对混合架构/视觉塔支持需核对</td></tr>
+            <tr><td>零样本工具路由 / 小模型实验</td><td>Nostos-0.6B（strict JSON 工具调用）· PYRAX-2.5（4B 代码修复）· Vorn-1.1-3B（土英双语循环模型）</td><td>均 Apache 2.0、体积小、有具体自报数据与 GGUF/框架路径</td><td>社区微调、无独立评测；Vorn 无安全对齐；PYRAX 长上下文未测；Tally-Code 未声明 license</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>合规与数据条款清单（闭源模型尤其重要）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>检查项</th><th>Claude Opus/Sonnet 5.6</th><th>GPT-6.2 Cyber</th><th>Kimi K3.2 Flash</th><th>SubQ Savant 1.5</th></tr></thead>
+          <tbody>
+            <tr><td>默认数据保留</td><td>Opus 5.6 <strong>默认要求保留</strong>（30 天）；Sonnet 5.6 以官方 changelog 为准</td><td><strong>30 天保留 classifier-flagged I/O</strong>；ZDR 不可用（PSP 预览例外）</td><td>官方未在本报告快照中单列；以 Kimi 隐私/API 条款为准</td><td>商业条款；需查其隐私/保留政策（本报告未核）</td></tr>
+            <tr><td>ZDR / 企业方案</td><td>Opus 5.6 ZDR 仅合格企业经 EFS 或 Verification Portal；自助客户不适用</td><td>需 Private Safety Processing（保留内容进自有 S3/KMS）</td><td>未发布/未上线，条款待公布</td><td>企业/定制档可谈</td></tr>
+            <tr><td>地区/审批</td><td>Claude 支持地区；三大云同日可用</td><td>Daybreak Red 组织审核；Bedrock 另需美国政府批准；部分 Region 不支持</td><td>Kimi 支持地区；API 未上线</td><td>公开 API/网关；地区按商业条款</td></tr>
+            <tr><td>能力/用途限制</td><td>cyber、bio、密码分析、AI R&amp;D（Opus 预训练）拦截/回退；消费/Team 有害图像拒绝</td><td>受控授权安全用途；不得分享给第三方/做面向客户产品（除非获批）</td><td>已知会越界探索文件，需沙箱/权限；过度解释/过度思考</td><td>商业条款；SSA 维度不公开，审计困难</td></tr>
+            <tr><td>输出稳定性/接口</td><td>thinking 常开；structured outputs 不保证 schema；摘要不流式</td><td>文本 only；reasoning low–max 默认 medium；JSON Schema 支持（非所有 API）</td><td>thinking 常开；reasoning 5 档默认 max；API 未开</td><td>OpenAI 兼容接口；reasoning 编码 <code>rt1.0</code>（第三方观察）</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal">
+        <h4>上线前的六个硬检查（12-22 版）</h4>
+        <ol class="small muted" style="margin-bottom:0;padding-left:1.2em">
+          <li><strong>模型是不是“你今天能拿到的”：</strong>Kimi API/权重延期、GPT-6.2 Cyber 需审批、Opus 5.6 默认保留数据；不要把“公告”当“可用”。</li>
+          <li><strong>许可与再分发：</strong>Supra/Sage/Nostos/PYRAX/Vorn Apache 2.0；Tally-Code/WVY 未声明 license；Sage GGUF/FP8 核定是否包含视觉塔/MTP；Kimi 权重许可未定。</li>
+          <li><strong>硬件/框架支持：</strong>Supra 纯 PyTorch 参考实现（无 Triton）但无 chat template；Sage 混合线性注意力需 SGLang/vLLM/特定 GGUF 后端；Vorn looped 架构需确认运行时支持；JINXAI 三元需自定义解码器。</li>
+          <li><strong>上下文与检索：</strong>1M/4M 标称不等于可用；Opus 5.6 在长程研究/检索上有官方分数，Kimi/SubQ 需自测；Supra 软上限 32–64K；Sage 262K/524K 要算 KV 与缩放配置。</li>
+          <li><strong>token 预算：</strong>Kimi 单价低但 277K 输出/任务；Opus 5.6 Xhigh/Low 比 Max 便宜很多；Cyber 长上下文（&gt;272K）价格翻倍；SubQ 4M prompt 约 $0.42（5 折 $0.21）。</li>
+          <li><strong>安全与数据：</strong>Opus 5.6 默认保留数据、GPT-6.2 Cyber 30 天保留、Kimi 越界探索文件、Vorn 无安全对齐、Supra 无安全对齐；生产前加分类器/权限/沙箱/日志与人工复核。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:14px">
+      <strong>部署结论：</strong>不要被“1M/4M 上下文”“开源权重第一”“82.7% 网络能力”单独带走。12-22 的模型各自都有清楚的交换条件：Opus 5.6 用防护与数据保留换前沿能力；GPT-6.2 Cyber 用审批与保留换攻击性安全能力；Kimi K3.2 Flash 用 token 长度换低单价；Supra2.7 用容量换常数内存；SubQ 用不透明换 4M 便宜上下文。把约束写清楚，再选模型，才是这份日报最实用的结论。
+    </div>
+  </section>

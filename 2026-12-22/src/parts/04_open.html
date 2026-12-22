@@ -1,0 +1,184 @@
+  <!-- ================= OPEN RUNTIME / ENVIRONMENT ================= -->
+  <section class="section" id="open">
+    <div class="section-head reveal">
+      <div class="section-num">04 / OPEN RUNTIME &amp; ENVIRONMENT</div>
+      <div>
+        <div class="eyebrow">generic hardware tiers · weights formats · frameworks · licenses · minimal commands</div>
+        <h2>开源模型怎么跑起来：一张 0.2GB 的 Mamba 卡，一组 Sage 的 HF/量化补齐，和一批社区小模型</h2>
+        <p class="sub">本节只给通用硬件/内存档位、权重格式、框架与许可清单，由公开文件大小、config 与官方模型卡推导，不针对任何具体设备、主机或运行环境。实际占用取决于上下文长度、量化、批大小、KV/状态精度与后端。12-22 窗口内<strong>没有大厂新开放权重基座</strong>：唯一从零新发布的是 Supra2.7-M3-Base（Apache 2.0，204MB bf16）；Sage-A1.5-27B 补齐了官方 HF、FP8 与四档 GGUF（模型本身仍是 12-21）；Kimi K3.2 Flash 只承诺“未来几周”开放权重，许可/结构未定，今天不能下载。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h4>窗口内开放权重与可用性更新：通用运行要求一览</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table runtime-table open22" style="min-width:1020px">
+        <thead><tr><th style="width:140px">模型</th><th>权重体积 / 量化</th><th>通用硬件档位（估算）</th><th>推理框架 / 额外依赖</th><th>上下文 / 多模态需求</th><th>许可 / 获取</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Supra2.7-M3-Base</strong><br><span class="tag">新 · 12-22 18:14</span></td>
+            <td>BF16 204MB（0.19GiB）；FP32 408MB（0.38GiB）；固定状态 9.25MiB（fp32，0.75MiB/层）；无官方量化</td>
+            <td><strong>1GB 级 / CPU 可跑</strong>：204MB 权重 + 约 9.25MiB 状态 + 运行时与小上下文缓冲（合计约 0.25GiB）；任何 ≥1GB 内存的 CPU 或入门 GPU 均可加载；长上下文不增加状态内存，只增加算力/时长</td>
+            <td>PyTorch + transformers（<code>trust_remote_code=True</code>）加载仓库自带 <code>modeling_mamba3.py</code>（纯 PyTorch chunked scan + 精确单 token 步进，<strong>不需要 Triton</strong>）；<code>generate</code> 已被覆写为 prefill + recurrent step；调用方需自行采样与停止（greedy 易循环）</td>
+            <td>训练 ctx 262,144，但作者把 32–64K 标为检索软上限（16K/32K NIAH 6/6、64K 5/6、128K 3/6）；vocab 4,100；纯文本；<strong>无 chat template、无指令微调</strong>；4 个新增 special id 不可用（未被训练为目标）</td>
+            <td>Apache 2.0；HF 公开非 gated；模型卡/训练配方/评测/失败曲线完整公开；无官方新闻稿</td>
+          </tr>
+          <tr>
+            <td><strong>Sage-A1.5-27B</strong><br><span class="tag">12-21 模型 · 12-22 HF 补齐</span></td>
+            <td>官方 HF BF16 55.56GB（51.75GiB，11 shards）；FP8 仓库 18 文件；官方 GGUF：F16 / Q8_0 / Q6_K / Q4_K_M（均 10 文件，12-22 12:00–12:19 CST 创建）</td>
+            <td><strong>80GB 级</strong>：BF16 权重 51.75GiB + 262K FP8 KV 约 8GiB + 线性状态约 0.14GiB + 缓冲 2GiB ≈ 62GiB；512K YaRN 需 16GiB FP8 KV（约 70GiB）或 BF16 KV 32GiB → 80GB 紧或多卡/大内存；GGUF/Q4 档可按量化体积下调，但需核对视觉塔/MTP 组件是否包含</td>
+            <td>SGLang 或 vLLM（官方示例含 FP8 KV、FlashInfer、EAGLE/MTP 3 步投机、mamba-full-memory-ratio 8.26）；模型含 Qwen3.5 文本/视觉/MTP 自定义代码；完整最小命令见 <a href="2026-12-21/">12-21 日报开放环境节</a>；GGUF 需确认 llama.cpp 对该混合架构/视觉塔的支持版本</td>
+            <td>262,144 ctx 原生，YaRN ×2 → 524,288；图像/视频输入（27 层 ViT 1,152，temporal 2、merge 2）→ 文本；MTP 1 层；词表 248,320</td>
+            <td>Apache 2.0；HF/ModelScope 公开非 gated；官方 HF 30 文件 55.59GB；FP8 与 GGUF 均由 InternScience 官方账号发布</td>
+          </tr>
+          <tr>
+            <td><strong>Nostos-0.6B</strong><br><span class="tag">社区微调 · 12-22 06:19</span></td>
+            <td>BF16 1.20GB；GGUF Q8_0 约 640MB；另有 Q4 等社区/官方 GGUF 仓库</td>
+            <td><strong>2–4GB 级</strong>：BF16 权重 1.1GiB + 缓冲约 0.2GiB ≈ 1.3GiB；Q8_0 约 0.6GiB + 缓冲更轻；适合端侧/CPU 工具路由</td>
+            <td>transformers（<code>enable_thinking=False</code>）或 GGUF 走 Ollama / LM Studio / vLLM；官方提供 HF Space 演示；预训练基座 Qwen3-0.6B</td>
+            <td>工具调用/严格 JSON 路由与“该不该拒答”；未见长上下文宣称；纯文本；单轮/多轮工具 schema 输入</td>
+            <td>Apache 2.0；HF 公开非 gated；自报未见 schema 的 strict JSON call_ok 91.8%；无独立评测</td>
+          </tr>
+          <tr>
+            <td><strong>PYRAX-2.5</strong><br><span class="tag">社区微调 · 12-22 01:49</span></td>
+            <td>4B 基座（Qwen3-4B-Instruct-2507）BF16 约 8GB 级；仓库未提供官方量化，需自行 GGUF/AWQ</td>
+            <td><strong>8–12GB 级</strong>（BF16 权重 + 4K 上下文）；若自行 4-bit 量化可降至约 3GB 级，但需验证多文件修复任务掉点</td>
+            <td>transformers/vLLM 标准 Qwen3 生态；仓库未附自定义 kernel；训练数据最多约 4K token，长上下文未测</td>
+            <td>Python 代码生成、多文件 bug 修复、指令跟随；单文件 HumanEvalFix 62.2%；多文件 sandbox 21/36；不支持图像/音频</td>
+            <td>Apache 2.0；基座 Qwen3-4B-Instruct-2507 同为 Apache 2.0；数据含 CC BY 4.0/MIT 来源需保留 attribution</td>
+          </tr>
+          <tr>
+            <td><strong>Tally-Code</strong><br><span class="tag">PRM · 12-22 06:24</span></td>
+            <td>两个 Qwen3.5-4B 全量微调（rubric generator + judge），各约 9GB（BF16）；仓库 48 文件</td>
+            <td>单模型 <strong>12GB 级</strong>；同时加载两个约 <strong>24GB 级</strong>（BF16 权重约 18GB + KV/运行时）；可顺序部署或量化后组合</td>
+            <td>vLLM 0.18.0 / Transformers 5.12.1 / PyTorch 2.10.0 测试；<code>tally</code> 代码需 Python 3.10+ Linux；<code>tally_prm.py</code> 跑 rubric→judge 循环；judge 工具调用需回传 thinking（<code>reasoning</code>/<code>reasoning_content</code>）</td>
+            <td>代码推理轨迹的过程奖励（按单元打 ledger、势函数 Φ、ΔΦ 奖励）；训练序列 20,480/32,768；不是通用聊天模型</td>
+            <td><strong>仓库未声明 license</strong>（使用前需向作者确认）；训练数据 Tally-Traces-Code 公开；教师模型 DeepSeek-V4.1-Flash</td>
+          </tr>
+          <tr>
+            <td><strong>Vorn-1.1-3B</strong><br><span class="tag">社区微调 · 12-22 21:39</span></td>
+            <td>GGUF 2.40–3.19GiB（Q6_K 3.19GiB）；总参 4,169,800,704 / 非嵌入 3,149,011,968；BF16 约 8GB 级（未官方提供主权重，仓库以 GGUF/MLX 为主）</td>
+            <td><strong>4–6GB 级</strong>（GGUF Q6_K 3.19GiB + 缓冲/KV）；长上下文 524K 原生但 KV 占用随之上升，端侧建议限制上下文</td>
+            <td>GGUF 生态（llama.cpp/Ollama/LM Studio）或 vLLM（需确认 looped Nanbeige 架构支持）；仓库含 imatrix 量化与 SHA256SUMS</td>
+            <td>土耳其语/英语双语 + 编码 + 工具调用；22 物理层 × 2 循环 = 44 有效层；词表 166,144（untied）；T10240 土耳其语 BPE 手术；原生 ctx 524,288、rope_theta 1.2e8</td>
+            <td>Apache 2.0（含 NOTICE）；基于 <code>Nanbeige4.3-3B-Uncensored</code>（社区去拒答衍生），<strong>无全局安全对齐</strong>，需外部权限/沙箱控制</td>
+          </tr>
+          <tr>
+            <td><strong>WVY-3D-Characters-2M</strong><br><span class="tag">玩具 · 12-22 04:31</span></td>
+            <td>1.9M 参数，4 层 × 128 宽、4 heads、字节级 BPE 8,192（引擎代码固化为整 token）；权重体积小于 10MB 级</td>
+            <td><strong>任意 CPU/GPU</strong>：参数量极小，适合浏览器/教学；输出是完整 HTML 3D 角色文件，渲染在浏览器完成</td>
+            <td>PyTorch 加载；HF Space 可直接试玩；无标准 transformer 聊天接口；无对话模板</td>
+            <td>文本 → 3D 角色 HTML（8 种身体 × 8 设计 × 8 颜色 × 18 动画）；6,000+ 字符文件；不是通用语言模型</td>
+            <td>模型卡<strong>未声明 license</strong>；仅作玩具/教学；不要用于生产</td>
+          </tr>
+          <tr>
+            <td><strong>USTM-1</strong><br><span class="tag">端侧奇物 · 12-22 23:38</span></td>
+            <td>155,472 参数；原生 MXFP4 权重 91.86KiB；整模型+tokenizer 98.25KiB Flash、67.8KiB RAM</td>
+            <td><strong>计算器级</strong>：Casio fx-9750GIII（29MHz CPU、无 FPU）约 1 tok/s；FP32 QAT 参考权重可用于桌面验证</td>
+            <td>自定义架构，不兼容 <code>AutoModel</code>；唯一官方原生 MXFP4 runtime 是计算器 add-in（146.11KiB .g1a），另有纯 C parity verifier；需按 GitHub 源码运行</td>
+            <td>英文“tsundere”聊天玩具；极小参数，无实用知识/推理；tokenizer 与权重一体</td>
+            <td>Apache 2.0（HF tag）；自定义架构，仅供端侧极限压缩/教学研究</td>
+          </tr>
+          <tr>
+            <td><strong>JINXAI SmolSwarm-9B BTC158</strong><br><span class="tag">三元量化 · 12-22 03:25</span></td>
+            <td>SmolSwarm-9B 17.53GB → <strong>5.95GB</strong>（2.95×）；2.5-bit 三元（2-bit packed {-1,0,+1} + FP16 per-group-32 scale）；358 个线性张量量化，402 个边界张量保持无损</td>
+            <td><strong>6–8GB 级</strong>：5.95GB 权重 + 缓冲；自报 mean cosine 0.814755、RMSE 0.008634；无独立任务评测</td>
+            <td>自定义 BTC158 编解码器（经外部 MCP 服务生成）；推理需支持该打包格式的解码器，不能直接用常规 GGUF/vLLM</td>
+            <td>原模型上下文/多模态能力继承自 SmolSwarm-9B；量化后未给任务分数，仅相似度指标</td>
+            <td>Apache 2.0；由第三方 AEUPH 制作，非基座作者官方量化</td>
+          </tr>
+        </tbody>
+      </table>
+</div>
+      <p class="mini-note">体积/显存为按官方文件大小与模型卡的<strong>估算</strong>，不含激活、碎片、框架开销；GGUF/量化会改变精度与实际占用。Supra2.7 的 9.25MiB 状态按 12 层 × 0.75MiB（fp32）计，BF16 权重 204,431,816 B；Sage 的权重 55,562,855,904 B（51.75GiB）与 KV 估算沿用 12-21 报告口径（16 层全注意力 × 2 × 4 KV × 256 × 2B = 64KiB/token BF16 / 32KiB FP8）。</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>通用硬件档位速查（不针对任何具体设备）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table runtime-table" style="min-width:640px">
+          <thead><tr><th>通用档位</th><th>12-22 可运行选项</th><th>注意</th></tr></thead>
+          <tbody>
+            <tr><td>计算器 / 单片机级</td><td>USTM-1（155K 参数，MXFP4 91.86KiB，Casio fx-9750GIII）；WVY-3D-Characters-2M（1.9M 参数，任意 CPU）</td><td>均为玩具/极限演示，不可当助手；自定义运行时或浏览器渲染</td></tr>
+            <tr><td>≤1GB 内存 / CPU 或入门 GPU</td><td>Supra2.7-M3-Base（204MB bf16 + 9.25MiB 状态 + 缓冲 ≈ 0.25GiB）；Nostos-0.6B Q8_0（约 0.6GiB）</td><td>Supra 需 <code>trust_remote_code</code> 与自采样；Nostos 只做严格 JSON 工具路由</td></tr>
+            <tr><td>2–4GB 级</td><td>Nostos-0.6B BF16（1.2GB）；WVY-3D（CPU 即可）；Supra FP32（408MB）</td><td>Nostos 走 Ollama/LM Studio 最省事；Supra 无 chat template</td></tr>
+            <tr><td>4–8GB 级</td><td>Vorn-1.1-3B GGUF Q6_K（3.19GiB）；PYRAX-2.5 4-bit 量化（需自行做，约 3GB 级）；JINXAI 三元 SmolSwarm（5.95GB，需自定义解码器）</td><td>Vorn 是无安全对齐的社区衍生；PYRAX 只测过约 4K 训练长度；三元模型缺任务评测</td></tr>
+            <tr><td>12–16GB 级</td><td>PYRAX-2.5 BF16（约 8GB 级 + KV/缓冲）；Tally-Code 单模型（约 9GB + KV）；Vorn BF16（若自转，约 8GB 级）</td><td>Tally 是 PRM 不是聊天模型；PYRAX 长上下文未测</td></tr>
+            <tr><td>24GB 级</td><td>Tally-Code 两个 4B 模型同时加载（约 18GB + KV/缓冲）；PYRAX-2.5 长上下文/批推理</td><td>Tally judge 需要回传 thinking 字段，工具调用配置敏感</td></tr>
+            <tr><td>80GB 级</td><td>Sage-A1.5-27B BF16 + 262K FP8 KV（约 62GiB）；512K YaRN FP8 KV（约 70GiB，较紧）或 BF16 KV（约 86GiB，多卡/大内存）</td><td>Sage 是 12-21 模型；12-22 补齐官方 HF/FP8/GGUF，但 GGUF 需核对视觉塔/MTP 与后端支持</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+
+      <div class="card reveal">
+        <h4>许可 / 访问清单（下载前逐项核对）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>模型</th><th>访问</th><th>许可要点</th><th>再分发 / 使用注意</th></tr></thead>
+          <tbody>
+            <tr><td>Supra2.7-M3-Base</td><td>HF 公开非 gated</td><td>Apache 2.0</td><td>保留版权/许可/改动声明；基础 LM 无安全对齐、无 chat template</td></tr>
+            <tr><td>Sage-A1.5-27B / FP8 / GGUF</td><td>HF/ModelScope 公开非 gated</td><td>Apache 2.0</td><td>保留声明；Sage 为研究 agent 模型，评测/上线需自建安全策略</td></tr>
+            <tr><td>Nostos-0.6B</td><td>HF 公开；GGUF 另有仓库</td><td>Apache 2.0</td><td>基座 Qwen3-0.6B Apache 2.0；工具路由输出仍需 schema 校验</td></tr>
+            <tr><td>PYRAX-2.5</td><td>HF 公开</td><td>Apache 2.0</td><td>训练数据含 CC BY 4.0/MIT，需保留 attribution；代码任务务必跑测试</td></tr>
+            <tr><td>Tally-Code</td><td>HF 公开；数据 Tally-Traces-Code</td><td><strong>仓库未声明 license</strong></td><td>商用/再分发前向作者确认；为 PRM 流水线，不是通用模型</td></tr>
+            <tr><td>Vorn-1.1-3B</td><td>HF 公开（GGUF/MLX 为主）</td><td>Apache 2.0（含 NOTICE）</td><td>继承 uncensored 衍生，无安全对齐；需外部权限/沙箱/确认提示</td></tr>
+            <tr><td>WVY-3D-Characters-2M</td><td>HF 公开 + Space</td><td><strong>未声明 license</strong></td><td>玩具模型；生成 HTML 含外部/脚本内容时需自行审查</td></tr>
+            <tr><td>USTM-1</td><td>HF 公开 + GitHub 源码/add-in</td><td>Apache 2.0（HF tag）</td><td>自定义架构；计算器 add-in 属可执行二进制，运行前审查来源</td></tr>
+            <tr><td>SmolSwarm-9B BTC158</td><td>HF 公开</td><td>Apache 2.0</td><td>第三方量化，编码器/解码器不在主流框架；精度仅相似度自报</td></tr>
+            <tr><td>Kimi K3.2 Flash（未发布）</td><td>权重未放；API 未开</td><td>未定</td><td>“未来几周”权重与许可才公布；今天无法本地部署或按 API 购买</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+    </div>
+
+    <div class="card flat reveal" style="margin-top:14px">
+      <h4>最小可跑示例与入口（来源：官方模型卡/仓库；参数以官方 README 为准）</h4>
+      <div class="grid-2">
+        <div>
+          <div class="d19-kicker">Supra2.7-M3-Base · 参考实现（模型卡示例）</div>
+          <div class="cmd">python3 -m pip install torch transformers
+<span class="c"># 参考实现随仓库提供，无需 Triton；首 token 预填充，其后单 token 常状态步进</span>
+from transformers import AutoModelForCausalLM, AutoTokenizer
+repo = "SupraLabs/Supra2.7-M3-Base"
+tok = AutoTokenizer.from_pretrained(repo, trust_remote_code=True)
+model = AutoModelForCausalLM.from_pretrained(repo, trust_remote_code=True).eval()
+ids = tok("The three primary colors are", return_tensors="pt").input_ids
+out = model.generate(ids, max_new_tokens=40, do_sample=True,
+                     temperature=0.8, top_p=0.9, repetition_penalty=1.1,
+                     eos_token_id=None)
+print(tok.decode(out[0].tolist()))
+<span class="c"># 注意：base LM，无 chat template；greedy 易循环，建议采样 + 重复惩罚；上下文检索在 32–64K 后明显变弱</span></div>
+          <div class="d19-kicker" style="margin-top:10px">Nostos-0.6B · 严格 JSON 工具调用（模型卡示例）</div>
+          <div class="cmd"><span class="c"># transformers 加载，enable_thinking=False；或直接使用官方 GGUF（Q8_0 约 640MB）走 Ollama/LM Studio</span>
+messages = [{"role": "user", "content": "Search the repository for `route_prompt` inside `src/router`."}]
+prompt = tok.apply_chat_template(messages, tools=tools, tokenize=False,
+                                 add_generation_prompt=True, enable_thinking=False)
+inputs = tok(prompt, return_tensors="pt").to(model.device)
+out = model.generate(**inputs, max_new_tokens=160, do_sample=False)</div>
+          <div class="d19-kicker" style="margin-top:10px">Vorn-1.1-3B · GGUF / 量化</div>
+          <div class="cmd"><span class="c"># 22 物理层 × 2 循环 = 44 有效层；GGUF Q6_K 3.19GiB；需确认运行时支持 looped nanbeige 架构</span>
+sha256sum -c SHA256SUMS.txt
+<span class="c"># 无安全对齐：用于工具调用/不可逆动作前加权限检查与人工确认</span></div>
+        </div>
+        <div>
+          <div class="d19-kicker">Tally-Code · 过程奖励模型（PRM）</div>
+          <div class="cmd"><span class="c"># 两个 4B 全量微调（rubric generator + judge）；测试环境 Python 3.10+ / vLLM 0.18.0 / PyTorch 2.10</span>
+<span class="c"># 先由 rubric generator 生成任务层规则，再由 judge 按单元维护 ledger 与 Φ</span>
+python tally_prm.py --rubric-model ./rubric-generator --judge-model ./judge
+<span class="c"># judge 的工具调用轮次需带回 reasoning 字段，否则模板渲染空 thinking 块</span></div>
+          <div class="d19-kicker" style="margin-top:10px">PYRAX-2.5 · 4B 代码修复（标准 Qwen3 生态）</div>
+          <div class="cmd"><span class="c"># 基于 Qwen3-4B-Instruct-2507；Apache 2.0；仅 Python 与约 4K 训练长度验证</span>
+<span class="c"># 重点场景：多文件 bug 修复（自建 sandbox 21/36 = 58.3%）、HumanEvalFix 62.2%；上线前跑测试</span></div>
+          <div class="d19-kicker" style="margin-top:10px">Sage-A1.5-27B · 官方 HF/GGUF 补齐</div>
+          <div class="cmd"><span class="c"># 12-22 新增官方 HF/FP8/GGUF；BF16 55.56GB、Apache 2.0；SGLang/vLLM 完整命令见 12-21 日报</span>
+sglang serve --model-path InternScience/Sage-A1.5-27B --trust-remote-code \
+  --kv-cache-dtype fp8_e4m3 --reasoning-parser qwen3 --tool-call-parser qwen3_coder
+<span class="c"># GGUF：InternScience/Sage-A1.5-27B-Q4_K_M-GGUF 等；先确认后端支持混合线性注意力 + 视觉塔 + MTP</span></div>
+          <p class="mini-note">本节不运行任何模型；代码为官方 README/模型卡片段或入口说明，硬件档位为通用估算。所有待开放权重（Kimi K3.2 Flash）只给“未发布”状态，不提供虚构下载链接。</p>
+        </div>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,99 @@
+  <!-- ================= SOURCES & VERIFICATION ================= -->
+  <section class="section" id="sources">
+    <div class="section-head reveal">
+      <div class="section-num">16 / SOURCES, FACT-CHECK &amp; AUDIT</div>
+      <div>
+        <div class="eyebrow">dated links · official vs independent vs community · conflicts · cleanup audit · test results</div>
+        <h2>来源与事实核查：官方、独立、社区分开标注，冲突保留双口径</h2>
+        <p class="sub">本页所有外部链接均为公开页面；日期以官方页/系统卡/模型卡/HN/OpenRouter 时间戳为准。厂商自报与第三方数字明确分开；无法直接取回的页面在“限制”中标注，不伪装成一手核验。时间均为 UTC+8，除非标“美西”或 UTC。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h4>核心来源表（按类型）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table source-table">
+        <thead><tr><th>日期 / 时间</th><th>来源</th><th>类型</th><th>用于</th></tr></thead>
+        <tbody>
+          <tr><td colspan="4" style="color:var(--dim);font-family:var(--mono);font-size:.68rem">OFFICIAL · 官方发布 / 模型卡 / 系统卡 / 文档</td></tr>
+          <tr><td>Dec 21, 2026（美西）；CST 12-22 03:36</td><td><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic · Introducing Claude Opus 5.6 and Claude Sonnet 5.6</a></td><td>官方博客</td><td>模型定位、价格、Fast mode、availability、holiday 用量、safeguards 概要、3D Builds/Duet、CB-2 判定</td></tr>
+          <tr><td>Dec 21, 2026（美西）</td><td><a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card" target="_blank" rel="noopener">Anthropic · Claude Opus 5.6 and Sonnet 5.6 System Card</a> · <a href="https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf" target="_blank" rel="noopener">PDF</a></td><td>官方系统卡</td><td>架构/训练数据/截止日期、RSP CB-2、safeguards 与 fallback、cyber/AI R&amp;D/alignment/模型福利、Table 8.1.A 全部数字、AA 说明、CVE/ExploitBench/CyScenario</td></tr>
+          <tr><td>Dec 21, 2026（美西）</td><td><a href="https://claude.com/changelog/claude-opus-5-6-data-retention" target="_blank" rel="noopener">Claude Changelog · Opus 5.6 requires data retention by default</a></td><td>官方 changelog</td><td>默认保留数据、ZDR 不适用则 API 报错；thinking always on、structured outputs 不保证 schema、摘要不流式、3D Builds</td></tr>
+          <tr><td>Dec 21, 2026（美西）</td><td><a href="https://claude.com/resources/articles/claude-3d-builds" target="_blank" rel="noopener">Claude · Turn ideas into physical objects with Claude 3D Builds</a></td><td>官方产品文章</td><td>3D Builds beta 工作流、权限（Pro/Max/Ultra）、物理模拟/应力测试/导出、用量与政策</td></tr>
+          <tr><td>Dec 21, 2026（美西）</td><td><a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener">Anthropic · Updating Claude’s Constitution</a></td><td>官方新闻</td><td>宪法 v2 非模型事件（corrigibility 移除、角色/品格、多智能体、whistleblowing）</td></tr>
+          <tr><td>Dec 21, 2026（美西）；CST 12-22 04:36</td><td><a href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank" rel="noopener">OpenAI · Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak</a></td><td>官方博客</td><td>Cyber 定位、Daybreak Red/Blue、ExploitBench Plus 82.7%/63.5%/36.5%、ExploitGym/Binary/Remote/DeepBinary、真实案例、合作方证言、AISI Zero Energy 引用</td></tr>
+          <tr><td>Dec 21, 2026（美西）</td><td><a href="https://deploymentsafety.openai.com/gpt-6-2-cyber" target="_blank" rel="noopener">OpenAI Deployment Safety · GPT-6.2 Cyber System Card</a> · <a href="https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf" target="_blank" rel="noopener">PDF</a></td><td>官方系统卡</td><td>RL 后训练、Preparedness 定级、安全/对齐/生物/自我改进表格、ExploitGym/ExploitBench InternalPort/Binary/DeepBinary/Web/ScanBench、Irregular 外测</td></tr>
+          <tr><td>Dec 21, 2026</td><td><a href="https://openai.com/daybreak/" target="_blank" rel="noopener">OpenAI Daybreak</a> · <a href="https://openai.com/daybreak/access/" target="_blank" rel="noopener">Daybreak access</a></td><td>官方入口</td><td>Standard/Blue/Red 层级、模型权限、组织/个人申请路径、Red 额外审核、限制</td></tr>
+          <tr><td>Dec 21, 2026（launch date）</td><td><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-cyber.html" target="_blank" rel="noopener">AWS Bedrock · Daybreak Red: GPT-6.2 Cyber model card</a></td><td>云厂商官方模型卡</td><td>价格（Global/In-Region/长上下文/缓存）、1.05M ctx/128K output、text-only、reasoning 档位、30 天保留、ZDR 不可用、美国政府批准、模型 ID、Region/服务档</td></tr>
+          <tr><td>12-22 10:10</td><td><a href="https://www.kimi.ai/blog/kimi-k3-2-flash" target="_blank" rel="noopener">Moonshot · Kimi K3.2 Flash 官方博客</a></td><td>官方博客</td><td>首款 Flash、1M ctx、图/视频、Ascend 950DT/镇武 M890 适配、$0.30/$1.20/$0.006、已知限制、API/权重“未来几周”、RL Godot 4 展示</td></tr>
+          <tr><td>12-22（快照）</td><td><a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart" target="_blank" rel="noopener">Kimi API Platform · K3.2 Flash quickstart</a> · <a href="https://platform.kimi.ai/docs/pricing" target="_blank" rel="noopener">Pricing</a></td><td>官方文档</td><td>API 尚未可用（contact sales）、模型名、5 档 reasoning effort（默认 max）、缓存写入价、$1 最小充值、Blender 72 镜 3.5h→1.8h/−65% token、已知行为限制</td></tr>
+          <tr><td>12-22（官方图）</td><td><a href="https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/83d3cb46-f214-4f02-9a2a-1e798fa53f31.webp" target="_blank" rel="noopener">Kimi K3.2 Flash benchmark results（webp）</a></td><td>官方基准图</td><td>Max effort 全表（TB4.1 60.6、HLE 39.0、GPQA 93.2、APEX 76.2、AutomationBench 76.0、GDP.pdf 49.0 等）及评测设置/脚注</td></tr>
+          <tr><td>Dec 22, 2026</td><td><a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener">Mistral AI · Mistral Discovery</a>（页面本次快照未能直接取回）</td><td>官方页面（二手转述）</td><td>研究团队定位、合作方与数学/物理展示；经 Numerama 与 HN 引述交叉，细节标注二手</td></tr>
+          <tr><td>12-22 18:14 CST</td><td><a href="https://huggingface.co/SupraLabs/Supra2.7-M3-Base" target="_blank" rel="noopener">SupraLabs/Supra2.7-M3-Base</a></td><td>官方模型卡 / 权重</td><td>102M 纯 Mamba-3 SISO 结构、状态、24.13B token 数据配比、训练/优化器/硬件、四项与 NIAH 结果、推理参考实现、失败与限制、Apache 2.0</td></tr>
+          <tr><td>12-22 11:58–12:19 CST</td><td><a href="https://huggingface.co/InternScience/Sage-A1.5-27B" target="_blank" rel="noopener">Sage-A1.5-27B</a> · <a href="https://huggingface.co/InternScience/Sage-A1.5-27B-FP8" target="_blank" rel="noopener">FP8</a> · <a href="https://huggingface.co/InternScience/Sage-A1.5-27B-Q4_K_M-GGUF" target="_blank" rel="noopener">Q4_K_M GGUF</a></td><td>官方仓库</td><td>HF 权重/FP8/GGUF 补齐时间、文件数/体积、Apache 2.0；模型本身 12-21 已覆盖</td></tr>
+          <tr><td>12-21 美西 / 12-22 00:14 CST</td><td><a href="https://subq.ai/subq-savant-1-5" target="_blank" rel="noopener">SubQ Savant 1.5</a> · <a href="https://subq.ai/introducing-subq-savant" target="_blank" rel="noopener">Introducing SubQ Savant (1.4)</a> · <a href="https://docs.subq.ai" target="_blank" rel="noopener">docs.subq.ai</a></td><td>官方页面 / 文档</td><td>4M ctx、SSA 575×/23× FLOPs 宣称、价格/订阅/网关、AA-run 表（截至 12-20）、RULER@4M 90.8%</td></tr>
+          <tr><td>12-22（窗口内）</td><td>HF 模型卡：<a href="https://huggingface.co/LaertesAI/Nostos-0.6B" target="_blank" rel="noopener">Nostos-0.6B</a> · <a href="https://huggingface.co/ZYR3/PYRAX-2.5" target="_blank" rel="noopener">PYRAX-2.5</a> · <a href="https://huggingface.co/OpenRubrics/Tally-Code" target="_blank" rel="noopener">Tally-Code</a> · <a href="https://huggingface.co/Polyvorn/Vorn-1.1-3B" target="_blank" rel="noopener">Vorn-1.1-3B</a> · <a href="https://huggingface.co/StarpowerTechnology/WVY-3D-Characters-2M" target="_blank" rel="noopener">WVY-3D-Characters-2M</a> · <a href="https://huggingface.co/Mingay/USTM-1" target="_blank" rel="noopener">USTM-1</a> · <a href="https://huggingface.co/AEUPH/jinxai-smolswarm-9b-btc158-ternary-v1" target="_blank" rel="noopener">BCT158 ternary</a></td><td>社区模型卡</td><td>参数/架构/自报评测/许可/体积/限制</td></tr>
+          <tr><td colspan="4" style="color:var(--dim);font-family:var(--mono);font-size:.68rem">INDEPENDENT / THIRD-PARTY · 独立评测与外部测试</td></tr>
+          <tr><td>Dec 21–22, 2026</td><td><a href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Artificial Analysis · Claude Opus 5.6 and Sonnet 5.6</a> · <a href="https://artificialanalysis.ai/models/claude-opus-5-6" target="_blank" rel="noopener">模型页</a></td><td>独立评测（经检索快照/转引）</td><td>AA Index 65/59、各 effort 分数、cost/task、回退比例、AA-Briefcase/GDPval/Omniscience 回退、AA 三项第一</td></tr>
+          <tr><td>Dec 21–22, 2026</td><td><a href="https://artificialanalysis.ai/articles/kimi-k3-2-flash" target="_blank" rel="noopener">Artificial Analysis · Kimi K3.2 Flash</a> · <a href="https://artificialanalysis.ai/models/kimi-k3-2-flash" target="_blank" rel="noopener">模型页</a></td><td>独立评测（经检索快照/转引）</td><td>AA Index 43、277K 输出 token/81.2K、45.4M 输入、cost N/A、TB4.1 57.1、各 benchmark/幻觉率、耗时</td></tr>
+          <tr><td>2026-12-18（评测）；12-21 发布</td><td><a href="https://exploitbench.ai/plus/results/" target="_blank" rel="noopener">ExploitBench PLUS · Results</a></td><td>独立 benchmark（preliminary）</td><td>GPT-6.2 Cyber 15.6/17、43/52 ACE；GPT-6.3 Astra 14.8、37/52；Gemini Titanium 11.5、33/52；Mythos 5.2 9.7、19/52；各模型 harness/日期；测试方法与 caveats</td></tr>
+          <tr><td>Dec 22, 2026</td><td><a href="https://arena.ai/leaderboard/agent" target="_blank" rel="noopener">Arena · Agent Arena Leaderboard</a></td><td>独立榜单（转述）</td><td>Kimi K3.2 Flash 1245 ±41、开放权重 #1 / 总榜 ~#14、中位成本 $0.33、WebDev 1776、耗时 14.2min；对照 K3.1 Pro/GPT-6.2 Astra</td></tr>
+          <tr><td>Dec 21–22, 2026</td><td><a href="https://x.com/SemiAnalysis_/status/2135097998149394837" target="_blank" rel="noopener">SemiAnalysis GDPx 更新（X）</a> · <a href="https://digg.com/ai/4saobtdc" target="_blank" rel="noopener">Digg 转述</a></td><td>第三方评测（转述）</td><td>Opus 5.6 33.7% vs GPT-Ada 33.6%、Sonnet 22.1、各领域/cost/task、harness 差异与 0.1 分噪声</td></tr>
+          <tr><td>Dec 21, 2026</td><td><a href="https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date" target="_blank" rel="noopener">UK AISI · GPT-6 Astra and GPT-6.2 Astra solve Zero Energy</a></td><td>外部评测（OpenAI 引用）</td><td>Zero Energy 难度、Astra 11/11 与 6.2 Astra 12/12（关 safeguards）、GPT-5.6 Sol 0/12；非 GPT-6.2 Cyber 专属</td></tr>
+          <tr><td>Dec 21–22, 2026</td><td><a href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noopener">Simon Willison · Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you</a></td><td>独立实践评测</td><td>SFO 机甲、AI-slop 视频 50 分钟、5 档 effort pelican、Claude 无图像生成/音频输入、Sonnet 免费档判断、限制争议</td></tr>
+          <tr><td>2026-12-07</td><td><a href="https://iluvatarlabs.com/blog/2026/12/simple-open-retrieval-beats-subq-savant/" target="_blank" rel="noopener">Iluvatar Labs · Simple open retrieval beats SubQ Savant</a></td><td>第三方批评</td><td>4M RULER 98.46% vs 1.4 92.31%、2M 100 vs 90.46%</td></tr>
+          <tr><td>12-06 / 快照</td><td><a href="https://github.com/Rubix982/subq-savant-check" target="_blank" rel="noopener">Rubix982 · subq-savant-check</a></td><td>第三方核查</td><td>模型维度/tokenizer 不公开、reasoning 编码 <code>rt1.0</code></td></tr>
+          <tr><td colspan="4" style="color:var(--dim);font-family:var(--mono);font-size:.68rem">COMMUNITY / MEDIA · HN / 媒体 / 厂商博客（非中性）</td></tr>
+          <tr><td>12-22 全天（快照 12-23 03:xx）</td><td>HN：<a href="https://news.ycombinator.com/item?id=50995718" target="_blank" rel="noopener">50995718</a>（5.6 发布 1,273/1,364）· <a href="https://news.ycombinator.com/item?id=50999227" target="_blank" rel="noopener">50999227</a>（tokenizer 2,751/744）· <a href="https://news.ycombinator.com/item?id=51000903" target="_blank" rel="noopener">51000903</a>（家谱 812/124）· <a href="https://news.ycombinator.com/item?id=50999634" target="_blank" rel="noopener">50999634</a>（Simon 692/107）· <a href="https://news.ycombinator.com/item?id=51000756" target="_blank" rel="noopener">51000756</a>（Kimi 871/167）· <a href="https://news.ycombinator.com/item?id=51008586" target="_blank" rel="noopener">51008586</a>（Mistral 714/138）· <a href="https://news.ycombinator.com/item?id=50996913" target="_blank" rel="noopener">50996913</a>（Cyber 27/0）· <a href="https://news.ycombinator.com/item?id=51009951" target="_blank" rel="noopener">51009951</a>（保留，窗后 373/191）</td><td>社区讨论</td><td>热度、实践反馈、争议主题、开发者情绪、Kimi 参数/权重疑问、Mistral 时机讨论</td></tr>
+          <tr><td>12-22</td><td>社区帖/媒体：<a href="https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27" target="_blank" rel="noopener">XSS 审计被 Defense Access 拦截</a> · <a href="https://news.ycombinator.com/item?id=51004152" target="_blank" rel="noopener">Astra refuses to write code</a> · <a href="https://claude.com/changelog/claude-opus-5-6-data-retention" target="_blank" rel="noopener">保留数据</a> · <a href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/" target="_blank" rel="noopener">AWS ML 博客</a></td><td>社区/云博客</td><td>防护误伤、保留/人工安全审查默认、跨厂商拒答讨论</td></tr>
+          <tr><td>12-22</td><td>媒体：<a href="https://www.numerama.com/sciences/2406709-la-science-de-demain-ne-peut-pas-se-construire-a-huis-clos-alors-quanthropic-bride-claude-le-francais-mistral-veut-mettre-ses-ia-les-plus-avancees-entre-les-mains-de-tous-les.html" target="_blank" rel="noopener">Numerama · Mistral Discovery</a> · <a href="https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/" target="_blank" rel="noopener">TechCrunch · OpenAI loosens cyber restrictions</a> · <a href="https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/" target="_blank" rel="noopener">SiliconANGLE · Anthropic ships amid backlash</a> · <a href="https://aitoolsrecap.com/Blog/ai-news-december-22-2026" target="_blank" rel="noopener">AIToolsRecap 12-22</a></td><td>媒体</td><td>Mistral Discovery 细节、Cyber 放宽限制、Anthropic 限制反弹、12-22 新闻摘要</td></tr>
+          <tr><td>12-22</td><td>中文媒体/社区：<a href="https://www.36kr.com/p/4122821448880390" target="_blank" rel="noopener">36Kr · Opus 5.6 性能跑赢一切，但开发者等来了更多限制</a> · <a href="https://www.36kr.com/p/4123280544028552" target="_blank" rel="noopener">36Kr · 杨植麟和梁文锋，争当“闪电侠”</a> · <a href="https://www.163.com/dy/article/LEODKNP805198CJN.html" target="_blank" rel="noopener">网易 · Kimi K3.2 Flash 适配昇腾/平头哥</a> · <a href="https://www.21jingji.com/article/20261222/herald/e758b973afc7a9d4589d11e1db814979.html" target="_blank" rel="noopener">21经济 · DeepSeek 调用量</a></td><td>中文媒体</td><td>DeClaude 讨论、Kimi 价格战/国产芯片、DeepSeek 用量份额</td></tr>
+          <tr><td>12-22</td><td>第三方厂商博客（非中性）：<a href="https://www.orcarouter.ai/zh-CN/blog/gpt-6-2-cyber-daybreak-red-launch-benchmarks" target="_blank" rel="noopener">OrcaRouter · GPT-6.2 Cyber 交付 Daybreak Red</a> · <a href="https://i10x.ai/news/kimi-k3-2-flash-price-artificial-analysis-token-use-cost-per-task" target="_blank" rel="noopener">i10x · Kimi token 成本分析</a> · <a href="https://www.indiehackers.com/post/news/openai-calls-its-invite-only-model-transformative-for-coding-claude-sonnet-5-6-scored-over-twice-as-high-t0IPQ2VFsOmskjMkKNiR" target="_blank" rel="noopener">Indie Hackers · GDPx 分析</a></td><td>厂商/分析博客</td><td>ExploitBench Plus 脚注、价格未列观察、Kimi token 成本算术、GDPx 细节（交叉核对，不单独作为事实源）</td></tr>
+        </tbody>
+      </table>
+</div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>事实核查与冲突清单（摘要）</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>日期：</strong>Anthropic/OpenAI 官方页写 December 21, 2026（美西），CST 落在 12-22 凌晨；本报告计入 12-22，并逐条保留官方日期；SubQ 1.5 官方 12-21 美西/CST 12-22 00:14，归类边界结转；Mistral Discovery 23:58 CST 为非模型。</li>
+          <li><strong>冲突数字：</strong>GPT-6.2 Cyber Hardened 降幅发布页 13.7 vs 系统卡 PDF 11.4（GPT-6 Cyber）；Kimi TB4.1 60.6 厂商 vs 57.1 AA；Opus 5.6 成本/任务 AA 标题“less than half”vs 正文 $3.35 vs $32.63（~1/10），另有 $11.37 转引；AA-Briefcase Sonnet 5.6 1733（系统卡）vs 1732（AA 转引）；MITNC 仓库数 11,000 vs 7,500（均未核实）；Kimi 参数量无官方数字。</li>
+          <li><strong>未核实/传闻：</strong>Anthropic S-1/ANT 上市；Claude 破坏 Strata；Karpathy 离开 Anthropic；DeepSeek 年末发布猜测；GPT-6.2 Cyber 真实漏洞案例缺 CVE/工件；SubQ 575× FLOPs 与 4M RULER 90.8% 未独立复现；Mistral Discovery 细节来自 Numerama/HN 转述。</li>
+          <li><strong>证据等级：</strong>官方页/系统卡/模型卡 &gt; 独立评测页（AA/ExploitBench/Arena/AAI 引用）&gt; 厂商自报/合作方证言 &gt; 媒体转述 &gt; 社区帖/传闻。页面中每处关键数字均标注来源或“自报/独立”。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h4>公开仓库旧内容审计与特定环境措辞清理</h4>
+        <ul class="small muted" style="margin-bottom:0" id="cleanupAudit">
+          <li>本报告不包含任何对当前/特定机器、特定显卡/显存、主机、网络、服务器或运行环境的分析；开源环境只给通用硬件档位与公开文件推算。</li>
+          <li>对新页面与公开仓库（index.html、timeline.html、README.md、各日页面与 README、src 等）全部 <strong>175</strong> 个文本文件做了禁用词扫描：覆盖指向特定主机、当前/本地运行环境、特定显存/网络/服务器及用户目录绝对路径的中英文关键词（完整词表在本地测试脚本与结果 JSON 中，不在公开页重复列出）。</li>
+          <li id="cleanupResult"><strong>结果：</strong>新页面与仓库正文 0 处命中；仅 2026-12-10 历史页面中两条外部 businesswire 新闻稿链接的 URL 路径含相同片段（属于外部 URL，不是主机路径，保留原链接）。12-04/05/06 旧 README 的相对路径清理保持有效；本次未发现需要删除的既有主机/环境分析描述。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:14px">
+      <h4>本地产物与测试（发布前更新）</h4>
+      <ul class="small muted" style="margin-bottom:0" id="testSummary">
+        <li><strong>本地产物：</strong>当日目录 <code>llm-radar-2026-12-22/</code>（build.py、src/、index.html、research/、shots/、test_page.py/test_repo.py/test_public.py 与结果 JSON）；公开站点：仓库目录 <code>llm-radar-repo/2026-12-22/</code> 以及首页、时间线、README 更新。</li>
+        <li><strong>test_page（本地页面，Playwright 1440×1000 + 390×844）：</strong><strong>148 checks / 0 failures</strong>；0 console warning/error，0 page error；覆盖 title、无重复 id、16 个 section 顺序、导航锚点、桌面/移动无横向溢出、禁用词、10 组交互动画逻辑（安全路由、effort/Fast、ExploitBench、Daybreak 层级+流水线、Kimi 成本、Kimi 编排、Mamba 扫描、SubQ 4M 账单、榜单切换、部署/访问计算器）、SVG/动画与表格滚动；截图存 <code>shots/</code>（JPEG 压缩，含 16 个桌面 section 与 7 个移动 section）。</li>
+        <li><strong>test_repo（本地 HTTP + 仓库扫描）：</strong><strong>51 checks / 0 failures</strong>；daily/timeline/index/prev 均 HTTP 200；时间线 22 天、today=12-22、导航首项 2026-12-22；首页 latest=2026-12-22；175 个公开文本文件禁用词扫描 0 命中（外部 businesswire URL 除外）；旧 README 清理保持有效；0 console/page error。</li>
+        <li><strong>test_public（GitHub Pages）：</strong>在推送后由 <code>test_public.py</code> 对首页、timeline.html、2026-12-22/ 做 HTTP 200、标题/内容与 Playwright 交互校验，结果写入本地 <code>test_public_result.json</code> 与 research/notes.md（不为此二次修改已发布页面）。</li>
+      </ul>
+    </div>
+
+    <div class="callout reveal" style="margin-top:14px">
+      <strong>方法与免责声明：</strong>本日报是公开信息整理与技术分析，不构成采购、投资或安全建议。厂商自测、系统卡、初步第三方结果都未经过本报告独立复现；模型许可、价格、地区可用性、数据保留与访问审批以官方页面为准；“传闻/未证实”条目不应作为事实引用。所有交互演示只展示逻辑/估算，不调用真实模型，也不针对任何具体设备或运行环境。
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer-inner">
+    <div>LLM 雷达 · 2026-12-22 窗口 · 公开信息整理，不构成采购/投资/安全建议。</div>
+    <div class="mono">single-file HTML · CSS/SVG/JS 自包含 · snapshot 2026-12-23 03:xx UTC+8 · <a href="../">首页</a> · <a href="../timeline.html">时间线</a></div>
+  </div>
+</footer>

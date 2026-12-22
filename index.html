@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM 雷达 · 每日模型追踪</title>
-<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-21 闭门首秀——OpenAI Voyager 与 GPT-Ada（邀请制，不在 ChatGPT；GDPx 综合 33.6%、芯片子项 37.1 vs Fable 15.6、RISC-V 模拟 90%/5.0×；安全 Cyber Critical）；开放权重 4 组：Sage-A1.5-27B（稠密 27B 研究 agent、64 层 3:1 混合、262K→524K、Apache 2.0，自报 GAIA 93.2）、ZDTaichu5.1-4B（Qwen3.5-4B+C-RADIOv4-H、PyRUA 闭环、14 项 71.06 自报）、Sunlight（707.9M 存储/76.9M 激活、134.2M n-gram 表，Apache 2.0）、FineRich 4B/8B/27B（蚂蚁 inclusionAI 安静上传，HTML 合成+OPSD/GRPO，FRBench 自报 78.07）；边界条目 SubQ Savant 1.5（4M ctx 闭源 API，12-22 00:14 UTC+8）；同日 EIM1 目标漂移、Anthropic 宪法 v2/预训练限制争议、Gemini 聊天标题泄露；含 7 组交互动画。">
+<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-22 一天三场闭源发布——Claude Opus 5.6（AA Index 65 登顶、GDPx 33.7% 与 GPT-Ada 33.6% 打平、$4/$20、1M ctx、CB-2 与多层回退、默认数据保留）与 Sonnet 5.6（AA 59、$2/$10、Free 默认）；OpenAI GPT-6.2 Cyber（Daybreak Red 限定的网络专才、ExploitBench Plus 82.7% Chrome ACE、ExploitGym 78.3%、$40/$200、30 天保留）；Moonshot Kimi K3.2 Flash（首款 Flash、1M ctx+图/视频、$0.30/$1.20、AA 43 但 277K 输出 token/任务、API/权重待开放）；边界 SubQ Savant 1.5（4M ctx）；新开放研究基座 Supra2.7-M3-Base（102M 纯 Mamba-3 SISO、Apache 2.0、固定 9.25MiB 状态）；Mistral Discovery 研究团队、Anthropic 宪法 v2 与 DeClaude 争议；含 10 组交互动画。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -96,10 +96,10 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
     <h1>每天跟进模型，<br><span class="grad">但不止于模型发布</span></h1>
     <p class="lede">跟踪最新开源与闭源 LLM：需要什么环境、哪里能体验、全网评测怎么说、技术报告里的结构创新到底是什么。每份日报都是单文件 HTML，图表、SVG 动画和交互全部自包含。</p>
     <div class="hero-stats">
-      <span><b>18</b> 份日报</span>
-      <span><b>90+</b> 个模型</span>
+      <span><b>19</b> 份日报</span>
+      <span><b>100+</b> 个模型</span>
       <span><b>100+</b> 个动画</span>
-      <span><b>21</b> 天发布审计</span>
+      <span><b>22</b> 天发布审计</span>
       <span><a href="timeline.html">维护中的时间线 →</a></span>
     </div>
   </section>
@@ -110,7 +110,16 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
       <div class="note">latest first · 点击卡片进入</div>
     </div>
     <div class="cards">
-      <a class="day latest" href="2026-12-21/">
+      <a class="day latest" href="2026-12-22/">
+        <div class="date"><b>2026-12-22</b>窗口 24h</div>
+        <div>
+          <h3>一天三场：Claude 5.6 登顶、GPT-6.2 Cyber 上锁、Kimi 首款 Flash</h3>
+          <p>3 场闭源发布 / 4 个模型名 + 1 个新开放研究基座 + 1 个边界 API。Anthropic Claude Opus 5.6 / Sonnet 5.6（官方 Dec 21 美西 / CST 12-22 03:36）：Opus 5.6 AA Intelligence Index 65 登顶、GDPx 33.7% 与 GPT-Ada 33.6% 打平（不同 harness，0.1 分噪声内）；1M ctx / 128K output、thinking 常开、五档 effort、Fast $8/$40（最高 2.5×）；$4/$20，Sonnet $2/$10 且为 claude.ai Free 默认；CB-2 判定导致 Opus 延迟发布；cyber 回退 Opus 4.8 / Sonnet 5、bio 回退 Opus 5 / Sonnet 5.5、pretraining 回退 Opus 5.5；Opus 默认 30 天数据保留，ZDR 需企业 EFS/Verification Portal；3D Builds beta；AA 65/59，AA-Briefcase 回退。OpenAI GPT-6.2 Cyber（官方 12-21 美西 / CST 04:36）：GPT-6.2 Astra 的 cyber 变体，RL 后训练漏洞利用/补丁/自红队 + 降授权拒答，文本 only、1.05M ctx/128K output；仅 Daybreak Red 组织（OpenAI API/Codex/Bedrock，Bedrock 另需美国政府批准），$40/$200（≤272K）或 $80/$300（&gt;272K），30 天保留 flagged I/O、ZDR 不可用；独立 ExploitBench PLUS 均值 15.6/17、Chrome ACE 43/52=82.7%（Astra 71.2%、Titanium 63.5%、Mythos 5.2 36.5%）；自报 ExploitGym 78.3%、Hardened 75.4%、Binary 93.3%、Remote 100%、DeepBinary $1.13M；Critical Cyber / High Bio/Chem / High AI Self-Improvement；生物 agentic 拒答回退。Moonshot Kimi K3.2 Flash（CST 10:10）：首款 Flash、1M ctx、原生图/视频、thinking 常开、5 档 effort 默认 max；$0.30/$1.20/$0.006；产品已上线，API 未开放（contact sales）、权重“未来几周”；AA 43 平 K3.1 Pro 但 277K 输出 token/任务（3.4×）让输出成本只从 $0.81 降到 $0.33，Arena Agent 1,245 列为开放权重第一（约 #14/79，权重不可下载）；适配昇腾 950DT/平头哥镇武 M890。Open：Supra2.7-M3-Base（102M 纯 Mamba-3 SISO，Apache 2.0，24.13B token，固定 9.25MiB 状态，四项均分 39.01 低于自家 85M 混合前代 42.45，NIAH 16K 6/6→256K 2/6）；Sage-A1.5-27B 官方 HF/FP8/GGUF 补齐（12-21 模型）；社区 Nostos-0.6B、PYRAX-2.5、Tally-Code PRM、Vorn-1.1-3B、WVY-3D-Characters-2M、USTM-1 计算器模型、三元 SmolSwarm。边界：SubQ Savant 1.5（4M ctx，$0.10/$0.01/$0.50，12-22 00:14 CST）。非模型：Mistral Discovery 研究团队、Anthropic 宪法 v2、DeClaude/数据保留反弹、AISI Zero Energy、DeepSeek 用量份额。含 10 组交互动画（安全路由、effort/Fast、ExploitBench、Daybreak 流水线、Kimi token 成本、Kimi 编排、Mamba 状态扫描、SubQ 4M 账单、榜单切换、部署/访问计算器）。</p>
+          <div class="tags"><span class="tag o">Claude Opus 5.6 / Sonnet 5.6</span><span class="tag o">GPT-6.2 Cyber</span><span class="tag o">Kimi K3.2 Flash</span><span class="tag g">Supra2.7-M3-Base</span><span class="tag">SubQ Savant 1.5（边界）</span><span class="tag">Mistral Discovery</span><span class="tag">DeClaude / AA 65</span></div>
+        </div>
+        <span class="open-link">打开日报 →</span>
+      </a>
+      <a class="day" href="2026-12-21/">
         <div class="date"><b>2026-12-21</b>窗口 24h</div>
         <div>
           <h3>闭门首秀：GPT-Ada 与开放侧三连发</h3>

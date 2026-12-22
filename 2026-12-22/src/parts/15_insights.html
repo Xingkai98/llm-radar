@@ -1,0 +1,73 @@
+  <!-- ================= INSIGHTS & OUTLOOK ================= -->
+  <section class="section" id="insights">
+    <div class="section-head reveal">
+      <div class="section-num">15 / INSIGHTS &amp; OUTLOOK</div>
+      <div>
+        <div class="eyebrow">six takeaways · selection advice · what to watch · limitations</div>
+        <h2>洞察：今天真正改变的不是榜单，是“模型怎么被交付”</h2>
+        <p class="sub">把 12-22 的五条路线放在一起，会看到同一个趋势：<strong>能力本身仍然在涨，但模型越来越像一个带访问策略、保留条款与成本约束的服务，而不是一个纯权重文件。</strong>这对开发者的直接影响是：评测、选型与采购必须把 harness、effort、fallback、token 预算、数据保留和审批一起纳入，否则会被“单价便宜 8 倍”“开源权重第一”“82.7% 网络能力”这类单点数字误导。</p>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="card qwen">
+        <h4>六个 takeaway</h4>
+        <ol class="small muted" style="margin-bottom:0;padding-left:1.2em">
+          <li><strong>前沿能力进入“分级供给”时代：</strong>Opus 5.6 因 CB-2 延迟发布并配置多层分类器回退；GPT-6.2 Cyber 只在 Daybreak Red；Kimi 先上消费端、API 与权重延后。选型第一步不是“谁最强”，而是“我能不能合法拿到、能用来做什么、数据会不会被保留”。</li>
+          <li><strong>价格战的下一层是 token 经济学：</strong>Kimi K3.2 Flash 把单价砍到 1/8，但 277K 输出 token/任务让输出成本只降到 1/2.4、Arena 任务成本只降到 1/4.5；Opus 5.6 的 Xhigh/Low 也说明“每任务成本”更取决于 effort/token 而不是牌价。采购应要求供应商提供相同 harness 下的每任务成本与输出 token 统计。</li>
+          <li><strong>Harness 是新的主战场：</strong>AutomationBench 在 Anthropic 表是 Gemini Neon 71 vs Opus 63，在 AA 是 Opus 92 vs Neon 89；Terminal-Bench-Science 在厂商表 Opus 79.3 vs Astra 78.9，在 AA 是 Astra 83 vs Opus 78；Kimi TB4.1 官方 60.6 vs AA 57.1；GDPx 的 0.1 分在噪声内。没有自己 harness 的团队，等于把选型外包给别人的工具链。</li>
+          <li><strong>“开放权重第一”不等于今天能下载：</strong>Arena 把 K3.2 Flash 列为开放权重第一时，权重未发布、API 未上线、许可未定；Sage-A1.5-27B 的 HF/量化补齐是真实可用性提升（但模型是 12-21 的）；Supra2.7-M3-Base 透明可复现但能力弱。开放侧的真正进展是“可用性补齐 + 研究透明 + 社区微调”，不是新前沿基座。</li>
+          <li><strong>安全政策本身成了产品差异：</strong>Anthropic 的预训练限制、tokenizer 拒答、防御性安全误伤与默认数据保留，直接引发 HN 前三热帖与 “DeClaude” 迁移讨论；OpenAI 用审批层级与保留条款管理高风险能力；Mistral 用“开放科学”抢时机；企业客户必须把 ZDR/EFS、保留期、地区/审批视为与价格同级的选型维度。</li>
+          <li><strong>纯 SSM 仍不是长上下文的免费午餐：</strong>Supra2.7-M3-Base 证明 102M 纯 Mamba-3 可以在 204MB 权重与 9.25MiB 固定状态下做到 39.01 均分，但 16K 后 NIAH 下滑、32–64K 进入软上限、自然文本两跳 8K 失效；混合架构（少量全注意力 + 线性/SSM）仍是实际产品的主流折中，长上下文竞争正从“窗口长度”转向“检索准确率 + 每 token 成本 + 可核验性”。</li>
+        </ol>
+      </div>
+
+      <div class="card reveal">
+        <h4>按角色的行动建议（12-22 快照）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>角色</th><th>今天可以做的动作</th><th>注意 / 不要做</th></tr></thead>
+          <tbody>
+            <tr><td>个人开发者 / 学习者</td><td>用 claude.ai 免费档体验 Sonnet 5.6（1M ctx、AA 59）；在 Claude 3D Builds 试空间推理；读 Opus 5.6 系统卡的 fallback 表理解“安全即路由”</td><td>不要用会触发预训练研究/密码学/生物/cyber 分类器的提示；免费档只到 Sonnet 5.6，不是 Opus</td></tr>
+            <tr><td>应用/Agent 开发者</td><td>在真实任务上对比 Opus 5.6 Low/Xhigh vs Sonnet 5.6 vs GPT-6.3 Astra/Gemini 4 Neon，记录每任务 token 与成功成本；遵循官方 effort 建议（Sonnet 5.6 高价任务可试 Low）</td><td>structured outputs 不再保证 schema（Claude 5.6）；thinking 常开；把 fallback 导致的行为变化纳入日志与回归测试</td></tr>
+            <tr><td>高吞吐/成本敏感团队</td><td>关注 Kimi K3.2 Flash API 开放与权重发布；在可访问后测 low/medium/high 三档输出 token 与质量；用 K3.1 Pro 编排 + Flash 子代理做并行探索</td><td>API/权重今天不可用；Max 档烧 token；越界探索文件；许可未知，不要提前承诺部署</td></tr>
+            <tr><td>合规/企业采购</td><td>Opus 5.6 默认保留数据：先确认是否能走 EFS/Verification Portal 的 ZDR；对比 Bedrock/Google Cloud/Microsoft Foundry 的保留与地区；GPT-6.2 Cyber 评估 Daybreak Red + 美国政府批准周期</td><td>不要把“ZDR 存在”当成“默认可用”；Cyber 文本 only、30 天 flagged 保留；Kimi API 未上线不能签采购</td></tr>
+            <tr><td>安全团队（授权攻防）</td><td>若已有 Red 资格，评估 GPT-6.2 Cyber 的 ExploitBench Plus / Hardened 优势与 $40/$200 成本；无资格先申请 Blue；用 Opus 5.6 Cyber Verification Program 做对照</td><td>不同 benchmark（ExploitBench 99.27% vs ExploitBench Plus 82.7%）不可直接比较；真实漏洞案例缺 CVE/工件；必须保留授权与范围控制</td></tr>
+            <tr><td>开源/研究者</td><td>复现 Supra2.7-M3-Base 的 9.25MiB 状态与 NIAH 曲线；基于模型卡做 chunk/状态/无 document masking 的消融；关注 Sage-A1.5-27B 官方 GGUF 是否可用于教学</td><td>Supra 是 base LM、不是助手；不把 39.01 与前沿模型对比；社区微调多数无独立评测/许可需核对</td></tr>
+            <tr><td>投资者/观察者</td><td>跟踪“单位智能成本”而非牌价；留意 Anthropic 数据保留/ZDR 政策、Kimi 权重许可、GPT-6.2 Cyber 独立复现、Mistral Discovery 产出</td><td>不要把传闻当事实（S-1、Strata、Karpathy）；厂商自报与初步结果都未复现；GDPx/AA/LMArena 各有偏差</td></tr>
+          </tbody>
+        </table>
+</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>接下来看什么（明确标注：以下为关注清单，部分为推测）</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>Kimi K3.2 Flash：</strong>API 何时开放、权重发布日期/许可/参数规模、AA 在 API 开放后的 cost/task 与 low/high effort 分数、权重发布后的独立复现；官方称“未来几周”，无确定日期。</li>
+          <li><strong>Anthropic：</strong>数据保留/ZDR 争议如何收场（企业 EFS、自助 30 天保留、合规客户报错）；Opus 5.6 的过度谨慎/结构化输出/摘要不流式是否在后续更新修复；预训练限制是否扩大到 Sonnet 或调整范围；EU/UK 监管与开发者迁移是否持续。</li>
+          <li><strong>GPT-6.2 Cyber：</strong>独立安全研究者能否复现真实漏洞案例（CVE/工件）、ExploitBench PLUS 正式版数据与 2027-01 开源、Bedrock 全球可用性与美国政府审批节奏、Daybreak Blue 是否扩到更多模型、原生 OpenAI API 价格是否与 Bedrock 一致。</li>
+          <li><strong>开放研究：</strong>Supra2.7 是否会出 chat/指令版或后续混合架构；Sage-A1.5-27B 官方 GGUF 是否被 llama.cpp 完整支持（含视觉/MTP）；社区是否对 Supra NIAH 做独立复现。</li>
+          <li><strong>Mistral Discovery：</strong>具体产出（开放数学数据集、CERN 物理模型、方法/推理轨迹）是否如期公开；Mistral 5 Flash/Nano 的第三方评测是否支持其 CritPt/RiemannBench 宣称。</li>
+          <li><strong>年末发布窗口（<span style="color:var(--yellow)">推测</span>）：</strong>Simon Willison 提到 DeepSeek 有圣诞/节后发模型的传统，猜测“未来几天可能有 disruptive release”；截至本报告快照（12-23 03:50 CST）无官方公告、无模型卡、无 API 变更，仅列为待观察传闻，不作为事实。</li>
+          <li><strong>榜单更新：</strong>AA 是否把 Opus 5.6 成本/任务及 Kimi API 后数据补齐；SemiAnalysis GDPx 重跑 33.7 vs 33.6；LMArena 文本榜/Agent 榜是否更新；Arena 是否在 Kimi 权重发布后重新归类。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h4>本报告的边界与未解问题</h4>
+        <ul class="small muted" style="margin-bottom:0">
+          <li><strong>快照时间：</strong>研究窗口 2026-12-23 03:00–03:50 UTC+8；之后的更新（例如数据保留讨论、Kimi API 开放）未纳入。</li>
+          <li><strong>抓取限制：</strong>Artificial Analysis 页面直接抓取超时，其数字通过检索摘要、Anthropic 系统卡与多家转引交叉核对；mistral.ai 官方 Discovery 页面抓取超时，细节依赖 Numerama、HN 引述与检索摘要；Claude Platform 模型页在部分网络区域不可用，规格以官方发布页、changelog、OpenRouter 与检索摘要交叉；OpenAI 开发者文档返回 403，Cyber 规格以 Bedrock 模型卡 + 系统卡 + OpenRouter 核对。</li>
+          <li><strong>未独立复现：</strong>Supra2.7 全部评测、SubQ 全部 AA-run/RULER 数据、GPT-6.2 Cyber 所有真实漏洞案例与厂商对比、Kimi 全部厂商 benchmark、Claude 5.6 全部系统卡能力项、Mistral Discovery 合作与数学/物理展示，均无本报告独立复现。</li>
+          <li><strong>时间与口径：</strong>官方美西 12-21 与 CST 12-22 的差异已在审计表与时间线说明；GDPx、AA、Arena、厂商表的 harness/effort/子集差异已在评测节逐项列出；仍可能有未发现的日期边界条目或二手转述误差。</li>
+          <li><strong>无特定环境判断：</strong>本报告不含任何对特定机器、硬盘、显存、网络或当前运行环境的可行性与配置描述；开源要求均为通用硬件档位与公开文件推算；旧页面清理审计见来源节。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout d19 reveal" style="margin-top:14px">
+      <strong>如果只做三件事：</strong>① 今天就用 <strong>Sonnet 5.6</strong>（免费档）或 Opus 5.6 Xhigh 跑一个自己的真实任务，记录质量、token 与成本；② 如果你做高吞吐 agent，等 Kimi API 开放后先测 low/medium/high 三档的“每任务输出 token × 单价”，不要被每 token 价格带走；③ 如果你在受限安全/研究场景，先把<strong>数据保留、ZDR、访问审批与回退行为</strong>写成硬性需求，再看模型分数。
+    </div>
+  </section>

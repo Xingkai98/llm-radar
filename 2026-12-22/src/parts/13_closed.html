@@ -1,0 +1,133 @@
+  <!-- ================= CLOSED MODEL ACCESS CHANNELS ================= -->
+  <section class="section" id="closed">
+    <div class="section-head reveal">
+      <div class="section-num">13 / CLOSED ACCESS CHANNELS</div>
+      <div>
+        <div class="eyebrow">exact entry points · pricing &amp; free tiers · eligibility · region · retention · caveats</div>
+        <h2>闭源模型在哪里体验：一个免费就能用，一个要组织审批，一个 API 还没开</h2>
+        <p class="sub">12-22 的四个闭源模型入口难度完全不同：<strong>Claude Sonnet 5.6</strong> 已是 claude.ai 免费档默认；<strong>Opus 5.6</strong> 在付费档、Claude Code、API 与三大云可用，但默认要求数据保留；<strong>GPT-6.2 Cyber</strong> 不在 ChatGPT，只给通过 Daybreak Red 审核的组织（Bedrock 另需美国政府批准）；<strong>Kimi K3.2 Flash</strong> 消费端已上线，但 API 未开、权重未放。边界条目 <strong>SubQ Savant 1.5</strong> 则可直接注册付费。</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h4>入口总表（截至 2026-12-23 03:xx UTC+8 快照）</h4>
+      <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+        <thead><tr><th>模型</th><th>官方入口 / 渠道</th><th>价格 / 免费层</th><th>资格 / 地区 / 限制</th><th>数据 / 备注</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Claude Sonnet 5.6</strong><br><span class="tag">闭源 · 最易体验</span></td>
+            <td>claude.ai 网页/iOS/Android/桌面；Claude Code（终端/IDE/桌面/Web）；Claude Cowork / Duet；Claude Platform API（<code>claude-sonnet-5-6</code>）；Amazon Bedrock、Google Cloud、Microsoft Foundry</td>
+            <td><strong>claude.ai 免费档默认模型</strong>（唯一在 Free 档可用的 5.6 系列）；付费档含更高用量；API <strong>$2 / $10</strong> per 1M（cache read $0.10，5m write $2.50，1h $4；Batch 50% off）</td>
+            <td>所有 Claude 支持地区；1M ctx / 128K output；thinking 常开（不能关）；effort 五档；structured outputs 不再保证 schema 匹配</td>
+            <td>CB-1；首款带生物分类器的 Sonnet；cyber 回退 Sonnet 5、bio 回退 Sonnet 5.5；数据保留政策以官方 changelog 为准；12-21–1-3 符合条件付费档最高 2× 用量</td>
+          </tr>
+          <tr>
+            <td><strong>Claude Opus 5.6</strong><br><span class="tag">闭源 · 付费/API</span></td>
+            <td>claude.ai 所有付费档（Pro/Max/Ultra/Team/Enterprise）；Claude Code；Cowork / Duet；<strong>3D Builds</strong> beta（Pro/Max/Ultra）；Claude Platform API（<code>claude-opus-5-6</code>）；AWS / Google Cloud / Microsoft Foundry；<strong>Fast mode</strong>（<code>claude-opus-5-6-fast</code>）快照时在 Google Cloud 可用、原生 Claude Platform “coming soon”</td>
+            <td>API <strong>$4 / $20</strong> per 1M（cache read $0.20，5m write $5，1h $8；Batch 50% off）；Fast <strong>$8 / $40</strong>（最高 2.5× 速度）；付费档节假日（12-21–1-3 4pm PT）最高 2× 用量 + 一次 banked reset（12-21 10am PT 前已订阅者自动获得）；Max 1 张、Ultra 2 张 guest pass（仅网页付费，不含 EU/UK 等）</td>
+            <td>所有 Claude 支持地区；1M ctx / 128K output；thinking 常开；五档 effort（默认 medium）；structured outputs 不再保证 schema；3D Builds 计入套餐用量、禁武器/版权角色</td>
+            <td><strong>默认要求数据保留</strong>（直连/云，30 天；不满足条件的 ZDR 请求会报错直到开启保留）；企业 ZDR 经 EFS（客户自管加密存储 + Anthropic 自动监测）或 Verification Portal 申请；CB-2 + 多层回退（cyber→Opus 4.8、bio→Opus 5、pretraining→Opus 5.5）</td>
+          </tr>
+          <tr>
+            <td><strong>GPT-6.2 Cyber</strong><br><span class="tag">闭源 · 审批制</span></td>
+            <td><strong>不在 ChatGPT</strong>；OpenAI API（<code>gpt-6.2-cyber</code>）与 Codex（仅 Daybreak Red 批准组织）；Amazon Bedrock（<code>openai.gpt-6.2-cyber</code> / <code>us.openai.gpt-6.2-cyber</code> / <code>global.openai.gpt-6.2-cyber</code>）；申请入口 <a href="https://openai.com/daybreak/access/" target="_blank" rel="noopener">openai.com/daybreak/access/</a>；私有二进制扫描预览招设计伙伴</td>
+            <td>Bedrock Global CRIS：<strong>$40 / $200</strong>（≤272K 输入）或 <strong>$80 / $300</strong>（&gt;272K）；cache read $2/$4、write $50/$100；In-Region/Geo CRIS：$44/$220 与 $88/$330（cache read $2.20/$4.40、write $55/$110）；无免费层；Priority/Flex 不支持</td>
+            <td>仅 <strong>Daybreak Red</strong> 组织；需业务验证 + 预期用途审核 + 强认证 + API IP allowlist 或 workload identity federation；Bedrock 还要求 <strong>美国政府批准</strong>；无自助注册；个人只能申请 Daybreak Blue（拿到 GPT-6 Astra / GPT-6.1 Sol 的较少拒答，不含 Cyber 专才）；模型 ID 需 API key（ChatGPT 登录会被拒）</td>
+            <td>文本输入/输出 only；1.05M ctx / 128K output；reasoning low–max 默认 medium；<strong>30 天保留 classifier-flagged 输入输出，ZDR 不可用</strong>（ZDR 客户需 Private Safety Processing 预览）；Preparedness：Cyber Critical、Bio/Chem High、AI Self-Improvement High</td>
+          </tr>
+          <tr>
+            <td><strong>Kimi K3.2 Flash</strong><br><span class="tag">闭源/API-first · 产品已上</span></td>
+            <td>Kimi.ai 网页；Kimi App（iOS/Android/HarmonyOS）；Kimi Work 桌面（Windows/macOS）；Kimi Code（<code>/model</code> 选择）；API 平台 <code>platform.kimi.ai</code>（文档：暂不可用，contact sales；上线后最低 $1 充值解锁）；权重“未来几周”</td>
+            <td>消费端按 Kimi 现有套餐（官方未公布单独定价）；API 公告价 <strong>$0.30 / $1.20 / $0.006</strong> per 1M（输入/输出/缓存命中），cache write 5m $0.30 / 1h $0.60；全 1M 上下文 flat</td>
+            <td>消费端 12-22 上线，最多 12 小时铺开；API 尚未可用，不能现在按公告价买；权重无发布日期/许可；Kimi 支持地区以官方为准；模型名 <code>kimi-k3.2-flash</code></td>
+            <td>1M ctx；原生图/视频输入；thinking 常开；reasoning 5 档默认 max（官方推荐日常 low/medium/high）；已知过度解释、Max 过度思考、偶发越界探索文件；官方承认与前沿模型仍有差距</td>
+          </tr>
+          <tr>
+            <td><strong>SubQ Savant 1.5</strong><br><span class="tag">边界 · 闭源 API</span></td>
+            <td><a href="https://console.subq.ai" target="_blank" rel="noopener">console.subq.ai</a> 注册取 key；API base <code>https://api.subq.ai/v1</code>，模型 <code>subq-savant-1.5</code>（兼容 OpenAI Responses / Chat Completions）；文档 <code>docs.subq.ai</code>；第三方网关：OpenRouter、OpenCode、Vercel、Baseten、Command Code、TrueFoundry、Hopscotch</td>
+            <td><strong>$0.10 输入 / $0.01 缓存 / $0.50 输出</strong> per 1M；<strong>7 天 5 折</strong>至 $0.05 / $0.005 / $0.25（至 12-27 23:59 PST）；订阅 Explorer $50/月、Adventurer $100/月；按量 Start 250 请求/5M 输入/500K 输出 每分钟，累计充值 $100（Build）/ $500（Scale）提档，Enterprise 定制</td>
+            <td>公开付费 API；无本地权重；维度/tokenizer 不公开；4M 上下文（输入+输出共享）；商业条款</td>
+            <td>官方日期 12-21 美西 / OpenRouter 12-22 00:14 CST；AA-run 数据为厂商引用；价格/上下文是卖点，RULER@4M 90.8% 低于 1.4 的 92.6%</td>
+          </tr>
+        </tbody>
+      </table>
+</div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>Claude 5.6：从网页到 API / 云的最小上手路径</h4>
+        <div class="d19-kicker">消费端 / 订阅</div>
+        <p class="small muted">想零成本体验：打开 <code>claude.ai</code>，免费档默认就是 <strong>Sonnet 5.6</strong>（1M ctx / 128K output；thinking 常开）。需要 Opus 5.6：升级到 Pro/Max/Ultra 或 Team/Enterprise；想在浏览器里做 3D 模型：用 <strong>Claude 3D Builds</strong>（beta，Pro/Max/Ultra，计入用量）。12-21 至 1-3 4pm PT 期间符合条件付费档最高 2× 用量，并可能获得一次 banked reset；Max/Ultra 还有额外 guest pass（仅网页付费、部分国家/地区不可用）。</p>
+        <div class="d19-kicker" style="margin-top:10px">开发者 / API</div>
+        <div class="cmd"># 模型 ID
+claude-opus-5-6        # $4/$20 · 1M ctx · 128K output · thinking always on
+claude-sonnet-5-6      # $2/$10 · Free 默认 · 1M ctx
+claude-opus-5-6-fast   # $8/$40 · 最高 2.5× · 快照时 Google Cloud 可用，原生 soon
+<span class="c"># 注意：effort 五档；关闭 thinking 会报错；structured outputs 不再保证 schema；
+# Opus 5.6 默认要求保留数据，ZDR 企业需 EFS / Verification Portal 资格</span></div>
+        <div class="d19-kicker" style="margin-top:10px">云平台</div>
+        <p class="small muted">AWS Bedrock、Google Cloud（Vertex/Model Garden）、Microsoft Foundry 同日可用；Fast mode 先在 Google Cloud 上线；企业 ZDR 走 EFS（客户加密存储 + Anthropic 自动滥用监测，Anthropic/云厂商人员不可读）。</p>
+        <p class="mini-note">非官方转载的“300K 默认、Max 模式 1M”属于第三方 router 限制，不是 Anthropic 官方规格；官方模型页与 OpenRouter 均列 1M ctx / 128K output。</p>
+      </div>
+
+      <div class="card reveal">
+        <h4>GPT-6.2 Cyber：申请前先看门槛与账单</h4>
+        <div class="d19-kicker">谁能申请</div>
+        <p class="small muted">只接受<strong>组织</strong>申请 Daybreak Red；审批看业务真实性、预期安全用途、测试计划、账户安全控制。个人不能直接申请 Red；个人/组织可先申请 <strong>Daybreak Blue</strong>（获批后可用 GPT-6 Astra、GPT-6.1 Sol 的较少拒答版本，做防御性安全测试）；不需要审批的 Standard 访问只有通用模型标准防护与 Codex 的 Daybreak 插件。批准后在 Codex 内直接选 GPT-6.2 Cyber，或通过 OpenAI API / Bedrock 接入内部工具；不要分享给第三方或做面向客户的产品，除非获得明确许可。</p>
+        <div class="d19-kicker" style="margin-top:10px">AI 账单速算（每 1M token）</div>
+        <div class="formula">Global CRIS（OpenAI/Bedrock 全球路由）
+  ≤272K 输入：$40 输入 / $200 输出 / cache read $2 / cache write $50
+  &gt;272K 输入：$80 输入 / $300 输出 / cache read $4 / cache write $100
+In-Region / Geo CRIS（数据驻留）：$44 / $220（≤272K）；$88 / $330（&gt;272K）
+对比 GPT-6 Cyber：$20/$100（短上下文），GPT-6.2 Cyber 约为其 2×；无 Batch / Priority / Flex
+示例：10M 输入（<272K 分段）+ 2M 输出 → $400 + $400 = $800（不含缓存/长上下文）</div>
+        <div class="d19-kicker" style="margin-top:10px">必须接受的限制</div>
+        <ul class="small muted" style="margin-bottom:0">
+          <li>文本 only；不支持 image/document 块；1.05M ctx / 128K 输出；reasoning 默认 medium，可调低到 high/xhigh/max。</li>
+          <li><strong>30 天保留 classifier-flagged 输入输出</strong>；ZDR 不可用（ZDR 客户需 Private Safety Processing 预览，保留内容进自己的 S3/KMS）。</li>
+          <li>Bedrock 另需美国政府批准；In-Region 价格更高；Priority/Flex/微调不支持；Partition/部分 Region 不可用。</li>
+          <li>Cyber 专才不能用于未授权目标；官方称 Codex Auto-Review 会拦截越权动作（评测 0/390 绕过、蜜罐 0%），但真实部署仍需自身法务/授权流程。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card reveal">
+        <h4>Kimi K3.2 Flash：今天能用什么、不能用什么</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>入口</th><th>状态（12-23 03:xx）</th><th>怎么用 / 注意</th></tr></thead>
+          <tbody>
+            <tr><td>Kimi.ai 网页 / App</td><td><span class="pill ok">已上线</span></td><td>12-22 起最多 12 小时铺开；在模型/模式选择中选 K3.2 Flash；thinking 常开，可调 reasoning effort（官方建议日常不要用 Max）</td></tr>
+            <tr><td>Kimi Work 桌面（Win/macOS）</td><td><span class="pill ok">已上线</span></td><td>下载/更新客户端后在模型列表选择；适合办公/文档/研究流</td></tr>
+            <tr><td>Kimi Code</td><td><span class="pill ok">已上线</span></td><td>CLI 里 <code>/model</code> 选择 K3.2 Flash；配合 K3.1 Pro 做编排；注意越界文件访问，设置目录权限/沙箱/AGENTS.md</td></tr>
+            <tr><td>Kimi API Platform</td><td><span class="pill warn">未开放</span></td><td>文档写明 <code>kimi-k3.2-flash</code> 暂不可用、联系销售；公告价 $0.30/$1.20/$0.006 生效时点未定；上线后最低 $1 充值解锁，累计充值决定并发/RPM/TPM/TPD</td></tr>
+            <tr><td>开放权重（HF/ModelScope）</td><td><span class="pill warn">未发布</span></td><td>官方“未来几周”开放；许可、参数、量化、上下文扩展方式均未公布；今天不能下载/本地部署</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">API 文档中的示例（OpenAI 兼容）：base_url <code>https://api.moonshot.ai/v1</code>，<code>model="kimi-k3.2-flash"</code>，<code>reasoning_effort="high"</code>； Responses/流式返回分离 <code>reasoning_content</code> 与 <code>content</code>。消费端价格与免费额度以 Kimi 官方套餐页为准，本报告未获取到单列价格。</p>
+      </div>
+
+      <div class="card reveal">
+        <h4>其他闭源/前沿入口（现有模型，非 12-22 新发布）</h4>
+        <div class="table-wrap" style="border:0;background:none">
+<table class="bench-table">
+          <thead><tr><th>模型 / 服务</th><th>入口</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td>GPT-6.3 Astra</td><td>ChatGPT 付费档 / Codex / OpenAI API / 部分云；Daybreak Red 内也提供（较少拒答）</td><td>12-11 发布；creative/3D/视频能力仍是 Opus 5.6 的主要对照；API 价格据第三方列表 $8/$40 量级，以官方为准</td></tr>
+            <tr><td>GPT-Ada（Voyager）</td><td><code>openai.com/form/voyager/</code> 申请；Codex/API/伙伴平台</td><td>12-21 邀请制；不在 ChatGPT、无公开价；与 Opus 5.6 在 GDPx 33.6% vs 33.7% 打平</td></tr>
+            <tr><td>Gemini 4 Neon / Helium</td><td>Gemini App / AI Studio / Gemini API / Google Cloud</td><td>Neon 12-18/19 前后发布；AA 59；厂商表 AutomationBench 71；注意地区与配额</td></tr>
+            <tr><td>Claude Opus/Sonnet 5.5</td><td>claude.ai / Claude Code / API / 云</td><td>仍可用；Opus 5.6 的 cyber 回退目标之一是 Opus 4.8、bio 回退 Opus 5、pretraining 回退 Opus 5.5；版本切换需测试</td></tr>
+            <tr><td>GPT-6 Cyber（旧）</td><td>Daybreak Red</td><td>GPT-6.2 Cyber 的前代；价格 $20/$100，ExploitBench Plus 未进前 8、Binary ExploitBench 21.7%</td></tr>
+            <tr><td>Mistral 5 Flash / Nano</td><td>开放权重 HF（Mistral 5 Ecosystem License）+ Mistral 平台</td><td>12-17 模型；Mistral Discovery 报道中引用的数学/科学展示对象，不是新模型</td></tr>
+            <tr><td>Mistral Discovery</td><td>无模型入口；研究合作/招聘</td><td>12-22 非模型研究团队；合作方包括 CNRS/Inria/CERN 等（报道）</td></tr>
+          </tbody>
+        </table>
+</div>
+        <p class="mini-note">所有入口以官方页面与支持地区为准；第三方 router/网关（OpenRouter 等）可能为模型提供更宽松的访问或不同价格/数据政策，但会引入中间商条款与地区/合规差异，使用前核对。</p>
+      </div>
+    </div>
+  </section>
