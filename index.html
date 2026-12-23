@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM 雷达 · 每日模型追踪</title>
-<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-22 一天三场闭源发布——Claude Opus 5.6（AA Index 65 登顶、GDPx 33.7% 与 GPT-Ada 33.6% 打平、$4/$20、1M ctx、CB-2 与多层回退、默认数据保留）与 Sonnet 5.6（AA 59、$2/$10、Free 默认）；OpenAI GPT-6.2 Cyber（Daybreak Red 限定的网络专才、ExploitBench Plus 82.7% Chrome ACE、ExploitGym 78.3%、$40/$200、30 天保留）；Moonshot Kimi K3.2 Flash（首款 Flash、1M ctx+图/视频、$0.30/$1.20、AA 43 但 277K 输出 token/任务、API/权重待开放）；边界 SubQ Savant 1.5（4M ctx）；新开放研究基座 Supra2.7-M3-Base（102M 纯 Mamba-3 SISO、Apache 2.0、固定 9.25MiB 状态）；Mistral Discovery 研究团队、Anthropic 宪法 v2 与 DeClaude 争议；含 10 组交互动画。">
+<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-23 Loop 落地日——Z.ai GLM-5.4 开放权重（753.99B 总参 / ~32B 激活；26 prelude + 28 层循环两遍 + 24 coda = 106 次层计算；MXFP8 780.25GB / BF16 1.508TB；1M ctx；许可 19:21 $10B→23:32 $1B；vLLM/SGLang day-0）；面壁 MiniCPM-o 5.5 原生全双工全模态智能体（35B-A3B MoE，API 当日上线、权重 coming soon；OmniAgent-Flow + LES 2.0；自报 OmniLiveAct 37.0）；边界补录 NVIDIA Dory2.0-4B（14+24×k+14 弹性循环 k=1–4，AIME25 74.8→94.6）与 Zyphra ZONOS3-Small（61B/3.9B 音频语言 MoE，Apache 2.0）；社区三元 30B Loyal Puli；GLM-5.4 独立评测 AA 42、LiveBench 68.2、Bug Hunt 28/105；非模型事件 Mistral Vibe Max、OpenRouter Verified ZDR、Anthropic 数据保留争议、METR 评估；含 10 组交互动画。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -96,10 +96,10 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
     <h1>每天跟进模型，<br><span class="grad">但不止于模型发布</span></h1>
     <p class="lede">跟踪最新开源与闭源 LLM：需要什么环境、哪里能体验、全网评测怎么说、技术报告里的结构创新到底是什么。每份日报都是单文件 HTML，图表、SVG 动画和交互全部自包含。</p>
     <div class="hero-stats">
-      <span><b>19</b> 份日报</span>
+      <span><b>20</b> 份日报</span>
       <span><b>100+</b> 个模型</span>
       <span><b>100+</b> 个动画</span>
-      <span><b>22</b> 天发布审计</span>
+      <span><b>23</b> 天发布审计</span>
       <span><a href="timeline.html">维护中的时间线 →</a></span>
     </div>
   </section>
@@ -110,7 +110,16 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
       <div class="note">latest first · 点击卡片进入</div>
     </div>
     <div class="cards">
-      <a class="day latest" href="2026-12-22/">
+      <a class="day latest" href="2026-12-23/">
+        <div class="date"><b>2026-12-23</b>窗口 24h</div>
+        <div>
+          <h3>Loop 落地日：GLM-5.4 780GB 开源、Dory2.0 弹性循环、MiniCPM-o 5.5 全双工 API</h3>
+          <p>0 个新的闭源前沿通用基座；1 个新 API-first 模型 + 1 个既有旗舰开放权重 + 2 个边界开放模型。Z.ai GLM-5.4 权重 12-23 19:21 CST 首次公开（HF 仓库预建 12-01；Initial commit 11:21:22Z；292 文件 / 282 个 MXFP8 shards 780.25GB / BF16 1.508TB；753,985,860,610 总参，~32B 激活）：26 prelude + 28 层循环两遍 + 24 coda = 106 次层计算 / 78 存储层；MLA + DSA top-k 2048、每 4 层 1 个 full indexer（21 full / 57 shared）；第二遍不跑 indexer、只存 128-token 窗口 KV，prefix 2048 + window 128 双 bank 在 512 维 latent 合并；1M ctx / 128K out、24 层 ViT、MRoPE 8/12/12、MTP 1；GLM-5.4 License 于 23:32（4h11m 后）把 MaaS 审查门槛从 $10B 改为 $1B；day-0 vLLM/SGLang/TokenSpeed/Transformers；vLLM GB300 单会话 P90 465 tok/s/user、512 会话 65.6K tok/s/GPU；8×H200 稳妥活跃上下文约 256–320K；4×GB300 991K 3-needle TTFT≈59.96s。面壁智能/OpenBMB MiniCPM-o 5.5（12-23 北京 TechDay）：35B-A3B MoE 原生全双工全模态智能体，OmniAgent-Flow 把可变长思考与工具调用纳入连续流，LES 2.0 官方称 42.4→7.58GiB、2.28→0.88s，DuFlex，CPM-o Desktop 开源；API 当日上线（ModelBest Playground .ai/.cn，WebSocket MiniCPM-o-5.5，mode audio/omni，fc_duplex=true；1s unit 16kHz PCM + 1fps JPEG）；权重/代码/部署 coming soon、许可与定价未公布；自报 Omni-StreamingEval 75.1、FDB v1.5 88.3、自建 OmniLiveAct 37.0、τ-Voice 87.7，无独立复现。边界补录（官方 12-22 美西、CST 12-23 凌晨落盘）：NVIDIA Dory2.0-4B（4.12B，14+24×k+14 弹性循环 k=1–4，GDP+attention，last-loop KV，256K 英文，OpenMDW 1.1，BF16 8.23GB/NVFP4 3.50GB；AIME25 74.8→94.6、SWE-V 47.1→65.5，发布时稳定运行时未支持）与 Zyphra ZONOS3-Small（61.49B/3.9B 音频语言 MoE，48 层 36 Gated DeltaNet+12 global，ZAC 1 codec，Apache 2.0，q8 ~73GiB/单 H100，ZTTS2 4.84%、Open ASR #1 开放）。社区：LoyalAI/Loyal-Puli-30B（27.85B 三元，6.9GB，131K，基于 Muse Glimmer 1.5 30B，首检查点仍训练，no-anthropic-license-v1.0）；HF 窗口 1,063 新仓库。独立评测（GLM-5.4 API 模型，非权重检查点）：AA 42（v5.0.2）、$5.08/任务（93% 输入）、LiveBench 68.2、Bug Hunt 28/105、KingBench 4 第 7/开放第 1 但 431min/1,128 步/~1.04M token、Arena WebDev 1692、Plotly 39/43 A− $6.40、The New Stack 两题墙钟慢 18.8×/21.6× 但管线优化 137 轮反超、KernelBench-Mega 14h 24.5×；权重首日无 MXFP8 第三方复测。非模型：Mistral Vibe Max $74.99/月（5× Pro，~$1,500 Vibe 用量+$75 API credits）；OpenRouter Verified ZDR（127 模型首日、独立审计+持续测试）；Anthropic 数据保留/JSON 反弹（HN 657/278、522/530、1515/657、531/157）；METR 对 Anthropic 内部 agent 管控的独立评估（RID 路径与监控盲点，非已发生破坏证明）；Google 后训练复盘；MiniMax M4 芯片设计（中文媒体转述）；DeepSeek 按量付费传闻。含 10 组交互动画（Loop 执行器、循环 KV 成本、许可门槛、全双工时间线、OmniLiveAct、LES 2.0、Dory2 循环预算、评测切换、渠道选择、部署估算）；公开仓库 176 个文本文件禁用词扫描 0 命中，无需清理旧文。</p>
+          <div class="tags"><span class="tag g">Z.ai GLM-5.4 权重</span><span class="tag o">MiniCPM-o 5.5 · API-first</span><span class="tag">Dory2.0-4B（边界）</span><span class="tag">ZONOS3-Small（边界）</span><span class="tag g">Loyal Puli 30B</span><span class="tag">AA 42 / Bug Hunt 28/105</span><span class="tag">Vibe Max / Verified ZDR / METR</span></div>
+        </div>
+        <span class="open-link">打开日报 →</span>
+      </a>
+      <a class="day" href="2026-12-22/">
         <div class="date"><b>2026-12-22</b>窗口 24h</div>
         <div>
           <h3>一天三场：Claude 5.6 登顶、GPT-6.2 Cyber 上锁、Kimi 首款 Flash</h3>
