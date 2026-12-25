@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM 雷达 · 每日模型追踪</title>
-<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-24 记忆表开源日——腾讯 Hy4.1 flash + INT4 开放权重（220.26B 总参 = 155.5B 主干 + 63.5B Engram + 0.43B ViT + 0.85B DFly2.1，12B 激活；42 层 12 IndexPool 稀疏 + 30 SWA；LatentMoE 512 选 16+1；1M ctx；BF16 440.55GB / INT4 215.39GB；Tencent Hy License 1.0；WorkBuddy 限免至 2027-01-31；OSWorld 2.1 74.9% 自报；Arena Agent 1,106 #39 总/#7 开放 $0.06/任务）；蚂蚁 Agent-Venus 125B-A6B / 35B-A3B（20 项均值 68.2/64.3；行为安全 85.6/81.6；35B Apache 2.0；256K）；社区 Loyal Puli 1.5 30B 三元 6.9GB；边界 SenseNova-Decision-4B GGUF 与 CMU FlashCUA；闭源前沿 0 新基座；非模型 OpenAI GPT-Ada 3D 动画预览、Sound/MIDI 争议、黄仁勋/Altman 表态、恶意 Qwen4 GGUF 与 CVE-2026-12499；含 12 组交互动画。">
+<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-25 圣诞双开源——蚂蚁 Ling-3.3-flash MIT 权重（564.47B / 25B 激活；72L = 63 KDA + 9 CSA；原生 1M；FP8 566.7GB；DSpark；AA 41 厂商自报）；日本 NII LLM-jp-4.2-8B-thinking（Apache 2.0；8.59B；64K；纯后训练 SFT/DPO/RL/TA/MOPD；均分 67.14 超 4.1-33B；独立 Qiita 50.33%）。闭源前沿 0 新基座：Grok 4.8 改用 1.8T looped（RL 中、节后 beta；3.6T 开训）；阿里云百炼上架 Macaron V1.1 Venti-Ultra/Max（$4/$20）；BAAI BrainToken 开源；DeepSeek 图像搜索；阿里 HappyShrimp 2.0；含 14 组交互动画。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -96,10 +96,10 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
     <h1>每天跟进模型，<br><span class="grad">但不止于模型发布</span></h1>
     <p class="lede">跟踪最新开源与闭源 LLM：需要什么环境、哪里能体验、全网评测怎么说、技术报告里的结构创新到底是什么。每份日报都是单文件 HTML，图表、SVG 动画和交互全部自包含。</p>
     <div class="hero-stats">
-      <span><b>21</b> 份日报</span>
+      <span><b>22</b> 份日报</span>
       <span><b>100+</b> 个模型</span>
       <span><b>100+</b> 个动画</span>
-      <span><b>24</b> 天发布审计</span>
+      <span><b>25</b> 天发布审计</span>
       <span><a href="timeline.html">维护中的时间线 →</a></span>
     </div>
   </section>
@@ -110,7 +110,16 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
       <div class="note">latest first · 点击卡片进入</div>
     </div>
     <div class="cards">
-      <a class="day latest" href="2026-12-24/">
+      <a class="day latest" href="2026-12-25/">
+        <div class="date"><b>2026-12-25</b>窗口 24h</div>
+        <div>
+          <h3>圣诞双开源：Ling-3.3-flash 564B（63 KDA + 9 CSA）与 LLM-jp-4.2-8B 纯后训练反超 33B</h3>
+          <p>严格 12-25 窗口内 2 个新开放权重 LLM 模型族 + 1 个开放研究编码器（BrainToken，非 LLM）+ 0 个新闭源前沿基座。蚂蚁 inclusionAI Ling-3.3-flash：HF 仓库 12-24 14:30 CST 预建、模型卡 12-25 18:20–20:16 CST；564,465,283,888 总参 / 约 25B 激活；72 层 = 63 KDA 线性注意力 + 9 CSA 压缩稀疏注意力（每 8 层 1 层；indexer 32 头、压缩比 4、top-512 块）；512 路由 + 1 共享 top-8；qwen3_moe_vit 27 层；原生 1,048,576 上下文（theta 20M，无 YaRN）；文本/图/视频→文本；FP8 E4M3 566.68GB / 53 shards；MIT；DSpark 3 层草稿 6.43B/0.58B（BF16 12.86GB，5 draft token，读 L56/L64/L72，4×GB300 TP4 实测 1.36× 几何平均）；SGLang day-0 镜像 + vLLM PR #77379 12-25 合并。模型卡自报 AA Index v5.1.1 41（3.2 重基线 30；AA 公开站 12-25 无页面；卡图由厂商汇编、SkillsBench 32/87 与 Toolathlon 28/108 题被修订）；FrontierCode-AA 2.0 23.9、SWE-Marathon 36.7；强项 AutomationBench 78.7、Draco 86.0、MedXpertQA-MM 80.3、幻觉率 20.8%。蚂蚁百灵定价页（页脚 12-26 更新）列 ¥2.20/¥8.80/¥0.22 与 OpenRouter/ZenMux $0.35/$1.40/$0.035，但更新日志/模型文档仍停在 3.2，API model ID 未确认，OpenRouter 快照无 3.3 条目，个人支付宝 only。日本 NII LLMC LLM-jp-4.2-8B-thinking（官方 2026-12-25；权重 commit 12-24 21:46 CST）：Apache 2.0、8,590,200,832 总参、32 层 dense、64K；与 4.1-8B 共用 11.7T 预训练；SFT 35B token（47,794 个验证过的终端/SWE 环境任务）+ DPO 525,761 对 + Math/Code/SWE 三专家 RL（SWE-bench Verified 17.2→27.0→34.4%，128×H200 AReaL）+ Task Arithmetic（SWE 36.35%）+ MOPD（AIME 76.46 / LCB 57.49 / SWE 36.60；Token-Share Balancing 三领域各 1/3）；官方 5 领域均分 67.14（4.1-8B 55.45、4.1-33B 65.16、Qwen3.5-9B 67.02），SWE-bench Verified 38.7、M-IFEval JA 85.4；独立 Qiita Q4_K_M JamC-QA subset300 strict 50.33%（+2.33pp，token 1.49×）；BF16 17.2GB / FP8 10.22GB / GGUF Q4_K_M 5.50GB / EAGLE-3 0.98GB。闭源前沿 0 新基座：Grok 4.8 在 12-25 06:08 CST 由马斯克宣布改用 1.8T looped（RL 中、节后至少 beta；3.6T looped 已开训约 20 天；当前 4.7 AA 34 / Coding Agent 42；无模型卡/价格）；阿里云百炼 12-25 上架 MindLab Macaron V1.1 Venti-Ultra/Max（$4/$20/$0.2，1M/128K，新加坡；既有 752B=744B GLM-5.3+4×2B LoRA 新档位，无公开基准）。边界：BAAI BrainToken 神经编码器（Apache 2.0；8 模态→8×4,096 码本；24L enc/dec；非 LLM）；DeepSeek Search API 图像搜索（同文本价）；阿里 HappyShrimp 2.0 音乐（10s–10min，3 参考音频）与 Kling v4.5/v4 Flash 上架千问平台；inclusionAI Uni-Merge 0.8B。非模型：Claude Code /batch 演示、Antigravity 额度重置、Science 医疗建议多轮研究、MultiVerse、Lean 4 线性注意力证明、吴永辉离职、荷兰 Meta 眼镜裁定（12-24）、纽约数据中心法（12-24）。HF 窗口快照 2,927 个新仓库（截至 12-25 22:01 CST）；公开仓库文本扫描 0 命中，无旧文需清理。含 14 组交互动画。</p>
+          <div class="tags"><span class="tag g">Ling-3.3-flash 564B · MIT</span><span class="tag g">LLM-jp-4.2-8B · Apache 2.0</span><span class="tag">63 KDA + 9 CSA · 原生 1M</span><span class="tag">FP8 566.7GB / DSpark</span><span class="tag o">Grok 4.8 1.8T looped（未发布）</span><span class="tag">Macaron Venti-Ultra/Max</span><span class="tag">BrainToken（非 LLM）</span><span class="tag">AA 41 厂商自报 / Qiita 50.33%</span><span class="tag">DeepSeek 图像搜索 / HappyShrimp 2.0</span></div>
+        </div>
+        <span class="open-link">打开日报 →</span>
+      </a>
+      <a class="day" href="2026-12-24/">
         <div class="date"><b>2026-12-24</b>窗口 24h</div>
         <div>
           <h3>记忆表开源日：Hy4.1 flash 220B（Engram 63.5B）、Agent-Venus 安全智能体</h3>
