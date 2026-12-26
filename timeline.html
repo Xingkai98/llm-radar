@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM 时间线 · 2026-12-01 → 2026-12-25</title>
-<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-25 的开源与闭源模型动态。">
+<title>LLM 时间线 · 2026-12-01 → 2026-12-26</title>
+<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-26 的开源与闭源模型动态。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -63,6 +63,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
     <div class="brand"><span class="mark"></span><span>LLM 雷达 · 时间线</span></div>
     <nav class="nav">
       <a href="./">日报索引</a>
+      <a href="2026-12-26/">12-26 日报</a>
       <a href="2026-12-25/">12-25 日报</a>
       <a href="2026-12-24/">12-24 日报</a>
       <a href="2026-12-23/">12-23 日报</a>
@@ -87,15 +88,15 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
   </header>
 
   <section class="hero">
-    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-25</div>
-    <h1>二十五天，<span class="grad">564B 混合线性稀疏与 8B 纯后训练同日开源</span></h1>
-    <p class="lede">12-25 圣诞节，美区静默，亚太开源侧给出两份路线完全不同的权重。<strong>蚂蚁 inclusionAI Ling-3.3-flash</strong>（模型卡 12-25 18:20–20:16 CST；EU TDS 投放日 2026-12-25；仓库 12-24 14:30 CST 预建）：564,465,283,888 总参 / 约 25B 激活，72 层 = <strong>63 层 KDA 线性注意力 + 9 层 CSA 压缩稀疏注意力</strong>（每 8 层 1 层），512 路由 + 1 共享 top-8，原生 <strong>1,048,576</strong> 上下文、文本/图像/视频输入；FP8 权重 <strong>566.7GB / 53 shards</strong>，MIT；DSpark 草稿 6.43B/0.58B；SGLang day-0、vLLM PR #77379 同日合并；模型卡自报 <strong>AA Index v5.1.1 = 41</strong>（AA 公开站无页面；对比图由厂商汇编；SkillsBench 32/87、Toolathlon 28/108 题被修订）。<strong>日本 NII LLMC LLM-jp-4.2-8B-thinking</strong>（官方 2026-12-25；权重 commit 12-24 21:46 CST）：Apache 2.0、8.59B、64K，与 4.1-8B 共用 11.7T 预训练；SFT 35B token + DPO 525,761 对 + 数学/竞赛编程/SWE 三专家 RL + Task Arithmetic + MOPD，官方 5 领域均分 <strong>67.14</strong>（4.1-8B 55.45，4.1-33B 65.16，Qwen3.5-9B 67.02）；独立 Qiita JamC-QA Q4_K_M strict <strong>50.33%</strong>（+2.33pp，1.49× token）。<strong>严格 12-25 无新闭源前沿基座</strong>：Grok 4.8 在 06:08 CST 由马斯克宣布改用 <strong>1.8T looped</strong>（RL 中、节后至少 beta；3.6T looped 已开训约 20 天），未发布；阿里云百炼/Qwen Cloud 12-25 上架 <strong>Macaron V1.1 Venti-Ultra/Max</strong>（$4/$20，1M/128K；既有 752B 模型新档位）。边界：BAAI 开源神经数据编码器 <strong>BrainToken</strong>（非 LLM）；DeepSeek Search API 图像搜索；阿里 <strong>HappyShrimp 2.0</strong> 音乐与 Kling v4.5/v4 Flash 上架千问平台。12-24 的 Hy4.1 flash、Agent-Venus 等详见 <a href="2026-12-24/">12-24 日报</a>。</p>
+    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-26</div>
+    <h1>二十六天，<span class="grad">通用 27B VLM 用纯仿真 RLVR 成为机器人 Agent</span></h1>
+    <p class="lede">12-26 是美区圣诞后的周六，闭源前沿静默，开放权重侧的核心是 <strong>OpenMOSS ETA-RL-27B</strong>（HF 2026-12-26 13:41 CST；Apache 2.0）：从 <strong>Qwen3.8-27B</strong> 出发，<strong>27,356,728,560</strong> BF16 参数 / 54.71GB / 8 shards，64 层 = <strong>48 层 GDN 线性注意力 + 16 层全注意力</strong>，262,144 上下文；零人类演示纯仿真 <strong>RLVR</strong>，436 步 / 约 510K 轨迹 / 186 任务 / 5 harness；Full-Bench 438t（2,190 episodes）<strong>79.27%</strong>（基座 11.2%），VLABench 零样本 <strong>76.00%</strong>（基座 23.89%），官方 README/项目页称 Franka FR3 真机零样本 <strong>86.7%</strong>（基座 13.3%）；配套 <strong>DSpine</strong> 草稿 2.03B / 4.05GB。同日还有 OPDLM-4B-Block16（MIT 块扩散）、Minico M1.1（350M）、JjamTong-10B-v1-1225（10.1B/4.4B 实验）、WhiteHorse-0.8B v2，以及边界 AIF Salvia/Moss 1.7B、Superintelligence-1 72.9M（HN 163）。补录 12-25：<strong>Phai-E1</strong> 4B 机器人规划器（HF 12-24 11:27 CST；LIBERO-Pro 0.53→0.75）。严格 12-26 新闭源前沿基座 <strong>0</strong>；12-25 晚补录 <strong>Kimi K3.2 Flash</strong>（12-22 发布，OpenRouter 12-25 21:57 CST；1M、$0.30/$1.20/$0.006；AA 43 / OpenRouter 44；约 277K token/任务；官方 API 平台暂不可用）。12-25 的 Ling-3.3-flash、LLM-jp-4.2-8B 等详见 <a href="2026-12-25/">12-25 日报</a>。</p>
     <div class="stats">
-      <span><b>25</b> 天</span>
+      <span><b>26</b> 天</span>
       <span><b>100+</b> 个模型/事件</span>
       <span><b>50+</b> 个开源/开放权重</span>
       <span><b>30+</b> 个闭源/API/产品</span>
-      <span><b>12-25：2 个新开放权重 LLM 模型族（Ling-3.3-flash、LLM-jp-4.2-8B）+ 1 个开放研究编码器（BrainToken，非 LLM）；闭源前沿 0 新基座，Grok 4.8 仅路线公告</b></span>
+      <span><b>12-26：1 个有分量的开放权重具身模型（ETA-RL-27B）+ 4 个小型/研究/社区开放权重 + 2 个边界 + Phai-E1 12-25 补录；闭源前沿 0 新基座；Kimi K3.2 Flash 12-25 晚 OpenRouter 补录</b></span>
     </div>
   </section>
 
@@ -510,7 +511,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
       </div>
     </section>
 
-    <section class="day today" data-day="12-25">
+    <section class="day" data-day="12-25">
       <div class="date"><b>12-25</b>周五</div>
       <div>
         <div class="col-head">发布 / 可用 · 开放权重 &amp; 研究模型</div>
@@ -530,6 +531,25 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
       </div>
     </section>
 
+    <section class="day today" data-day="12-26">
+      <div class="date"><b>12-26</b>周六</div>
+      <div>
+        <div class="col-head">发布 / 可用 · 开放权重 &amp; 研究模型</div>
+        <article class="ev open"><div class="tags"><span class="tag g">开放权重</span><span class="tag g">Apache 2.0</span><span class="tag">27.36B BF16 / 54.71GB</span><span class="tag g">48 GDN + 16 full</span><span class="tag">262K ctx</span><span class="tag g">RLVR 零演示</span></div><h3>OpenMOSS ETA-RL-27B（HF 12-26 13:41 CST）</h3><p>HF createdAt 2026-12-26T05:41:41Z = 13:41 CST；27,356,728,560 BF16 参数 / 54,713,717,832 B（54.71GB / 50.96GiB）/ 8 shards；Apache 2.0；Qwen3.8-27B 后训练（<code>Qwen3_5ForConditionalGeneration</code>：64 层 = 48 GDN 线性注意力 + 16 全注意力，hidden 5120、24Q/4KV、head_dim 256、M-RoPE、词表 248,320、262,144 ctx；视觉塔 27 层）。输入多视角 RGB/RGB-D + 本体状态，经 Clean MCP 四工具（observe / set_controller / execute / submit）与 5 个 coding harness（pi/codex/kimi_code/opencode/deepseek_harness）闭环；纯仿真 RLVR 零人类演示：436 步 / ~510K 有效轨迹 / 186 任务 / 5 类训练环境；模型卡 Full-Bench 438t（2,190 episodes）79.27%（1,736/2,190；基座 11.2%；LIBERO-Std 86.92%、LIBERO-Pro 81.25%、LIBERO-Pro2 86.00%、RoboSuite 74.55%、RoboTwin 66.00%、RoboCasa 60.85%；raw prompt 68.24%、no_criteria 79.73%）；VLABench 零样本 190/250=76.00% vs 基座 59/247=23.89%；README/项目页称 FR3 真机零样本 86.7%（基座 13.3%）、PiPER 70/20/20、通用 7 基准 17,046 样本 +1.26pp。无官方 FP8/NVFP4/GGUF、无独立复现；真机不在模型卡。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">开放权重</span><span class="tag g">Apache 2.0</span><span class="tag">2.03B / 4.05GB</span><span class="tag">block 16</span><span class="tag">DSpine</span></div><h3>ETA-RL-27B-DSpine 草稿（HF 12-26 13:18 CST）</h3><p>HF createdAt 05:18:44Z = 13:18 CST；2,025,912,064 BF16 参数 / 4,051,831,920 B；DSpineDraftModel：block_size 16，5 层 sliding-window attention（window 8192、32Q/8KV、head_dim 128、hidden 5120），从目标 64 层抽取 [1,16,31,46,61] 特征；与 Step 436 检查点对齐；相邻因果注入（前位特征门控写入后继，位置并行、深度串行）；验证无损；需支持 DSpine 的运行时（SGLang；vLLM Speculators 提供格式/训练支持但服务端需实现）。论文 arXiv:2609.36173 在 Qwen3-8B 上接受长度 3.77→4.82（+27.8%）；ETA-RL 实测未公布。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">开放研究/社区</span><span class="tag">OPDLM-4B · MIT</span><span class="tag">Minico 350M</span><span class="tag">JjamTong 10.1B/4.4B</span><span class="tag">WhiteHorse 0.8B</span></div><h3>同日小型/研究/社区开放权重（12-26）：OPDLM-4B、Minico M1.1、JjamTong-10B、WhiteHorse-0.8B v2</h3><p>OPDLM-4B-Block16（HF 13:45 CST；MIT；4,022,468,096 BF16 / 8.05GB；Qwen3-4B 经 on-policy 蒸馏转 block-16 扩散 LM；36 层、40,960 max position、词表 151,936；自定义 modeling；arXiv:2606.06712）；Minico M1.1（05:40 CST；354,483,968 BF16 / 0.71GB；LFM2.5-350M 微调；LFM Open License v1.0；on/off thinking；GGUF/MLX/ONNX/WebGPU；作者自曝测试集重叠与思考不收敛）；JjamTong-10B-v1-1225（14:59 CST；10.1B 总 / 4.4B 激活；Gemma 4 42L 宿主 + Qwen4 672 专家 + Inkling-2 336 专家；MXINT4；8GB RX 7600 峰值 5.07GB；作者标注实验发布、未恢复完整保真；Gemma terms）；WhiteHorse-0.8B v2（14:34 CST；873,438,784 参数 / 1.75GB；Qwen3.5-0.8B SFT；Apache 2.0；中文意图/抽取/工具调用；262K；自有 1,600 例测试；研究预览）。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">12-25 补录</span><span class="tag g">Apache 2.0 元数据</span><span class="tag">4.54B / 9.08GB</span><span class="tag">机器人规划器</span></div><h3>PhaiModelLab/Phai-E1（HF 12-24 11:27 CST；官方稿 12-25）</h3><p>HF createdAt 2026-12-24T03:27:16Z = 12-24 11:27 CST；4,539,265,536 BF16 / 9.08GB；Qwen3.5-4B-Instruct 后训练（32 层 = 24 GDN + 8 full；hidden 2560；262K；vision 24L）；100,000+ 机器人真机/仿真轨迹；输出 tool call 给执行器（运动规划/技能库/VLA），接入 PhanthyMotus；LIBERO-Pro 组合 Pi0.5 平均 0.53→0.75；HF metadata Apache 2.0，README 要求遵守 Qwen3.5 基座许可；12-25 日报未及收录，按补录；无独立复现。</p></article>
+      </div>
+      <div>
+        <div class="col-head">闭源 / API / 评测 / 注意力</div>
+        <article class="ev closed"><div class="tags"><span class="tag o">闭源 API · 12-25 晚补录</span><span class="tag">1M ctx</span><span class="tag">文本/图/视频</span><span class="tag">$0.30/$1.20/$0.006</span><span class="tag">AA 43 / OR 44</span></div><h3>Kimi K3.2 Flash 首次上 OpenRouter（12-25 21:57 CST；12-22 发布）</h3><p>Moonshot 首款 Flash：12-22 官方博客发布并上线 Kimi.com/App/Work/Code；OpenRouter createdAt 1798207066 = 2026-12-25T13:57:46Z = 21:57 CST，单一 Moonshot AI provider；1,048,576 ctx / 943,718 max output；thinking 常开、reasoning_effort low/medium/high/xhigh/max 默认 max；temperature 固定 1.0 / top_p 0.95；$0.30/$1.20/$0.006（缓存读 98% off）；AA 文章 43（42.86，平 K3.1 Pro）vs OpenRouter 元数据 44；官方表 GPQA 93.2、MMMU-Pro 83.9、Terminal-Bench 4.1 60.6（AA 57.1）；AA 记录约 277K 输出 token/任务（3.4× K3.1 Pro）、$1.54–1.64/任务；官方 Kimi API 平台 12-26 文档仍写暂不可用、需联系销售；开放权重 coming weeks；已适配昇腾 950DT / 平头哥真武 M890（无第三方吞吐数据）。</p></article>
+        <article class="ev closed"><div class="tags"><span class="tag o">闭源前沿 0 新基座</span><span class="tag">AA · Opus 5.6 登顶</span><span class="tag">评测更新</span></div><h3>12-26 闭源前沿静默；AA 发文 Claude Opus 5.6 登顶 Intelligence Index（HN 91）</h3><p>严格 12-26 窗口内 OpenAI/Anthropic/Google/Meta/Mistral/xAI 无新通用基座；OpenRouter 493 条快照最新 created 仍为 12-25 21:57 CST 的 Kimi K3.2 Flash，12-26 无新建模型。AA 12-26 01:55Z（09:55 CST）发文称 Claude Opus 5.6 登顶 Intelligence Index（Opus 5.6 12-21 已发布；属评测/榜单更新，不是新模型）；HN 91 分。Anthropic Saved Logins beta（12-22 起）、OpenAI ChatGPT Search 个性化解释（12-25）、Google MultiVerse（12-25/26）为产品/机制/基准，不是新模型。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">评测口径</span><span class="tag">raw prompt 68.24%</span><span class="tag">官方 vs AA</span><span class="tag y">无独立复现</span></div><h3>评测证据：ETA-RL 只有官方自报；Kimi 有 AA 但官方 60.6 vs AA 57.1</h3><p>ETA-RL-27B：Full-Bench 79.27%、no_criteria 79.73%、raw prompt 68.24%（−11pp）；VLABench 76.00% vs 23.89%；FR3 86.7% 仅在 README/项目页（模型卡只列仿真）；无第三方复跑、HN 无讨论、Reddit 未检出、HF 5 likes / 7 downloads、OpenETA-RL GitHub 3 stars；dev.to 批评“仅仿真/无复现/提示敏感”，SUPERCRZY 等误称“无真机”。Kimi：AA 逐项与官方表有差（TB 4.1 57.1 vs 60.6；MMMU-Pro 83.0 vs 83.9）；AA 约 277K token/任务、$1.54–1.64/任务；OpenRouter 约 2.2s / 111–114 tok/s / 100% uptime（单一 provider）。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">社区/媒体</span><span class="tag">HN Superintelligence 163</span><span class="tag">Hy4.1 186</span><span class="tag">EIM-1 纠偏 220</span><span class="tag">Ling 回声</span></div><h3>注意力：Superintelligence-1 HN 163、Hy4.1 延迟 186、EIM-1 纠偏 220；Ling-3.3 12-26 中文发稿为回声</h3><p>HN：Superintelligence-1（72.9M F32 291.6MB、2K ctx，自报 GSM8K 23.58% @8-try）12-26 23:29 CST 163 分；Hy4.1 Flash（12-24 模型）12-26 03:50 CST 186 分；Futurism 质疑 EIM-1“造女儿”叙事 12-26 23:20 CST 220 分；AA Opus 5.6 91 分。Ling-3.3-flash 12-26 中文快讯（金十等）称“正式发布并开源”属 12-25 已覆盖回声；GLM-5.4、Grok 4.8、Claude 5.6 等亦为旧闻。Epoch AI“笔记本级开放模型滞后约 11 个月”HN 367 分落在 12-27 00:19 CST（窗口外）。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">待验证</span><span class="tag">ETA 量化/复现</span><span class="tag">DSpine 27B 实测</span><span class="tag">Kimi API/权重</span><span class="tag">Phai 许可</span></div><h3>未兑现 / 待确认：ETA-RL 独立复现与量化、DSpine 27B 数字、Kimi 官方 API/权重、Phai/E1 许可</h3><p>ETA-RL-27B：无官方 FP8/NVFP4/GGUF；无独立复现；DSpine 在 27B 的接受长度/吞吐未公布；模型卡 vs README/project page 的 438 任务拆分口径不同；真机与通用能力仅在 README/项目页；OpenETA-RL 是否有独立 arXiv 技术报告待观察。Kimi K3.2 Flash：官方 API 平台何时开放、开放权重“coming weeks”是否兑现、AA 43 与 OpenRouter 44 更新时序、缓存写 TTL 价格、EU in-region 与多 provider。Phai-E1：metadata Apache 2.0 vs README 要求遵守 Qwen3.5 基座许可；OPDLM 无基准；JjamTong 完整保真；Minico 测试集重叠/英文测试；WhiteHorse 仅自测/视觉未评估；Superintelligence-1 自报；AIF MITNC 非 OSI。</p></article>
+      </div>
+    </section>
+
   </main>
 
   <div class="note">
@@ -544,7 +564,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
 
   <footer class="footer">
     <div>LLM 雷达 · 公开信息整理，不构成采购/投资建议。</div>
-    <div class="mono">last updated 2026-12-26 04:10 UTC+8 · single-file HTML</div>
+    <div class="mono">last updated 2026-12-27 03:55 UTC+8 · single-file HTML</div>
   </footer>
 </div>
 <script>
