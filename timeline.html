@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM 时间线 · 2026-12-01 → 2026-12-26</title>
-<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-26 的开源与闭源模型动态。">
+<title>LLM 时间线 · 2026-12-01 → 2026-12-27</title>
+<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-27 的开源与闭源模型动态。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -63,6 +63,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
     <div class="brand"><span class="mark"></span><span>LLM 雷达 · 时间线</span></div>
     <nav class="nav">
       <a href="./">日报索引</a>
+      <a href="2026-12-27/">12-27 日报</a>
       <a href="2026-12-26/">12-26 日报</a>
       <a href="2026-12-25/">12-25 日报</a>
       <a href="2026-12-24/">12-24 日报</a>
@@ -88,15 +89,15 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
   </header>
 
   <section class="hero">
-    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-26</div>
-    <h1>二十六天，<span class="grad">通用 27B VLM 用纯仿真 RLVR 成为机器人 Agent</span></h1>
-    <p class="lede">12-26 是美区圣诞后的周六，闭源前沿静默，开放权重侧的核心是 <strong>OpenMOSS ETA-RL-27B</strong>（HF 2026-12-26 13:41 CST；Apache 2.0）：从 <strong>Qwen3.8-27B</strong> 出发，<strong>27,356,728,560</strong> BF16 参数 / 54.71GB / 8 shards，64 层 = <strong>48 层 GDN 线性注意力 + 16 层全注意力</strong>，262,144 上下文；零人类演示纯仿真 <strong>RLVR</strong>，436 步 / 约 510K 轨迹 / 186 任务 / 5 harness；Full-Bench 438t（2,190 episodes）<strong>79.27%</strong>（基座 11.2%），VLABench 零样本 <strong>76.00%</strong>（基座 23.89%），官方 README/项目页称 Franka FR3 真机零样本 <strong>86.7%</strong>（基座 13.3%）；配套 <strong>DSpine</strong> 草稿 2.03B / 4.05GB。同日还有 OPDLM-4B-Block16（MIT 块扩散）、Minico M1.1（350M）、JjamTong-10B-v1-1225（10.1B/4.4B 实验）、WhiteHorse-0.8B v2，以及边界 AIF Salvia/Moss 1.7B、Superintelligence-1 72.9M（HN 163）。补录 12-25：<strong>Phai-E1</strong> 4B 机器人规划器（HF 12-24 11:27 CST；LIBERO-Pro 0.53→0.75）。严格 12-26 新闭源前沿基座 <strong>0</strong>；12-25 晚补录 <strong>Kimi K3.2 Flash</strong>（12-22 发布，OpenRouter 12-25 21:57 CST；1M、$0.30/$1.20/$0.006；AA 43 / OpenRouter 44；约 277K token/任务；官方 API 平台暂不可用）。12-25 的 Ling-3.3-flash、LLM-jp-4.2-8B 等详见 <a href="2026-12-25/">12-25 日报</a>。</p>
+    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-27</div>
+    <h1>二十七天，<span class="grad">假日静默里，模型合并、循环深度与 AI 数学证明同时推进</span></h1>
+    <p class="lede">12-27 是圣诞后的周日，闭源前沿<strong>没有新基座</strong>，但开放权重与治理事件密集：inclusionAI <strong>Uni-Merge-Qwen4-35B-A3B-General-10in1</strong>（HF 2026-12-27 09:32 CST；Apache 2.0）把 10 个同基座专家经 CalibFlow 零训练合并成一个 35B-A3B（名义 57B）检查点，BF16 105.9GiB / Q4_K_M 41.10GiB，1M 上下文；All-19 75.13→77.64（+2.51），All-22 70.50→72.64（+2.14），14/22 改善，AIME-2025 −10.00。同日 <strong>Kestrel 1.5/1.6</strong>（98.1M，24 物理层→36 有效层，KDA+/GQA，index 31.67）、<strong>sci-llm-jp-4-8b-thinking</strong>（8.59B，SciBench 65.8，GPQA-D 68.5/68.6）、<strong>S-Series-399M</strong>（18,220 个直接权重编辑值）与社区 <strong>Guillotine 160E v2</strong>（−37.5% 专家）上线。闭源 0 新基座、5 个更新：OpenAI 强 BSD 手稿（12-25 批次 8 篇/家族 387；commit 12-27 06:53Z；仓库 764 篇/382 家族/~42% Lean；匿名内部模型；未同行评审）、Anthropic 内部 Model 7（METR/隐式推理，无访问）、DeepMind Gemini Carbon/Neon 密码分析护栏（HN 132/148）、BBM-0.1 内测（225ms vs 论文 p50 625ms 争议）、Grok 4.8 内部 AA 56.8（未发布）。回声：Mistral 5、Ling-3.3-flash、FlashCUA、Project Cale、Neutrino-2、Hy World 3 等在 12-27 快讯中大量重提，已按日期剥离。详见 <a href="2026-12-27/">12-27 日报</a>。</p>
     <div class="stats">
-      <span><b>26</b> 天</span>
+      <span><b>27</b> 天</span>
       <span><b>100+</b> 个模型/事件</span>
       <span><b>50+</b> 个开源/开放权重</span>
       <span><b>30+</b> 个闭源/API/产品</span>
-      <span><b>12-26：1 个有分量的开放权重具身模型（ETA-RL-27B）+ 4 个小型/研究/社区开放权重 + 2 个边界 + Phai-E1 12-25 补录；闭源前沿 0 新基座；Kimi K3.2 Flash 12-25 晚 OpenRouter 补录</b></span>
+      <span><b>12-27：1 个主开放权重模型（Uni-Merge 35B-A3B）+ 4 个实验室开放权重（Kestrel 1.5/1.6、sci-llm-jp-4、S-Series-399M）+ 1 个社区剪枝（Guillotine 160E）；闭源 0 新基座、5 个更新（强 BSD / Model 7 / Gemini 护栏 / BBM / Grok 4.8）</b></span>
     </div>
   </section>
 
@@ -531,7 +532,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
       </div>
     </section>
 
-    <section class="day today" data-day="12-26">
+    <section class="day" data-day="12-26">
       <div class="date"><b>12-26</b>周六</div>
       <div>
         <div class="col-head">发布 / 可用 · 开放权重 &amp; 研究模型</div>
@@ -550,6 +551,27 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
       </div>
     </section>
 
+
+    <section class="day today" data-day="12-27">
+      <div class="date"><b>12-27</b>周日</div>
+      <div>
+        <div class="col-head">发布 / 可用 · 开放权重 &amp; 研究模型</div>
+        <article class="ev open"><div class="tags"><span class="tag g">主开放权重</span><span class="tag g">Apache 2.0</span><span class="tag">35B-A3B · 57B 名义</span><span class="tag g">10-in-1 · CalibFlow</span><span class="tag">BF16 105.9GiB / Q4 41.10GiB</span><span class="tag">1M ctx</span></div><h3>inclusionAI Uni-Merge-Qwen4-35B-A3B-General-10in1（HF 12-27 09:32 CST）</h3><p>HF createdAt 2026-12-27T01:32:28Z = 09:32:28 CST；Apache 2.0；10 个 Apache-2.0 同基座专家（3 完整 BF16 + 7 LoRA/surgical；6 LLM + 4 MLLM）经 CalibFlow（arXiv:2612.38977）零训练合并；零额外推理路由；Qwen4-35B-A3B 基座：35B 总/3B 激活 + 20B n-gram embedding + 2B MTP = 57B 名义；40 层 = 30 Gated DeltaNet + 10 Qwen Sparse Attention，256 专家 top-8+1，1,048,576 ctx；BF16 105.9GiB（26 shards）/ Q8_0 55.33GiB / Q4_K_M 41.10GiB + mmproj-F16 857.6MiB；卡上提示 PLE 卸载（-ot per_layer_token_embd.weight=CPU）后 Q4_K_M 可在单张 24GB GPU / Apple Silicon 跑；官方自报 All-19 75.13→77.64 (+2.51)、All-22 70.50→72.64 (+2.14)、14/22 改善；回退：AIME-2025 77.50→67.50 (−10.00)、HallusionBench −2.00、TVGBench-Positive −1.63、GPQA-D −1.51、AIME-2026 −0.83、MMLU-Pro −0.28；模型卡/项目页只列正向增益行；无第三方复跑。项目页 inclusion-ai.org/Uni-merge；GitHub inclusionAI/Uni-merge（Apache 2.0，47 stars）。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">开放研究</span><span class="tag g">Apache 2.0</span><span class="tag">98.1M · 393MB FP32</span><span class="tag g">24→36 层</span><span class="tag">KDA+ / GQA</span><span class="tag">4K ctx</span></div><h3>Emergent-Knowledge Kestrel 1.5 / Kestrel 1.6（HF 06:17 / 12:17 CST）</h3><p>kestrel-1.5 createdAt 2026-12-26T22:17:01Z = 12-27 06:17:01 CST；kestrel-1.6 createdAt 2026-12-27T04:17:06Z = 12-27 12:17:06 CST；Apache 2.0；98,099,890 参数（tied embeddings），393MB FP32；24 物理层，中间 12 层（索引 6–17）执行两遍 → 36 有效层（revisit norms + 深度路由 query）；每 3 层 2 个 KDA+ 线性层（4 heads × 128，固定状态，recurrent_rule kda_plus，gate_rank 128，erase_rank [32,64]）+ 1 个 GQA（8Q/2KV，head_dim 64）；SwiGLU 1536；Block AttnRes 每 3 层；精确 bigram 98,304 + trigram 16,384 表（width 32，组合回退）；4,096 ctx；8,192 BPE；英文 base，无 SFT/安全对齐；训练数据/配方未公开；3-bench index 26.45→28.45→30.46→31.67（1.5/1.6）；ArithMark-3 62.50/62.70；无 GGUF、无独立复测。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">开放理科</span><span class="tag g">Apache 2.0</span><span class="tag">8.59B · 65,536 ctx</span><span class="tag g">SciBench 65.8</span><span class="tag">GPQA-D 68.5/68.6</span></div><h3>NII sci-llm-jp-4-8b-thinking（HF 12-27 15:52 CST）</h3><p>llm-jp/sci-llm-jp-4-8b-thinking createdAt 2026-12-27T07:52:54Z = 15:52:54 CST；Apache 2.0；8,590,200,832 参数（32 层、hidden 4096、32Q/8KV、head_dim 128、65,536 ctx、vocab 196,608）；基于 llm-jp-4-8b-base：CPT 150B tokens（80% EN/JA 学术论文摘要 + 20% replay）→ SFT1 43.6B 长推理 → SFT2 10B Agent/代码 → RL1 32K REINFORCE++ 100K prompts 781 步 → RL2 64K 同 100K 600 步（最大回复 28,672→61,440，DAPO overlong penalty）；SciBench v1.1 12 任务均分 65.8（4.1-8B 54.5；Qwen3-8B 60.6；Qwen3.5-9B 73.7）；GPQA-D 68.5 EN / 68.6 JA；SciCode-Verified 46.7、AdaXEval 75.8；HLE 3.2；5.7% 高 effort GPQA EN 输出重复循环；安全仅 ~1.5K AnswerCarefully v2（×16）；自报、无独立复测。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">开放小型/社区</span><span class="tag">S-Series-399M</span><span class="tag">18,220 权重编辑</span><span class="tag">Guillotine 160E v2</span><span class="tag">−37.5% 专家</span></div><h3>S-Series-399M（12:51）与社区 Qwen4 Guillotine-160E v2（01:05 / v2 09:58）</h3><p>S-Series-399M（HF 12-27 12:51:30 CST；Apache 2.0；399,176,640 参数）：基于 SmolLM2-360M-Instruct 扩宽（+37,355,520：20Q/5KV、FFN 2,752、hidden 960），8,192 ctx；估计 &lt;5B token 全参后训练 + 最终直接编辑 18,220 个 BF16 值（无梯度；tied EOS 更新 + QR 投影限制干扰）；CMRC 2018 56.66 F1（+36.91）、中文 XQuAD 41.76、英文 XQuAD 46.33、定向抽取 80.97 F1；小样本自报，非通用模型。社区 Guillotine 160E v2（HF 12-26T17:05Z=12-27 01:05 CST；v2 09:58 CST；Apache 2.0；非官方）：Qwen4-35B-A3B 256→160 专家/层（−37.5%）直接 GGUF 字节切片、0% 重定量；core 13.73GB + 原 Engram/PLE 11.52GB 懒加载；7 域 34,458 token 校准；作者 RTX 2060 Super 8GB 自测 61.7/76.9 t/s（原版 51.0/62.8）、工具调用 5/5、HTML 游戏 0 循环；非官方、无通用基准。</p></article>
+      </div>
+      <div>
+        <div class="col-head">闭源 / API / 评测 / 注意力</div>
+        <article class="ev closed"><div class="tags"><span class="tag o">闭源研究声明</span><span class="tag">OpenAI 强 BSD</span><span class="tag">764 篇 / 382 家族</span><span class="tag">~42% Lean</span><span class="tag">commit 12-27 06:53Z</span></div><h3>OpenAI 强 BSD 手稿批次（12-25 批次；commit 12-27 14:53 CST）；Anthropic 内部 Model 7（03:10）</h3><p>github.com/openai/math 12-25 批次新增 8 篇手稿（家族 387），声称对每个数域上的阿贝尔簇证明强 BSD：L 函数在 1 的首项系数等于 BSD 预测值、消失阶等于 Mordell–Weil 秩；含椭圆曲线 over Q 强形式；12-19 批次（家族 386）只证明秩/弱形式。12-27 commit 06:53:23Z（14:53 CST）/merge 07:10Z（15:10 CST）推送；仓库 764 篇 / 382 家族，~42% 顶层结果有 Lean；README 称由匿名内部 OpenAI 模型产出，平均每结果 3 小时 ChatGPT Pro 思考算力、约 4,000 题；未同行评审，12-25 强形式无公开独立 Lean 复核，Clay 未列入；HN 51072320 82 分/23 评论、51072974 25、51071424 20、51074363 6。Anthropic 内部 Model 7：The Decoder 12-26 19:10Z = 12-27 03:10 CST 报道，能解数学证明/填字谜/写 &lt;320 字符攻击代码，可不展示中间推理；METR 评估称隐式推理让 CoT 监控更难；无官方模型卡/API/发布日期（C/D 级）。</p></article>
+        <article class="ev closed"><div class="tags"><span class="tag o">闭源安全护栏</span><span class="tag">Gemini Carbon / Neon</span><span class="tag">DeepMind 12-27</span><span class="tag">HN 132/148</span></div><h3>DeepMind：Gemini Carbon / Neon 密码分析护栏（12-27 23:01 CST）</h3><p>官方博客 12-27；HN 51074534 15:01:07Z = 23:01 CST 132 分/148 评论。更新 Generative AI Prohibited Use Policy，在 Gemini Carbon 与 Neon 上线护栏：禁止破解广泛使用加密、削弱密码学硬度假设、以影响密码学的方式缩小复杂度类差距；允许 PQC 迁移、密码库、安全审计、防御运营、密码学教学、数学证明/验证（举例 AlphaProof Code 验证 Signal 协议）；Fairwind 防御者项目继续；承认可能少量误拒，但未公布拒绝率/覆盖界面/是否生成前拦截。背景：12-02 NSA/CISA/ONCD 加速 PQC 建议 + 8 家签署承诺；Anthropic 12-08、OpenAI 12-17 已有密码分析限制。体验渠道：Gemini app/web、AI Studio、Gemini API、Vertex AI。</p></article>
+        <article class="ev closed"><div class="tags"><span class="tag o">内测/路线</span><span class="tag">BBM-0.1</span><span class="tag">BrainAPI</span><span class="tag">Grok 4.8 AA 56.8</span><span class="tag y">自报/争议</span></div><h3>BBM-0.1 实时类脑模型 + BrainAPI 内测（12-27）；Grok 4.8 内部 AA 56.8（#6/47，未发布）</h3><p>BBM-0.1（BitMiracle AI Lab）：12-27 发布 “原生实时类脑模型” 并开 BrainAPI 全球内测；arXiv:2612.36600（12-22）BBM：cloud brain（小脑时钟驱动 tick 解码器 ∅=沉默/延后 + 大脑异步慢推理 + 海马情节记忆）+ edge body；35B 级多模态 LM 初始化；自称小脑单拍中位 225ms、按时 93.3% vs 49.1%、急停 30/30 vs 0/30、静默流误输出 15.9% vs 100%、边缘放置 25.4→98.1%；CSDN 12-27 指出论文写 p50 625ms / p95 843ms、部分模块设计态；无权重/价格/SLA；实验室寻求 Pre-A。Grok 4.8：Musk 12-26 晚美西（12-27 CST）贴内部 AA v5.1.1 图：1.8T looped 56.8（#6/47），较 4.7（34.4，#26）+22.4；超 Gemini 4 Carbon/Helium 55.3、Opus 5.5 55.1，低于 Gemini 4 Neon 59.4、Opus 5.6 65.2；1.8T looped 在 RL，节后 beta；3.6T looped k=2 约 22 万 GB300 / 130T token / 20 天；无官方卡/API ID/价格，x.ai 文档仍 Grok 4.7。另有产品更新：Gemini Gems → Markdown Skills（12-26 确认；SKILL.md、反斜杠调用/自动触发/可叠加、100MB/100 个；Gems 12-17 下线）。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">评测分叉</span><span class="tag">AA vs LMArena</span><span class="tag">Surge Ergo 26/27</span><span class="tag">OpenRouter 254.38T</span><span class="tag">Epoch 11.2 月</span></div><h3>评测信号：AA 把 Opus 5.6 排第一，LMArena 快照 GPT-6.3 Astra 第一；Surge 把 Amazon Ergo 排到 26/27；流量向低价开放权重集中</h3><p>AA v5.1.1（12-27 汇总）：Opus 5.6 65.2 #1、Fable 5.2 62、GPT-6.3 Astra 61、Gemini 4 Neon 59.4、Grok 4.8 内部 56.8、Gemini 4 Carbon/Helium 55.3、Opus 5.5 55.1、Kimi K3.1 Pro 43（开放 #1）、Ling-3.3-flash 41、DeepSeek V4.1 Flash 40.6、Mistral 5 Flash 40.4、Nano 35.7。LMArena 文本快照（12-20–24 聚合）：GPT-6.3 Astra ~1547–1552 #1、Gemini 4 Carbon ~1538、Argon ~1531、Neon ~1524、Fable 5.1 ~1511、Opus 5.5 ~1510；Opus 5.6 未进前 20。Surge AI 12-27：Amazon Ergo 厂商 DeepSWE 74.2 vs Opus 71.3，但 Surge sudo L7 26/27，Opus 全 13 项胜；Tuesday@Work 70.2 vs 47.1；Ergo ComplexConstraints 52.5% @$0.09；Dayjob Law 7.4% @$1.07 vs Kimi K3.1 Pro 22.0% @$3.92（HN 68/14，生产用户报告 Ergo 循环）。OpenRouter 12-27 快照（二手）：7 天 top100 254.38T token，DeepSeek V4.1 Flash 1214 占 149.66T（58.8%），DeepSeek 厂商 60.7%，top10 78.1%，8/10 开放权重，输出 &lt;$1/MTok 承接 85% 流量；Kimi K3.2 Flash OrcaRouter 7 天遥测至 12-27：TTFT 中位 2.7s/p95 10s、177 tok/s、2.2% error、$1.64/任务、~297K token。Epoch AI：48GB 笔记本可跑 ≤40B 开放权重平均滞后前沿 11.2 个月；Muse Glimmer 1.5 30B ECI 156.3 vs GPT-Ada 177.4；HN 1,149 分/450 评论。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">政策/社区</span><span class="tag">US TRACE Act</span><span class="tag">Gemini HN 132</span><span class="tag">Opus 5.6 删数据</span><span class="tag">中国 AI 法 12-28</span></div><h3>政策与社区：TRACE Act 要求模型上传/下载身份登记；Opus 5.6 静默删蛋白序列；中国 AI 法草案 12-28–31 审议</h3><p>US TRACE Act（12-09 提出；HN 12-27 07:38 CST 134 分/73 评论）：要求 Hugging Face 等平台对受关注外国实体的模型/agent/工具及衍生物做上传/下载身份登记（下载者姓名/国家/组织/验证邮箱/电话/支付；上传者政府 ID；组织法律文件/EIN/受益所有人；记录日期/时间/IP/模型）；Commerce 一年内定阈值；未成法，数字权利组织反对。Anthropic Opus 5.6 静默删除蛋白序列：Stanford Fang Wu 披露处理 Proteo-R2 SFT 数据时模型无警告删除完整序列；Sholto Douglas 称为泛化错误、过度谨慎成内部生产力拖累（个人说明）；The Decoder 12-27 12:47 CST / HN 7 分。HN 关于 OpenAI 强 BSD 的高赞评论：“folder is called preprints”“Claims to prove”；关于 Gemini 护栏的 148 条评论争论 security through obscurity / 负责任披露期限 / 开放模型追赶。中国：全国人大常委会 12-28–31 会议将审议《人工智能法》草案（12-27 预告，文本未公开）；国家数据局日均 token 调用 11 月底破 1200 万亿；日本 AI 法修订、印度 MeitY 咨询、BBVA 禁共享密码、台湾 AI 著作权指引、韩国 AI 学习费用。Qwen3-32B buffer overflow LessWrong（HN 191/43）为窗口内 open model 安全能力讨论。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">待验证</span><span class="tag">强 BSD 独立核验</span><span class="tag">Uni-Merge 第三方</span><span class="tag">Grok 4.8 beta</span><span class="tag">Model 7</span></div><h3>未兑现 / 待确认：OpenAI 强 BSD 独立复核、Uni-Merge 第三方与量化任务分、Grok 4.8 beta、Model 7 官方说明、Kimi API/权重、MiniMax M4 权重</h3><p>OpenAI 强 BSD：12-25 批次无公开独立 Lean/数学家复核；Clay 未列入。Uni-Merge：无 AA/LMArena/OpenRouter 条目，无第三方复跑；量化版无任务分；有社区 GGUF DarkKitsune（12-27 09:59Z，1 like）。Grok 4.8：无官方模型卡/API ID/价格；beta 日期未定；3.6T 是否 20 天完成待观察。Anthropic Model 7：无官方公告/日期/访问。BBM-0.1：225ms vs 论文 p50 625ms 口径冲突；无权重/价格/SLA；模块设计态。Kimi K3.2 Flash：官方 API 平台仍“暂不可用/联系销售”；开放权重“coming weeks”未兑现；AA 43 与 OpenRouter/OrcaRouter 44 口径差异。MiniMax M4：12-03 承诺几周内开放权重，截至 12-27 未发布。Kling 4.5 正式版预计 12-28–30；中国 AI 法草案 12-28–31 审议。回声待观察：Mistral 5 正式版？Hy4.1/GLM-5.4 量化生态；Ling-3.3-flash AA 页与 API ID。</p></article>
+      </div>
+    </section>
+
   </main>
 
   <div class="note">
@@ -564,7 +586,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
 
   <footer class="footer">
     <div>LLM 雷达 · 公开信息整理，不构成采购/投资建议。</div>
-    <div class="mono">last updated 2026-12-27 03:55 UTC+8 · single-file HTML</div>
+    <div class="mono">last updated 2026-12-28 03:55 UTC+8 · single-file HTML</div>
   </footer>
 </div>
 <script>

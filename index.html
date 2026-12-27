@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM 雷达 · 每日模型追踪</title>
-<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-26 具身 RLVR 开源日——OpenMOSS ETA-RL-27B（Apache 2.0；27.36B BF16 / 54.71GB；Qwen3.8-27B 后训练；48 GDN + 16 full；262K；纯仿真 RLVR 零演示 436 步 / ~510K 轨迹 / 186 任务；Full-Bench 79.27%；VLABench 76.00%；FR3 零样本 86.7%；DSpine 2.03B 草稿）。同日 OPDLM-4B-Block16、Minico M1.1、JjamTong-10B、WhiteHorse-0.8B；12-25 补录 Phai-E1 4B；12-26 严格窗内 0 新闭源前沿基座；12-25 晚补录 Kimi K3.2 Flash 上 OpenRouter（1M；$0.30/$1.20/$0.006；AA 43/OR 44；约 277K token/任务）；含 15 组交互动画。">
+<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-27 假日静默日——inclusionAI Uni-Merge-Qwen4-35B-A3B-General-10in1（Apache 2.0；10 个同基座专家经 CalibFlow 零训练合并；35B 总/3B 激活 + 20B n-gram + 2B MTP = 57B；BF16 105.9GiB / Q4_K_M 41.10GiB；1M ctx；All-19 75.13→77.64；All-22 70.50→72.64，14/22 改善，AIME-2025 −10.00）；同日 Kestrel 1.5/1.6（98.1M；24 物理层→36 有效层；index 31.67）、sci-llm-jp-4-8b-thinking（8.59B；SciBench 65.8；GPQA 68.5/68.6）、S-Series-399M（18,220 权重编辑值）、社区 Guillotine 160E；闭源 0 新基座、5 个更新：OpenAI 强 BSD 手稿（764 篇/382 家族/~42% Lean）、Anthropic Model 7、Gemini Carbon/Neon 密码分析护栏、BBM-0.1、Grok 4.8 内部 AA 56.8；含 16 组实验室 + 模型地图。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -96,10 +96,10 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
     <h1>每天跟进模型，<br><span class="grad">但不止于模型发布</span></h1>
     <p class="lede">跟踪最新开源与闭源 LLM：需要什么环境、哪里能体验、全网评测怎么说、技术报告里的结构创新到底是什么。每份日报都是单文件 HTML，图表、SVG 动画和交互全部自包含。</p>
     <div class="hero-stats">
-      <span><b>23</b> 份日报</span>
+      <span><b>24</b> 份日报</span>
       <span><b>100+</b> 个模型</span>
       <span><b>100+</b> 个动画</span>
-      <span><b>26</b> 天发布审计</span>
+      <span><b>27</b> 天发布审计</span>
       <span><a href="timeline.html">维护中的时间线 →</a></span>
     </div>
   </section>
@@ -110,7 +110,16 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
       <div class="note">latest first · 点击卡片进入</div>
     </div>
     <div class="cards">
-      <a class="day latest" href="2026-12-26/">
+      <a class="day latest" href="2026-12-27/">
+        <div class="date"><b>2026-12-27</b>窗口 24h</div>
+        <div>
+          <h3>假日静默：Uni-Merge 十合一 Qwen4-35B，Kestrel 1.6 循环 98M，OpenAI 强 BSD 待核</h3>
+          <p>严格 12-27 窗口（12-26 16:00Z–12-27 16:00Z）：假日静默日，0 个新闭源前沿基座。主开放权重 inclusionAI Uni-Merge-Qwen4-35B-A3B-General-10in1（HF 12-27 09:32 CST；Apache 2.0；10 个同基座专家经 CalibFlow 零训练合并；3 完整 BF16 + 7 LoRA/surgical；6 LLM + 4 MLLM；35B 总/3B 激活 + 20B n-gram + 2B MTP = 57B 名义；BF16 105.9GiB / Q8_0 55.33GiB / Q4_K_M 41.10GiB；1M ctx；All-19 75.13→77.64 (+2.51)；All-22 70.50→72.64 (+2.14)；14/22 改善；AIME-2025 77.50→67.50 (−10.00)；无第三方复跑；模型卡只列正向行）+ Kestrel 1.5/1.6（98,099,890 参数；24 物理层→36 有效层；KDA+/GQA；Block AttnRes；index 30.46/31.67；393MB FP32；Apache 2.0）+ sci-llm-jp-4-8b-thinking（8,590,200,832；CPT 150B + SFT 43.6B + 10B + RL 781/600 步；SciBench 65.8；GPQA-D 68.5/68.6；HLE 3.2；Apache 2.0）+ S-Series-399M（399,176,640；直接编辑 18,220 个 BF16 值；CMRC 2018 56.66 F1）+ 社区 Guillotine 160E v2（256→160 专家 −37.5%；13.73GB 核心）。闭源 0 新基座、5 个更新：OpenAI 强 BSD 手稿（12-25 批次 8 篇/家族 387；commit 12-27 06:53Z；仓库 764 篇/382 家族/~42% Lean；匿名内部模型；未同行评审）、Anthropic 内部 Model 7（METR/隐式推理，无访问）、Gemini Carbon/Neon 密码分析护栏（HN 132/148）、BBM-0.1 内测（225ms vs 论文 p50 625ms 争议）、Grok 4.8 内部 AA 56.8（未发布）；另有 Gemini Gems→Skills 产品更新。回声剥离：Mistral 5（12-16/17）、Ling-3.3-flash（12-25/26）、FlashCUA（12-24）、Project Cale（12-26）、Neutrino-2（12-23/24）、Hy World 3（12-22）等。含 16 组实验室 + 模型地图、9 个 SVG 与部署估算。</p>
+          <div class="tags"><span class="tag g">Uni-Merge 35B-A3B · Apache 2.0</span><span class="tag g">Kestrel 1.6 · 98M</span><span class="tag g">sci-llm-jp-4 · 8B</span><span class="tag g">S-Series-399M</span><span class="tag">Guillotine 160E</span><span class="tag o">OpenAI 强 BSD · 待核验</span><span class="tag o">Anthropic Model 7</span><span class="tag o">Gemini 密码分析护栏</span><span class="tag">BBM-0.1 / Grok 4.8</span></div>
+        </div>
+        <span class="open-link">打开日报 →</span>
+      </a>
+      <a class="day" href="2026-12-26/">
         <div class="date"><b>2026-12-26</b>窗口 24h</div>
         <div>
           <h3>具身 RLVR 开源日：ETA-RL-27B 零演示 79.27%，Kimi K3.2 Flash 1M 与冗长陷阱</h3>
