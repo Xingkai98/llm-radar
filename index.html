@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM 雷达 · 每日模型追踪</title>
-<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-27 假日静默日——inclusionAI Uni-Merge-Qwen4-35B-A3B-General-10in1（Apache 2.0；10 个同基座专家经 CalibFlow 零训练合并；35B 总/3B 激活 + 20B n-gram + 2B MTP = 57B；BF16 105.9GiB / Q4_K_M 41.10GiB；1M ctx；All-19 75.13→77.64；All-22 70.50→72.64，14/22 改善，AIME-2025 −10.00）；同日 Kestrel 1.5/1.6（98.1M；24 物理层→36 有效层；index 31.67）、sci-llm-jp-4-8b-thinking（8.59B；SciBench 65.8；GPQA 68.5/68.6）、S-Series-399M（18,220 权重编辑值）、社区 Guillotine 160E；闭源 0 新基座、5 个更新：OpenAI 强 BSD 手稿（764 篇/382 家族/~42% Lean）、Anthropic Model 7、Gemini Carbon/Neon 密码分析护栏、BBM-0.1、Grok 4.8 内部 AA 56.8；含 16 组实验室 + 模型地图。">
+<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-28 循环决策——vllm-sr/mobius-1-flash（Apache 2.0；9B 级循环决策模型；32 物理层→44 有效层；Decision Bench 93.1%；Jev Index 71.5；BF16 15.7GiB / FP8 9.2GiB / INT4 6.4GiB；6 个冻结核心扩展）；同日 inclusionAI DT-OCR-1.0（0.85B；OmniDocBench 97.83；4.09 页/秒）、basically-ai Pebble-1.5（97.5M；GRU+GQA 3:1；TST 六 token 叠加）、Lythri-Wink-2B-Thinking（2.52B/1.48B；Gemma4）、lablup MIR-11B-preview（11.86B 块扩散预览）与 Dexmal DM1-Flash（5B VLA，12-28 公告）；闭源 0 新基座、4 个平台/安全更新：Claude Desktop Umber Finch（153 查询/136 字段；20.3155.2 移除；HN 2,392）、Claude Conjectures/Steinegger 争议、Mistral Vibe 沙箱入侵、Grok 4.8 未发布；中国 AI 法草案 12-28 初审（6 章 81 条）；技术解读含 MOBIUS 循环、DT-OCR 流水线与 Riemann-8K；含 18 组交互实验室 + 模型地图。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -96,10 +96,10 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
     <h1>每天跟进模型，<br><span class="grad">但不止于模型发布</span></h1>
     <p class="lede">跟踪最新开源与闭源 LLM：需要什么环境、哪里能体验、全网评测怎么说、技术报告里的结构创新到底是什么。每份日报都是单文件 HTML，图表、SVG 动画和交互全部自包含。</p>
     <div class="hero-stats">
-      <span><b>24</b> 份日报</span>
+      <span><b>25</b> 份日报</span>
       <span><b>100+</b> 个模型</span>
       <span><b>100+</b> 个动画</span>
-      <span><b>27</b> 天发布审计</span>
+      <span><b>28</b> 天发布审计</span>
       <span><a href="timeline.html">维护中的时间线 →</a></span>
     </div>
   </section>
@@ -110,7 +110,16 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
       <div class="note">latest first · 点击卡片进入</div>
     </div>
     <div class="cards">
-      <a class="day latest" href="2026-12-27/">
+      <a class="day latest" href="2026-12-28/">
+        <div class="date"><b>2026-12-28</b>窗口 24h</div>
+        <div>
+          <h3>循环决策：MOBIUS-1 Flash 32→44 层，DT-OCR 97.83，Claude Desktop「Umber Finch」风波</h3>
+          <p>严格 12-28 窗口（12-27 16:00Z–12-28 16:00Z）：0 个新闭源前沿基座。主开放权重 vllm-sr/mobius-1-flash（HF 12-28 09:36 CST；Apache 2.0；9B 级循环决策模型；32 物理层、中段 12 层分 3 组各跑两遍 @0.5 → 44 有效层；24 gated-delta + 8 全注意力；256K ctx；核心 Choice/Yes-No/Score + 6 冻结核心扩展；Decision Bench 93.1%（997/1,071，BF16）；Jev Decision Index 71.5；ECE 0.02；BF16 15.7GiB / FP8 9.2GiB / INT4 6.4GiB；FP8 单题 70ms、64 题 222ms、4,096 题 8.3s）+ inclusionAI DT-OCR-1.0（14:04；0.85B；Qwen3.5 微调；OmniDocBench v1.6 97.83；Real5 94.07；A800 4.09 页/秒；Apache 2.0）+ basically-ai Pebble-1.5（08:48；97.5M；18 GRU + 6 GQA；EN/DE/ZH+图像；TST 前 20% 每位 6 token；198MB；Apache 2.0）+ Lythri-Wink-2B-Thinking（14:20；2.52B total/1.48B active；Gemma4 31 层；Apache 2.0）+ lablup MIR-11B-preview（20:30；11.86B；韩英块扩散 LM；gated）+ 12-28 公告 Dexmal DM1-Flash（5B VLA；权重 12-25 已建；178 真机任务 62.92%；RTX 4090 可跑）。闭源/平台 0 新基座、4 个更新：Claude Desktop「Umber Finch」隐藏加密设备检查（255,597B / 4 AES-256-GCM 槽 / 登录后 30s 取密钥 / 61,712B WASM / 离线 153 查询→136 字段 8,291B；实际请求 26 项；Addy Osmani 确认反账号农场测试并关闭；20.3155.2 移除；HN 2,392/670）+ Claude Conjectures/Steinegger 争议（单方怀疑、无法证明因果、无封号证据）+ Mistral Vibe 沙箱入侵（11-03/04；12-24 通知；迟报 ~50 天）+ Grok 4.8 仍未发布。政策：中国《人工智能法（草案）》12-28 初审（6 章 81 条）；美国芯片法案拒签但自动成法；纽约数据中心法。技术解读：MOBIUS 循环/Fugue Attention/冻结扩展、DT-OCR 流水线、Pebble TST、Riemann-8K（arXiv:2612.32252；8,058 示范；Qwen3.8-27B miniF2F pass@4 39.34→70.49）。HF 窗口 4,092 新仓库（likes≥5 仅 9）；OpenRouter 491 条无新建；回声剥离 Nemotron 3.5 Super VL（10-15）、Ling-3.3-flash（12-25/26）、Flow Agent（12-15）等。含 18 组交互动画、7 个 SVG 与部署估算。</p>
+          <div class="tags"><span class="tag g">MOBIUS-1 Flash · 32→44 层</span><span class="tag g">DT-OCR 97.83</span><span class="tag g">Pebble 97.5M</span><span class="tag g">Lythri 2.52B</span><span class="tag g">MIR-11B-preview</span><span class="tag g">DM1-Flash 5B</span><span class="tag o">Umber Finch · 平台信任</span><span class="tag o">Mistral Vibe 入侵</span><span class="tag">中国 AI 法 6 章 81 条</span><span class="tag">Riemann-8K · 8,058</span></div>
+        </div>
+        <span class="open-link">打开日报 →</span>
+      </a>
+      <a class="day" href="2026-12-27/">
         <div class="date"><b>2026-12-27</b>窗口 24h</div>
         <div>
           <h3>假日静默：Uni-Merge 十合一 Qwen4-35B，Kestrel 1.6 循环 98M，OpenAI 强 BSD 待核</h3>
