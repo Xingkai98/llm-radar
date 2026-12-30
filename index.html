@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM 雷达 · 每日模型追踪</title>
-<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-29 全双工开源日——MiniCPM-o 5.5 权重落地（Apache 2.0；35B-A3B；71.9GB BF16；FDB v1.5 86.4；LES 2.0 7.58GiB）、LLaDA3.0-Live（7.9B MoE/1.3B active；22.1GB；AA 对话动态 94.3；2.63 token/forward）、MAGI-2（482B/~27B active 音视频 DiT；965GB BF16；非商用；8×240GB）、AlphaBrain 2.0（4.8B VLA；SynapMem 记忆；Apache 2.0 preview）与 Duo 1.2 边界；闭源/平台：Kimi K3.2 Flash API 上线（AA 44；$1.64/任务；297k 输出 token）、ByteDance SeedWorld 1.0 Preview 邀测、Higgsfield MAGI-2.5/Pro、MOSS-TTS 2.0 AA 语音榜、Hypa、NVIDIA 2T Nemotron 路线图；含 11 组交互实验室、全双工/MAGI 音频保护/SynapMem 动画与部署估算。">
+<meta name="description" content="LLM 雷达：追踪最新开源与闭源大模型，包含环境要求、体验渠道、全网评测与 HTML 技术动画解读。最新：2026-12-30 静默上传日——Xing4.1-Flash（285B/17B active；Apache 2.0；572.3GB；12 full + 33 shared indexer 层；无模型卡/benchmark；8×80GB 起步）、LLaDA3.0-Air-Preview（125B VLM；MIT；约 233GB；块扩散+AR 自投机 2.38–3.78× 自身 AR；19 项厂商基准）、Lablup Mir 11.9B（Apache 2.0；代码补全 3.4×）、Xiaomi-Robotics-2（具身 VLA；RoboCasa365 69.2% Non-agentic #1；拟开源+API）、Qwen-Audio-4 与 Qwen-Image-3.5（闭源 API；TTS AA 受控语音 1274 #1；Arena Image Edit 1481 #2）；含 11 组交互实验室、共享索引器/扩散自投机/具身闭环动画与部署估算。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -96,10 +96,10 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
     <h1>每天跟进模型，<br><span class="grad">但不止于模型发布</span></h1>
     <p class="lede">跟踪最新开源与闭源 LLM：需要什么环境、哪里能体验、全网评测怎么说、技术报告里的结构创新到底是什么。每份日报都是单文件 HTML，图表、SVG 动画和交互全部自包含。</p>
     <div class="hero-stats">
-      <span><b>26</b> 份日报</span>
+      <span><b>27</b> 份日报</span>
       <span><b>100+</b> 个模型</span>
       <span><b>100+</b> 个动画</span>
-      <span><b>29</b> 天发布审计</span>
+      <span><b>30</b> 天发布审计</span>
       <span><a href="timeline.html">维护中的时间线 →</a></span>
     </div>
   </section>
@@ -110,7 +110,16 @@ h1{margin:20px 0 14px;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter
       <div class="note">latest first · 点击卡片进入</div>
     </div>
     <div class="cards">
-      <a class="day latest" href="2026-12-29/">
+      <a class="day latest" href="2026-12-30/">
+        <div class="date"><b>2026-12-30</b>窗口 24h</div>
+        <div>
+          <h3>岁末静默上传日：Xing4.1-Flash 共享索引器，LLaDA3.0-Air 扩散自投机，小米具身“开箱即用”</h3>
+          <p>严格 12-30 窗口（12-29 16:00Z–12-30 16:00Z）：0 个新闭源前沿基座。开放权重：中国电信 Xing4.1-Flash（HF 15:27 静默建仓，19:26 传完 46 shards / 572.3GB BF16；Apache 2.0；285B/17B active；45 层 + 1 MTP、256 专家 top-8 + 1 shared、MLA + DSA、1M ctx；12 full + 33 shared indexer 层，少 441M 参数/0.88GB；无模型卡/benchmark/官宣；SGLang PR #63234 / vLLM 插件分支未合并；8×80GB 起步，1M KV ~50.6GiB）+ 蚂蚁 LLaDA3.0-Air-Preview（HF 16:16；MIT；124.87B BF16 + 14.6M F32 ≈233GB；基于 Ling-3.2-Air 124B-A5.5B；NTP + masked block reconstruction 双目标；块扩散起草 + AR 验证自投机 2.38–3.78× 自身 AR，AIME 239.4→905.7 tok/s；BiKDA/SOLDIFF/TVCE/Block Routing/UpLoop/Dynamic Draft；AIME 93.33、GPQA 86.11、Terminal-Bench 2.1 73.03、SWE-Pro 51.98；无 API/AA）+ Lablup Mir 11.9B 官宣（权重 12-28；Apache 2.0；从零训练 64×B200/2880 亿 token；DeepSeek-V4 架构；ar/diffusion/linear_speculative；半张 B200 代码补全 3.4×/对话 1.8×）+ Xiaomi-Robotics-2 发布（VLM + DiT flow matching；双层动作建模/多帧上下文/密集监督/异步预填充；&gt;10B；200+ 开放任务零样本；48 任务 78.1%/54.2%；RoboCasa365 69.2% Non-agentic #1、HumanoidDojo 30.8% #1、Loco-Mani 47.9% #1；工厂 20h 3294 料箱；计划近期开源+API，尚无权重）+ MiniCPM-o 5.5 正式开源公告（权重 12-29）。闭源/平台 0 新基座、5 个更新：阿里 Qwen-Audio-4 语音三件套（Live 全双工 ¥0.18/min；TTS AA Provider 1370 并列 1–2 / Controlled 1274 #1，普通话第 3；$20/M chars；ASR 153 语种；真武 810 后训练）+ Qwen-Image-3.5（Arena Image Edit 1481 #2 国产第一；百轮编辑/10 参考图/RGBA；1K 0.08 元/张）+ Gemini Helium 全渠道（输出 token -40%、编码成本 -20~30%、2×，厂商）+ Google 披露 Gemini 4 Hydrogen/Carbon 测试环境代码被复制 + Kimi 生命科学套件 + SeedWorld/MAGI-2.5 京东云。边界/谣言：DreamLite2 空 HF 仓库（CC BY-NC 4.0，无权重）；DeepSeek V4.1 Pro-1230 不存在（愿望清单）；NVIDIA Nemotron 4 “全胜”无分数；CyberWarBench DeepSeek V4.1 Flash 1214 33.43 第一（旧检查点）。技术解读：共享 DSA indexer、LLaDA 扩散自投机、Xiaomi 具身闭环与异步预填充、Qwen 语音/图像评测口径；含 11 组交互实验室与部署估算。</p>
+          <div class="tags"><span class="tag g">Xing4.1-Flash · 285B</span><span class="tag g">LLaDA3.0-Air · 125B</span><span class="tag g">Mir · 11.9B</span><span class="tag o">Xiaomi-Robotics-2</span><span class="tag g">MiniCPM-o 5.5</span><span class="tag o">Qwen-Audio-4</span><span class="tag o">Qwen-Image-3.5 · 1481</span><span class="tag">Gemini Helium</span><span class="tag">Kimi 生命科学</span><span class="tag">DeepSeek 1230 谣言</span></div>
+        </div>
+        <span class="open-link">打开日报 →</span>
+      </a>
+      <a class="day" href="2026-12-29/">
         <div class="date"><b>2026-12-29</b>窗口 24h</div>
         <div>
           <h3>全双工开源日：MiniCPM-o 5.5 权重落地，MAGI-2 482B 音视频开源，SeedWorld 可编程世界</h3>
