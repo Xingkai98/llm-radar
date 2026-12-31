@@ -5802,7 +5802,8 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
         stack.innerHTML = s;
       }
       $('#loopNote').innerHTML = '<strong>当前 ' + (pro ? 'Pro（56 层示意）' : 'Flash（48 层）') + '：</strong>阻尼 λ=' + lam.toFixed(2) + '、k=' + k + ' 时，相对更新量 = 1 − (1−λ)^k = <strong>' + (upd * 100).toFixed(1) + '%</strong>。' +
-        '实际 Flash 为 λ=1/3、k=3（70.4%），在 48 个层槽位里 4 层块跑 3 遍；但副本已物化进 checkpoint，所以“唯一 LM 参数”约 ' + (lmParams * uniqueLayers / total).toFixed(1) + 'B 而“序列化 LM 参数”仍是 ' + lmParams + 'B。' +
+        (pro ? 'Pro 的公开卡只说明 56 层 looped-depth、循环折进 checkpoint；第三方取证称其由 48 层扩到 56 层（8 个重复层为示意假设），唯一层数按 48 计。' : '实际 Flash 为 λ=1/3、k=3（70.4%），在 48 个层槽位里 4 层块跑 3 遍；唯一层数按 40 计。') +
+        '副本已物化进 checkpoint，所以“唯一 LM 参数”约 ' + (lmParams * uniqueLayers / total).toFixed(1) + 'B 而“序列化 LM 参数”仍是 ' + lmParams + 'B。' +
         (k === 4 ? ' k=4 时边际收益只剩 ' + ((upd - (1 - Math.pow(1 - lam, 3))) * 100).toFixed(1) + 'pp（相对 k=3），却多一份状态与计算。' : '') +
         ' 每遍保留独立 KV/循环状态，k 越大稀疏层缓存线性增加；循环深度省不了显存。';
     }
