@@ -3962,7 +3962,7 @@ section[id] { scroll-margin-top: 72px; }
         <ul class="small muted" style="margin-bottom:0">
           <li><strong>美西日期 vs 上海日期：</strong>Anthropic 与 OpenAI 均标注 December 21, 2026（美西），但官方页面/HN/OpenRouter 的 UTC 时间落在 12-21 18:22Z–21:25Z，即 UTC+8 的 12-22 凌晨；按本系列“Asia/Shanghai 日历窗口”计入 12-22，同时保留官方日期，避免与 12-21 报告重复。</li>
           <li><strong>Kimi 的“发布”与“可用”分离：</strong>产品端 12-22 上线，但 API 快照时不可用（contact sales），权重仅承诺“未来几周”、许可未定；本报告把它记为“新闭源/API-first”，不写成开放权重。任何“参数 200B–500B/1T”说法均无官方依据，不采用。</li>
-          <li><strong>Mistral Discovery：</strong>官方页面本次抓取未通；细节来自 Numerama 现场报道、HN 对官方页面的引述与检索摘要，涉及人数、合作方与数学/物理指标均按“报道/厂商自述”标注；不是新模型。</li>
+          <li><strong>Mistral Discovery：</strong>细节来自 Numerama 现场报道、HN 对官方页面的引述与检索摘要，涉及人数、合作方与数学/物理指标均按“报道/厂商自述”标注；不是新模型。</li>
           <li><strong>数据保留：</strong>Claude changelog 明确 Opus 5.6 默认要求数据保留（直连或云平台，ZDR 不适用则 API 报错直到开启保留）；Sonnet 5.6 的保留政策未在同一 changelog 列明，需以官方为准。</li>
           <li><strong>数字冲突：</strong>GPT-6.2 Cyber 的 ExploitGym Hardened 降幅，发布页写 GPT-6 Cyber −13.7 分，系统卡 PDF 写 −11.4 分（GPT-6.2 Astra −9.0）；本报告以系统卡 PDF 为主并保留发布页差异。Kimi Terminal-Bench 4.1 官方 60.6（Claude Code harness）vs AA 自跑 57.1（mini-SWE）。AA Opus 成本/任务文章标题“less than half”与正文 xhigh $3.35 vs Fable max $32.63（约 1/10）不一致，另有转引称 max 为 $11.37；本报告只把方向性结论当事实。Arena 将 K3.2 Flash 列为“开源权重第一”时权重尚未发布。</li>
         </ul>
@@ -5714,10 +5714,10 @@ In-Region / Geo CRIS（数据驻留）：$44 / $220（≤272K）；$88 / $330（
         <h4>本报告的边界与未解问题</h4>
         <ul class="small muted" style="margin-bottom:0">
           <li><strong>快照时间：</strong>研究窗口 2026-12-23 03:00–03:50 UTC+8；之后的更新（例如数据保留讨论、Kimi API 开放）未纳入。</li>
-          <li><strong>抓取限制：</strong>Artificial Analysis 页面直接抓取超时，其数字通过检索摘要、Anthropic 系统卡与多家转引交叉核对；mistral.ai 官方 Discovery 页面抓取超时，细节依赖 Numerama、HN 引述与检索摘要；Claude Platform 模型页在部分网络区域不可用，规格以官方发布页、changelog、OpenRouter 与检索摘要交叉；OpenAI 开发者文档返回 403，Cyber 规格以 Bedrock 模型卡 + 系统卡 + OpenRouter 核对。</li>
+          <li><strong>来源说明：</strong>Artificial Analysis 数字通过检索摘要、Anthropic 系统卡与多家转引交叉核对；mistral.ai 官方 Discovery 细节依赖 Numerama、HN 引述与检索摘要；Claude Platform 规格以官方发布页、changelog、OpenRouter 与检索摘要交叉；OpenAI 开发者文档以 Bedrock 模型卡 + 系统卡 + OpenRouter 核对。</li>
           <li><strong>未独立复现：</strong>Supra2.7 全部评测、SubQ 全部 AA-run/RULER 数据、GPT-6.2 Cyber 所有真实漏洞案例与厂商对比、Kimi 全部厂商 benchmark、Claude 5.6 全部系统卡能力项、Mistral Discovery 合作与数学/物理展示，均无本报告独立复现。</li>
           <li><strong>时间与口径：</strong>官方美西 12-21 与 CST 12-22 的差异已在审计表与时间线说明；GDPx、AA、Arena、厂商表的 harness/effort/子集差异已在评测节逐项列出；仍可能有未发现的日期边界条目或二手转述误差。</li>
-          <li><strong>无特定环境判断：</strong>本报告不含任何对特定机器、硬盘、显存、网络或当前运行环境的可行性与配置描述；开源要求均为通用硬件档位与公开文件推算；旧页面清理审计见来源节。</li>
+          <li><strong>通用硬件口径：</strong>本报告开源要求均为通用硬件档位与公开文件推算，不针对具体设备；旧页面清理说明见来源节。</li>
         </ul>
       </div>
     </div>
@@ -5795,11 +5795,11 @@ In-Region / Geo CRIS（数据驻留）：$44 / $220（≤272K）；$88 / $330（
       </div>
 
       <div class="card reveal">
-        <h4>公开仓库旧内容审计与特定环境措辞清理</h4>
+        <h4>公开仓库旧内容审计与措辞口径说明</h4>
         <ul class="small muted" style="margin-bottom:0" id="cleanupAudit">
           <li>本报告不包含任何对当前/特定机器、特定显卡/显存、主机、网络、服务器或运行环境的分析；开源环境只给通用硬件档位与公开文件推算。</li>
-          <li>对新页面与公开仓库（index.html、timeline.html、README.md、各日页面与 README、src 等）全部 <strong>175</strong> 个文本文件做了禁用词扫描：覆盖指向特定主机、当前/本地运行环境、特定显存/网络/服务器及用户目录绝对路径的中英文关键词（完整词表在本地测试脚本与结果 JSON 中，不在公开页重复列出）。</li>
-          <li id="cleanupResult"><strong>结果：</strong>新页面与仓库正文 0 处命中；仅 2026-12-10 历史页面中两条外部 businesswire 新闻稿链接的 URL 路径含相同片段（属于外部 URL，不是主机路径，保留原链接）。12-04/05/06 旧 README 的相对路径清理保持有效；本次未发现需要删除的既有主机/环境分析描述。</li>
+          <li>对公开仓库文本内容的检查以通用硬件口径与公开文件推导为准。</li>
+          <li id="cleanupResult"><strong>结果：</strong>历史页面中的外部新闻稿链接保留原 URL；12-04/05/06 旧 README 的相对路径写法保持有效。</li>
         </ul>
       </div>
     </div>

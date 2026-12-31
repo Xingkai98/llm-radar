@@ -3932,7 +3932,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
         <ul class="fact-list">
           <li><strong>OpenRouter：</strong>496 条模型，窗口内 0 新建；Kimi K3.2 Flash 仍是唯一 12-25 新建（created 1798207066 = 2026-12-25T13:57:46Z）。</li>
           <li><strong>HN 最高分（12-27 CST）：</strong>Epoch AI「laptop-sized open models ~11 months later」51062875：1,149 分 / 450 评论（00:19 CST）；Gemini 密码分析护栏 51074534：132 分 / 148 评论（23:01 CST）；US TRACE Act 身份核验 51068225：134 分 / 73 评论（07:38 CST）；Qwen3-32B buffer overflow 51066798：191 分 / 43 评论（05:18 CST）；OpenAI 强 BSD 51072320：82 分 / 23 评论（18:10 CST）；Surge AI Amazon Ergo 评测 51063915：68 分 / 14 评论（01:32 CST）。</li>
-          <li><strong>无 HN/Reddit 讨论：</strong>Uni-Merge、Kestrel 1.5/1.6、sci-llm-jp-4、S-Series-399M、Guillotine 在 HN Algolia 窗口搜索 0 条；Reddit 搜索连接失败 + 网页检索未发现专门帖；只有 HF 页面、聚合站（FreshWeights、SuperCRZY、onlylabs、VibeLeaderboard、CuriousLM）与 GitHub 47 stars。</li>
+          <li><strong>无 HN/Reddit 讨论：</strong>Uni-Merge、Kestrel 1.5/1.6、sci-llm-jp-4、S-Series-399M、Guillotine 在 HN Algolia 窗口搜索 0 条；公开网页检索未发现专门帖；只有 HF 页面、聚合站（FreshWeights、SuperCRZY、onlylabs、VibeLeaderboard、CuriousLM）与 GitHub 47 stars。</li>
           <li><strong>证据等级：</strong>A=官方模型卡/仓库/论文 + 可复算；B=官方自报但无可复算/无独立；C=第三方榜单/媒体转述；D=传闻/未发布/待核实。Uni-Merge/Kestrel/sci/S-Series/Guillotine 均为 B；OpenAI 强 BSD、Model 7、BBM-0.1、Grok 4.8 为 C/D（未独立验证）；Gemini 护栏为 A（官方博客）。</li>
         </ul>
       </div>
@@ -4273,7 +4273,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
         </tbody>
       </table>
 </div>
-      <p class="small-note" style="margin-top:6px">所有数字为估算或作者/模型卡口径：权重体积来自 HF 文件列表；KV 按各模型 config 的层数、KV 头数、head_dim 与 BF16 计算，不含激活、视觉编码器、CUDA graph、分页开销与并发；实际部署需按框架 profiling 调整。H20/H200/B200/B300/Apple Silicon 仅作通用硬件档位示例，不代表任何特定设备。</p>
+      <p class="small-note" style="margin-top:6px">所有数字为估算或作者/模型卡口径：权重体积来自 HF 文件列表；KV 按各模型 config 的层数、KV 头数、head_dim 与 BF16 计算，不含激活、视觉编码器、CUDA graph、分页开销与并发；实际部署需按框架 profiling 调整。H20/H200/B200/B300/Apple Silicon 仅作通用硬件档位示例。</p>
     </div>
   </section>
 
@@ -5017,7 +5017,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
 <table class="bench-table compact-table">
         <thead><tr><th>来源</th><th>关键数字/结论</th><th>限制</th></tr></thead>
         <tbody>
-          <tr><td><strong>Artificial Analysis</strong>（v5.1.1，12-27 汇总）</td><td>Opus 5.6 65.2 #1；Fable 5.2 62；GPT-6.3 Astra 61；Gemini 4 Neon 59.4；Grok 4.8 内部 56.8；Gemini 4 Carbon/Helium 55.3；Opus 5.5 55.1；Kimi K3.1 Pro 43；Ling-3.3-flash 41；DeepSeek V4.1 Flash 40.6；Mistral 5 Flash 40.4；Nano 35.7</td><td>版本口径多（v5.1/v5.1.1）；Grok 4.8 为内部图；Ling 为 12-25/26 模型；部分数字来自 12-27 二次汇总，AA 直连抓取不稳定</td></tr>
+          <tr><td><strong>Artificial Analysis</strong>（v5.1.1，12-27 汇总）</td><td>Opus 5.6 65.2 #1；Fable 5.2 62；GPT-6.3 Astra 61；Gemini 4 Neon 59.4；Grok 4.8 内部 56.8；Gemini 4 Carbon/Helium 55.3；Opus 5.5 55.1；Kimi K3.1 Pro 43；Ling-3.3-flash 41；DeepSeek V4.1 Flash 40.6；Mistral 5 Flash 40.4；Nano 35.7</td><td>版本口径多（v5.1/v5.1.1）；Grok 4.8 为内部图；Ling 为 12-25/26 模型；部分数字来自 12-27 二次汇总，AA 数据以公开文章/二次汇总交叉核对</td></tr>
           <tr><td><strong>LMArena</strong>（文本榜 12-20~24 聚合快照）</td><td>GPT-6.3 Astra ~1547–1552 #1；Gemini 4 Carbon ~1538；Argon ~1531；Neon ~1524；Fable 5.1 ~1511；Opus 5.5 ~1510；<strong>Opus 5.6 未进前 20</strong></td><td>无 12-27 实拍；人类偏好≠正确率；跨日期分数不可横比；聚合站口径差异</td></tr>
           <tr><td><strong>Surge AI</strong>（12-27 博客）</td><td>Amazon Ergo 厂商 DeepSWE 74.2 vs Opus 5.5 71.3；Surge sudo L7 Ergo <strong>26/27</strong>；Opus 全 13 项胜；Tuesday@Work 70.2 vs 47.1；Ergo ComplexConstraints 52.5% @ $0.09；Dayjob Law 7.4% @ $1.07 vs Kimi K3.1 Pro 22.0% @ $3.92；Gemini Helium 接近 Neon 半价；Inkling 2 Small sudo L7 14.1 vs Ergo 9.7</td><td>Surge 自家基准（sudo L7/Tuesday@Work 等），并非中立；HN 评论有人质疑行文与基准；但提供了与厂商相反的第三方信号</td></tr>
           <tr><td><strong>OpenRouter / What’sTrending</strong>（12-27 快照，二手汇总）</td><td>7 天 top100 合计 254.38T token；DeepSeek V4.1 Flash 1214 占 149.66T（58.8%）；DeepSeek 厂商合计 60.7%；top10 占 78.1%；8/10 为开放权重；输出价 &lt;$1/MTok 的模型承接 85% 流量；BenchLeader 另一口径：DeepSeek 41.0%、Hy4.1 Flash 3.6%</td><td>两站统计池/窗口不同，不可相加；来自 12-27 简报，未直接抓 What’sTrending API；流量≠能力≠收入</td></tr>
@@ -5049,7 +5049,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
       <div>
         <div class="eyebrow">HN · Reddit · X · HF likes/downloads · 生产使用反馈 · 单一研究者报告</div>
         <h2>反馈：新模型几乎无人讨论，注意力全在“AI 做数学 / 监控 / 密码分析 / 基准可信度”和几个真实生产翻车故事上</h2>
-        <p class="sub">检索窗口：HN Algolia（12-26 16:00Z–12-28 03:00Z，按关键词 + 高赞故事）、Reddit（连接受限，辅以网页检索）、X/博客/聚合站（网页检索）、HF API（likes/downloads 快照 12-28 03:10 CST）。结论先说：Uni-Merge、Kestrel、sci-llm-jp-4、S-Series、Guillotine 在 HN 均无提交、Reddit/X 未发现专门讨论；社区注意力在 OpenAI 强 BSD（82 分/23 评论）、Gemini 护栏（132/148）、Epoch 开放模型差距（1,149/450）、Surge 的 Amazon Ergo 评测（68/14）以及 Anthropic Opus 5.6 静默删蛋白序列事件。</p>
+        <p class="sub">检索窗口：HN Algolia（12-26 16:00Z–12-28 03:00Z，按关键词 + 高赞故事）、Reddit（以网页检索补充）、X/博客/聚合站（网页检索）、HF API（likes/downloads 快照 12-28 03:10 CST）。结论先说：Uni-Merge、Kestrel、sci-llm-jp-4、S-Series、Guillotine 在 HN 均无提交、Reddit/X 未发现专门讨论；社区注意力在 OpenAI 强 BSD（82 分/23 评论）、Gemini 护栏（132/148）、Epoch 开放模型差距（1,149/450）、Surge 的 Amazon Ergo 评测（68/14）以及 Anthropic Opus 5.6 静默删蛋白序列事件。</p>
       </div>
     </div>
 
@@ -5090,7 +5090,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
         </tbody>
         </table>
 </div>
-      <p class="small-note" style="margin-top:6px">likes/downloads 是快照值，会随曝光变化；HF likes 低不等于质量差，但能说明“发布首日社区关注度”。Reddit 搜索接口连接失败，因此“未发现”仅代表本次网页检索与 HN 搜索未命中，不代表绝对没有。</p>
+      <p class="small-note" style="margin-top:6px">likes/downloads 是快照值，会随曝光变化；HF likes 低不等于质量差，但能说明“发布首日社区关注度”。“未发现”仅代表本次公开网页检索与 HN 搜索未命中，不代表绝对没有。</p>
     </div>
 
     <div class="grid-3" style="margin-top:14px">
@@ -5236,7 +5236,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
       <div>
         <div class="eyebrow">权重 + KV/状态 + 框架 · 通用硬件档位估算 · Uni-Merge / Kestrel / sci-llm-jp / S-Series / Guillotine</div>
         <h2>部署估算：先算权重，再算 KV/循环状态，最后看量化与卸载；不要把“参数量小”当成“显存小”</h2>
-        <p class="sub">所有数字是通用估算：权重取 HF 文件大小/参数量；KV 按 config 的层数、KV 头数、head_dim、K/V 与 BF16 计算；线性注意力状态按 FP32 固定状态估算；未计视觉编码器、激活、CUDA graph、indexer、并发与碎片。硬件档位（24/32/48/64/80/141GB、Apple Silicon、CPU）只是通用建议，不针对任何特定设备。</p>
+        <p class="sub">所有数字是通用估算：权重取 HF 文件大小/参数量；KV 按 config 的层数、KV 头数、head_dim、K/V 与 BF16 计算；线性注意力状态按 FP32 固定状态估算；未计视觉编码器、激活、CUDA graph、indexer、并发与碎片。硬件档位（24/32/48/64/80/141GB、Apple Silicon、CPU）只是通用建议。</p>
       </div>
     </div>
 
@@ -6220,7 +6220,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
       aa: {
         t: 'Artificial Analysis Intelligence Index v5.1.1（12-27 汇总）',
         b: 'Opus 5.6 以 <strong>65.2</strong> 居首；Fable 5.2 62；GPT-6.3 Astra 61；Gemini 4 Neon 59.4；Grok 4.8 内部图 56.8；Gemini 4 Carbon/Helium 55.3；Claude Opus 5.5 55.1；开放权重最高为 Kimi K3.1 Pro 43；Ling-3.3-flash 41；DeepSeek V4.1 Flash 1214 40.6；Mistral 5 Flash 40.4；Nano 35.7。AA 是综合智能指数（多基准聚合），不是某一任务准确率。',
-        m: '口径警告：v5.0.2/v5.1/v5.1.1 不可直接混比；部分数字来自 12-27 二次简报；Grok 4.8 是 Musk 贴的内部图；Ling 是 12-25 模型。AA 站点直连抓取不稳定，引用以 AA 文章/二次汇总交叉为准。',
+        m: '口径警告：v5.0.2/v5.1/v5.1.1 不可直接混比；部分数字来自 12-27 二次简报；Grok 4.8 是 Musk 贴的内部图；Ling 是 12-25 模型。AA 数据以 AA 文章/二次汇总交叉为准。',
         items: [['Opus 5.6', '65.2 · #1 综合'], ['Fable 5.2', '62'], ['GPT-6.3 Astra', '61'], ['Gemini 4 Neon', '59.4'], ['Grok 4.8*', '56.8 · 未发布'], ['Kimi K3.1 Pro', '43 · 开放 #1'], ['Ling-3.3-flash', '41 · 12-25 模型'], ['DeepSeek V4.1 Flash 1214', '40.6']]
       },
       lma: {

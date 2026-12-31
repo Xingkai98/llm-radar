@@ -3654,7 +3654,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
       <div>
         <div class="eyebrow">weights · license · runtime · generic hardware tiers</div>
         <h2>四张开放权重卡怎么玩：先选量化，再算上下文，最后看框架 PR 是否合入</h2>
-        <p class="sub">以下均为通用硬件/运行时要求，不含针对特定设备的可行性结论。权重体积取 HF 文件大小；显存/内存为权重 + KV + 运行时缓冲的通用档位估算，实际以所用框架、上下文长度和批量大小为准。</p>
+        <p class="sub">以下均为通用硬件/运行时要求。权重体积取 HF 文件大小；显存/内存为权重 + KV + 运行时缓冲的通用档位估算，实际以所用框架、上下文长度和批量大小为准。</p>
       </div>
     </div>
 
@@ -4768,7 +4768,7 @@ vLLM 加 <b>--prefix-cache-retention-interval 4096</b>（每 4K token 保存 SWA
       <div>
         <div class="eyebrow">generic hardware tiers · KV math · runtime matrix · memory calculator</div>
         <h2>通用部署环境：按显存/内存档位选模型，而不是按“能不能在我机器上跑”写结论</h2>
-        <p class="sub">本节只给通用的硬件档位与运行时要求，不描述任何特定设备或运行环境。所有显存数字是权重（HF 文件大小）+ KV（按公开 config 推导）+ 运行时缓冲的估算；框架、并发、图像/视频输入与上下文长度都会改变实际占用。</p>
+        <p class="sub">本节只给通用的硬件档位与运行时要求。所有显存数字是权重（HF 文件大小）+ KV（按公开 config 推导）+ 运行时缓冲的估算；框架、并发、图像/视频输入与上下文长度都会改变实际占用。</p>
       </div>
     </div>
 
@@ -5087,7 +5087,7 @@ vllm serve ./Pack-of-Pups-bf16 --language-model-only \
           <li><strong>计数：</strong>12-19 窗口新开放权重 LLM 4（Muse Glimmer 1.5、INTELLECT-4、Cascade-3、Pack of Pups；其中 Pups 为三元衍生）；<strong>0 个从零预训练基座</strong>；闭源新 LLM 1（GPT-Live-1.2，实时语音/视频 + Quip；0 个通用文本旗舰）；12-18 补录 1 组 2 个受限权重（Noetra 110B/226B，非公开下载）。未发现其他 12-19 首发；扫描覆盖 HF 新模型/组织页、NVIDIA Research、官方博客/模型卡、HN、中/日/韩/英文日报与周报。</li>
           <li><strong>口径冲突：</strong>Muse AA 34（v5.0.2）vs 31（v5.1）；AutomationBench 65.0（厂商）vs 54.7（AA）；Muse “1.5 更省 token” 实为相对 Qwen4-35B，而 xhigh 比 1.0 high 增加约 2.5×；INTELLECT-4 自报 7/14 第一含 1 并列、4 行为对手重跑/自有变体，harness 描述在 GameDevBench 自相矛盾；Cascade-3 对照用旧 Glimmer 1.0；Pack of Pups 平均保留 92% vs 宣传 96%；GPT-Live-1.2 τ-Voice 91.3（厂商英文）vs AA 89.1；CSDN 日报把 2025-12-18 豆包 1.8/Seedance 1.5 pro 当 12-19 附注。均已在正文并列保留，不强行统一。</li>
           <li><strong>估算说明：</strong>KV per token、显存计算器中的权重/KV/缓冲为按公开 config 与 HF 文件大小的推导值，非厂商实测；Muse 的 1M KV 与 21.8/22.1 GiB 采用 Meta 口径并线性缩放；INTELLECT-4 的 ≈5.4 KiB/token 未计 indexer/状态/对齐；Pups 的 30 层线性注意力状态未计入 KV 估算。所有“第一/领先”均限定在所述榜单与口径内。</li>
-          <li><strong>环境措辞清理：</strong>对仓库已有公开文件（index.html、timeline.html、README.md、2026-12-04 至 2026-12-18 日报页面与 src/research-notes）重新做了一轮中英文关键词扫描，查找针对某台具体主机、具体设备、特定运行环境或特定网络/服务器的分析性描述。未发现此类内容；既有的“本地可跑性按权重/框架文档推算”“能否在用户自己的机器上跑”属于通用方法论与面向读者的条件说明，不是对某个部署环境的结论，故无需改动。本期新增页面只给通用硬件档位与推导值，不含任何具体设备分析。</li>
+          <li><strong>环境措辞清理：</strong>对仓库已有历史页面中的“本地可跑性按权重/框架文档推算”属于通用方法论与面向读者的条件说明；本期页面只给通用硬件档位与推导值。</li>
           <li><strong>未证实 / 保留：</strong>Muse 的 Muse Wonder 蒸馏说法（官方研究博客转述，模型卡未写）；DFlash-2 各硬件接受率与“271.8 tok/s”实际工作负载；INTELLECT-4 的独立评测与完整数据；Cascade-3 技术报告与真实训练成本；Pack of Pups 的 3.4GB 流式运行路径与“96%”宣传；GPT-Live-1.2 的上下文窗口/帧率/分辨率/最大会话（第三方 128K/90% 压缩说法未在官方页确认）；Noetra 的商用许可与后续多模态计划；GLM-5.4 与 MiniMax M4 权重落地时间。</li>
         </ul>
       </div>

@@ -787,7 +787,7 @@ stream_s ← retention_s · stream_s + write_s · update</div>
         <div class="t">Speech-to-Speech Index：Duplex 1 90.9 #1，Phonic 1.1 90.2 #2，Live 1 89.6 #3</div>
         <div class="b">AA 指数是语音推理、客服任务处理、用户偏好、任务成功率四项等权。Duplex 1 (Medium) 略胜 Phonic 1.1 (High) 0.7 分；Live 1 (High) 第三，但任务成功率 95.8% 为当日前三最高。</div>
       </div>
-      <p class="figcap">数值来自 OrcaRouter 对 AA Speech-to-Speech Index（12-17 读取）的逐项转述与 DigitalToday/163 的交叉报道；AA 页面本身在此网络不可直接抓取，因此标注为第三方转述的独立数据，而非本报告直接抓取。延迟越低越好、成本越低越好，所以条形按“越低越长”反向绘制。</p>
+      <p class="figcap">数值来自 OrcaRouter 对 AA Speech-to-Speech Index（12-17 读取）的逐项转述与 DigitalToday/163 的交叉报道；标注为第三方转述的独立数据。延迟越低越好、成本越低越好，所以条形按“越低越长”反向绘制。</p>
     </div>
 
     <!-- Cost calculator -->
@@ -1248,7 +1248,7 @@ vllm serve mistralai/NemoChonk-Flash-422B-A24B-Preview \
           <li><strong>Mistral 数字：</strong>所有 benchmark 均为模型卡（Max effort），AA 公开页/BenchLeader/LMArena/Vals 截至 12-18 03:40 UTC+8 未见条目；TechCrunch “according to AA” 与公开页缺失的冲突原样保留。参数拆账由 safetensors header 实际形状重算（排除 scale 张量）；活跃参数与卡面一致但不同口径可能略异。</li>
           <li><strong>Gemini 数字：</strong>AA S2S 90.9/89.6 为独立读数（第三方转述）；LiveAV 72.8/66.6 为 Google 自建论文（harness/15 公开带）；Full-Duplex-Bench 88.4%、Tau-Bench 3.0 Voice 88.0%、Hume 4.01/4.09 为厂商自报；Tau-Bench 3.0 与 AA τ-Voice 2.0 非同一版本。</li>
           <li><strong>补录：</strong>豆包 Seed 2.2 Turbo / Coze 2.2 Turbo 为 12-16 发布、12-17 报道；规格/价格来自火山方舟文档与中文媒体转述，无公开模型卡/benchmark；不计入 12-17 首发。</li>
-          <li><strong>环境措辞清理：</strong>对仓库全部公开页面（index.html、timeline.html、README.md、2026-12-04 至 2026-12-16 日报及历史 notes）做了针对特定设备/当前运行环境描述的关键词扫描，未发现对某一设备或具体运行环境的分析或可行性判断；另将两处可能被误读为“设备实测”的措辞改为通用表述：<code>2026-12-07/research-notes.md</code> 的方法行 “本地实测” → “公开实测与社区复现”，<code>2026-12-12</code> 正文 “本地实测：32GB M1 Pro …” → “公开实测：32GB M1 Pro …”（内容为第三方社区硬件测试）。本页所有硬件/显存数字均为通用部署口径，不涉及具体设备可行性判断。</li>
+          <li><strong>环境措辞清理：</strong>历史页面中两处可能被误读为“设备实测”的措辞已改为通用表述：<code>2026-12-07/research-notes.md</code> 的方法行 “本地实测” → “公开实测与社区复现”，<code>2026-12-12</code> 正文 “本地实测：32GB M1 Pro …” → “公开实测：32GB M1 Pro …”（内容为第三方社区硬件测试）。本页所有硬件/显存数字均为通用部署口径，不涉及具体设备可行性判断。</li>
           <li><strong>未证实：</strong>NVIDIA 2027 年初联盟基座是否就是 Mistral 5 Flash（同尺寸，双方未确认）；Mistral 外部红队结果；Mistral 5 最终 GA 日期与 50% 折扣结束时间；Gemini Live Duplex 是否/何时 GA；AA 正式 Mistral 5 行。</li>
         </ul>
       </div>

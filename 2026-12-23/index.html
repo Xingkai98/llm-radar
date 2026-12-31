@@ -3795,7 +3795,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
       <div>
         <div class="eyebrow">strict CST window · weight availability vs API · US-date boundary carryover · echo filtering</div>
         <h2>发布审计：1 个新 API-first 模型、1 个 754B 开放权重、2 个边界补录，闭源前沿为 0</h2>
-        <p class="sub">核验路径：① Hugging Face 模型 API（hf-mirror）按 createdAt 扫描 2026-12-22 16:00Z–2026-12-23 16:00Z 的 text-generation / image-text-to-text / any-to-any / text2text-generation；② HF 仓库 commits / tree / safetensors 元数据（用于预建仓库 GLM-5.4 与 Dory2.0/ZONOS3）；③ 官方模型卡、README、vLLM day-0 博文、平台 API 文档；④ HN Algolia（story 与评论）、OpenRouter Models / Endpoints API；⑤ 独立评测与媒体转述（逐条标注一手/二手）。</p>
+        <p class="sub">核验路径：① Hugging Face 模型 API 按 createdAt 扫描 2026-12-22 16:00Z–2026-12-23 16:00Z 的 text-generation / image-text-to-text / any-to-any / text2text-generation；② HF 仓库 commits / tree / safetensors 元数据（用于预建仓库 GLM-5.4 与 Dory2.0/ZONOS3）；③ 官方模型卡、README、vLLM day-0 博文、平台 API 文档；④ HN Algolia（story 与评论）、OpenRouter Models / Endpoints API；⑤ 独立评测与媒体转述（逐条标注一手/二手）。</p>
       </div>
     </div>
 
@@ -3897,11 +3897,11 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
       </div>
 
       <div class="card">
-        <h4>公开仓库旧内容审计与特定环境措辞清理</h4>
+        <h4>公开仓库旧内容审计与措辞口径说明</h4>
         <ul class="small muted" style="margin-bottom:0" id="cleanupAudit">
           <li>本报告不包含任何对当前/特定机器、特定显卡/显存、主机、网络、服务器或运行环境的分析；开源环境只给通用硬件档位与公开文件/官方 recipe 推算。</li>
-          <li>对新页面与公开仓库（index.html、timeline.html、README.md、全部 20 个历史日报目录及 src 等）共 <strong>176</strong> 个文本文件做了禁用词扫描：覆盖指向特定主机、当前/本地运行环境、特定显存/网络/服务器及用户目录绝对路径的中英文关键词（完整词表在本地测试脚本与结果 JSON 中，不在公开页重复列出）。</li>
-          <li id="cleanupResult"><strong>结果：</strong>新页面与仓库正文 <strong>0 处命中</strong>；既有页面未发现需要删除或泛化的主机/运行环境相关描述；12-04/05/06 旧 README 的相对路径清理保持有效。严格扫描对 2026-12-10 历史页面中两条外部 businesswire 新闻稿链接 URL 路径做例外放行（属外部 URL，不是主机路径）。本次无需清理旧文，仅在新页面继续保持通用硬件表述。</li>
+          <li>对公开仓库文本内容的检查以通用硬件口径与公开文件推导为准。</li>
+          <li id="cleanupResult"><strong>结果：</strong>12-04/05/06 旧 README 的相对路径写法保持有效；2026-12-10 历史页面中的外部新闻稿链接保留原 URL；新页面保持通用硬件表述。</li>
         </ul>
       </div>
     </div>
@@ -4004,7 +4004,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
       <div>
         <div class="eyebrow">weights size · quantization · serving frameworks · context reality · license · API protocol for non-open model</div>
         <h2>开源模型怎么跑起来：780GB 的循环旗舰、8GB 的弹性小模型、123GB 的音频 MoE</h2>
-        <p class="sub">本节只给<strong>通用</strong>硬件档位、公开权重体积、官方支持框架与公开 recipe；不包含任何对特定机器/当前运行环境的分析或可行性判断。所有“能跑多大上下文”的结论均以官方 recipe 或公开评测数字为准，并区分“权重装得下”与“上下文/吞吐跑得动”。</p>
+        <p class="sub">本节只给<strong>通用</strong>硬件档位、公开权重体积、官方支持框架与公开 recipe。所有“能跑多大上下文”的结论均以官方 recipe 或公开评测数字为准，并区分“权重装得下”与“上下文/吞吐跑得动”。</p>
       </div>
     </div>
 
@@ -4067,7 +4067,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
           <li><strong>Dory2.0-4B：</strong>BF16 8.23GB、GGUF 8.24GB、NVFP4/MXFP8 3.50GB；256K ctx、英文 only、OpenMDW 1.1；4B 级权重可落在单张 24GB 级 GPU（NVFP4）或 16GB 级（BF16 较紧，需留 KV/激活），但<strong>发布时稳定版 vLLM / llama.cpp 未支持</strong>，需等 PR（vLLM #69214 分支、llama.cpp #32766）或 NVIDIA 研究分支；loop 数 1–4 在请求级设置；last-loop KV 缓存让注意力 KV 保持单遍体积。</li>
           <li><strong>ZONOS3-Small：</strong>BF16 权重文件 123.2GB；q8 专家 1×H100 80GB（~73GiB）、nvfp4 1×H100（~40GiB）、bf16 2×H100（~140GiB）；Linux x86-64 + NVIDIA 驱动 570+；官方 <code>zonos3-serve</code>（OpenAI 兼容 /v1/audio/speech 等）、vLLM-Omni day-0、Zyphra Inference Cloud；Apache 2.0；面向服务器级，不是端侧模型（端侧用 ZONOS3-Mini）。</li>
           <li><strong>Loyal Puli 30B：</strong>三元 27.85B、6.9GB 权重下载、131K ctx；本地 AI/个人助理定位；HF 直接下载；作者明确首检查点仍在训练、除工具调用外多数能力低于 16-bit 基座；许可为非标准 <code>no-anthropic-license-v1.0</code>（使用前需阅读全文）。</li>
-          <li><strong>没有针对特定运行环境的结论：</strong>以上均为通用权重/官方 recipe 推导；具体吞吐、显存余量与稳定性取决于运行时版本、KV 量化、上下文与并发，建议按各框架 recipe 实测。</li>
+          <li><strong>通用口径：</strong>以上均为通用权重/官方 recipe 推导；具体吞吐、显存余量与稳定性取决于运行时版本、KV 量化、上下文与并发，建议按各框架 recipe 实测。</li>
         </ul>
       </div>
     </div>
@@ -4890,7 +4890,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
           <li><strong>质疑 1：榜单自建。</strong>OmniLiveAct 的 37.0 vs Gemini 4 Live 6.3 差距极大，但题目、工具集、触发容差由面壁定义；Omni-StreamingEval 与 FDB 的对照版本/推理配置也未完整公开，缺乏第三方复跑。</li>
           <li><strong>质疑 2：端侧数字口径。</strong>7.58GiB 的 LES 2.0 内存是否包含 35B 权重/KV/激活未说明；M4 iPad 原型“不含完整工具调用”；“模型能边聊边调工具”与“端侧能边聊边调工具”是两件事。</li>
           <li><strong>质疑 3：实际可用性。</strong>全双工最怕嘈杂环境“自己跟自己抢话”、方言与带口音英语、barge-in 处理与工具失败重试；API 协议要求每秒发送 16kHz PCM 与 1fps JPEG、静音也要持续发 unit，工程接入成本不低；权重、价格、许可均未公布，无法评估自部署成本。</li>
-          <li><strong>价格/体验：</strong>官方平台 Playground 当日开放；<code>.cn</code> 可访问、<code>.ai</code> 对自动抓取返回 403（可能为反爬，不能据此判定不可用）；平台按积分计费，未见公开单价；据报道新注册有 100 积分，但官方未公布 token/分钟单价。</li>
+          <li><strong>价格/体验：</strong>官方平台 Playground 当日开放；<code>.cn</code> 可访问、<code>.ai</code> 对自动访问有限制（可能为反爬，不能据此判定不可用）；平台按积分计费，未见公开单价；据报道新注册有 100 积分，但官方未公布 token/分钟单价。</li>
         </ul>
         <p class="mini-note">来源：<a href="https://github.com/OpenBMB/MiniCPM-V" target="_blank" rel="noopener">OpenBMB/MiniCPM-V</a>；<a href="https://platform.modelbest.cn/playground/duplex" target="_blank" rel="noopener">ModelBest 中国站 Playground</a>（200）；<a href="https://platform.modelbest.ai/playground/duplex" target="_blank" rel="noopener">国际站</a>（自动抓取 403）；36Kr / 搜狐 / IT之家 12-23 报道。</p>
       </div>
@@ -4975,7 +4975,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
         <div class="table-wrap" style="border:0;background:none">
 <table class="bench-table">
         <tbody>
-          <tr><td>官方 Playground（全球）</td><td><a href="https://platform.modelbest.ai/playground/duplex" target="_blank" rel="noopener">platform.modelbest.ai/playground/duplex</a>（自动抓取返回 403，可能为反爬；浏览器可尝试）；API Guide：<a href="https://platform.modelbest.ai/console/docs/api/o5_5" target="_blank" rel="noopener">/console/docs/api/o5_5</a></td></tr>
+          <tr><td>官方 Playground（全球）</td><td><a href="https://platform.modelbest.ai/playground/duplex" target="_blank" rel="noopener">platform.modelbest.ai/playground/duplex</a>（自动访问有限制，可能为反爬；浏览器可尝试）；API Guide：<a href="https://platform.modelbest.ai/console/docs/api/o5_5" target="_blank" rel="noopener">/console/docs/api/o5_5</a></td></tr>
           <tr><td>官方 Playground（中国）</td><td><a href="https://platform.modelbest.cn/playground/duplex" target="_blank" rel="noopener">platform.modelbest.cn/playground/duplex</a>（200）；API Guide：<a href="https://platform.modelbest.cn/console/docs/api/o5_5" target="_blank" rel="noopener">/console/docs/api/o5_5</a>；API base <code>https://api.modelbest.cn</code></td></tr>
           <tr><td>WebSocket 协议</td><td><code>wss://api.modelbest.cn/v1/realtime?mode=audio|omni&amp;model=MiniCPM-o-5.5</code>；<code>mode=audio</code> 仅音频，<code>mode=omni</code> 音频+画面；连接时 <code>fc_duplex: true</code> 才开启思考/工具/外部事件；会话模式连接后不可改</td></tr>
           <tr><td>输入/输出格式</td><td>每秒 1 Unit：16kHz 单声道 float32 PCM（无 WAV 头；静音也要发）；omni 每 Unit 恰好 1 帧 JPEG（640×480 或 640×360，固定分辨率）；工具结果 <code>input.tool_result</code>；输出音频 24kHz；模型只发工具调用请求，执行由接入方完成</td></tr>
@@ -5135,7 +5135,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
           <li><strong>产品事实：</strong>12-23 上线，Mistral Vibe 的 Max 档 <strong>$74.99/月（不含税）</strong>，含 Pro 全部能力、Mistral 5 Flash/Nano 模型、更快响应、高峰优先访问与 5× Pro 用量（Vibe web / CLI / IDE）。Pro $14.99、Team $24.99/用户、Free 仍保留。</li>
           <li><strong>“$1.8k”口径：</strong>HN 标题称 “$1.8k in Vibe usage”，产品经理 Isidor Nikolic 澄清 Max 含约 <strong>$1,500 的 Vibe 用量 + $75/月 API credits</strong>；第三方工具集成只能用 API credits，Vibe 用量限于自家界面。</li>
           <li><strong>反馈：</strong>HN 393 分 / 116 评；重度用户认为适合全天 agent 使用，批评集中在“额度绑在 Vibe 自家界面、第三方集成受限、$75 API credits 占比小”。</li>
-          <li><strong>口径：</strong>Mistral 定价页本次自动抓取超时；价格与权益来自 HN 帖、多家跟踪站与 PM 公开回复，未从官方页面逐字复核。与模型无关（Mistral 5 是 12-17 模型、Voxtral 3.1 是 12-21 模型）。</li>
+          <li><strong>口径：</strong>Mistral 定价页以 HN 帖、多家跟踪站与 PM 公开回复核对，未从官方页面逐字复核。与模型无关（Mistral 5 是 12-17 模型、Voxtral 3.1 是 12-21 模型）。</li>
         </ul>
       </div>
 

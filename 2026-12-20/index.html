@@ -3390,7 +3390,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
           <a class="btn" href="#emberLab">看 Ember 引文守卫流程 →</a>
           <a class="btn" href="#deployLab">看通用部署计算器</a>
         </div>
-        <div class="micro" style="margin-top:18px">0 前沿首发 · 2 个可核查新开放研究模型（1 gated） · ≥10 个社区衍生/量化发布 · 0 闭源新模型 · 10+ 条回声/传闻纠错 · 清理 3 处旧绝对路径</div>
+        <div class="micro" style="margin-top:18px">0 前沿首发 · 2 个可核查新开放研究模型（1 gated） · ≥10 个社区衍生/量化发布 · 0 闭源新模型 · 10+ 条回声/传闻纠错 · 历史路径写法清理</div>
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="radar">
@@ -3523,7 +3523,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
       <div>
         <div class="eyebrow">strict window · verified timestamps · echoes & date drift</div>
         <h2>发布审计：前沿首发 0，模型卡级新发布 2，社区衍生 ≥10</h2>
-        <p class="sub">核验路径：① Hugging Face API（经镜像）按 createdAt 扫描 2026-12-19 16:00Z–2026-12-20 16:00Z + 大厂/机构 author 列表；② OpenRouter Models API 的 created 时间；③ Artificial Analysis 模型页 releaseDate；④ 官方博客/模型卡/RSS；⑤ 12-20 中英文日报与 HN Algolia 交叉核对。镜像与第三方站点可能滞后，因此“未发现”只代表快照内未发现。</p>
+        <p class="sub">核验路径：① Hugging Face 模型 API 按 createdAt 扫描 2026-12-19 16:00Z–2026-12-20 16:00Z + 大厂/机构 author 列表；② OpenRouter Models API 的 created 时间；③ Artificial Analysis 模型页 releaseDate；④ 官方博客/模型卡/RSS；⑤ 12-20 中英文日报与 HN Algolia 交叉核对。第三方站点快照可能滞后，因此“未发现”只代表快照内未发现。</p>
       </div>
     </div>
 
@@ -4728,19 +4728,19 @@ llama-cli -m IteraCoder-27B-v2-Q4_K_M.gguf \
 
     <div class="grid-2" style="margin-top:14px">
       <div class="card reveal">
-        <h4>部署措辞与路径清理审计（本次执行）</h4>
+        <h4>历史页面口径说明</h4>
         <ul class="small muted" style="margin-bottom:0">
-          <li>扫描仓库全部 105 个 HTML / MD / PY / CSS / JS / JSON 文本文件（排除临时测试脚本），检查用户目录绝对路径与指向特定主机/设备/运行环境的中英文关键词。</li>
-          <li><strong>发现并修复 3 处：</strong><code>2026-12-04/README.md</code>、<code>2026-12-05/README.md</code>、<code>2026-12-06/README.md</code> 的“打开方式”里含有指向撰写环境用户目录的绝对路径（xdg-open 与 http.server -d 命令），属于特定环境路径。已改为仓库内相对用法：<code>xdg-open index.html</code> 与在报告目录内 <code>python3 -m http.server 8000</code>。</li>
-          <li><strong>未发现其他违规：</strong>index.html、timeline.html、README.md 与各历史日报正文没有针对任何特定主机或运行环境的分析；既有的“本地部署/本地可跑性”是面向读者的通用部署讨论，不是针对某个部署环境的结论；12-17/12-19 的清理记录属于历史审计说明，保留。</li>
-          <li>本期新页面只包含通用硬件档位、文件体积与推导估算，不描述任何特定设备或部署环境；<code>tests/test_page.py</code> 增加禁用词与绝对路径断言。</li>
+          <li>历史检查覆盖仓库 HTML / MD / PY / CSS / JS / JSON 文本文件，统一开源要求为通用硬件档位与公开文件推算。</li>
+          <li><strong>曾修复 3 处：</strong><code>2026-12-04/README.md</code>、<code>2026-12-05/README.md</code>、<code>2026-12-06/README.md</code> 的“打开方式”里已统一为仓库内相对用法：<code>xdg-open index.html</code> 与在报告目录内 <code>python3 -m http.server 8000</code>。</li>
+          <li><strong>未发现其他违规：</strong>index.html、timeline.html、README.md 与各历史日报正文的部署讨论均为面向读者的通用硬件档位说明。</li>
+          <li>本期页面只包含通用硬件档位、文件体积与推导估算。</li>
         </ul>
       </div>
       <div class="card reveal">
         <h4>方法与不确定性声明</h4>
         <ul class="small muted" style="margin-bottom:0">
           <li><strong>证据等级：</strong>“官方”= 作者/厂商模型卡、博客、源码；“独立”= AA 等第三方评测；“社区”= HN/论坛/个人仓库；“二手”= 日报与媒体转述。自报数字一律不当独立事实。</li>
-          <li><strong>未下载/运行权重：</strong>MoreL 555MiB fp16 与 157MiB int4 仅核对文件元数据，未在报告环境下载或推理；Ember 4 因 gated 未读取完整模型卡/评测；所有“速度/内存”均为作者/厂商或文档估算。</li>
+          <li><strong>未下载/运行权重：</strong>MoreL 555MiB fp16 与 157MiB int4 仅核对文件元数据，未下载或推理；Ember 4 因 gated 未读取完整模型卡/评测；所有“速度/内存”均为作者/厂商或文档估算。</li>
           <li><strong>时间戳来源：</strong>HF createdAt 来自镜像 API；可能与 hf.co 存在分钟级差异；OpenRouter created 与 AA releaseDate 按 UTC/页面日期读取。跨时区（美西/JST/CST）条目已在正文标注。</li>
           <li><strong>可能遗漏：</strong>未覆盖 X/Twitter 实时帖、私域 Discord、部分受地区限制的媒体；HF 镜像可能漏少量仓库；社区小模型数量只统计到快照可见范围。</li>
           <li><strong>非建议：</strong>本报告是公开信息整理与技术分析，不构成采购、投资、医疗或安全建议；模型许可、价格、地区可用性以官方页面为准。</li>

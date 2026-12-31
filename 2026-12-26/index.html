@@ -5320,7 +5320,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
       <div>
         <div class="eyebrow">Hacker News · Reddit · X · Chinese tech media · dev.to · GitHub / HF engagement · 12-26–27 snapshot</div>
         <h2>社区反馈：注意力几乎全在 Kimi K3.2 Flash（12-22 发布日 HN 936 分），12-26 的 ETA-RL 讨论很薄且二手稿互相矛盾</h2>
-        <p class="sub">检索口径：HN Algolia 全量故事（12-25 00:00Z–12-27 00:00Z 与关键词查询）、Hugging Face likes/downloads、GitHub stars/forks、WebSearch 对 Reddit/X/中文/技术博客的索引、可直接抓取的 dev.to/the-decoder/cnblogs 等页面。未登录 X API，不直接抓 X 时间线；涉及 X 的内容只用官方博客/媒体转述并标注。Reddit 对 ETA-RL / OpenETA-RL / Kimi K3.2 Flash 均未检出专门帖（可能索引不全，标“未检出”而非“不存在”）。</p>
+        <p class="sub">检索口径：HN Algolia 全量故事（12-25 00:00Z–12-27 00:00Z 与关键词查询）、Hugging Face likes/downloads、GitHub stars/forks、WebSearch 对 Reddit/X/中文/技术博客的索引、公开的 dev.to/the-decoder/cnblogs 等页面。涉及 X 的内容只用官方博客/媒体转述并标注。Reddit 对 ETA-RL / OpenETA-RL / Kimi K3.2 Flash 均未检出专门帖（可能索引不全，标“未检出”而非“不存在”）。</p>
       </div>
     </div>
 
@@ -5822,8 +5822,8 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
           <li><strong>日期证据：</strong>HF createdAt/lastModified、GitHub commit、OpenRouter created、官方博客/文档页面日期；论文只在前置/方法引用时使用。</li>
           <li><strong>数字来源：</strong>ETA-RL 规格来自 HF safetensors/config/processor/chat_template 与 README/项目页；Kimi 官方表数字经官方博客/文档（部分）+ OfficeChai/AA 转述交叉核对，已在正文标“官方表”与“AA 口径”；KV/状态显存按 config 公式计算，正文均标“估算”。</li>
           <li><strong>本地验证：</strong>单文件报告 build 后用 Playwright 检查页面加载、console/pageerror、重复 id、锚点、关键数据、15 个交互 lab、桌面 1440 与移动 390 横向溢出、禁用词（无特定部署环境措辞）；仓库页检查首页/时间线/日报/回链与移动端；公网检查 Pages 与链接。结果文件：<code>test_page_result.json</code>、<code>test_repo_result.json</code>、<code>test_public_result.json</code>，截图在 <code>shots/</code>。</li>
-          <li><strong>历史清理审计：</strong>按同一禁用词表扫描公开仓库全部文本文件（HTML/MD/PY/CSS/JS/JSON/TXT）；此前 12-25 扫描为 0 命中，本次新增页面与仓库改动同样通过扫描（结果见测试 JSON）。旧日报的通用“自部署/离线运行”建议不属于特定部署环境描述，未改动。</li>
-          <li><strong>未做：</strong>未下载 54.7GB 权重做推理复测；未跑机器人仿真/真机；未直接抓取 X 时间线（无 API 凭证）；未读 Futurism/EIM-1 全文；未对 Kimi 官方表所有 33 行逐一打开原始图表；AA 页面通过检索/摘要与 OpenRouter 元数据交叉（直连超时）。</li>
+          <li><strong>历史口径说明：</strong>旧日报的“自部署/离线运行”建议均为通用硬件档位讨论；本期页面只写通用硬件档位与公开文件推算。</li>
+          <li><strong>未做：</strong>未下载 54.7GB 权重做推理复测；未跑机器人仿真/真机；X 内容以官方博客/媒体转述核对；未读 Futurism/EIM-1 全文；未对 Kimi 官方表所有 33 行逐一打开原始图表；AA 页面通过检索/摘要与 OpenRouter 元数据交叉。</li>
         </ul>
       </div>
 

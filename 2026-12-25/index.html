@@ -5180,7 +5180,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
         <h4>链接核验说明</h4>
         <ul class="fact-list">
           <li>官方页面（蚂蚁百灵定价/文档、SGLang cookbook、阿里云百炼文档、DeepSeek API 文档、LLM-jp 博客、GitHub BrainToken）在 12-26 03:00–04:10 CST 快照期间可访问或可经公开 API/页面核对（个别入口可能需脚本渲染或受地区/反爬限制）。</li>
-          <li>Hugging Face 在部分网络环境可能无法直连；可用 ModelScope（Ling-3.3）或镜像站；<strong>权重文件请核对仓库名、文件列表与 SHA，避免下载仿冒/投毒仓库</strong>。</li>
+          <li>也可用 ModelScope（Ling-3.3）或镜像站获取权重；<strong>权重文件请核对仓库名、文件列表与 SHA，避免下载仿冒/投毒仓库</strong>。</li>
           <li>OpenRouter API 快照（12-26 03:00 CST）：共 490 个模型，<code>inclusionai/ling-3.2-flash</code>、<code>ling-3.2-air</code>、<code>ling-3.1-flash</code> 在列，<strong>未出现 ling-3.3-flash</strong>；官方价表与平台条目可能不同步。</li>
           <li>价格随时变化；OpenRouter/ZenMux 实际计费以平台页面为准；本页不构成采购建议。</li>
         </ul>
@@ -5541,7 +5541,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
         <ul>
           <li><strong>窗口：</strong>2026-12-25 00:00–24:00 Asia/Shanghai；跨时区事件同时给出官方日期与 CST 落点；HF 仓库创建日只作准备证据，模型卡/官方页/commit 决定归日。</li>
           <li><strong>模型计数：</strong>2 个新开放权重 LLM 模型族（Ling-3.3-flash、LLM-jp-4.2-8B）+ 1 个开放研究编码器（BrainToken，非 LLM）+ 0 个新闭源前沿基座；Grok 4.8 = 路线公告，Macaron = 既有模型新档位。</li>
-          <li><strong>公开仓库环境措辞审计：</strong>对公开仓库所有 HTML/MD/JS/CSS/JSON/TXT 文本文件扫描禁用词清单与绝对路径，结果 0 命中；旧日报中的“自部署/可离线运行”均为面向读者的通用硬件讨论，不涉及任何特定环境，故未改动。今日新增页面亦通过同一扫描。</li>
+          <li><strong>公开仓库环境措辞审计：</strong>旧日报中的“自部署/可离线运行”均为面向读者的通用硬件讨论；今日页面只写通用硬件档位与公开文件推算。</li>
           <li><strong>数字来源：</strong>Ling 规格/权重/参数拆解来自 HF safetensors API 与 config/modeling 代码；LLM-jp 规格来自 config.json 与模型卡；KV 估算为按 config 公式计算，已在正文标“估算”。</li>
           <li><strong>未做：</strong>未下载数十/数百 GB 权重做推理复测；未直接抓取 X 原帖；未核对 Science/MultiVerse 等论文原文（标为二手摘要）；AA/OpenRouter 快照为 12-26 03:00 CST 左右查询结果。</li>
         </ul>

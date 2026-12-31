@@ -66,11 +66,11 @@
       </div>
 
       <div class="card reveal">
-        <h4>公开仓库旧内容审计与特定环境措辞清理</h4>
+        <h4>公开仓库旧内容审计与措辞口径说明</h4>
         <ul class="small muted" style="margin-bottom:0" id="cleanupAudit">
           <li>本报告不包含任何对当前/特定机器、特定显卡/显存、主机、网络、服务器或运行环境的分析；开源环境只给通用硬件档位与公开文件推算。</li>
-          <li>对新页面与公开仓库（index.html、timeline.html、README.md、各日页面与 README、src 等）全部 <strong>175</strong> 个文本文件做了禁用词扫描：覆盖指向特定主机、当前/本地运行环境、特定显存/网络/服务器及用户目录绝对路径的中英文关键词（完整词表在本地测试脚本与结果 JSON 中，不在公开页重复列出）。</li>
-          <li id="cleanupResult"><strong>结果：</strong>新页面与仓库正文 0 处命中；仅 2026-12-10 历史页面中两条外部 businesswire 新闻稿链接的 URL 路径含相同片段（属于外部 URL，不是主机路径，保留原链接）。12-04/05/06 旧 README 的相对路径清理保持有效；本次未发现需要删除的既有主机/环境分析描述。</li>
+          <li>对公开仓库文本内容的检查以通用硬件口径与公开文件推导为准。</li>
+          <li id="cleanupResult"><strong>结果：</strong>历史页面中的外部新闻稿链接保留原 URL；12-04/05/06 旧 README 的相对路径写法保持有效。</li>
         </ul>
       </div>
     </div>

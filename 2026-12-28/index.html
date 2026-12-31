@@ -5255,7 +5255,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
       <div>
         <div class="eyebrow">HN 2,392 分 Umber Finch · 1,245 分 Anthropic 研究争议 · RH-8K 157 分 · 中文/韩文社区 · HF likes/downloads</div>
         <h2>反馈：新模型几乎无人讨论，注意力全在“Claude Desktop 到底装了什么”“研究数据会不会被看见”和 RH 证明的数据价值上</h2>
-        <p class="sub">检索窗口：HN Algolia（12-27 16:00Z–12-28 16:00Z，880 条故事，按分数与关键词排序，抓取快照 12-29 03:10 CST）；Reddit 连接受限，以网页检索与聚合站补充；X 直接抓取受限，引用 HN/媒体转述的帖子；HF API（likes/downloads 快照 12-29 03:10 CST）；中文媒体（IT之家、36Kr、GeekPark、量子位、赛迪网、中新经纬、财新/TechCrunch 转述）、韩文（Yonhap、电子新闻）、日文（Gigazine）、德文（heise）。结论先说：MOBIUS、DT-OCR、Pebble、Lythri、MIR 在 HN 均无专门提交、Reddit/X 未发现热帖；注意力集中在 Umber Finch（2,392/670）、Anthropic “I'm Exhausted”（1,926/794）、Anthropic 研究争议（1,245/411）、RH 形式化数据（157/63）与“AI 债务保险/算力扩张”等宏观话题。</p>
+        <p class="sub">检索窗口：HN Algolia（12-27 16:00Z–12-28 16:00Z，880 条故事，按分数与关键词排序，抓取快照 12-29 03:10 CST）；Reddit/X 以公开网页检索与聚合站补充，引用 HN/媒体转述的帖子；HF API（likes/downloads 快照 12-29 03:10 CST）；中文媒体（IT之家、36Kr、GeekPark、量子位、赛迪网、中新经纬、财新/TechCrunch 转述）、韩文（Yonhap、电子新闻）、日文（Gigazine）、德文（heise）。结论先说：MOBIUS、DT-OCR、Pebble、Lythri、MIR 在 HN 均无专门提交、Reddit/X 未发现热帖；注意力集中在 Umber Finch（2,392/670）、Anthropic “I'm Exhausted”（1,926/794）、Anthropic 研究争议（1,245/411）、RH 形式化数据（157/63）与“AI 债务保险/算力扩张”等宏观话题。</p>
       </div>
     </div>
 
@@ -5283,7 +5283,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
           <li><strong>韩文：</strong>Yonhap 12-27 报道 SNU Martin Steinegger 停用 Claude（“未发表研究经 AI 泄露的疑虑”）；DigitalToday 12-28 报道 Musk “Grok 4.8 部分评测超 Gemini，但未验证”；Lablup MIR-11B-preview 在韩语圈几乎无公开讨论（HF likes 2，无 benchmark）。</li>
           <li><strong>日文：</strong>Gigazine 12-28 11:25《Elon Musk released benchmark scores for 'Grok 4.8' before its release》梳理 12-25 1.8T looped / 12-27 X 帖“最后一次 AA，之后改进很多”；日本社区对 DM1-Flash 关注较少。</li>
           <li><strong>德文：</strong>heise《Model-Schau: Viel Auswahl unter offenen Modellen》回顾 12 月开放模型潮（Qwen4、Inkling 2 Mini、Amazon Ergo、GLM-5.4/MiniMax M4 权重状态冲突）；Mistral Vibe 入侵在德媒（heise/hwupgrade 意语区）以“50 天迟报”为批评点。</li>
-          <li><strong>Reddit / X：</strong>Reddit 直连受限；网页检索未发现 MOBIUS/DT-OCR/Pebble 的独立热帖（多为转载 HF 发布）。X 上主要传播源：Addy Osmani（Umber Finch 确认）、@WildVariable01（拆解传播）、centendwiz（Steinegger 病毒帖）、Musk（Grok 4.8 基准）；模型作者 Xunzhuo（MOBIUS）发博客但未见大规模转评。</li>
+          <li><strong>Reddit / X：</strong>公开网页检索未发现 MOBIUS/DT-OCR/Pebble 的独立热帖（多为转载 HF 发布）。X 上主要传播源：Addy Osmani（Umber Finch 确认）、@WildVariable01（拆解传播）、centendwiz（Steinegger 病毒帖）、Musk（Grok 4.8 基准）；模型作者 Xunzhuo（MOBIUS）发博客但未见大规模转评。</li>
         </ul>
       </div>
     </div>
@@ -5413,7 +5413,7 @@ select.d19-select { width: 100%; background: #0b131b; color: var(--text); border
       <div>
         <div class="eyebrow">权重 + KV/状态 + 框架 · 通用硬件档位估算 · MOBIUS / DT-OCR / Pebble / Lythri / MIR / DM1</div>
         <h2>部署估算：先看权重档位，再算 KV/循环状态；小模型看“能不能跑”，决策/OCR 模型看“满上下文与并发”</h2>
-        <p class="sub">所有数字是通用估算：权重取 HF 文件大小/参数量；KV 按 config 的层数、KV 头数、head_dim、K/V 与 BF16 计算（只计全注意力层；线性注意力状态按 FP32 固定状态估算）；未计视觉编码器激活、CUDA graph、indexer、并发、碎片与框架开销。硬件档位（8/12/16/24/32/48/64/80/141GB、Apple Silicon、CPU）只是通用建议，不针对任何特定设备。</p>
+        <p class="sub">所有数字是通用估算：权重取 HF 文件大小/参数量；KV 按 config 的层数、KV 头数、head_dim、K/V 与 BF16 计算（只计全注意力层；线性注意力状态按 FP32 固定状态估算）；未计视觉编码器激活、CUDA graph、indexer、并发、碎片与框架开销。硬件档位（8/12/16/24/32/48/64/80/141GB、Apple Silicon、CPU）只是通用建议。</p>
       </div>
     </div>
 

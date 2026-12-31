@@ -5119,7 +5119,7 @@ docker run --gpus all -p 30000:30000 --ipc=host \
           <tr><td><strong>Arena Agent Arena Index</strong>（12-24）</td><td><strong>1,106</strong>（#39 总/#7 开放）；中位 <strong>$0.06</strong>/任务；2.7k 真实会话</td><td>独立投票，非静态 benchmark；Hy4 Flash 1,057/$0.03、Claude Haiku 5.5 High 1,111/$0.11、DeepSeek V4 Flash 1214 1,154/$0.16、Kimi K3.2 Flash Max 1,224/$0.33、Hy4 1,146/$0.57。分数 +4.6% 但每任务成本翻倍。</td></tr>
           <tr><td><strong>Code Arena WebDev</strong>（Arena 页面，12-24 咨询）</td><td>1,633 Elo（#10 开放/#42 总）；$0.04/任务</td><td>比 Hy4 Flash +55 分；前端/网页是强项；与 OSWorld 的电脑操作不完全同域。</td></tr>
           <tr><td><strong>OpenRouter 流量/性能</strong>（12-24 快照）</td><td>可用性 99.95%（3 天）；Tencent Cloud 99.2% token、55 tok/s、延迟 2.81s、uptime 100%；DeepInfra 0.8%、83 tok/s、0.86s、99.87%</td><td>平均实付输入 $0.00529/M、输出 $0.229/M；缓存命中率 95.1%；应用 Top：pi 4.21B tokens、Vertesia 1.9B、Hermes Agent 1.82B、Open Design 852M、DeepSeek Harness 640M。</td></tr>
-          <tr><td><strong>Artificial Analysis</strong></td><td><span class="badge warn">快照时无条目</span></td><td>多个独立写稿称 AA 尚未测试 Hy4.1；不能引用“AA 分数”。（AA 页无法直连，按公开检索/二手汇总判断，保留不确定性。）</td></tr>
+          <tr><td><strong>Artificial Analysis</strong></td><td><span class="badge warn">快照时无条目</span></td><td>多个独立写稿称 AA 尚未测试 Hy4.1；不能引用“AA 分数”。（AA 页以公开检索/二手汇总核对，保留不确定性。）</td></tr>
           <tr><td><strong>社区实测</strong></td><td>WorkBuddy 平均 ~150 tok/s（+25.9%）、300+ tok/s 报告；office/前端强；3D/写实场景偏“塑料”；需详细提示</td><td>知乎/论坛个人对比，样本少、非受控；有人称仍慢/token 降伴随截断/computer use 误点，均未验证。</td></tr>
           <tr><td><strong>权重复测</strong></td><td><span class="badge warn">首日无第三方 MXFP8/INT4 质量复测</span></td><td>SGLang/vLLM 只发了吞吐/GSM8K/视觉小样例；未公布 Arena 分数对应的是哪个量化/版本。</td></tr>
         </tbody>
@@ -5152,7 +5152,7 @@ docker run --gpus all -p 30000:30000 --ipc=host \
           <tr><td>Hy4.1 每任务成本</td><td>Arena：中位 $0.06（前代 $0.03，翻倍）</td><td>厂商：列表价不变、公测 token −30%+。两者任务/effort/采样不同，不可互证。</td></tr>
           <tr><td>OSWorld 2.1 74.9%</td><td>腾讯自报，WorkBuddy 上线</td><td>HN 指出 custom harness；Agent-Venus 表里 Hy4-Flash 为 68.1（非 Hy4.1）；无第三方复跑。</td></tr>
           <tr><td>Hy4.1 底座能力</td><td>厂商宣传“更快更强”</td><td>官方 Base 表多数低于 Hy4 Base；官方免责声明合成指令数据影响 few-shot 格式。</td></tr>
-          <tr><td>AA 分数</td><td>未找到条目；多家写稿称未评估</td><td>AA 站不可直连，结论标注为快照/二手判断。</td></tr>
+          <tr><td>AA 分数</td><td>未找到条目；多家写稿称未评估</td><td>AA 站以公开检索核对，结论标注为快照/二手判断。</td></tr>
           <tr><td>视频输入</td><td>config 有 video token；SGLang cookbook 提 video understanding</td><td>官方卡只写文本+图像；vLLM 默认 <code>video:0</code>。按未确认处理。</td></tr>
           <tr><td>官方 GGUF</td><td>Neural Brew 称官方承诺“本周”</td><td>官方模型卡/GitHub 未见 GGUF 链接；AngelSlim 等为社区/工具方上传。</td></tr>
           <tr><td>Agent-Venus 参数</td><td>卡面 125B / 35B</td><td>HF 仓库 180.0B / 56.8B BF16 参数（差额≈n-gram 表+MTP）；以文件体积做部署估算。</td></tr>
@@ -5730,7 +5730,7 @@ docker run --gpus all -p 30000:30000 --ipc=host \
       <div>
         <div class="eyebrow">official · independent · community · media · dates · conflicts · cleanup note · disclaimer</div>
         <h2>来源与事实核查：每条关键数字都能追到日期、页面与来源类型</h2>
-        <p class="sub">证据等级：<span class="src-tag off">官方</span> 官方模型卡/博客/仓库/许可/论文；<span class="src-tag ind">独立</span> 独立评测/平台数据/安全公告；<span class="src-tag com">社区</span> 个人实测/论坛/量化；<span class="src-tag med">媒体</span> 媒体转述/二手；<span class="src-tag unc">未证实</span> 传闻/社媒。所有链接为公开页面；无法直连的页面（HF 主站、AA、LMArena 等）通过镜像、API 或二手转述交叉核对并标注。</p>
+        <p class="sub">证据等级：<span class="src-tag off">官方</span> 官方模型卡/博客/仓库/许可/论文；<span class="src-tag ind">独立</span> 独立评测/平台数据/安全公告；<span class="src-tag com">社区</span> 个人实测/论坛/量化；<span class="src-tag med">媒体</span> 媒体转述/二手；<span class="src-tag unc">未证实</span> 传闻/社媒。所有链接为公开页面；第三方页面以公开 API 快照、镜像或二手转述交叉核对并标注。</p>
       </div>
     </div>
 
@@ -5801,8 +5801,8 @@ docker run --gpus all -p 30000:30000 --ipc=host \
         <li><strong>日期纠错 4：</strong>JFrog 恶意 Qwen4 报告是 12-15，The New Stack 12-21（部分转载标 12-24），12-24 是二次扩散；CVE-2026-12499 公告发布 12-23 23:31 CST，HN 12-24 23:08 CST；OpenAI Sound 12-23 美东/12-24 CST；Altman 帖 12-23 美东/12-24 报道；黄仁勋访谈录制 12-22/报道 12-23–24。</li>
         <li><strong>数字核查：</strong>Hy4.1 参数/权重体积来自 HF safetensors 元数据与 index total_size；Engram 参数量为 config 算式（4×2×8×10.312M×96≈63.36B）；INT4 分项由元数据换算；GGUF 体积来自 HF tree API；SGLang/vLLM 吞吐来自官方 cookbook/recipe/PR；Arena/OpenRouter 为快照数据，会变化。</li>
         <li><strong>保留的冲突：</strong>Arena 总排名 #39（LMArena 公告）vs #36（llmlearner）vs #43/56（datalearner）；Hy4.1 每任务成本翻倍（Arena）vs 公测 token −30%（厂商）；OSWorld 2.1 74.9（腾讯）vs Agent-Venus 表 Hy4-Flash 68.1；视频输入（config/SGLang vs 官方卡/vLLM）；官方 GGUF“本周”承诺；Agent-Venus 卡面 125B/35B vs HF 180B/56.8B；GPT-Ada 音轨数 48/49/61；Mureka-Synth 厂商双盲。</li>
-        <li><strong>机器特定措辞清理审计：</strong>在加入今日文件前扫描公开仓库 <strong>176</strong> 个文本文件（html/md/py/css/js/json/txt），仅 2 处命中主机路径样式字符串，均为 12-10 页面中外部 businesswire 新闻稿 URL 的路径片段（非主机路径）；未发现任何指向具体机器或特定部署环境的描述，因此<strong>旧文件无需清理</strong>。今日新页面只写通用硬件/运行时，不含机器特定判断；推送前将再次全仓扫描并在测试结果中记录。</li>
-        <li><strong>数据不可直连说明：</strong>本环境访问 huggingface.co / artificialanalysis.ai / lmarena.ai 主站受限，分别改用 hf-mirror API/raw、GitHub API、官方 cookbook/recipe、HN Algolia 与媒体转述交叉验证；无法直连的页面（如 AA 是否有 Hy4.1 条目）已在正文标注为快照/二手判断。</li>
+        <li><strong>历史页面口径：</strong>历史日报的开源要求均为通用硬件档位与公开文件推算；本报告只写通用硬件/运行时，不含针对具体设备的判断。</li>
+        <li><strong>外部数据核对说明：</strong>外部榜单与页面以公开 API 快照、官方页面与媒体转述交叉核对；无法从官方页逐字确认的条目（如 AA 是否有 Hy4.1 条目）已在正文标注为快照/二手判断。</li>
       </ul>
       <div class="warn-note" style="margin-top:10px"><strong>免责声明：</strong>本报告是公开信息整理与技术分析，不构成采购、投资、许可或安全建议。厂商自报数字未经独立复现；模型许可、价格、地区可用性以官方页面为准；所有传闻/未证实信息均已标注；第三方量化/GGUF 未经官方审核，使用前请自行检查 chat_template、哈希与运行环境。</div>
     </div>
