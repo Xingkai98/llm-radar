@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM 时间线 · 2026-12-01 → 2026-12-31</title>
-<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 12-31 的开源与闭源模型动态。">
+<title>LLM 时间线 · 2026-12-01 → 2027-01-01</title>
+<meta name="description" content="LLM 雷达时间线：按发布/可用/注意力三条轨道，记录 2026-12-01 至 2027-01-01 的开源与闭源模型动态。">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2300a888' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e76624'/%3E%3C/svg%3E">
 <style>
@@ -63,6 +63,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
     <div class="brand"><span class="mark"></span><span>LLM 雷达 · 时间线</span></div>
     <nav class="nav">
       <a href="./">日报索引</a>
+      <a href="2027-01-02/">01-02 日报</a>
       <a href="2027-01-01/">01-01 日报</a>
       <a href="2026-12-30/">12-30 日报</a>
       <a href="2026-12-29/">12-29 日报</a>
@@ -93,15 +94,15 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
   </header>
 
   <section class="hero">
-    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2026-12-31</div>
-    <h1>三十一天，<span class="grad">循环深度、N-gram 记忆表与跨年夜限定 beta 同日出现</span></h1>
-    <p class="lede">12-31 覆盖窗口（12-30 16:00Z–12-31 16:00Z，北京时间 12-31 全天）内<strong>没有新的闭源前沿通用基座正式发布</strong>：xAI / SpaceXAI 的 <strong>Grok 5</strong> 只是 Musk 在 12-31 01:01Z 宣布改名并向少数受邀用户开放 beta（无模型卡、API ID、价格、上下文、权重；AA 与 LMArena 无条目），公开可用仍是 Grok 4.7。真正可下载的新产物是 Agnes AI 的 <strong>Agnes 3.1 Flash</strong>（HF 09:49:16Z；Apache 2.0；42B LM / 4.4B 激活 + 20B N-gram 表 + 0.9B MTP + 0.45B 视觉塔；48 层 = 12×(3 Gated DeltaNet + 1 稀疏 2,048)；层 16–27 循环块 ×3 阻尼 1/3；1,048,576 ctx；127.2GB BF16 / ~84GB GPU + ~41GB 主机内存；自报 DeepSWE 73.45、HLE-D 23.80、GPQA-D 85.86、TB4.1 27.87；同日社区 GGUF Q4_K_M 35.08GiB + PLE IQ4_NL 10.5GiB 驻 CPU）与 <strong>Agnes 3.1 Pro</strong>（HF 09:50:00Z；Qwen Community License 1.0；147B LM / 8.3B 激活 + 51B N-gram 表 / 20M 条 + 0.45B 视觉塔；56 层 looped-depth；512 专家 top-10+1；396GB BF16 / ~345GB GPU + ~100GB 主机内存；8×80GB TP8 或 4×180GB TP4；自报 DeepSWE 79.6、OfficeQA 64.44、GPQA-D 94.42、TB4.1 50.8 垫底；3D Harness 演示；第三方取证称接近 Qwen3.8-Flash-Next，Flash 接近 Qwen4-35B-A3B）。<strong>Xing4.1-Flash</strong>（权重 12-30 07:27Z 静默上传）于 12-31 10:30:32Z 补全模型卡、arXiv:2611.22115、serving 说明与 23 行评测：AA v5.1.1 32.63（#9/22 &gt;150B，中位 30）、SWE-Bench ProMax 65.6、TB4.1 50、CyberGym 89.8、HLE 70 有工具 / 14.8 无工具；只 4 行 † 为 AA，比较对象为 DeepSeek-V4.1-Flash-1017 与 GLM-5.3；IndexShare 12 full + 33 shared，报告 Table 2 模拟 4.68× 预填充 / 1.27× 解码，报告正文与模型卡对是否启用口径冲突。边界/谣言：<strong>Kimi K3.2 Flash 335B</strong> 参数由 Fireworks 页面闪现后删除，Moonshot 未确认、HF 仓库未公开；<strong>GLM-5.5 / DeepSeek V4.1 Pro</strong> 未发布；<strong>GLM-5.4-BF16“12-31 上传”</strong>为误记（实际 12-23）；LLaDA3.0-Air、Qwen-Audio-4、Qwen-Image-3.5、Xiaomi-Robotics-2、MiniCPM-o 5.5 均为 12-30 回声；<strong>GroovaMusic</strong> 提交于 12-30 15:47Z（窗口前 13 分钟，非 LLM）。技术解读：Agnes 混合注意力与 KV 账、N-gram 表查表与主机内存、循环深度阻尼与物化复制、3D Harness 闭环、Xing IndexShare/DSA/昇腾协同。详见 <a href="2027-01-01/">2027-01-01 日报（覆盖 12-31）</a>。</p>
+    <div class="kicker"><span class="dot"></span> RELEASE TIMELINE · 2026-12-01 → 2027-01-01</div>
+    <h1>三十二天，<span class="grad">2.66T 开放基座、循环 Transformer 产品化与主机内存记忆表</span></h1>
+    <p class="lede">01-01 覆盖窗口（12-31 16:00Z–01-01 16:00Z，北京时间 2027-01-01 全天）内，严格窗内可确认的新开放权重 LLM 基座是 <strong>River-1-Base</strong>（X 公告 12-31 18:10:30Z / 01-01 02:10 CST；2.66T 总参 / 52.8B 激活，62 层全 Latent MoE，1,536 专家 top-16 + 2 共享，46 局部 SWA + 16 全局 Projected MLA，Engram 2×733.3M×160 表 437.1GiB 主机内存，1M ctx；BF16 5.32TB / 打包 1.71TiB；River Open Model License 名称含 River；base-only）。闭源侧：<strong>Grok 5 Beta</strong> 在窗口内正式开放（1.8T looped transformer / 100T token / 220,000 GB300 / 11 天；576K ctx；$1/$3 beta；AA v5.1.1 60 #4；API 仅受邀企业，无模型卡）与 <strong>Apodex Flash 1.0</strong>（200B / ~7B 激活科研 API，1M ctx，$0.15/$0.60，pre-RL AA 31，在售 post-RL 无分数）；微软 <strong>MAI Cyber 2 Flash</strong> 进入 MDASH（安全专用，内部评测）。边界：<strong>Arcee Neo-Flash-Base / Neo-Lite-Base</strong>（426B/206B，48→96 层循环门，美东 1-1 上午发布，最早二手时间戳 17:36Z 窗后 1h36m）完整覆盖但不计入严格窗内；<strong>Inkling-2-Mini GLSL shader RL LoRA</strong> 是微调产物；<strong>Frosya 2 XL</strong> 是文生图非 LLM；<strong>OpenRouter River</strong> 1-1 20:53Z 才上架。未发/谣言：Nemotron 4、GLM-5.5（传延至春节）、Kimi K3.2 Flash 335B、DeepSeek V5；Gemini 3.8/3.6 Flash 1-1 价格翻倍（非新模型）。详见 <a href="2027-01-02/">2027-01-02 日报（覆盖 01-01）</a>。</p>
     <div class="stats">
-      <span><b>31</b> 天</span>
+      <span><b>32</b> 天</span>
       <span><b>100+</b> 个模型/事件</span>
       <span><b>50+</b> 个开源/开放权重</span>
       <span><b>30+</b> 个闭源/API/产品</span>
-      <span><b>12-31：2 个新开放权重检查点（Agnes 3.1 Flash / Pro）+ 1 个既有检查点补全（Xing4.1-Flash 模型卡/23 行评测）+ 2 个社区量化（Agnes GGUF、Xing IQ3_XXS）；闭源 0 新基座 / 1 个限定 beta 公告（Grok 5）；边界与谣言 6 条（Kimi K3.2 335B、GLM-5.5、DeepSeek V4.1 Pro、GLM-5.4-BF16 日期、12-30 回声、GroovaMusic）</b></span>
+      <span><b>01-01：严格窗内 1 个新开放权重 LLM 基座（River-1-Base 2.66T）+ 1 个闭源前沿 beta 正式开放（Grok 5 Beta，AA 60）+ 1 个闭源科研 API（Apodex Flash 1.0）+ 1 个安全模型更新（MAI Cyber 2 Flash）+ 1 个社区 LoRA（Inkling-2-Mini shader）；边界 2 个开放权重（Arcee Neo-Flash/Lite）+ 文生图 Frosya 2 XL + OpenRouter River 窗后上架；谣言 Nemotron 4 / GLM-5.5 / Kimi 335B / DeepSeek V5</b></span>
     </div>
   </section>
 
@@ -114,6 +115,25 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
   </div>
 
   <main id="days">
+
+    <section class="day today" data-day="01-01">
+      <div class="date"><b>01-01</b>周五</div>
+      <div>
+        <div class="col-head">发布 / 可用 · 开放权重 &amp; 研究模型</div>
+        <article class="ev open"><div class="tags"><span class="tag g">主开放权重 · 严格窗内</span><span class="tag g">2.66T / 52.8B active</span><span class="tag">62 层 Latent MoE</span><span class="tag">Engram 437.1GiB 主机表</span><span class="tag">1M ctx</span><span class="tag y">base-only</span></div><h3>River AI · River-1-Base（X 公告 12-31 18:10:30Z / 01-01 02:10 CST；HF 仓库预建 12-31 02:52Z）</h3><p>2,661.50B 总参 / 52.80B 激活（50.4× 稀疏）；62 层全 Latent MoE（hidden 8,192，latent 4,096，1,536 路由专家 top-16 dff 2,048 + 2 共享 dff 4,096）；路由专家 2,401.53B/29.91B 激活，共享 12.48B 全激活；46 局部 SWA（W=2,048，GQA 64Q/16KV，dh=128，half-RoPE+XSA）+ 16 全局 Projected MLA（dc=512，32 logical KV heads，NoPE + clipped 10th-root SSMax + XSA），3 局部:1 全局 + 末层；Engram 层 1/30，2×733.3M 行×160 维 + wkv/平滑门，234.98B 总/0.31B 激活，437.1GiB 主机内存经 NVLink-C2C；4 流 DS-Hyper-Connections（20 步 Sinkhorn-Knopp FP32）；rank-128 Gated RMSNorm；k=4 短卷积；V=128,256 untied head；原生 1,048,576 ctx；base-only，BOS 128000。权重：254 shards / 4,957.64GiB / 5.32TB BF16；层 0–50 per-row NVFP4、51–61 MXFP8，打包服务权重约 1.71TiB（16 路 EP）+ 437.1GiB host；KV 全局 16×576B=9,216B/token（1M 9.66GB）+ 局部 SWA 0.77GB/序列；无官方 vLLM/SGLang/GGUF，需 trust_remote_code 参考实现。训练：15.42T token（14.05T@16K→1.19T@262K→178B@1M）；2,304 GB300；57.3% BF16-equiv MFU（峰值 57.7%）；~1.38M GPU-h / ~$7.5M / 4 人 60 天；Cork/RuCCL、Hyperball μP、Polar Express、休眠 18.0%→8.8%（4 次干预复活 269.6B，前 20 层仍 25.5%）。评测（全部自报，无技术报告/第三方）：SWE-bench Verified Func 59.91% vs DSv4 Pro Base 44.40%、MATH 82.18% vs 71.24%、GPQA-D 57.07% vs 51.52%、MMLU-Pro 74.34% vs 71.98%、LongBench-v2 50.50% vs 47.71%；私有 BPB 多数最低；承认 SimpleQA/TriviaQA/多语言弱。许可：River Open Model License 允许商用/微调/蒸馏/再分发，衍生名称须含 “River”，附 AUP/诉讼终止，非 OSI。OpenRouter river/river-1-base 1-1 20:53Z 才上架（窗后，$1/$5/缓存 $0.10）。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag g">社区微调</span><span class="tag">LoRA rank-64</span><span class="tag">GLSL 54%→96%</span><span class="tag y">非新基座</span></div><h3>Hugging Face · Inkling-2-Mini GLSL Shader RL Adapter（HF blog 1-1）</h3><p>harness-hub 发布 rank-64 LoRA（由 rank-32 PiSSA 转换）+ TRL/GRPO recipe + 两套数据集（natural-scenes-shader 200 场景：160 训练/40 评估；hard 300 场景 / 25 主题 ×5–6 checklist，225 训练/75 测试）；4 秒 GLSL 动画工作率 54%→96%（300 次尝试/75 场景），完整 checklist 34%→62%，4 次内至少解出一次 49→70/75；加旋转检查 full pass 29%→51%，judge 一致性 54%→75%，Gemma 4 抓到 98.5% 故意对象计数错误；Gemma 4 / Qwen4 作 VLM 裁判。不是通用 LLM 基座，不计入模型数。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag v">边界 · 窗线附近/窗后</span><span class="tag g">OpenMDW 1.1</span><span class="tag">Neo-Flash 426B / Neo-Lite 206B</span><span class="tag v">循环门 48→96</span></div><h3>Arcee AI · Neo-Flash-Base / Neo-Lite-Base（博客 Jan 1, 2027；美东上午；最早二手时间戳 17:36:15Z）</h3><p>Neo-Flash-Base：426B 总参 / 单遍 7.04B 激活（循环计 13.19B 权重激活），48 物理层 = 前 12 + 中 24×3 + 后 12 → 96 有效层；144× 稀疏（576 路由专家 top-4）；18T token ~19 天 / 2,016 GB300（28 NVL72）；512K ctx（15T@64K + 3T@512K）；40% 代码；循环在 ~70% 训练处引入、仅最后 7.5T token 启用；门控 λ_t(p)=σ(w_pᵀ RMSNorm(x_t(p−1))+b_p)，x_t(p)=x_t(p−1)+λ_t(p)(h_t(p)−x_t(p−1))，零初始化→0.5；全局层 NoPE + biased Scalable-Softmax，EQB，72 路 EP，MXFP8/NVFP4 megakernel，Astromech；BF16 852GB / EP4 340GB，vLLM 镜像 vllm/vllm-openai:afmoe2，4×GB300 实测。Neo-Lite-Base：206B / 4.07B 激活；40 层（4 dense + 36 MoE），hidden 1,920，512 专家 top-4 + 1 shared，GQA 32Q/8KV，7 SWA(128)+1 full，512K，vocab 200,004，65T token，SMEBU；BF16 413GB / EP4 215GB。均 base-only，post-trained 待发；自报内部 69 任务循环 +2.0–4.7、代码 +5.16 vs Trinity Large（算力少 24%）、Uncheatable Eval 算力少 156×；无独立复评；CTO 为过去扣留 206B/426B 权重道歉并称审计私有 HF 仓库。按保守口径列边界（窗口终点 16:00Z，17:36Z 为窗后 1h36m；HF createdAt 未暴露）。</p></article>
+        <article class="ev open"><div class="tags"><span class="tag v">非 LLM</span><span class="tag">200M LGTT-2 MoE + VQ-VAE</span><span class="tag">1-1 00:00</span></div><h3>Frosya 2 XL（dev.to Fortaki；HF fortik11/Frosya_2_XL）</h3><p>约 200M 文生图模型，LGTT-2 MoE 架构 + VQ-VAE 离散视觉 token（非扩散）；作者称权重 1-1 00:00 上传，擅长风景/建筑、人物动物“古怪”；无独立论文/基准；不是 LLM，不计入新发布。</p></article>
+      </div>
+      <div>
+        <div class="col-head">闭源 / API / 评测 / 注意力</div>
+        <article class="ev closed"><div class="tags"><span class="tag o">闭源前沿 beta 正式开放</span><span class="tag">1.8T looped</span><span class="tag g">AA 60 #4</span><span class="tag">100T token / 220k GB300 / 11 天</span><span class="tag y">无模型卡 / invite-only</span></div><h3>SpaceX Super Intelligence · Grok 5 Beta（官方页 Dec 31；beta 北京时间 1-1 凌晨；12-31 01:01Z 仅为命名帖）</h3><p>1.8T 参数 looped transformer，100T token，220,000 NVIDIA GB300 训练 11 天（Musk 称 12-12 开训）；新自研 C++ 训练栈（首次）；GB300 NVL72 机架额定 136kW，训练中位 86%（下一代 91%）；数据管线 10×、代码管线 ~8h、多数 SFT &lt;30min；RL 数千万 rollout，解决循环下高梯度方差。推理引擎纯 CUDA + inline PTX，norm/routing/quant 融合、graph runtime 亚微秒原地补丁、GPU 链式投机验证、P/D 分离 RDMA、prefix cache 跨 NVLink/DRAM/NVMe，官方称 5× tokens/GPU vs Grok 4.7。上下文 576K（docs 输入+输出；AA 记 500K），输出 128K，1M post-beta 3×；reasoning low/medium/high/max（默认 medium，不能关，循环次数可调=effort 但映射未公开）。定价 $2/$6/缓存 $0.2，beta 5 折 $1/$3/$0.1；prompt ≥256K 整请求 2×（$4/$12/$0.4）；API 仅受邀企业 <code>grok-5-beta</code>；Ultra 网页 $200/月（iOS $259.99）优先，其他 Request beta；Grok Build/CLI。AA v5.1.1 60（#4；Opus 5.6 65 / Fable 5.2 62 / Astra 61 / Neon 59）；AA-Briefcase 1822 #1；幻觉 6%；审计：high 59.777 vs max 59.638（不可区分），$2.98 vs $6.97/任务、TTFA 20.1 vs 75.93s；官方 CodeBench −72.7% 为 Opus Max vs Grok High 混档，同档 Max 仅 −47.2%；HLE-D 60.2、TB4.1 67.7 落后 Opus；无模型卡/激活参数/专家数；3.6T 下一代称 35% 训练。</p></article>
+        <article class="ev closed"><div class="tags"><span class="tag o">闭源科研 API</span><span class="tag">200B / ~7B active</span><span class="tag">1M ctx</span><span class="tag y">pre-RL 分数</span></div><h3>Apodex · Apodex Flash 1.0（官网页面元数据 2027-01-01 01:56Z；PR 1-1；API 支持地区 1-1）</h3><p>MoE 约 200B 总参 / ~7B 激活；1,048,576 ctx；最大输出 262,144 仅流式（非流式 32,768，超出 400，~600s 网关上限）；text-only，n=1；模型 ID <code>apodex-flash-1.0</code>；<code>api.apodex.ai/v1</code> 兼容 OpenAI（chat completions / stateless responses）与 Anthropic（messages）；reasoning 默认开、计入 max_tokens；建议固定 X-Session-Id 提缓存；不支持 EEA/中国大陆/受限地区（403）。定价 $0.15/M 未缓存输入、$0.003/M 缓存、$0.60/M 输出，无峰谷/长上下文加价（对齐 DeepSeek V4.1 Flash 12-29 off-peak）；预付费控制台 platform.apodex.ai。训练：约 9 个月、100+ 人、自有集群；数百万可执行科研环境（生命科学/物理/地球科学/数学），科学方法进 pre/mid/post；TRACES 六能力。公开成绩均为 pre-RL（AA 31；FrontierPhysics 4.00%；TB4.1 43%；TB-Science 24%；Automation 74%；FrontierCode 2.0 27%），在售 post-RL 版无分数；对比用 DeepSeek 旧 1017 Max（AA 31.37），最新 1214 Max 为 39.57/TB4.1 55.56/TB-Science 41.43；AA 页面未找到同款数字；HN 5 分 0 评论；技术报告承诺 2027-01 未发；无开源权重。</p></article>
+        <article class="ev closed"><div class="tags"><span class="tag o">安全专用模型更新</span><span class="tag">MDASH</span><span class="tag y">内部/离线评测</span></div><h3>Microsoft · MAI Cyber 2 Flash 进入 MDASH（12-31 博客；1-1 多国报道）</h3><p>已知漏洞发现 85.14%（GPT-6 Cyber 90.70%），推理成本约 GPT-6 Cyber 的 11%，比 MAI Cyber 1.1 Flash 好约 10%；Web-app pen-test 60.2% guided / 39.3% white-box（GPT-5.5 64.9/42.9），成本低 25–70×；组合模型白盒覆盖 53.6%；占 MDASH 扫描约 40%；Preview 日本东部/法国中部/美西，现有 MAI-profile 客户自动从 1.1 Flash 升级，Foundry 5 折至 2027-05-31；更广地区 1 月内铺开；无公开 API/第三方复现。非通用 LLM。</p></article>
+        <article class="ev attn"><div class="tags"><span class="tag v">评测 / 反馈</span><span class="tag">River HN 873/220</span><span class="tag">Grok 盲测持平</span><span class="tag">Apodex 无水花</span><span class="tag">Arcee 道歉</span></div><h3>评测与社区信号：只有 Grok 5 有独立综合分；River/Arcee 全自报；Apodex pre-RL；社区对 River 部署与许可质疑最强</h3><p>River：HN 51136885 约 873 分/220 评论；“base-only 不是助手”、打包 1.71–1.88TB + 469GB host、发布当天许可 3 版（要求名称含 River）、Babuschkin 称 2027 最大开放模型风险是美国禁令；Simon Willison 等 instruct 版上 OpenRouter 再测。<strong>Grok 5：</strong>Simon Willison 鹈鹕 SVG 好评；Rauch 称 best SpaceXSI；@mikepat711 10 次盲测整体约与 Opus 5.6/Astra 持平、创意写作 Opus 全胜；3D/VFX/shader 强；HN 担心 latent loops 隐藏推理、Manhattan demo 加载/碰撞 bug；iOS Ultra $259.99 vs 网页 $200。<strong>Apodex：</strong>HN 5 分 0 评论，无 hands-on/第三方；分析建议小规模试、等报告。<strong>Arcee：</strong>CTO 道歉帖下“very interesting experiment”，无独立基准。<strong>MAI Cyber：</strong>安全圈关注成本但内部评测不可复现。<strong>Inkling：</strong>任务域窄但配方可复用。评测洞察：独立（Grok AA 60）&gt; 厂商自报（River/Arcee）&gt; pre-RL（Apodex）；Grok 官方成本卡混档；River/Arcee base 分不等于聊天/agent 分。</p></article>
+        <article class="ev pending"><div class="tags"><span class="tag y">待验证 / 谣言 / 边界</span><span class="tag">Nemotron 4</span><span class="tag">GLM-5.5 延期</span><span class="tag">Kimi 335B</span><span class="tag">DeepSeek V5</span><span class="tag">OpenRouter River 20:53Z</span></div><h3>未兑现 / 待确认：Nemotron 4、GLM-5.5、Kimi K3.2 Flash 权重、DeepSeek V5；OpenRouter River 窗后上架；非模型事件</h3><p>NVIDIA Nemotron 4 Super 仍 early 2027、1-1 无 HF 权重；2T 旗舰传 2027 H2/Vera Rubin；“全胜 Claude Fable 5.2”无分数。GLM-5.5 传 3T、延至春节（出口限制+具身数据），智谱 12-28 跌超 15%。Kimi K3.2 Flash 335B 仅 Fireworks 闪现后删除、Moonshot 未确认、HF 未公开。DeepSeek V5 传最终后训练/Q1；V4.1 Flash 1214 登顶 CyberArenaBench 33.43。Agnes 3.1 / Xing4.1-Flash 模型卡 / MiniCPM-o 5.5 为 12-31 及更早回声。OpenRouter river/river-1-base 1-1 20:53Z 上线（$1/$5/缓存 $0.10，单一 provider，completion 接口）。Gemini 3.8/3.6 Flash 1-1 起 $0.75/$3.75→$1.50/$7.50（非新模型）；1-12 起 Gemini 4 cache write 1.25×。非模型：Anthropic 承认 Claude 标题共享 Sift；ChatGPT Desktop 未提交代码上传 bug；加州 AB 1609 1-1 生效。待核实：River 技术报告/独立复评/vLLM-SGLang 支持；Grok 5 模型卡/1M 版/GA；Apodex 技术报告/post-RL 分数；Arcee HF createdAt/post-trained/技术报告。</p></article>
+      </div>
+    </section>
 
     <section class="day" data-day="12-01">
       <div class="date"><b>12-01</b>周二</div>
@@ -576,7 +596,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
       </div>
     </section>
 
-    <section class="day today" data-day="12-31">
+    <section class="day" data-day="12-31">
       <div class="date"><b>12-31</b>周四</div>
       <div>
         <div class="col-head">发布 / 可用 · 开放权重 &amp; 研究模型</div>
@@ -677,7 +697,7 @@ h1{margin:16px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-s
 
   <footer class="footer">
     <div>LLM 雷达 · 公开信息整理，不构成采购/投资建议。</div>
-    <div class="mono">last updated 2026-12-28 03:55 UTC+8 · single-file HTML</div>
+    <div class="mono">last updated 2027-01-02 04:30 UTC+8 · single-file HTML</div>
   </footer>
 </div>
 <script>
